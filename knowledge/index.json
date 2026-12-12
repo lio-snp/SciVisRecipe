@@ -77,6 +77,15 @@
     }
   ],
   "recipes": {
+    "habitat-links": {
+      "position": ["analysis"],
+      "role": ["explain_mechanism"],
+      "object": ["graph", "state"],
+      "perspective": ["topological", "multiscale"],
+      "composition": ["linked_views", "state_transition"],
+      "evidence": ["synthetic"],
+      "profile": ["diagnostic"]
+    },
     "residual-shell": {
       "position": ["introduction", "teaser"],
       "role": ["expose_failure", "change_belief"],

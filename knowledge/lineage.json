@@ -127,5 +127,30 @@
       }
     ],
     "reason": "Design lineage only. Replace one-to-one dispatch by many-to-many sensor incidence. Bind a matrix term to the two receiving regions."
+  },
+  {
+    "ref": "habitat-links@1",
+    "kind": "example",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "geometry-sweep@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Keep the patch coordinates fixed and show the full count scale. The first chart compresses the last merger.",
+    "artifact": "examples/habitat-links/comparisons/first.png"
+  },
+  {
+    "ref": "habitat-links@2",
+    "kind": "example",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "habitat-links@1",
+        "kind": "revise"
+      }
+    ],
+    "reason": "Enlarge the last two events and make the threshold convention explicit. Preserve the original spatial configuration."
   }
 ]

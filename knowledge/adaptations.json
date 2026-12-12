@@ -42,6 +42,20 @@
       "reference": "user-ref-05",
       "transfer": "Place a local equation beside the state change and repeat its symbol at the affected component.",
       "limit": "No diffusion process or learned inverse is implied."
+    },
+    {
+      "recipe": "habitat-links",
+      "version": 2,
+      "reference": "user-ref-04",
+      "transfer": "Match A–B and L–M across the spatial layout and changes in component counts.",
+      "limit": "Only pair identity transfers. No attention weights, router or learned selection."
+    },
+    {
+      "recipe": "habitat-links",
+      "version": 2,
+      "reference": "user-ref-05",
+      "transfer": "Keep the patch coordinates fixed as the range changes. Bind the inequality to the event interval and endpoint marks.",
+      "limit": "A parameter sweep has no time direction or stochastic dynamics."
     }
   ]
 }

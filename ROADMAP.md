@@ -1,6 +1,6 @@
 # Roadmap
 
-The current checkpoint includes a [paper inventory](portfolio/decisions.md), [composition rules](docs/selection.md), a [retrieval comparison](evals/report.md) and three locally reviewed constructions. Read [the review record](docs/review.md) for the inspection boundary.
+The current checkpoint includes a [paper inventory](portfolio/decisions.md), [composition rules](docs/selection.md), a [retrieval comparison](evals/report.md) and four locally reviewed constructions. Read [the review record](docs/review.md) for the inspection boundary.
 
 * Test the tentative preference for compressing familiar steps against a case where the operation itself is the result.
 * Collect owner decisions about specific versions and preserve rejected variants.

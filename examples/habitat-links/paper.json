@@ -1,0 +1,46 @@
+{
+  "title": "Local neighbors and landscape connectivity",
+  "description": "Constructed Euclidean patch network. No animal movements are observed.",
+  "context": {"audience":"specialist","purpose":"research","known":["Euclidean distance","connected components"]},
+  "shared": {
+    "identity": "A–X denote fixed patch centers in metres. Keep equal scales and north up.",
+    "connectivity": "At range r include every undirected link of length at most r. Count singleton components.",
+    "marks": "Green for local contacts, orange for the last component merger. Never infer movement direction from a link."
+  },
+  "sources": {
+    "sweep": {
+      "evidence": "synthetic", "locator": "draw.py, POINTS and exact pair-distance sweep",
+      "inputs": ["ordered_states","shared_frame","connectivity","filtration","id_map","equation","term_map","metric_values","metric_units","matched_conditions"]
+    },
+    "movement": {"evidence":"hypothesis","locator":"No telemetry, barrier data or intervention supplied","inputs":[]}
+  },
+  "existing": [
+    {"id":"Table 1","covers":["At what ranges do isolation and fragmentation end?"],
+     "inspection":"The two rows in note.md list the first zero-isolate and one-component distances, both in metres."}
+  ],
+  "claims": [
+    {
+      "id":"distances","source":"sweep","claim":"The two thresholds differ.",
+      "prior":"A reader might expect a single distance.",
+      "gap":"At what ranges do isolation and fragmentation end?",
+      "position":"experiment","role":"compare_alternatives","relation":"contrast","objects":["metric"]
+    },
+    {
+      "id":"separation","source":"sweep","lineage":"habitat-links@2","claim":"All patches can have neighbors while the landscape graph is still disconnected.",
+      "prior":"Local access may look sufficient for travel across the entire network.",
+      "gap":"Which link joins the last two components and for what range is local access insufficient?",
+      "position":"analysis","role":"explain_mechanism","relation":"state_change","objects":["graph","state"],
+      "focal_inputs":["connectivity","filtration"],
+      "additions":[
+        {"component":"term","question":"At which endpoint does the linking edge enter?","binding":"graph"},
+        {"component":"sample","question":"Which animal crossed the gap?","binding":"graph"}
+      ]
+    },
+    {
+      "id":"crossings","claim":"Opening a physical corridor would increase observed crossings.",
+      "prior":"A possible link could go unused.",
+      "gap":"Does the corridor change actual movement?",
+      "position":"analysis","role":"explain_mechanism","relation":"intervention","objects":["graph","intervention"],"source":"movement"
+    }
+  ]
+}

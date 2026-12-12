@@ -155,6 +155,50 @@
       "inherit": false,
       "adjustment": -2,
       "later_evidence": null
+    },
+    {
+      "author": "local agent reviewers",
+      "revision": "sha256:0c4e3623d2a5cb7ccf6dbe83408d45ab59a5af12bd71b96394d065a8050239e2",
+      "source": "examples/habitat-links/review.md",
+      "exclude": {},
+      "adjustment": 0,
+      "id": "graph-threshold-readout",
+      "targets": [
+        "habitat-links@1",
+        "filtration"
+      ],
+      "dimension": "threshold readability",
+      "decision": "conditional guidance",
+      "lesson": "When two graph events are close on the count scale, check the last jump at placement size. If compressed, enlarge the event window, keep the full sweep available and distinguish attained values from left limits.",
+      "applies": {
+        "relation": "state_change",
+        "objects": [
+          "graph"
+        ],
+        "inputs": [
+          "filtration",
+          "connectivity"
+        ]
+      },
+      "inherit": true,
+      "later_evidence": "habitat-links@2. The returning agent could distinguish both events on screen. No reader study."
+    },
+    {
+      "author": "local agent reviewers",
+      "revision": "sha256:0c4e3623d2a5cb7ccf6dbe83408d45ab59a5af12bd71b96394d065a8050239e2",
+      "source": "examples/habitat-links/review.md",
+      "exclude": {},
+      "adjustment": 0,
+      "id": "habitat-b-label",
+      "targets": [
+        "habitat-links@1"
+      ],
+      "dimension": "local typography",
+      "decision": "local repair",
+      "lesson": "Offset the B label left by 7 pt to clear B–H on this map.",
+      "applies": {},
+      "inherit": false,
+      "later_evidence": "The label clears the edge on the revised 504 pt proof."
     }
   ]
 }

@@ -2,6 +2,10 @@
 
 Use [the skill](SKILL.md) to find a relationship missing from a paper, choose how a reader can verify it and produce an editable figure. A section supplies a question. The available objects and evidence determine what can be shown.
 
+## Follow one question from a table to a revised figure
+
+[Can every patch have a neighbor while the landscape is disconnected?](examples/habitat-links/README.md) Follow the decision to add a figure, compare two rendered options and inspect the change after review. The case uses a synthetic spatial network.
+
 ## Start with a paper or a single claim
 
 Read the [short draft](portfolio/draft.md), compare the [claim inventory](portfolio/paper.json) with the [decisions](portfolio/decisions.md), then try a different brief. These commands run offline from the repository root with Python 3.11.
@@ -28,10 +32,11 @@ An agent reads the paper and explicitly records claims, evidence and reader assu
 
 ## Worked constructions
 
-The seven [original seeds](knowledge/recipes.json) remain available. These three synthetic constructions exercise the renderer and numerical checks. Their style remains an open preference issue. Follow each recipe to its sources, caption and review.
+The seven [original seeds](knowledge/recipes.json) remain available. These synthetic constructions exercise the renderer and numerical checks. The original three still have an open style preference issue. Follow each recipe to its sources, caption and review.
 
 | Scientific check | Editable source | Proofs |
 | --- | --- | --- |
+| [Find the last link between two components](examples/habitat-links/recipe.json) | [Python](examples/habitat-links/draw.py) | [PNG](examples/habitat-links/figure.png) · [PDF](examples/habitat-links/figure.pdf) · [SVG](examples/habitat-links/figure.svg) · [Review](examples/habitat-links/review.md) |
 | [Recover subgroup misses from a pooled rate](examples/residual-shell/recipe.json) | [Python](examples/residual-shell/draw.py) | [PNG](examples/residual-shell/figure.png) · [PDF](examples/residual-shell/figure.pdf) · [SVG](examples/residual-shell/figure.svg) · [Review](examples/residual-shell/review.md) |
 | [Trace a contraction through an operator](examples/spectral-filter/recipe.json) | [Python](examples/spectral-filter/draw.py) | [PNG](examples/spectral-filter/figure.png) · [PDF](examples/spectral-filter/figure.pdf) · [SVG](examples/spectral-filter/figure.svg) · [Review](examples/spectral-filter/review.md) |
 | [Recover a patch after dispatch](examples/patch-router/recipe.json) | [Python](examples/patch-router/draw.py) | [PNG](examples/patch-router/figure.png) · [PDF](examples/patch-router/figure.pdf) · [SVG](examples/patch-router/figure.svg) · [Review](examples/patch-router/review.md) |

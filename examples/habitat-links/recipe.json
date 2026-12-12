@@ -1,0 +1,60 @@
+{
+  "id": "habitat-links",
+  "version": 2,
+  "state": "reviewed",
+  "parents": [
+    "habitat-links@1"
+  ],
+  "profile": "diagnostic",
+  "layout": "ordered_states",
+  "references": {
+    "user-ref-04": "Reuse identifiers for one edge in space and its merger on the count axis. Ignore attention weights and routing.",
+    "user-ref-05": "Keep the same landscape across states and bind the edge condition to the change it explains. Distance is a parameter, never time."
+  },
+  "placement": "Analysis, after Table 1. Double column at 504 pt. The table already gives both distances.",
+  "claim": "Every patch has a neighbor for 140 ≤ r < 240 m, yet the two 12-patch components remain separate throughout that interval.",
+  "evidence": "Synthetic configuration. Exact enumeration of all 276 pair distances, with tied events included together. The conclusion is conditional on these coordinates and the Euclidean step rule.",
+  "assets": {
+    "data": "draw.py · POINTS in metres, A through X",
+    "derived": "distance2, graph, sweep, thresholds",
+    "source": "network, event_plot, draw",
+    "comparisons": "compare.py · first and snapshots"
+  },
+  "objects": {
+    "nodes": "24 fixed patch centers, identical coordinates in each view",
+    "edges": "Undirected center distances at most r",
+    "events": "A–B removes the last isolate. L–M merges the last two components."
+  },
+  "reading_order": [
+    "Locate the solid A–B contact and the open L–M gap at 140 m.",
+    "Read the component and isolate counts across the highlighted range.",
+    "Find L–M at the included one-component state at 240 m."
+  ],
+  "geometry_pt": {
+    "canvas": [
+      504,
+      192
+    ],
+    "origin_top_left": true,
+    "map": "x = 22 + 0.208 east, y = 161 − 0.208 north. The scale bar spans 41.6 pt.",
+    "chart": "Range 128–264 m at x = 337–495 pt. Counts 0–3 at y = 151–64 pt. Preserve 29 pt per count at this size."
+  },
+  "encoding": {
+    "spatial": "Solid green links are active. The orange dashed gap is absent. Circles have radius r/2, so contact or overlap is equivalent to an edge. These disks indicate neither habitat extent nor home range.",
+    "chart": "Components use circles and isolates use squares. Open is the left limit, filled the attained value. Thin vertical segments mark jumps only. The shaded region marks disconnection without isolates.",
+    "settings": "resolved.json plus Matplotlib disks, event markers, and shaded band in draw.py"
+  },
+  "bindings": {
+    "states": "Compute each ordered state by adding all links with squared distance ≤ r². The axis is range, not time.",
+    "mapping": "A–B and L–M identify the same pairs on the map and the step chart.",
+    "term": "The inclusive edge criterion makes the lower endpoint closed and the upper endpoint open for the two-component, zero-isolate state."
+  },
+  "alternative": "comparisons/maps.png preserves spatial context across 140 and 240 m. It hides intervening changes. comparisons/first.png retains the full count scale for context.",
+  "avoid": [
+    "Never interpret the dashed gap as an existing route.",
+    "Do not equate unchanged component counts with an unchanged edge set.",
+    "Recompute thresholds, endpoint identities, axis limits and labels before changing the specimen."
+  ],
+  "caption": "Neighbor availability precedes global connectivity in a synthetic landscape. At 140 m, A–B gives the last isolated patch a neighbor, but the 24 centers still form two components. The dashed L–M link enters at 240 m. Pale disks have radius r/2. The graph on the right shows the last two count changes, with open marks for left limits and filled marks for attained counts. No movement was observed.",
+  "review": "review.md"
+}

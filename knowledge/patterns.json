@@ -271,7 +271,7 @@
     "profile": ["theory", "diagnostic", "architecture"],
     "audience": "specialist",
     "avoid": "A cluster hierarchy without a defined filtration is insufficient.",
-    "illustrations": [],
+    "illustrations": ["habitat-links"],
     "layout": "ordered_states"
   },
   "structural-contrast": {

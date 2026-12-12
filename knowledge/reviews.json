@@ -87,6 +87,32 @@
         "figure.svg": "f76aee6670afd0336e0dc98daf0fc8eacab540e1d1fdf8b4f0573d73c9ad8b49",
         "resolved.json": "5716c5af26b29e328948143154a40b94e0693e01bcbd00467bd3f025018edbc9"
       }
+    },
+    "habitat-links": {
+      "state": "reviewed",
+      "version": 2,
+      "profile": "diagnostic",
+      "publication_views": [
+        "user-ref-04",
+        "user-ref-05"
+      ],
+      "size_pt": [
+        504,
+        192
+      ],
+      "png_px": [
+        2100,
+        800
+      ],
+      "review": "examples/habitat-links/review.md",
+      "sha256": {
+        "draw.py": "0115492274c5c26235683afea55cf842906168342888c74be1961a3920a30641",
+        "recipe.json": "0fe673008a88c95984b0e7820c0620e99379cc2cb993c65666c976ad5b05d332",
+        "figure.png": "3927e00d1f6b8a07577af72e1c64f9dce3d76d727fc7bcd0ae11c4cdd7c2a6df",
+        "figure.pdf": "fa08cea495f6055bdf6b6a4418159ae847e2e42d717185062c6f18ccb183abdf",
+        "figure.svg": "e412c6c4671ca2d7e7f9cb1e59d0094605d8ddfcb40493a892da2f229dddcb8d",
+        "resolved.json": "06f22373c9e51eeae9c203c0f76d44d3aac3a931339ddfa30af27e81d2e330c8"
+      }
     }
   },
   "renderer_regression": "At 3fd8e74 the three legacy bundles supplied nine export checksums. All nine remained identical after migrating the page helper. Independently checked color and grayscale PDFs, SVG and PNG proofs for both legacy and editorial. The latter is an alternate treatment only. DejaVu Serif regular titles replace DejaVu Sans bold there. No owner acceptance.",

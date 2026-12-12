@@ -1,0 +1,50 @@
+{
+  "audience": "specialist",
+  "purpose": "research",
+  "known": [
+    "Euclidean distance",
+    "connected components"
+  ],
+  "id": "separation",
+  "source": "sweep",
+  "claim": "All patches can have neighbors while the landscape graph is still disconnected.",
+  "prior": "Local access may look sufficient for travel across the entire network.",
+  "gap": "Which link joins the last two components and for what range is local access insufficient?",
+  "position": "analysis",
+  "role": "explain_mechanism",
+  "relation": "state_change",
+  "objects": [
+    "graph",
+    "state"
+  ],
+  "focal_inputs": [
+    "connectivity",
+    "filtration"
+  ],
+  "additions": [
+    {
+      "component": "term",
+      "question": "At which endpoint does the linking edge enter?",
+      "binding": "graph"
+    },
+    {
+      "component": "sample",
+      "question": "Which animal crossed the gap?",
+      "binding": "graph"
+    }
+  ],
+  "evidence": "synthetic",
+  "locator": "draw.py, POINTS and exact pair-distance sweep",
+  "inputs": [
+    "ordered_states",
+    "shared_frame",
+    "connectivity",
+    "filtration",
+    "id_map",
+    "equation",
+    "term_map",
+    "metric_values",
+    "metric_units",
+    "matched_conditions"
+  ]
+}
