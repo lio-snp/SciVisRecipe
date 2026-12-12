@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<title>An average improvement with a losing run · Constructed illustration</title><desc>Accuracy changes of −2, +1, +1 and +4 percentage points yield a mean of +1. Three of the four paired runs improve.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow314B85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#314B85"/></marker><marker id="arrowA53B2D" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A53B2D"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<polyline points="180,10 180,123" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<polyline points="10,97 345,97" fill="none" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="13" y="20" text-anchor="start" font-size="13" fill="#24292F">Run 1</text>
+<polyline points="180,15 122,15" fill="none" stroke="#A53B2D" stroke-width="3"/>
+<circle cx="122" cy="15" r="4" stroke="#A53B2D" stroke-width="2" fill="#A53B2D"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="102" y="20" text-anchor="middle" font-size="13" fill="#A53B2D">-2</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="13" y="42" text-anchor="start" font-size="13" fill="#24292F">Run 2</text>
+<polyline points="180,37 209,37" fill="none" stroke="#314B85" stroke-width="3"/>
+<circle cx="209" cy="37" r="4" stroke="#314B85" stroke-width="2" fill="#314B85"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="229" y="42" text-anchor="middle" font-size="13" fill="#314B85">+1</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="13" y="64" text-anchor="start" font-size="13" fill="#24292F">Run 3</text>
+<polyline points="180,59 209,59" fill="none" stroke="#314B85" stroke-width="3"/>
+<circle cx="209" cy="59" r="4" stroke="#314B85" stroke-width="2" fill="#314B85"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="229" y="64" text-anchor="middle" font-size="13" fill="#314B85">+1</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="13" y="86" text-anchor="start" font-size="13" fill="#24292F">Run 4</text>
+<polyline points="180,81 296,81" fill="none" stroke="#314B85" stroke-width="3"/>
+<circle cx="296" cy="81" r="4" stroke="#314B85" stroke-width="2" fill="#314B85"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="316" y="86" text-anchor="middle" font-size="13" fill="#314B85">+4</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="13" y="119" text-anchor="start" font-size="13" fill="#24292F">Mean</text>
+<polyline points="180,114 209,114" fill="none" stroke="#314B85" stroke-width="3"/>
+<circle cx="209" cy="114" r="4" stroke="#314B85" stroke-width="2" fill="#FFFFFF"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="229" y="119" text-anchor="middle" font-size="13" fill="#314B85">+1</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="180" y="149" text-anchor="middle" font-size="13" fill="#24292F">After − before (percentage points)</text>
+</svg>

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from lineage import feedback_for
+import library
 from planning import (COMPONENTS, INDEX, INPUTS, PATTERNS, PROOFS, RELATIONS, VOCAB, coverage,
                       read, requirements, select, tags)
 
@@ -51,6 +52,10 @@ def print_task(result):
               ", ".join(fit["supported_by"]))
         print("  Read", c["profile"], "/", c["layout"], " → ".join(c["reading"]["order"]))
         print("  Check", c["reading"]["gate"])
+        guide = c["visual_guidance"]
+        print("  Inspect", guide["composition"], "· related devices", *guide["related_micro"])
+        if guide["proposed_recipes"]:
+            print("  Proposed L5 adaptations", *guide["proposed_recipes"])
         for part in c["components"]:
             print(f"  {part['component']} [{part['source']}]  {part['job']}  {part['preserve']}")
         for item in c["omit"]:
@@ -71,6 +76,8 @@ def print_task(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--layer", choices=["L1", *library.LAYERS, "atlas"])
+    parser.add_argument("--query", default="", help="Search a layer by ID, purpose or input")
     mode.add_argument("--list", action="store_true")
     mode.add_argument("--reference", metavar="TEXT")
     mode.add_argument("--coverage", action="store_true")
@@ -79,6 +86,27 @@ def main():
     for dim in VOCAB:
         parser.add_argument(f"--{dim}", action="append", default=[], metavar="TAG")
     args = parser.parse_args()
+    if args.layer:
+        if any(getattr(args, dim) for dim in VOCAB if dim not in ("role", "perspective")):
+            parser.error("Layer mode supports --query, --role and --perspective")
+        if len(args.role) > 1 or len(args.perspective) > 1:
+            parser.error("Choose one role and one perspective per layer query")
+        if (args.role or args.perspective) and args.layer not in ("L4", "L5"):
+            parser.error("Role and perspective coordinates apply to L4 and L5")
+        rows = list(library.search(args.layer, args.query,
+                                  next(iter(args.role), None), next(iter(args.perspective), None)))
+        if args.json:
+            print(json.dumps(rows, indent=2, ensure_ascii=False))
+        else:
+            for row in rows:
+                print(row["id"], row.get("status", row.get("evidence")),
+                      row.get("image", row.get("locator")))
+                print(" ", row.get("purpose") or row.get("use") or row.get("relationship"))
+                print(" ", row.get("combine") or row.get("transfer") or row.get("math", ""))
+                print(" ", row.get("avoid") or row.get("limit", ""))
+        return
+    if args.query:
+        parser.error("--query requires --layer")
     filters = {}
     for dim, allowed in VOCAB.items():
         for value in getattr(args, dim):
@@ -94,6 +122,7 @@ def main():
             result = select(json.loads(args.task.read_text(encoding="utf-8")))
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
+        library.attach_examples(result["candidates"])
         if not args.json:
             return print_task(result)
     elif args.reference is not None:
@@ -125,7 +154,7 @@ def main():
                     print(group, name, row["level"], *row["patterns"])
             return
     elif args.list:
-        result = dict(vocabulary=VOCAB, aliases=INDEX["aliases"], families=INDEX["families"],
+        result = dict(vocabulary=VOCAB, layer_coordinates=library.load("coordinates"), aliases=INDEX["aliases"], families=INDEX["families"],
                       relations=RELATIONS, inputs=INPUTS)
         if not args.json:
             for dim, values in VOCAB.items():

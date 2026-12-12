@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Check whether an interval spans zero</title>
+<desc id="note">Identify which estimated differences remain compatible with zero. Use a shared zero line across directly estimated difference intervals. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<path d="M139 15 L139 93" stroke="#68737D" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<text x="139" y="111" fill="#2D3236" font-size="14">0</text>
+<path d="M169 34 L267 34" stroke="#024638" stroke-width="2" fill="none"/>
+<path d="M169 29 L169 39" stroke="#024638" stroke-width="1.5" fill="none"/>
+<path d="M267 29 L267 39" stroke="#024638" stroke-width="1.5" fill="none"/>
+<circle cx="215" cy="34" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<path d="M80 76 L200 76" stroke="#BF5700" stroke-width="2" fill="none"/>
+<path d="M80 71 L80 81" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<path d="M200 71 L200 81" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<circle cx="152" cy="76" r="4" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="47" y="39" fill="#2D3236" font-size="14">A</text>
+<text x="47" y="81" fill="#2D3236" font-size="14">B</text>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Separate best and stop times</title>
+<desc id="note">Explain a checkpoint selected before training ended. Mark the minimum and count subsequent failures before stopping. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<path d="M30 22 L70 51 L110 62 L150 88 L190 74 L230 55 L270 67" stroke="#024638" stroke-width="2" fill="none"/>
+<circle cx="30" cy="22" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="70" cy="51" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="110" cy="62" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="150" cy="88" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="190" cy="74" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="230" cy="55" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="270" cy="67" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="150" cy="88" r="8" stroke="#BF5700" stroke-width="1.6" fill="none"/>
+<path d="M150 34 L270 34" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<path d="M150 29 L150 39" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<path d="M270 29 L270 39" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<text x="210.0" y="25" fill="#BF5700" font-size="14">3 stale steps</text>
+<text x="150" y="111" fill="#BF5700" font-size="14">Best</text>
+<text x="270" y="93" fill="#2D3236" font-size="14">Stop</text>
+<text x="85" y="22" fill="#024638" font-size="14">Loss</text>
+</g>
+</svg>

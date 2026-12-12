@@ -1,0 +1,71 @@
+{
+  "material": {
+    "excerpt": "A decoder must fit a 6 ms budget. Which candidate gives the most correct outputs at that cap? Would changing the budget change the answer?",
+    "source": {
+      "columns": [
+        "candidate",
+        "latency_ms",
+        "correct"
+      ],
+      "rows": [
+        [
+          "A",
+          2,
+          71
+        ],
+        [
+          "B",
+          4,
+          80
+        ],
+        [
+          "C",
+          5,
+          75
+        ],
+        [
+          "D",
+          6,
+          85
+        ],
+        [
+          "E",
+          8,
+          91
+        ],
+        [
+          "F",
+          9,
+          86
+        ]
+      ],
+      "cap_ms": 6,
+      "protocol": "One constructed latency per candidate under identical load. Identical 100 prompts, one output each."
+    }
+  },
+  "claim": "The best feasible candidate differs from the unconstrained winner.",
+  "prior": "The highest score wins.",
+  "gap": "Which options are dominated and which satisfy the latency cap?",
+  "position": "experiment",
+  "role": "compare_alternatives",
+  "relation": "tradeoff",
+  "objects": [
+    "resource",
+    "metric"
+  ],
+  "inputs": [
+    "metric_units",
+    "metric_values",
+    "quality",
+    "budgets",
+    "cost_units",
+    "matched_conditions"
+  ],
+  "focal_inputs": [
+    "budgets",
+    "cost_units"
+  ],
+  "audience": "specialist",
+  "evidence": "synthetic",
+  "purpose": "research"
+}

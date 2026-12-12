@@ -22,6 +22,8 @@ Evidence — synthetic, draft.md, Method, B and x.
 
 History · sensor-pooling@1 · style fit — The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.
 
+History · sensor-pooling@1 · paper typography — For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.
+
 **indexed-coupling** — Highlight an indexed entry and follow its two indices into the corresponding link or observable pattern.
 
 Read architecture / indexed_pair in this order — named rows and columns → selected entries → corresponding links.

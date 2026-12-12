@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Expose an omitted range</title>
+<desc id="note">Separate distant clusters without implying uniform distance. Break the ruler and label both cut points. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<path d="M25 70 H124 M174 70 H273" stroke="#68737D" stroke-width="1.6" fill="none"/>
+<path d="M136 79 l9 -18 M148 79 l9 -18" stroke="#2D3236" stroke-width="2" fill="none"/>
+<circle cx="38" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="54" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="80" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="111" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="190" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="205" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="246" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<text x="124" y="94" fill="#2D3236" font-size="14">10</text>
+<text x="174" y="94" fill="#2D3236" font-size="14">90</text>
+<text x="150" y="31" fill="#BF5700" font-size="14">10–90 omitted</text>
+</g>
+</svg>

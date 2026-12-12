@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Object outline</title>
+<desc>Illustrative synthetic example. Reveal local bends and concavities.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="36.00,59.00 76.00,29.00 112.00,38.00 168.00,13.00 220.00,41.00 183.00,67.00 166.00,96.00 120.00,80.00 79.00,102.00 36.00,59.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="112.00,38.00 145.00,23.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><polyline points="137.39,23.17 145.00,23.00 139.87,28.63" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><circle cx="36" cy="59" r="4" fill="#024638" stroke="none" stroke-width="1.8"/>
+</g>
+</svg>

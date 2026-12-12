@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Indexed matrix</title>
+<desc>Illustrative synthetic example. Locate a relation at a particular row and column.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="70" y="28" width="19" height="19" fill="#d5e6e2" stroke="none" stroke-width="1.5"/>
+<rect x="90" y="28" width="19" height="19" fill="#7fb0a5" stroke="none" stroke-width="1.5"/>
+<rect x="110" y="28" width="19" height="19" fill="#7fb0a5" stroke="none" stroke-width="1.5"/>
+<rect x="130" y="28" width="19" height="19" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="150" y="28" width="19" height="19" fill="#d5e6e2" stroke="none" stroke-width="1.5"/>
+<rect x="170" y="28" width="19" height="19" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
+<rect x="70" y="48" width="19" height="19" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
+<rect x="90" y="48" width="19" height="19" fill="#d5e6e2" stroke="none" stroke-width="1.5"/>
+<rect x="110" y="48" width="19" height="19" fill="#d5e6e2" stroke="none" stroke-width="1.5"/>
+<rect x="130" y="48" width="19" height="19" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
+<rect x="150" y="48" width="19" height="19" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="170" y="48" width="19" height="19" fill="#7fb0a5" stroke="none" stroke-width="1.5"/>
+<rect x="70" y="68" width="19" height="19" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="90" y="68" width="19" height="19" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="110" y="68" width="19" height="19" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
+<rect x="130" y="68" width="19" height="19" fill="#d5e6e2" stroke="none" stroke-width="1.5"/>
+<rect x="150" y="68" width="19" height="19" fill="#7fb0a5" stroke="none" stroke-width="1.5"/>
+<rect x="170" y="68" width="19" height="19" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="70" y="88" width="19" height="19" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
+<rect x="90" y="88" width="19" height="19" fill="#d5e6e2" stroke="none" stroke-width="1.5"/>
+<rect x="110" y="88" width="19" height="19" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="130" y="88" width="19" height="19" fill="#7fb0a5" stroke="none" stroke-width="1.5"/>
+<rect x="150" y="88" width="19" height="19" fill="#7fb0a5" stroke="none" stroke-width="1.5"/>
+<rect x="170" y="88" width="19" height="19" fill="#7fb0a5" stroke="none" stroke-width="1.5"/><rect x="129" y="67" width="21" height="21" fill="none" stroke="#bf5700" stroke-width="2"/><text x="139" y="20" text-anchor="middle" fill="#2d3236" font-size="13">j</text><text x="58" y="82" text-anchor="middle" fill="#2d3236" font-size="13">i</text>
+</g>
+</svg>

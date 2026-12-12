@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Event train</title>
+<desc>Illustrative synthetic example. Locate discrete occurrences without implying duration.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,68.00 230.00,68.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="90" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="90" text-anchor="middle" fill="#2d3236" font-size="13">10 s</text><polyline points="39.00,33.00 39.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="61.00,33.00 61.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="64.00,33.00 64.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="93.00,33.00 93.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="146.00,33.00 146.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="174.00,33.00 174.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="182.00,33.00 182.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="223.00,33.00 223.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+</g>
+</svg>

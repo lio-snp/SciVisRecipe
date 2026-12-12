@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<title>Cut one incoming cause</title>
+<desc>Illustrative example. With U = 2, X = U and Y = X + 1, setting X to 0 changes Y from 3 to 1.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
+<rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="21" y="52" fill="#183642" text-anchor="start">Observed</text>
+<polyline points="168,47 226,47" stroke="#183642" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<polyline points="283,47 340,47" stroke="#183642" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<circle cx="140" cy="47" r="25" fill="#d5ebe4" stroke="none" stroke-width="1.8"/>
+<text x="140" y="52" fill="#183642" text-anchor="middle">U = 2</text>
+<circle cx="255" cy="47" r="25" fill="#d5ebe4" stroke="none" stroke-width="1.8"/>
+<text x="255" y="52" fill="#183642" text-anchor="middle">X = 2</text>
+<circle cx="370" cy="47" r="25" fill="#d5ebe4" stroke="none" stroke-width="1.8"/>
+<text x="370" y="52" fill="#183642" text-anchor="middle">Y = 3</text>
+<text x="21" y="135" fill="#183642" text-anchor="start">Set X = 0</text>
+<polyline points="168,130 226,130" stroke="#a6b9be" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<polyline points="192,122 202,138" stroke="#ac450d" stroke-width="2" fill="none"/>
+<polyline points="202,122 192,138" stroke="#ac450d" stroke-width="2" fill="none"/>
+<polyline points="283,130 340,130" stroke="#183642" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
+<circle cx="140" cy="130" r="25" fill="#d5ebe4" stroke="none" stroke-width="1.8"/>
+<text x="140" y="135" fill="#183642" text-anchor="middle">U = 2</text>
+<circle cx="255" cy="130" r="25" fill="#ffdfbc" stroke="none" stroke-width="1.8"/>
+<text x="255" y="135" fill="#183642" text-anchor="middle">X = 0</text>
+<circle cx="370" cy="130" r="25" fill="#d5ebe4" stroke="none" stroke-width="1.8"/>
+<text x="370" y="135" fill="#183642" text-anchor="middle">Y = 1</text>
+</svg>

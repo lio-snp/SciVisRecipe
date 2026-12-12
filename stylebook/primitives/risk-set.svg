@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>At-risk membership</title>
+<desc>Illustrative synthetic example. Identify the denominator immediately before an event.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="129.00,22.00 129.00,106.00" fill="none" stroke="#bf5700" stroke-width="1" stroke-dasharray="4 3"/><text x="129" y="16" text-anchor="middle" fill="#2d3236" font-size="13">2 at risk</text><polyline points="34.00,36.00 100.00,36.00" fill="none" stroke="#68737d" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="46.00,57.00 205.00,57.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="129" cy="57" r="5" fill="#ffffff" stroke="#bf5700" stroke-width="1.8"/>
+<polyline points="75.00,78.00 169.00,78.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="129" cy="78" r="5" fill="#ffffff" stroke="#bf5700" stroke-width="1.8"/>
+<polyline points="155.00,99.00 222.00,99.00" fill="none" stroke="#68737d" stroke-width="2" stroke-dasharray="none"/>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Attention row</title>
+<desc>Illustrative synthetic example. Show how one query distributes mass over keys.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="31" y="66" text-anchor="middle" fill="#2d3236" font-size="13">q</text><rect x="48" y="43" width="50" height="36" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="73" y="65" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="73" y="33" text-anchor="middle" fill="#2d3236" font-size="13">A</text>
+<rect x="99" y="43" width="50" height="36" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="124" y="65" text-anchor="middle" fill="#2d3236" font-size="13">0.1</text><text x="124" y="33" text-anchor="middle" fill="#2d3236" font-size="13">B</text>
+<rect x="150" y="43" width="50" height="36" fill="#7fb0a5" stroke="none" stroke-width="1.5"/><text x="175" y="65" text-anchor="middle" fill="#2d3236" font-size="13">0.2</text><text x="175" y="33" text-anchor="middle" fill="#2d3236" font-size="13">C</text>
+<rect x="201" y="43" width="50" height="36" fill="#024638" stroke="none" stroke-width="1.5"/><text x="226" y="65" text-anchor="middle" fill="#ffffff" font-size="13">0.7</text><text x="226" y="33" text-anchor="middle" fill="#2d3236" font-size="13">D</text>
+</g>
+</svg>

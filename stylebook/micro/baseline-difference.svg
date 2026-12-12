@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Center changes on zero</title>
+<desc id="note">Locate positive and negative deviations from a common reference. Subtract the same baseline and anchor every stem at zero. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<path d="M150 20 L150 90" stroke="#68737D" stroke-width="1.5" fill="none"/>
+<text x="150" y="110" fill="#2D3236" font-size="14">Baseline</text>
+<path d="M150 29 L230 29" stroke="#024638" stroke-width="2" fill="none"/>
+<circle cx="230" cy="29" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<text x="252" y="34" fill="#024638" font-size="14">+4</text>
+<path d="M150 55 L110 55" stroke="#BF5700" stroke-width="2" fill="none"/>
+<circle cx="110" cy="55" r="4" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="88" y="60" fill="#BF5700" font-size="14">−2</text>
+<path d="M150 81 L170 81" stroke="#024638" stroke-width="2" fill="none"/>
+<circle cx="170" cy="81" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<text x="192" y="86" fill="#024638" font-size="14">+1</text>
+</g>
+</svg>

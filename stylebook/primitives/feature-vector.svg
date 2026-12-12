@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Signed feature vector</title>
+<desc>Illustrative synthetic example. Compare positive and negative components of one sample.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="135.00,10.00 135.00,99.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="135" y="114" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="38" y="26" text-anchor="middle" fill="#2d3236" font-size="13">a</text><rect x="135" y="15" width="47" height="13" fill="#024638" stroke="none" stroke-width="1.5"/>
+<text x="38" y="48" text-anchor="middle" fill="#2d3236" font-size="13">b</text><rect x="69" y="37" width="66" height="13" fill="#bf5700" stroke="none" stroke-width="1.5"/>
+<text x="38" y="70" text-anchor="middle" fill="#2d3236" font-size="13">c</text><rect x="135" y="59" width="85" height="13" fill="#024638" stroke="none" stroke-width="1.5"/>
+<text x="38" y="92" text-anchor="middle" fill="#2d3236" font-size="13">d</text><rect x="112" y="81" width="23" height="13" fill="#bf5700" stroke="none" stroke-width="1.5"/>
+</g>
+</svg>

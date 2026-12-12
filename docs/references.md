@@ -22,3 +22,7 @@ A map is a JSON object such as `{"user-ref-10":"assets/example.webp"}`. Relative
 Start with the object the reader cannot follow. For instance, [reference 04](https://arxiv.org/pdf/2610.31818#page=2) shows both a selective enlargement and a correspondence between columns and sparse maps. These support different choices in [components](../knowledge/components.json). A nested view needs a known source extent. A paired map needs a verified index mapping. Either may be inappropriate when those inputs are missing.
 
 The [adaptation ledger](../knowledge/adaptations.json) records the transfer decision and its limits for each recipe version and reference. Compare the two uses of reference 02. One aligns input and output pixels, the other aligns operator coefficients. Neither defines the original figure. Add a new application to the ledger and retain the source observation. Local review and owner acceptance are recorded separately.
+
+## Expanded visual readings
+
+Search [the figure atlas](atlas.md) separately with `python3 scripts/find.py --layer atlas --query "confidence"`. The [inspection records](../knowledge/inspections.json) distinguish observation from adaptation and preserve uncertain audit matches. A new paper inspection does not establish identity with a missing upload.

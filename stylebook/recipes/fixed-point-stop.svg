@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" role="img">
+<title>The first iterate that passes the stopping test · Constructed illustration</title><desc>With x₀ = 0 and x′ = (x + 1)/2, the test |1 − x| ≤ 0.125 first passes at k = 3 where x = 0.875. The cap is 8.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow425E22" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#425E22"/></marker><marker id="arrow7346A1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7346A1"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="42" y="20" text-anchor="middle" font-size="13" fill="#24292F">k</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="42" y="44" text-anchor="middle" font-size="13" fill="#24292F">x</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="42" y="85" text-anchor="middle" font-size="13" fill="#24292F">|1 − x|</text>
+<polyline points="79,125 335,125" fill="none" stroke="#7346A1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="42" y="130" text-anchor="middle" font-size="13" fill="#7346A1">0.125</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="103" y="20" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="103" y="44" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<polyline points="103,133 103,69" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<circle cx="103" cy="69" r="4" stroke="#425E22" stroke-width="2" fill="#425E22"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="171" y="20" text-anchor="middle" font-size="13" fill="#24292F">1</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="171" y="44" text-anchor="middle" font-size="13" fill="#24292F">0.5</text>
+<polyline points="171,133 171,101" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<circle cx="171" cy="101.0" r="4" stroke="#425E22" stroke-width="2" fill="#425E22"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="239" y="20" text-anchor="middle" font-size="13" fill="#24292F">2</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="239" y="44" text-anchor="middle" font-size="13" fill="#24292F">0.75</text>
+<polyline points="239,133 239,117" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<circle cx="239" cy="117.0" r="4" stroke="#425E22" stroke-width="2" fill="#425E22"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="307" y="20" text-anchor="middle" font-size="13" fill="#24292F">3</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="307" y="44" text-anchor="middle" font-size="13" fill="#24292F">0.875</text>
+<polyline points="307,133 307,125" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<circle cx="307" cy="125.0" r="4" stroke="#7346A1" stroke-width="2" fill="#7346A1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="307" y="150" text-anchor="middle" font-size="13" fill="#7346A1">stop</text>
+</svg>

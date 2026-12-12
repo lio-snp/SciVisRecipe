@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Additive contributions</title>
+<desc>Illustrative synthetic example. Track positive and negative contributions to a total.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13"></text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13"></text><rect x="43" y="60" width="36" height="32" fill="#68737d" stroke="none" stroke-width="1.5"/><rect x="90" y="28" width="36" height="32" fill="#024638" stroke="none" stroke-width="1.5"/><rect x="137" y="28" width="36" height="16" fill="#bf5700" stroke="none" stroke-width="1.5"/><rect x="184" y="44" width="36" height="48" fill="#2d3236" stroke="none" stroke-width="1.5"/><text x="61" y="53" text-anchor="middle" fill="#2d3236" font-size="13">2</text>
+<text x="108" y="21" text-anchor="middle" fill="#2d3236" font-size="13">+2</text>
+<text x="155" y="21" text-anchor="middle" fill="#2d3236" font-size="13">−1</text>
+<text x="202" y="37" text-anchor="middle" fill="#2d3236" font-size="13">3</text><polyline points="79.00,60.00 90.00,60.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="126.00,28.00 137.00,28.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/>
+<polyline points="173.00,44.00 184.00,44.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/>
+</g>
+</svg>

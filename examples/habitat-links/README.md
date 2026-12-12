@@ -38,7 +38,7 @@ python3 scripts/portfolio.py "$case_dir/paper.json"
 python3 scripts/find.py --task "$case_dir/brief.json"
 python3 scripts/references.py user-ref-04
 python3 scripts/references.py user-ref-05
-python3 scripts/render.py habitat-links --out "$out"
+python3 scripts/render.py habitat-links --style legacy --out "$out"
 python3 "$case_dir/compare.py" --out "$out/comparisons"
 python3 scripts/lineage.py habitat-links@2
 python3 scripts/validate.py

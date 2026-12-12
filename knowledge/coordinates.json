@@ -1,0 +1,41 @@
+{
+  "role": {
+    "expose_failure": "Reveal a concrete breakdown a pooled result can hide.",
+    "change_belief": "Show evidence that challenges a stated expectation.",
+    "define_task": "Identify the input, output and criterion for success.",
+    "explain_intuition": "Make the reasoning behind an operation visible in a tractable case.",
+    "explain_mechanism": "Account for a change by following its operative steps.",
+    "show_workflow": "Trace how information moves through a procedure or model.",
+    "validate_claim": "Confront a specific prediction with relevant evidence.",
+    "delimit_regime": "Identify where an assumption or a result holds and where it fails.",
+    "compare_alternatives": "Contrast choices under matched conditions.",
+    "summarize_evidence": "Consolidate observations while retaining their support and units.",
+    "motivate_problem": "Connect the scientific question to the consequence of ignoring it.",
+    "test_robustness": "Show sensitivity to perturbations of a stated assumption or input.",
+    "isolate_effect": "Separate one change from a comparison with other factors held fixed.",
+    "document_protocol": "Make the sampling, timing or evaluation procedure reproducible.",
+    "quantify_uncertainty": "Expose precision or variation and identify its source."
+  },
+  "perspective": {
+    "statistical": "Read counts, estimates or distributions in relation to their support.",
+    "temporal": "Read alignment and duration on a shared clock.",
+    "geometric": "Read distances, directions and set membership in a defined metric.",
+    "dynamical": "Follow a state under an evolution rule.",
+    "structural": "Compare organization and permitted dependencies.",
+    "causal": "Inspect assumed causes and paths affected by an intervention.",
+    "topological": "Track connectivity or holes independent of drawing position.",
+    "semantic": "Follow the meaning or identity of a named case across representations.",
+    "resource": "Read cost, budget allocation or feasible operating points.",
+    "multiscale": "Link a parent location to its children or a change in resolution.",
+    "counterfactual": "Contrast model-defined outcomes of the same unit in alternative worlds.",
+    "phase": "Locate qualitatively different regimes in parameter space.",
+    "multivariate": "Compare multiple features or outcomes without collapsing the dimensions.",
+    "information_flow": "Trace directed signals through operations and ports.",
+    "relational": "Read associations between explicitly indexed entities.",
+    "landscape": "Locate levels and extrema of a field over a domain.",
+    "matrix_tensor": "Inspect entries, slices and reductions along named array axes.",
+    "algorithmic": "Use intermediate iterates, decisions and stopping rules to expose computation.",
+    "local_transform": "Inspect how a neighborhood changes under a spatial or feature map.",
+    "qualitative": "Compare visible attributes of selected examples under controlled viewing conditions."
+  }
+}

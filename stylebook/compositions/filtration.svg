@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<title>Merge at a threshold</title>
+<desc>Illustrative example. On a line with sites 0, 1, 4 and 5, two pairs form at 1 and merge at 3.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
+<rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<circle cx="34" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="51" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="102" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="119" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<text x="76" y="22" fill="#183642" text-anchor="middle">r = 0</text>
+<polyline points="173,39 190,39" stroke="#00655e" stroke-width="2.6" fill="none"/>
+<polyline points="241,39 258,39" stroke="#00655e" stroke-width="2.6" fill="none"/>
+<circle cx="173" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="190" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="241" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="258" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<text x="215" y="22" fill="#183642" text-anchor="middle">r = 1</text>
+<polyline points="312,39 329,39" stroke="#00655e" stroke-width="2.6" fill="none"/>
+<polyline points="329,39 380,39" stroke="#ac450d" stroke-width="2.6" fill="none"/>
+<polyline points="380,39 397,39" stroke="#00655e" stroke-width="2.6" fill="none"/>
+<circle cx="312" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="329" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="380" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<circle cx="397" cy="39" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<text x="354" y="22" fill="#183642" text-anchor="middle">r = 3</text>
+<text x="25" y="69" fill="#183642" text-anchor="start">count</text>
+<polyline points="72,80 166,80 166,114 354,114 354,131 399,131" stroke="#00655e" stroke-width="2.2" fill="none"/>
+<circle cx="72" cy="80" r="4.5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<text x="72" y="159" fill="#183642" text-anchor="middle">0</text>
+<text x="48" y="85" fill="#183642" text-anchor="middle">4</text>
+<circle cx="166" cy="114" r="4.5" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<text x="166" y="159" fill="#183642" text-anchor="middle">1</text>
+<text x="48" y="119" fill="#183642" text-anchor="middle">2</text>
+<circle cx="354" cy="131" r="4.5" fill="#ac450d" stroke="none" stroke-width="1.8"/>
+<text x="354" y="159" fill="#183642" text-anchor="middle">3</text>
+<text x="48" y="136" fill="#183642" text-anchor="middle">1</text>
+<polyline points="354,45 354,123" stroke="#ac450d" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<text x="395" y="159" fill="#183642" text-anchor="middle">r</text>
+</svg>

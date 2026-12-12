@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Bind a sum to its support</title>
+<desc id="note">Show which samples enter one sum. Bracket exactly the included cells and write the sum above. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="30" y="49" width="40" height="31" fill="#FFFFFF" stroke="#68737D" stroke-width="1.2"/>
+<text x="50" y="70" fill="#2D3236" font-size="14">4</text>
+<text x="50" y="99" fill="#68737D" font-size="13">0</text>
+<rect x="70" y="49" width="40" height="31" fill="#DDECE7" stroke="#68737D" stroke-width="1.2"/>
+<text x="90" y="70" fill="#2D3236" font-size="14">3</text>
+<text x="90" y="99" fill="#68737D" font-size="13">1</text>
+<rect x="110" y="49" width="40" height="31" fill="#DDECE7" stroke="#68737D" stroke-width="1.2"/>
+<text x="130" y="70" fill="#2D3236" font-size="14">1</text>
+<text x="130" y="99" fill="#68737D" font-size="13">2</text>
+<rect x="150" y="49" width="40" height="31" fill="#DDECE7" stroke="#68737D" stroke-width="1.2"/>
+<text x="170" y="70" fill="#2D3236" font-size="14">2</text>
+<text x="170" y="99" fill="#68737D" font-size="13">3</text>
+<rect x="190" y="49" width="40" height="31" fill="#FFFFFF" stroke="#68737D" stroke-width="1.2"/>
+<text x="210" y="70" fill="#2D3236" font-size="14">7</text>
+<text x="210" y="99" fill="#68737D" font-size="13">4</text>
+<rect x="230" y="49" width="40" height="31" fill="#FFFFFF" stroke="#68737D" stroke-width="1.2"/>
+<text x="250" y="70" fill="#2D3236" font-size="14">8</text>
+<text x="250" y="99" fill="#68737D" font-size="13">5</text>
+<path d="M70 36 L190 36" stroke="#024638" stroke-width="1.5" fill="none"/>
+<path d="M70 31 L70 41" stroke="#024638" stroke-width="1.5" fill="none"/>
+<path d="M190 31 L190 41" stroke="#024638" stroke-width="1.5" fill="none"/>
+<text x="130.0" y="27" fill="#024638" font-size="14">3 + 1 + 2 = 6</text>
+</g>
+</svg>

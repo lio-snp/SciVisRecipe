@@ -1,11 +1,13 @@
-# Roadmap
+# v0.1 roadmap
 
-The current checkpoint includes a [paper inventory](portfolio/decisions.md), [composition rules](docs/selection.md), a [retrieval comparison](evals/report.md) and four locally reviewed constructions. Read [the review record](docs/review.md) for the inspection boundary.
+The [scope and progress ledger](docs/progress.md) preserves all five goals and all eleven coverage targets in v0.1. Use the [working Stylebook](stylebook/index.html) and [executed cases](golden/README.md) to decide where additional evidence matters.
 
-* Test the tentative preference for compressing familiar steps against a case where the operation itself is the result.
-* Collect owner decisions about specific versions and preserve rejected variants.
-* Inspect remaining source images where authorized. Resolve publication versions and artwork permissions individually.
-* Recompose for single-column settings and test print and color-vision accessibility before endorsing narrower profiles.
-* Evaluate on independent paper tasks using [the pilot protocol](evals/pilot.md). Expand the catalog when a new example teaches a distinct operation.
+## Next batches
 
-Discovery can supply candidates. Promotion requires review. No recurring ingestion or release process is configured by this project.
+1. Compare the four lettering trials with a reader using the target manuscript template. Retain scoped feedback and check physical prints and color-vision simulations.
+2. Start with the proposed calibration-check and split-timeline compositions. Obtain a supported example and a missing-input counterexample for each. Verify that the planner declines the latter before adding an operational gate. Repeat for the remaining eleven.
+3. Adapt the first two proposed recipes to authorized material. Retain alternatives, observed failures, exact data, placement proofs and separate owner decisions. Review the remaining 24 in bounded batches.
+4. Inspect any newly available audit originals. Keep alternative publication matches provisional until their identity is resolved.
+5. Use an independent manuscript and the [matched evaluation protocol](evals/pilot.md) to test actual benefit. Keep a stable release pending until the evidence and acceptance criteria are met.
+
+No schedule or release job is installed.

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Follow a slice index</title>
+<desc id="note">Locate a tensor element on one plane. Select the plane, then mark its row and column intersection. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="42" y="43" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="42" y="63" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="42" y="83" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="62" y="43" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="62" y="63" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="62" y="83" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="82" y="43" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="82" y="63" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="82" y="83" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="74" y="33" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="74" y="53" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="74" y="73" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="94" y="33" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="94" y="53" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="94" y="73" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="114" y="33" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="114" y="53" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="114" y="73" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="106" y="23" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="106" y="43" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="106" y="63" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="126" y="23" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="126" y="43" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="126" y="63" width="20" height="20" fill="#F6E3D3" stroke="#68737D" stroke-width="0.8"/>
+<rect x="146" y="23" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="146" y="43" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="146" y="63" width="20" height="20" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<circle cx="136" cy="73" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<path d="M145 74 L193 74" stroke="#68737D" stroke-width="1" fill="none"/>
+<text x="229" y="79" fill="#BF5700" font-size="14">X[2,2,1]</text>
+<text x="223" y="42" fill="#68737D" font-size="13">z, row, col</text>
+</g>
+</svg>

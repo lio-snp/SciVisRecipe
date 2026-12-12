@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Empirical CDF</title>
+<desc>Illustrative synthetic example. Read the observed fraction at or below a threshold.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">10</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13">1</text><polyline points="30.00,92.00 70.00,92.00 70.00,73.00 90.00,73.00 90.00,35.00 190.00,35.00 190.00,16.00 230.00,16.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="70" cy="73" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="90" cy="35" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="190" cy="16" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+</g>
+</svg>

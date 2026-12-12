@@ -1,0 +1,69 @@
+{
+  "task": {
+    "material": {
+      "excerpt": "For exact reproduction, which optimizer settings are held constant and which single setting differs? The paper already includes the configuration table below.",
+      "source": {
+        "table": "M2",
+        "columns": [
+          "run",
+          "batch_examples",
+          "steps",
+          "learning_rate"
+        ],
+        "rows": [
+          [
+            "base",
+            16,
+            400,
+            0.001
+          ],
+          [
+            "probe",
+            16,
+            400,
+            0.0001
+          ]
+        ],
+        "protocol": "Same optimizer, initialization, order and loss. No outcomes available."
+      }
+    },
+    "claim": "Only the learning rate differs in this two-run setup.",
+    "prior": "The batch size may have changed too.",
+    "gap": "Which optimizer setting differs and by how much?",
+    "position": "method",
+    "role": "compare_alternatives",
+    "relation": "contrast",
+    "objects": [
+      "metric",
+      "parameter_space"
+    ],
+    "inputs": [
+      "matched_conditions",
+      "metric_units",
+      "metric_values"
+    ],
+    "focal_inputs": [],
+    "audience": "specialist",
+    "evidence": "synthetic",
+    "purpose": "research",
+    "existing": [
+      {
+        "id": "Table M2",
+        "inspection": "The two keyed rows share batch size and steps. Their last cells give both exact learning rates.",
+        "covers": [
+          "Which optimizer setting differs and by how much?"
+        ]
+      }
+    ]
+  },
+  "status": "planning only",
+  "action": "keep",
+  "candidates": [],
+  "blocked": [],
+  "illustrations": [],
+  "evidence": "synthetic",
+  "reason": "Gap already covered.",
+  "existing": [
+    "Table M2"
+  ]
+}

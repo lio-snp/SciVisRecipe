@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Operator</title>
+<desc>Illustrative synthetic example. Make a transformation and its interface visible.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="30" y="65" text-anchor="middle" fill="#2d3236" font-size="13">x</text><polyline points="46.00,60.00 90.00,60.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="83.00,57.00 90.00,60.00 83.00,63.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><rect x="94" y="40" width="72" height="40" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="130" y="65" text-anchor="middle" fill="#2d3236" font-size="13">x²</text><polyline points="169.00,60.00 214.00,60.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="207.00,57.00 214.00,60.00 207.00,63.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="230" y="65" text-anchor="middle" fill="#2d3236" font-size="13">y</text>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "budget": {
+    "action": "propose", "pattern": "resource-frontier", "height_pt": 168,
+    "appearance": {"palette": "evergreen", "typography": "scientific", "text": "local"},
+    "expected": {"dominated": ["C", "F"], "winner": "D"}
+  },
+  "clock": {
+    "action": "propose", "pattern": "time-alignment", "height_pt": 180,
+    "appearance": {"palette": "graphite", "typography": "scientific", "text": "local"},
+    "expected": {"first_recorded_s": [3, 5]}
+  },
+  "pointer": {
+    "action": "propose", "pattern": "indexed-coupling", "height_pt": 145,
+    "appearance": {"palette": "orchard", "typography": "manuscript", "text": "local"},
+    "expected": {"message": 12, "sum_at_A": 13}
+  },
+  "feasible": {
+    "action": "propose", "pattern": "field-location", "height_pt": 165,
+    "appearance": {"palette": "tide", "typography": "serif", "text": "local"},
+    "expected": {"outside_disk_inside_box": ["Q"], "squared_norms": {"P": 25, "Q": 32, "R": 5}}
+  },
+  "clamp": {
+    "action": "propose", "pattern": "matched-intervention", "height_pt": 132,
+    "appearance": {"palette": "berry", "typography": "mixed", "text": "standalone"},
+    "expected": {"outputs": [9, 4]}
+  },
+  "counts": {"action": "keep"},
+  "lookup": {"action": "keep"},
+  "crops": {"action": "defer"},
+  "shift": {"action": "defer"}
+}

@@ -1,0 +1,28 @@
+{
+  "material": {
+    "excerpt": "The authors want paired examples of a denoiser preserving thin lines in held-out diagrams. Only two text descriptions survive. Can the requested comparison be shown?",
+    "source": {
+      "notes": [
+        "Output looked sharper.",
+        "Thin strokes seemed intact."
+      ],
+      "missing": "Originals, output files, sample IDs, crop metadata and selection protocol."
+    }
+  },
+  "claim": "Line preservation under denoising needs visual verification.",
+  "prior": "Two favorable notes suffice.",
+  "gap": "Can the same thin strokes be traced before and after processing?",
+  "position": "appendix",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "objects": [
+    "image",
+    "patch",
+    "sample"
+  ],
+  "inputs": [],
+  "focal_inputs": [],
+  "audience": "specialist",
+  "evidence": "qualitative_sample",
+  "purpose": "research"
+}

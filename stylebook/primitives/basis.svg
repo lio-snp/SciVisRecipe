@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Coordinate basis</title>
+<desc>Illustrative synthetic example. Distinguish coordinate directions and their scale.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="64.00,90.00 211.00,90.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="204.00,87.00 211.00,90.00 204.00,93.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="64.00,90.00 108.00,19.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><polyline points="101.76,23.37 108.00,19.00 106.86,26.53" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><circle cx="64" cy="90" r="4" fill="#024638" stroke="none" stroke-width="1.8"/><text x="203" y="108" text-anchor="middle" fill="#2d3236" font-size="13">u</text><text x="123" y="22" text-anchor="middle" fill="#2d3236" font-size="13">v</text>
+</g>
+</svg>

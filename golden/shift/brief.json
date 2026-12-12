@@ -1,0 +1,46 @@
+{
+  "material": {
+    "excerpt": "A field note attributes a higher sorting rate on Tuesday to a new policy, but the incoming material changed that day too. Can a counterfactual diagram quantify the policy effect?",
+    "source": {
+      "rows": [
+        [
+          "Monday",
+          "old",
+          "glass",
+          40
+        ],
+        [
+          "Tuesday",
+          "new",
+          "paper",
+          51
+        ]
+      ],
+      "columns": [
+        "day",
+        "policy",
+        "material",
+        "items_per_min"
+      ],
+      "protocol": "One reported rate per shift. No matched runs, assignment mechanism or structural equations."
+    }
+  },
+  "claim": "The policy effect cannot be isolated from the two rates.",
+  "prior": "The policy explains the whole difference.",
+  "gap": "What would Tuesday have achieved under the old policy on the same paper stream?",
+  "position": "analysis",
+  "role": "explain_mechanism",
+  "relation": "intervention",
+  "objects": [
+    "intervention",
+    "graph"
+  ],
+  "inputs": [
+    "intervention",
+    "target"
+  ],
+  "focal_inputs": [],
+  "audience": "specialist",
+  "evidence": "synthetic",
+  "purpose": "research"
+}

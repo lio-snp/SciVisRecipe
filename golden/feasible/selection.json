@@ -1,0 +1,189 @@
+{
+  "task": {
+    "material": {
+      "excerpt": "A perturbation is admitted if its Euclidean norm is at most five. Does checking the absolute value of each coordinate against five suffice?",
+      "source": {
+        "radius": 5,
+        "points": {
+          "P": [
+            3,
+            4
+          ],
+          "Q": [
+            4,
+            4
+          ],
+          "R": [
+            2,
+            1
+          ]
+        },
+        "domain": "First quadrant of the unitless plane. The same IDs are used for points and squared norms."
+      }
+    },
+    "claim": "A coordinate-wise check admits a point outside the disk.",
+    "prior": "Two coordinates below the limit imply a feasible point.",
+    "gap": "Which of the three points does the box admit incorrectly?",
+    "position": "theory",
+    "role": "explain_intuition",
+    "relation": "constraint",
+    "objects": [
+      "field",
+      "parameter_space",
+      "set"
+    ],
+    "inputs": [
+      "coordinates",
+      "field_definition",
+      "id_map",
+      "locations"
+    ],
+    "focal_inputs": [
+      "field_definition",
+      "locations"
+    ],
+    "audience": "general",
+    "evidence": "theoretical_result",
+    "purpose": "research"
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "field-location",
+      "profile": "theory",
+      "layout": "field_links",
+      "reading": {
+        "order": [
+          "defined field",
+          "specific positions",
+          "linked evidence"
+        ],
+        "gate": "Verify coordinates, contours and case identity. Separate hypotheses from measurements."
+      },
+      "focus": "Locate samples or states on a defined field and identify which contour separates their outcomes.",
+      "perspective": "landscape",
+      "fit": {
+        "relation": "constraint",
+        "role": "explain_intuition",
+        "objects": [
+          "field",
+          "parameter_space",
+          "set"
+        ],
+        "focal_inputs": [
+          "field_definition",
+          "locations"
+        ],
+        "supported_by": [
+          "coordinates",
+          "field_definition",
+          "id_map",
+          "locations"
+        ]
+      },
+      "score": {
+        "objects": 6,
+        "focal_inputs": 4,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "field",
+          "job": "Relate local behavior to a global constraint or field.",
+          "binding": [
+            "field",
+            "parameter_space",
+            "set"
+          ],
+          "source": "user-ref-11",
+          "preserve": "Specify axes, normalization and meaning of level sets. Label conceptual heights. Use equal units when distance matters.",
+          "variants": [
+            "level sets",
+            "nested feasible regions",
+            "surface with sampled positions"
+          ],
+          "output": "Region or field in a specified metric"
+        },
+        {
+          "component": "mapping",
+          "job": "Recover a source object after a change of representation.",
+          "binding": [
+            "field",
+            "parameter_space",
+            "set"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+          "variants": [
+            "matching keyed marks",
+            "paired guides",
+            "lookup strip"
+          ],
+          "output": "Cross-view correspondence"
+        }
+      ],
+      "omit": [],
+      "avoid": "A plausible height profile supplies no measurement.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/field-location.svg",
+        "components": {
+          "field": "stylebook/primitives/field.svg",
+          "mapping": "stylebook/micro/mapping.svg"
+        },
+        "related_micro": [
+          "field-probe"
+        ],
+        "proposed_recipes": [
+          "drainage-ridge"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "error-geometry",
+      "missing": [
+        "membership",
+        "paired_errors"
+      ],
+      "reasons": [
+        "unsupported evidence type"
+      ]
+    },
+    {
+      "id": "operator-map",
+      "missing": [
+        "equation",
+        "operation",
+        "ports",
+        "term_map"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "filtration",
+      "missing": [
+        "connectivity",
+        "filtration",
+        "ordered_states",
+        "shared_frame"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [],
+  "evidence": "theoretical_result",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which of the three points does the box admit incorrectly?",
+    "compress": [],
+    "context": "Two coordinates below the limit imply a feasible point."
+  }
+}

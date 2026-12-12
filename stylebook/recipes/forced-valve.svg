@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" role="img">
+<title>Replacing an assignment rule · Constructed illustration</title><desc>Assume V = U and Y = U + 2V with U = 1. Under the assignment V = 0 the target falls from 3 to 1.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow224A79" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224A79"/></marker><marker id="arrow953F67" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#953F67"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="86" y="20" text-anchor="middle" font-size="15" fill="#224A79">V = U</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="40" y="58" text-anchor="middle" font-size="13" fill="#24292F">U = 1</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="133" y="58" text-anchor="middle" font-size="13" fill="#224A79">V = 1</text>
+<polyline points="66,53 101,53" fill="none" stroke="#224A79" stroke-width="2" marker-end="url(#arrow224A79)"/>
+<polyline points="40,66 71,98" fill="none" stroke="#24292F" stroke-width="1.8" marker-end="url(#arrow24292F)"/>
+<polyline points="133,66 100,98" fill="none" stroke="#24292F" stroke-width="1.8" marker-end="url(#arrow24292F)"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="86" y="116" text-anchor="middle" font-size="16" fill="#224A79">Y = 3</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="267" y="20" text-anchor="middle" font-size="15" fill="#953F67">do(V = 0)</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="221" y="58" text-anchor="middle" font-size="13" fill="#24292F">U = 1</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="314" y="58" text-anchor="middle" font-size="13" fill="#953F67">V = 0</text>
+<polyline points="247,53 282,53" fill="none" stroke="#BFC7CB" stroke-width="2" stroke-dasharray="3 3"/>
+<polyline points="259,47 271,59" fill="none" stroke="#953F67" stroke-width="2"/>
+<polyline points="259,59 271,47" fill="none" stroke="#953F67" stroke-width="2"/>
+<polyline points="221,66 252,98" fill="none" stroke="#24292F" stroke-width="1.8" marker-end="url(#arrow24292F)"/>
+<polyline points="314,66 281,98" fill="none" stroke="#24292F" stroke-width="1.8" marker-end="url(#arrow24292F)"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="267" y="116" text-anchor="middle" font-size="16" fill="#953F67">Y = 1</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="180" y="148" text-anchor="middle" font-size="13" fill="#24292F">Y = U + 2V</text>
+</svg>

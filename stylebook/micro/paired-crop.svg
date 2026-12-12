@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Compare registered details</title>
+<desc id="note">Locate a changed pixel in matched crops. Use the same corner features as anchors and outline the changed cell. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="32" y="13" width="19" height="19" fill="#2D3236" stroke="#68737D" stroke-width="0.8"/>
+<rect x="32" y="32" width="19" height="19" fill="#68737D" stroke="#68737D" stroke-width="0.8"/>
+<rect x="32" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="32" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="51" y="13" width="19" height="19" fill="#2D3236" stroke="#68737D" stroke-width="0.8"/>
+<rect x="51" y="32" width="19" height="19" fill="#68737D" stroke="#68737D" stroke-width="0.8"/>
+<rect x="51" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="51" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="70" y="13" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="70" y="32" width="19" height="19" fill="#68737D" stroke="#68737D" stroke-width="0.8"/>
+<rect x="70" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="70" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="89" y="13" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="89" y="32" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="89" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="89" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="108" y="13" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="108" y="32" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="108" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="108" y="70" width="19" height="19" fill="#D9DDE0" stroke="#68737D" stroke-width="0.8"/>
+<rect x="70" y="51" width="19" height="19" fill="none" stroke="#2D3236" stroke-width="3.8"/>
+<rect x="70" y="51" width="19" height="19" fill="none" stroke="#BF5700" stroke-width="2"/>
+<text x="79" y="109" fill="#2D3236" font-size="14">Input</text>
+<rect x="172" y="13" width="19" height="19" fill="#2D3236" stroke="#68737D" stroke-width="0.8"/>
+<rect x="172" y="32" width="19" height="19" fill="#68737D" stroke="#68737D" stroke-width="0.8"/>
+<rect x="172" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="172" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="191" y="13" width="19" height="19" fill="#2D3236" stroke="#68737D" stroke-width="0.8"/>
+<rect x="191" y="32" width="19" height="19" fill="#68737D" stroke="#68737D" stroke-width="0.8"/>
+<rect x="191" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="191" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="210" y="13" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="210" y="32" width="19" height="19" fill="#68737D" stroke="#68737D" stroke-width="0.8"/>
+<rect x="210" y="51" width="19" height="19" fill="#68737D" stroke="#68737D" stroke-width="0.8"/>
+<rect x="210" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="229" y="13" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="229" y="32" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="229" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="229" y="70" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="248" y="13" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="248" y="32" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="248" y="51" width="19" height="19" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="248" y="70" width="19" height="19" fill="#D9DDE0" stroke="#68737D" stroke-width="0.8"/>
+<rect x="210" y="51" width="19" height="19" fill="none" stroke="#2D3236" stroke-width="3.8"/>
+<rect x="210" y="51" width="19" height="19" fill="none" stroke="#BF5700" stroke-width="2"/>
+<text x="219" y="109" fill="#2D3236" font-size="14">Output</text>
+</g>
+</svg>

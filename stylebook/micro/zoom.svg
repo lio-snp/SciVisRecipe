@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Enlarge a marked region</title>
+<desc id="note">Find the source of a high-resolution detail. Join matching corners without arrowheads and replicate the marks. Original synthetic diagram. No measured data or external artwork. Applies the existing zoom component in knowledge/components.json.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="24" y="17" width="106" height="86" fill="#DDECE7" stroke="#68737D" stroke-width="1.2"/>
+<circle cx="50" cy="45" r="9" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="91" cy="87" r="5" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<rect x="76" y="28" width="36" height="30" fill="#FFFFFF" stroke="#BF5700" stroke-width="1.8"/>
+<circle cx="85" cy="37" r="3" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<circle cx="103" cy="49" r="3" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<path d="M112 28 L179 19" stroke="#68737D" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+<path d="M112 58 L179 94" stroke="#68737D" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+<rect x="179" y="19" width="90" height="75" fill="#FFFFFF" stroke="#BF5700" stroke-width="1.8"/>
+<circle cx="201.5" cy="41.5" r="7.5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<circle cx="246.5" cy="71.5" r="7.5" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<text x="224" y="111" fill="#2D3236" font-size="14">2.5×</text>
+</g>
+</svg>

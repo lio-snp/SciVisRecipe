@@ -59,7 +59,8 @@ class Connectivity(unittest.TestCase):
         row = report["decisions"][1]
         task = {**row["task"], "locator": row["locator"]}
         self.assertEqual(brief, {k: v for k, v in task.items() if k not in ("lineage", "existing")})
-        self.assertEqual([f["id"] for f in row["history"]], ["graph-threshold-readout"])
+        self.assertEqual([f["id"] for f in row["history"]],
+                         ["graph-threshold-readout", "direct-paper-labels", "habitat-hues"])
         result = select(brief)
         primary, other = result["candidates"]
         self.assertEqual([primary["perspective"], other["perspective"]], ["topological", "dynamical"])

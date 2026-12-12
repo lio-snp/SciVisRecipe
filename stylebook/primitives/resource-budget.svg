@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Resource allocation</title>
+<desc>Illustrative synthetic example. Locate the stage consuming a limited resource.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="30" y="44" width="200" height="30" fill="#ffffff" stroke="#68737d" stroke-width="1.5"/><rect x="30" y="44" width="120" height="30" fill="#024638" stroke="none" stroke-width="1.5"/><rect x="150" y="44" width="50" height="30" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="90" y="64" text-anchor="middle" fill="#ffffff" font-size="13">12</text><text x="175" y="64" text-anchor="middle" fill="#2d3236" font-size="13">5</text><text x="215" y="64" text-anchor="middle" fill="#2d3236" font-size="13">3</text><text x="215" y="34" text-anchor="middle" fill="#2d3236" font-size="13">free</text><text x="130" y="97" text-anchor="middle" fill="#2d3236" font-size="13">20 GiB budget</text>
+</g>
+</svg>

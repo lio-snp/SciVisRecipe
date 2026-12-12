@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>LIFO stack</title>
+<desc>Illustrative synthetic example. Expose the most recently stored item.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="78" y="19" width="68" height="27" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="112" y="37" text-anchor="middle" fill="#2d3236" font-size="13">C</text>
+<rect x="78" y="48" width="68" height="27" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="112" y="66" text-anchor="middle" fill="#2d3236" font-size="13">B</text>
+<rect x="78" y="77" width="68" height="27" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="112" y="95" text-anchor="middle" fill="#2d3236" font-size="13">A</text><polyline points="192.00,32.00 151.00,32.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="158.00,35.00 151.00,32.00 158.00,29.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="209" y="37" text-anchor="middle" fill="#2d3236" font-size="13">top</text>
+</g>
+</svg>

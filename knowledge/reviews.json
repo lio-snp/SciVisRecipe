@@ -5,9 +5,9 @@
   "proof": "Opened PNG and SVG proofs at 1008 px wide. Opened PDF proofs in color at 144 dpi and grayscale at 96 dpi. Screen review, no physical print or color-vision simulation.",
   "portable_text": "PDF contains embedded TrueType subsets of DejaVu Sans Regular and Bold plus STIXGeneral Regular and Italic. SVG live text caused overlapping math in librsvg. Rebuilt using glyph outlines and rechecked all three SVG proofs.",
   "shared_sha256": {
-    "knowledge/design.json": "7ba93da20ffc0ebc68cc1c5503cdfca90d055b37f622a7e4ec9f06bb4a07e89b",
-    "scripts/render.py": "63d03b93efd4119b6932eb460a56f9df79812ac6eeb2623294fa70171be0b63e",
-    "scripts/style.py": "d9fdb23121816914474dc71ec75838c274ae9e245592a7b383fd721c01fc25a8"
+    "knowledge/design.json": "c568ba76275a090523d843027d8f3ac17a679bf8f615dd6f4e3090fd0a4e2cbc",
+    "scripts/render.py": "54262c9ba3e4174b6bdb8b1cba582dec45db3884966334f217a42872cfe67c35",
+    "scripts/style.py": "0eca47a4b6347493e67b310a2fc13919283a41d96146415a40a515309d3d7fe6"
   },
   "examples": {
     "patch-router": {
@@ -28,12 +28,12 @@
       ],
       "review": "examples/patch-router/review.md",
       "sha256": {
-        "draw.py": "cc8a21cfc0cde3cf6fab7a3a22f449e1f3d597b4ae947d1fe3e87a5d69745fb6",
+        "draw.py": "7b6ebda6d70c6b78924c4574a9b644099a6476a6d1a438a55ecc0d99eae2ab50",
         "recipe.json": "1eb1386435ade0df41385101155ef4c865c9809574f829716af8d4c0cfcd9fe9",
         "figure.png": "0b3670a81106c7c85c613b3bc021471717c24759dd31a55b299c17db6bd66c86",
         "figure.pdf": "849f2468efedb8b72dbaf7df9cca7c3a12f1577603e19c2e894edd80ad22e26e",
         "figure.svg": "7e8ce94f4b4e0b96e1c2b35c1ef19700a412b27b6c8da987cff25c7eafed4eac",
-        "resolved.json": "b7eb53104472357784b18daeb2fa8f5f895e6fd23a7f6335ad381e3c5921eab3"
+        "resolved.json": "f36c88db6eb5ba2c49595fbd70641e2329a6bac7e4cd98a8ed31f8a306e71c4f"
       }
     },
     "residual-shell": {
@@ -54,12 +54,12 @@
       ],
       "review": "examples/residual-shell/review.md",
       "sha256": {
-        "draw.py": "e1b38084f2d1608b372ba62904a72589e3f3cc1fef7d31270d934ae7cfb56429",
+        "draw.py": "0e121f29e4720f1e3905d14df062819c2f6ec77674b86424d01c30794ce14d64",
         "recipe.json": "16accc63bef029161bbf879dc86403e1620d062d007f6e946bd10ff374f0ab3f",
         "figure.png": "22905ff0ff1d0ab17f65e74142595e661e6cc7159f3edc07cfefc07160532faa",
         "figure.pdf": "6c3aa941d0b07268ffbb29ae5db6ce5830ce709869d3ad06c2a70724e97729cc",
         "figure.svg": "1fd9eae453f20367ff8faf427a9758476d494e26cc5922eceffb7be36fc6097f",
-        "resolved.json": "366a22504bb0a85c4656184e9384a33cac8f9f5ba117f7630c2efb9c5d81316d"
+        "resolved.json": "89b6a37b1d886d55746f3ec51c3e0f1cb55378d6241914a63ee47b7bd9017492"
       }
     },
     "spectral-filter": {
@@ -80,12 +80,12 @@
       ],
       "review": "examples/spectral-filter/review.md",
       "sha256": {
-        "draw.py": "97d632960be71c6b1ab5210655cf6e839f72a44e94d4442fbf2653e8c0f20f94",
+        "draw.py": "dd892b435b978747ca50ee4d9d784dddfd17ebd785f514c8b1255a8f68d6b812",
         "recipe.json": "a96ec9e04bbed2b9d4ca0fd071b704527cf5069d78912760fcaa9ea07e8a4365",
         "figure.png": "047cc99295620e4c2248c4e813af493978901f33923318196a42ab81df849e04",
         "figure.pdf": "14ff9c2fdb51e0ca0e6ea8ff0b75c30a5105afa04cc34fcae7e197382c673710",
         "figure.svg": "f76aee6670afd0336e0dc98daf0fc8eacab540e1d1fdf8b4f0573d73c9ad8b49",
-        "resolved.json": "5716c5af26b29e328948143154a40b94e0693e01bcbd00467bd3f025018edbc9"
+        "resolved.json": "995a2913a13388de068a76396ced9751eff755cbad471885fd8b61157f291dfa"
       }
     },
     "habitat-links": {
@@ -106,15 +106,17 @@
       ],
       "review": "examples/habitat-links/review.md",
       "sha256": {
-        "draw.py": "0115492274c5c26235683afea55cf842906168342888c74be1961a3920a30641",
+        "draw.py": "3baa49fdeb7ac163667bf60c93225d0159d737f16f9dae682e4622e09b04e8b2",
         "recipe.json": "0fe673008a88c95984b0e7820c0620e99379cc2cb993c65666c976ad5b05d332",
         "figure.png": "3927e00d1f6b8a07577af72e1c64f9dce3d76d727fc7bcd0ae11c4cdd7c2a6df",
         "figure.pdf": "fa08cea495f6055bdf6b6a4418159ae847e2e42d717185062c6f18ccb183abdf",
         "figure.svg": "e412c6c4671ca2d7e7f9cb1e59d0094605d8ddfcb40493a892da2f229dddcb8d",
-        "resolved.json": "06f22373c9e51eeae9c203c0f76d44d3aac3a931339ddfa30af27e81d2e330c8"
+        "resolved.json": "e410d3ecb1a5ef6bf5598e86c7ceafc8428942dd5b6e3cff66848f0b0e4233cc"
       }
     }
   },
   "renderer_regression": "At 3fd8e74 the three legacy bundles supplied nine export checksums. All nine remained identical after migrating the page helper. Independently checked color and grayscale PDFs, SVG and PNG proofs for both legacy and editorial. The latter is an alternate treatment only. DejaVu Serif regular titles replace DejaVu Sans bold there. No owner acceptance.",
-  "verified_transfers": []
+  "verified_transfers": [],
+  "preset": "legacy",
+  "recheck": "2026-12-12. All twelve legacy exports matched 7a0907d by bytes. Current profiles and separate text trials in docs/typography.md."
 }

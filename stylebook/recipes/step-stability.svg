@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" role="img">
+<title>When a scalar update starts oscillating · Constructed illustration</title><desc>Take steps a = 0.25, 0.5, 1, 2 and curvatures h = 1, 2, 4. At h = 2, a = 1 gives −1 and never decays for nonzero starts.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow425E22" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#425E22"/></marker><marker id="arrow7346A1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7346A1"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="64" y="25" text-anchor="middle" font-size="13" fill="#24292F">0.25</text>
+<rect x="44" y="33" width="40" height="33" fill="#425E22" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="64" y="55" text-anchor="middle" font-size="16" fill="#FFFFFF">+</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="24" y="55" text-anchor="middle" font-size="13" fill="#24292F">1</text>
+<rect x="44" y="70" width="40" height="33" fill="#425E22" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="64" y="92" text-anchor="middle" font-size="16" fill="#FFFFFF">+</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="24" y="92" text-anchor="middle" font-size="13" fill="#24292F">2</text>
+<rect x="44" y="107" width="40" height="33" fill="#425E22" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="64" y="129" text-anchor="middle" font-size="16" fill="#FFFFFF">0</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="24" y="129" text-anchor="middle" font-size="13" fill="#24292F">4</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="107" y="25" text-anchor="middle" font-size="13" fill="#24292F">0.5</text>
+<rect x="87" y="33" width="40" height="33" fill="#425E22" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="107" y="55" text-anchor="middle" font-size="16" fill="#FFFFFF">+</text>
+<rect x="87" y="70" width="40" height="33" fill="#425E22" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="107" y="92" text-anchor="middle" font-size="16" fill="#FFFFFF">0</text>
+<rect x="87" y="107" width="40" height="33" fill="#7346A1" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="107" y="129" text-anchor="middle" font-size="16" fill="#FFFFFF">=</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="150" y="25" text-anchor="middle" font-size="13" fill="#24292F">1</text>
+<rect x="130" y="33" width="40" height="33" fill="#425E22" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="150" y="55" text-anchor="middle" font-size="16" fill="#FFFFFF">0</text>
+<rect x="130" y="70" width="40" height="33" fill="#7346A1" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="150" y="92" text-anchor="middle" font-size="16" fill="#FFFFFF">=</text>
+<rect x="130" y="107" width="40" height="33" fill="#7346A1" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="150" y="129" text-anchor="middle" font-size="16" fill="#FFFFFF">×</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="193" y="25" text-anchor="middle" font-size="13" fill="#24292F">2</text>
+<rect x="173" y="33" width="40" height="33" fill="#7346A1" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="193" y="55" text-anchor="middle" font-size="16" fill="#FFFFFF">=</text>
+<rect x="173" y="70" width="40" height="33" fill="#7346A1" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="193" y="92" text-anchor="middle" font-size="16" fill="#FFFFFF">×</text>
+<rect x="173" y="107" width="40" height="33" fill="#7346A1" stroke="none" stroke-width="1"/>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="193" y="129" text-anchor="middle" font-size="16" fill="#FFFFFF">×</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="21" y="25" text-anchor="middle" font-size="13" fill="#24292F">h ↓</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="261" y="15" text-anchor="middle" font-size="13" fill="#24292F">a → step</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="233" y="41" text-anchor="start" font-size="13" fill="#24292F">+  decay</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="233" y="66" text-anchor="start" font-size="13" fill="#24292F">0  one step</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="233" y="91" text-anchor="start" font-size="13" fill="#24292F">−  oscillate ↓</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="233" y="116" text-anchor="start" font-size="13" fill="#24292F">=  neutral</text>
+<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="233" y="141" text-anchor="start" font-size="13" fill="#24292F">×  diverge</text>
+</svg>

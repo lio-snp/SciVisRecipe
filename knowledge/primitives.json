@@ -1,0 +1,1258 @@
+{
+  "sample": {
+    "name": "Identified sample",
+    "group": "Samples and support",
+    "purpose": "Keep one observation recognizable across a transformation.",
+    "inputs": [
+      "sample_ids",
+      "samples"
+    ],
+    "combine": "Reuse its ID beside the encoded feature.",
+    "invariant": "Preserve orientation, intensity range and crop.",
+    "avoid": "A chosen case cannot establish prevalence.",
+    "image": "stylebook/primitives/sample.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance. Linked to knowledge/components.json#sample for earlier context.",
+    "status": "rendered"
+  },
+  "mask": {
+    "name": "Binary mask",
+    "group": "Samples and support",
+    "purpose": "Separate included pixels from background.",
+    "inputs": [
+      "pixel grid",
+      "membership flag"
+    ],
+    "combine": "Overlay the boundary on the source image.",
+    "invariant": "Register the same pixel centers and define foreground.",
+    "avoid": "Unknown labels need a third state.",
+    "image": "stylebook/primitives/mask.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "landmarks": {
+    "name": "Landmark constellation",
+    "group": "Samples and support",
+    "purpose": "Locate corresponding points on a deformable object.",
+    "inputs": [
+      "point IDs",
+      "coordinates",
+      "visibility"
+    ],
+    "combine": "Pair with displacement vectors by ID.",
+    "invariant": "Keep handedness and anatomical ordering.",
+    "avoid": "Do not connect points with unknown correspondence.",
+    "image": "stylebook/primitives/landmarks.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "bounding-box": {
+    "name": "Detection box",
+    "group": "Samples and support",
+    "purpose": "Expose the spatial extent of a detection.",
+    "inputs": [
+      "corner coordinates",
+      "class",
+      "image dimensions"
+    ],
+    "combine": "Compare against a reference box in the same frame.",
+    "invariant": "Declare endpoint inclusion and normalize only once.",
+    "avoid": "An enclosing box does not specify occupied pixels.",
+    "image": "stylebook/primitives/bounding-box.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "contour": {
+    "name": "Object outline",
+    "group": "Samples and support",
+    "purpose": "Reveal local bends and concavities.",
+    "inputs": [
+      "ordered boundary",
+      "closure flag"
+    ],
+    "combine": "Place landmarks at known boundary positions.",
+    "invariant": "Retain holes and the ordering of boundary points.",
+    "avoid": "Do not close an incompletely observed boundary.",
+    "image": "stylebook/primitives/contour.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "point-cloud": {
+    "name": "Point cloud",
+    "group": "Samples and support",
+    "purpose": "Show gaps and clusters among unconnected observations.",
+    "inputs": [
+      "coordinates",
+      "point IDs",
+      "coordinate units"
+    ],
+    "combine": "Add a hull for the observed extent.",
+    "invariant": "Keep axis scales commensurate for distance judgments.",
+    "avoid": "Dense overlap can hide repeated points.",
+    "image": "stylebook/primitives/point-cloud.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "voxel": {
+    "name": "Volume element",
+    "group": "Samples and support",
+    "purpose": "Locate a single cell in a discretized volume.",
+    "inputs": [
+      "three indices",
+      "cell spacing",
+      "grid origin"
+    ],
+    "combine": "Key it to its corresponding planar slice.",
+    "invariant": "Keep the axis order and physical aspect ratio.",
+    "avoid": "A cube misrepresents anisotropic sampling without a scale note.",
+    "image": "stylebook/primitives/voxel.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "mesh": {
+    "name": "Triangular mesh",
+    "group": "Samples and support",
+    "purpose": "Expose which vertices share faces.",
+    "inputs": [
+      "vertex locations",
+      "face indices"
+    ],
+    "combine": "Shade a scalar per face or per vertex.",
+    "invariant": "Maintain all incidences and the face winding convention.",
+    "avoid": "Connecting nearby points can invent adjacency.",
+    "image": "stylebook/primitives/mesh.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "spectrum": {
+    "name": "Spectral peaks",
+    "group": "Samples and support",
+    "purpose": "Locate energy by frequency.",
+    "inputs": [
+      "frequencies",
+      "amplitudes",
+      "normalization"
+    ],
+    "combine": "Mark a passband against the same frequency axis.",
+    "invariant": "Specify frequency units and amplitude versus power.",
+    "avoid": "A magnitude spectrum loses phase.",
+    "image": "stylebook/primitives/spectrum.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "token-sequence": {
+    "name": "Token sequence",
+    "group": "Samples and support",
+    "purpose": "Show the units exposed to a language model.",
+    "inputs": [
+      "text",
+      "token boundaries",
+      "positions"
+    ],
+    "combine": "Index attention columns by token position.",
+    "invariant": "Retain whitespace, special tokens and repeated instances.",
+    "avoid": "A word split is not necessarily a tokenizer split.",
+    "image": "stylebook/primitives/token-sequence.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "trajectory": {
+    "name": "Sampled path",
+    "group": "Time and dynamics",
+    "purpose": "Show a variable evolving over time.",
+    "inputs": [
+      "timestamps",
+      "values",
+      "gaps"
+    ],
+    "combine": "Align events and mark the forecast origin.",
+    "invariant": "Place observations at their actual times.",
+    "avoid": "Break the line at unobserved intervals.",
+    "image": "stylebook/primitives/trajectory.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "event-train": {
+    "name": "Event train",
+    "group": "Time and dynamics",
+    "purpose": "Locate discrete occurrences without implying duration.",
+    "inputs": [
+      "event times",
+      "observation window"
+    ],
+    "combine": "Align to a continuous trace using a common clock.",
+    "invariant": "Preserve coincidences and the exposure window.",
+    "avoid": "A tick cannot represent a sustained exposure.",
+    "image": "stylebook/primitives/event-train.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "spike-raster": {
+    "name": "Trial raster",
+    "group": "Time and dynamics",
+    "purpose": "Distinguish synchrony from activity in a single trial.",
+    "inputs": [
+      "trial IDs",
+      "spike times",
+      "alignment event"
+    ],
+    "combine": "Add a pooled histogram on the same time axis.",
+    "invariant": "State row order and trial-specific exposure.",
+    "avoid": "Do not align unrelated clocks.",
+    "image": "stylebook/primitives/spike-raster.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "interval-track": {
+    "name": "Duration track",
+    "group": "Time and dynamics",
+    "purpose": "Expose overlap between active windows.",
+    "inputs": [
+      "start times",
+      "stop times",
+      "lane IDs"
+    ],
+    "combine": "Place shared milestones across lanes.",
+    "invariant": "Preserve elapsed width and endpoint convention.",
+    "avoid": "An uncertain date range need not imply continuous activity.",
+    "image": "stylebook/primitives/interval-track.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "step-response": {
+    "name": "Step response",
+    "group": "Time and dynamics",
+    "purpose": "Show transient overshoot after a known input change.",
+    "inputs": [
+      "step time",
+      "setpoint",
+      "response samples"
+    ],
+    "combine": "Overlay the setpoint at comparable units.",
+    "invariant": "Keep the pre-step baseline and sampling delay.",
+    "avoid": "A coincident jump alone does not establish a response.",
+    "image": "stylebook/primitives/step-response.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "phase-portrait": {
+    "name": "Phase path",
+    "group": "Time and dynamics",
+    "purpose": "Show how two state variables co-evolve.",
+    "inputs": [
+      "synchronous states",
+      "temporal order"
+    ],
+    "combine": "Place a direction arrow along the path.",
+    "invariant": "Keep both coordinates from the same time.",
+    "avoid": "A projected crossing need not be a recurrent state.",
+    "image": "stylebook/primitives/phase-portrait.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "recurrence-map": {
+    "name": "Recurrence plot",
+    "group": "Time and dynamics",
+    "purpose": "Locate repeated states across pairs of times.",
+    "inputs": [
+      "state vectors",
+      "distance metric",
+      "threshold"
+    ],
+    "combine": "Match each axis to the event track.",
+    "invariant": "Apply one threshold and explain the self-diagonal.",
+    "avoid": "A main diagonal alone reveals no periodicity.",
+    "image": "stylebook/primitives/recurrence-map.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "spectrogram": {
+    "name": "Time-frequency tiles",
+    "group": "Time and dynamics",
+    "purpose": "Localize changing energy in frequency and time.",
+    "inputs": [
+      "windowed power",
+      "hop size",
+      "frequency bins"
+    ],
+    "combine": "Align with the original time trace.",
+    "invariant": "Retain window length, scale and frequency direction.",
+    "avoid": "Do not imply temporal resolution finer than the window.",
+    "image": "stylebook/primitives/spectrogram.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "lag-correlation": {
+    "name": "Lag correlation",
+    "group": "Time and dynamics",
+    "purpose": "Reveal periodic dependence and its sign.",
+    "inputs": [
+      "lag indices",
+      "paired samples",
+      "normalization"
+    ],
+    "combine": "Mark candidate lags on a time trace.",
+    "invariant": "Define lag direction and treatment of missing pairs.",
+    "avoid": "Correlation peaks alone do not identify a causal lag.",
+    "image": "stylebook/primitives/lag-correlation.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "seasonal-cycle": {
+    "name": "Cyclic profile",
+    "group": "Time and dynamics",
+    "purpose": "Show adjacency across a period boundary.",
+    "inputs": [
+      "period",
+      "phase bins",
+      "bin statistics"
+    ],
+    "combine": "Repeat the same phase origin across cohorts.",
+    "invariant": "Use equal angles for equal phase intervals.",
+    "avoid": "A cyclic axis misleads for a one-off trend.",
+    "image": "stylebook/primitives/seasonal-cycle.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "field": {
+    "name": "Scalar field",
+    "group": "Geometry and fields",
+    "purpose": "Locate high and low values on a spatial domain.",
+    "inputs": [
+      "coordinates",
+      "field_definition"
+    ],
+    "combine": "Overlay observed locations and a level set.",
+    "invariant": "Keep units, domain mask and normalization explicit.",
+    "avoid": "Do not invent a continuous field from isolated samples.",
+    "image": "stylebook/primitives/field.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance. Linked to knowledge/components.json#field for earlier context.",
+    "status": "rendered"
+  },
+  "prediction-set": {
+    "name": "Prediction region",
+    "group": "Geometry and fields",
+    "purpose": "Show which candidate outcomes satisfy a rule.",
+    "inputs": [
+      "score",
+      "threshold",
+      "coordinates"
+    ],
+    "combine": "Add observed hits and misses at their true coordinates.",
+    "invariant": "Declare the metric, boundary convention and target space.",
+    "avoid": "A planar slice cannot establish joint coverage.",
+    "image": "stylebook/primitives/prediction-set.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "level-set": {
+    "name": "Isoline",
+    "group": "Geometry and fields",
+    "purpose": "Identify positions sharing one scalar value.",
+    "inputs": [
+      "scalar field",
+      "level",
+      "domain"
+    ],
+    "combine": "Annotate the level beside the curve.",
+    "invariant": "Use the same interpolation as the parent field.",
+    "avoid": "Avoid smooth contours across unknown cells.",
+    "image": "stylebook/primitives/level-set.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "vector-field": {
+    "name": "Vector field",
+    "group": "Geometry and fields",
+    "purpose": "Expose local direction and magnitude at many sites.",
+    "inputs": [
+      "locations",
+      "vector components",
+      "units"
+    ],
+    "combine": "Overlay an observed path with distinct marks.",
+    "invariant": "Preserve direction and declare any arrow rescaling.",
+    "avoid": "Static vectors need not trace a time-dependent path.",
+    "image": "stylebook/primitives/vector-field.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "gradient": {
+    "name": "Local gradient",
+    "group": "Geometry and fields",
+    "purpose": "Show the direction of fastest local increase.",
+    "inputs": [
+      "scalar function",
+      "evaluation point",
+      "metric"
+    ],
+    "combine": "Anchor the vector on a labeled level set.",
+    "invariant": "Respect the coordinate metric and sign.",
+    "avoid": "A gradient is undefined at some nonsmooth points.",
+    "image": "stylebook/primitives/gradient.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "basis": {
+    "name": "Coordinate basis",
+    "group": "Geometry and fields",
+    "purpose": "Distinguish coordinate directions and their scale.",
+    "inputs": [
+      "origin",
+      "basis vectors"
+    ],
+    "combine": "Decompose a vector in these directions.",
+    "invariant": "Preserve lengths and included angles.",
+    "avoid": "Do not imply orthogonality for an arbitrary basis.",
+    "image": "stylebook/primitives/basis.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "convex-hull": {
+    "name": "Convex hull",
+    "group": "Geometry and fields",
+    "purpose": "Show the smallest convex enclosure of observed points.",
+    "inputs": [
+      "point coordinates",
+      "metric space"
+    ],
+    "combine": "Draw the enclosed observations over the fill.",
+    "invariant": "Use actual extreme points and close the polygon.",
+    "avoid": "Interior regions may contain no observations.",
+    "image": "stylebook/primitives/convex-hull.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "voronoi": {
+    "name": "Nearest-site cells",
+    "group": "Geometry and fields",
+    "purpose": "Reveal regions assigned to the nearest site.",
+    "inputs": [
+      "sites",
+      "metric",
+      "clipping domain"
+    ],
+    "combine": "Mark query locations against the partition.",
+    "invariant": "Bisectors must follow the stated metric.",
+    "avoid": "A nearest-site cell need not be reachable.",
+    "image": "stylebook/primitives/voronoi.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "projection": {
+    "name": "Orthogonal projection",
+    "group": "Geometry and fields",
+    "purpose": "Separate a vector into in-plane and normal parts.",
+    "inputs": [
+      "vector",
+      "subspace",
+      "inner product"
+    ],
+    "combine": "Add a right angle at the projected endpoint.",
+    "invariant": "Use the same basis and metric for both parts.",
+    "avoid": "An oblique projection does not force perpendicularity.",
+    "image": "stylebook/primitives/projection.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "geodesic": {
+    "name": "Shortest admissible path",
+    "group": "Geometry and fields",
+    "purpose": "Distinguish an obstacle-constrained distance from a chord.",
+    "inputs": [
+      "domain",
+      "forbidden region",
+      "endpoints"
+    ],
+    "combine": "Contrast with the straight segment.",
+    "invariant": "Preserve admissibility and the path cost metric.",
+    "avoid": "Do not label a heuristic route optimal without checking it.",
+    "image": "stylebook/primitives/geodesic.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "matrix": {
+    "name": "Indexed matrix",
+    "group": "Arrays and transforms",
+    "purpose": "Locate a relation at a particular row and column.",
+    "inputs": [
+      "axis_indices",
+      "values"
+    ],
+    "combine": "Carry row and column IDs to the source objects.",
+    "invariant": "Preserve order, polarity and masked entries.",
+    "avoid": "Cell adjacency need not be spatial.",
+    "image": "stylebook/primitives/matrix.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance. Linked to knowledge/components.json#matrix for earlier context.",
+    "status": "rendered"
+  },
+  "tensor-slice": {
+    "name": "Tensor slice",
+    "group": "Arrays and transforms",
+    "purpose": "Expose a plane selected from a higher-order array.",
+    "inputs": [
+      "shape",
+      "fixed index",
+      "axis order"
+    ],
+    "combine": "Show its unstacked matrix alongside the stack.",
+    "invariant": "Fix every omitted dimension explicitly.",
+    "avoid": "A slice is not an average over channels.",
+    "image": "stylebook/primitives/tensor-slice.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "permutation": {
+    "name": "Permutation",
+    "group": "Arrays and transforms",
+    "purpose": "Reveal exactly where reordered items move.",
+    "inputs": [
+      "old indices",
+      "new indices"
+    ],
+    "combine": "Reuse the order for all linked arrays.",
+    "invariant": "Map each index once in each direction.",
+    "avoid": "Filtering is not a bijection.",
+    "image": "stylebook/primitives/permutation.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "embedding": {
+    "name": "Embedded neighborhood",
+    "group": "Arrays and transforms",
+    "purpose": "Locate semantic neighbors in a reduced space.",
+    "inputs": [
+      "sample IDs",
+      "projected coordinates",
+      "projection method"
+    ],
+    "combine": "Attach original samples by ID.",
+    "invariant": "Disclose fitting population and whether axes are comparable.",
+    "avoid": "Projected distances can distort the original geometry.",
+    "image": "stylebook/primitives/embedding.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "covariance-ellipse": {
+    "name": "Covariance ellipse",
+    "group": "Arrays and transforms",
+    "purpose": "Expose variation along correlated directions.",
+    "inputs": [
+      "center",
+      "covariance matrix",
+      "scale factor"
+    ],
+    "combine": "Draw the principal axes through the center.",
+    "invariant": "Scale radii by square roots of eigenvalues.",
+    "avoid": "Do not assign probability content without a model.",
+    "image": "stylebook/primitives/covariance-ellipse.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "feature-vector": {
+    "name": "Signed feature vector",
+    "group": "Arrays and transforms",
+    "purpose": "Compare positive and negative components of one sample.",
+    "inputs": [
+      "feature IDs",
+      "signed values",
+      "common scale"
+    ],
+    "combine": "Align feature rows with model coefficients.",
+    "invariant": "Keep the zero line and preprocessing visible.",
+    "avoid": "Raw magnitudes in incompatible units cannot share a scale.",
+    "image": "stylebook/primitives/feature-vector.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "stencil": {
+    "name": "Discrete stencil",
+    "group": "Arrays and transforms",
+    "purpose": "Show which adjacent cells enter a local update.",
+    "inputs": [
+      "offsets",
+      "coefficients",
+      "boundary rule"
+    ],
+    "combine": "Center it on the receiving cell of the matrix.",
+    "invariant": "Preserve orientation and coefficient signs.",
+    "avoid": "A boundary cell may require different neighbors.",
+    "image": "stylebook/primitives/stencil.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "attention": {
+    "name": "Attention row",
+    "group": "Arrays and transforms",
+    "purpose": "Show how one query distributes mass over keys.",
+    "inputs": [
+      "query ID",
+      "key IDs",
+      "normalized weights"
+    ],
+    "combine": "Align keys with the original tokens.",
+    "invariant": "Keep head, layer, masking and normalization axis fixed.",
+    "avoid": "Weights alone do not establish explanatory importance.",
+    "image": "stylebook/primitives/attention.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "decomposition": {
+    "name": "Matrix factors",
+    "group": "Arrays and transforms",
+    "purpose": "Expose the inner dimension of a product.",
+    "inputs": [
+      "factor shapes",
+      "product order"
+    ],
+    "combine": "Align the contracted dimensions and output.",
+    "invariant": "Check conformability and mark approximate products.",
+    "avoid": "Shapes alone cannot prove low reconstruction error.",
+    "image": "stylebook/primitives/decomposition.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "kernel": {
+    "name": "Kernel footprint",
+    "group": "Arrays and transforms",
+    "purpose": "Expose how influence decays with offset.",
+    "inputs": [
+      "offsets",
+      "bandwidth",
+      "kernel rule"
+    ],
+    "combine": "Center the footprint over contributor locations.",
+    "invariant": "Specify normalization and support truncation.",
+    "avoid": "A smoothing kernel does not describe empirical uncertainty.",
+    "image": "stylebook/primitives/kernel.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "operation": {
+    "name": "Operator",
+    "group": "Graphs and computation",
+    "purpose": "Make a transformation and its interface visible.",
+    "inputs": [
+      "operation",
+      "ports"
+    ],
+    "combine": "Place shapes or units at the ports.",
+    "invariant": "Match dimensions and label parameter sharing explicitly.",
+    "avoid": "An operator name alone cannot establish trainability.",
+    "image": "stylebook/primitives/operation.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance. Linked to knowledge/components.json#operation for earlier context.",
+    "status": "rendered"
+  },
+  "edges": {
+    "name": "Typed edge",
+    "group": "Graphs and computation",
+    "purpose": "Separate directed computation from an auxiliary dependency.",
+    "inputs": [
+      "edge_types",
+      "ports"
+    ],
+    "combine": "Use the same key on each module boundary.",
+    "invariant": "Assign direction and meaning to each line style.",
+    "avoid": "Data flow alone is insufficient evidence of causality.",
+    "image": "stylebook/primitives/edges.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance. Linked to knowledge/components.json#edges for earlier context.",
+    "status": "rendered"
+  },
+  "node": {
+    "name": "Graph vertex",
+    "group": "Graphs and computation",
+    "purpose": "Identify one entity and its incident ports.",
+    "inputs": [
+      "vertex ID",
+      "port names",
+      "adjacency"
+    ],
+    "combine": "Bind observations to ports by ID.",
+    "invariant": "Preserve entity identity and port order.",
+    "avoid": "Node size should not suggest an unmeasured attribute.",
+    "image": "stylebook/primitives/node.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "hyperedge": {
+    "name": "Many-way incidence",
+    "group": "Graphs and computation",
+    "purpose": "Show one relation involving several members jointly.",
+    "inputs": [
+      "member IDs",
+      "relation ID"
+    ],
+    "combine": "Repeat members across overlapping group boundaries.",
+    "invariant": "Preserve the complete incidence set.",
+    "avoid": "A clique implies pairwise links that may not exist.",
+    "image": "stylebook/primitives/hyperedge.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "tree": {
+    "name": "Rooted tree",
+    "group": "Graphs and computation",
+    "purpose": "Expose ancestry and depth.",
+    "inputs": [
+      "root",
+      "parent IDs",
+      "child IDs"
+    ],
+    "combine": "Bind summaries to internal nodes.",
+    "invariant": "Keep each parent relation and any meaningful branch length.",
+    "avoid": "A shared child requires a more general graph.",
+    "image": "stylebook/primitives/tree.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "component": {
+    "name": "Connected component",
+    "group": "Graphs and computation",
+    "purpose": "Identify mutually reachable groups in an undirected graph.",
+    "inputs": [
+      "vertices",
+      "undirected edges"
+    ],
+    "combine": "Show the specific edge that would join two groups.",
+    "invariant": "Compute membership from paths and retain isolated vertices.",
+    "avoid": "Spatial proximity is insufficient to establish connectivity.",
+    "image": "stylebook/primitives/component.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "queue": {
+    "name": "FIFO queue",
+    "group": "Graphs and computation",
+    "purpose": "Show the item due for service first.",
+    "inputs": [
+      "ordered items",
+      "service end"
+    ],
+    "combine": "Route the departing item to a processor.",
+    "invariant": "Enqueue and dequeue at opposite ends.",
+    "avoid": "A priority scheduler needs an explicit ordering key.",
+    "image": "stylebook/primitives/queue.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "stack": {
+    "name": "LIFO stack",
+    "group": "Graphs and computation",
+    "purpose": "Expose the most recently stored item.",
+    "inputs": [
+      "push order",
+      "top pointer"
+    ],
+    "combine": "Show a pop at the same end as a push.",
+    "invariant": "Retain the order of older entries.",
+    "avoid": "Simultaneous random access requires a different model.",
+    "image": "stylebook/primitives/stack.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "gate": {
+    "name": "Routing gate",
+    "group": "Graphs and computation",
+    "purpose": "Expose which branch is active for a given input.",
+    "inputs": [
+      "predicate",
+      "value",
+      "output ports"
+    ],
+    "combine": "Attach the tested value at the decision point.",
+    "invariant": "Cover equality and distinguish hard from soft routing.",
+    "avoid": "Do not suppress other nonzero branches of a soft gate.",
+    "image": "stylebook/primitives/gate.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "memory-bank": {
+    "name": "Addressed slots",
+    "group": "Graphs and computation",
+    "purpose": "Locate the entry accessed by an operation.",
+    "inputs": [
+      "addresses",
+      "values",
+      "read index"
+    ],
+    "combine": "Use the same address beside the reader.",
+    "invariant": "Retain indexing origin and validity bits.",
+    "avoid": "A single highlighted row misstates a distributed read.",
+    "image": "stylebook/primitives/memory-bank.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "weights": {
+    "name": "Population weights",
+    "group": "Distributions and uncertainty",
+    "purpose": "Show how many observations contribute to each group.",
+    "inputs": [
+      "group_counts",
+      "denominators"
+    ],
+    "combine": "Pair the area share with within-group estimates.",
+    "invariant": "Check the partition and weight rule before pooling.",
+    "avoid": "Overlapping groups cannot fill a simple partition.",
+    "image": "stylebook/primitives/weights.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance. Linked to knowledge/components.json#weights for earlier context.",
+    "status": "rendered"
+  },
+  "histogram": {
+    "name": "Binned frequency",
+    "group": "Distributions and uncertainty",
+    "purpose": "Expose the frequency of values in contiguous bins.",
+    "inputs": [
+      "bin edges",
+      "counts"
+    ],
+    "combine": "Mark a decision threshold against the bin boundaries.",
+    "invariant": "Use density heights for unequal widths when area encodes mass.",
+    "avoid": "Wide bins can conceal multimodality.",
+    "image": "stylebook/primitives/histogram.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "density": {
+    "name": "Probability density",
+    "group": "Distributions and uncertainty",
+    "purpose": "Show how continuous probability accumulates over a range.",
+    "inputs": [
+      "density function",
+      "support"
+    ],
+    "combine": "Shade an interval under the curve.",
+    "invariant": "Normalize area and retain the density units.",
+    "avoid": "Height is not point probability.",
+    "image": "stylebook/primitives/density.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "ecdf": {
+    "name": "Empirical CDF",
+    "group": "Distributions and uncertainty",
+    "purpose": "Read the observed fraction at or below a threshold.",
+    "inputs": [
+      "sorted observations",
+      "sample size"
+    ],
+    "combine": "Add a guide at a specified quantile.",
+    "invariant": "Combine ties into one jump and use a right-continuous step.",
+    "avoid": "Do not interpolate an empirical step as observed mass.",
+    "image": "stylebook/primitives/ecdf.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "quantiles": {
+    "name": "Quartile box",
+    "group": "Distributions and uncertainty",
+    "purpose": "Summarize the middle half and tails of a sample.",
+    "inputs": [
+      "quartiles",
+      "whisker convention"
+    ],
+    "combine": "Overlay raw values when the sample is small.",
+    "invariant": "State the quantile and whisker definitions.",
+    "avoid": "A box can conceal separated modes.",
+    "image": "stylebook/primitives/quantiles.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "interval": {
+    "name": "Uncertainty interval",
+    "group": "Distributions and uncertainty",
+    "purpose": "Locate an estimate and its uncertainty against a null.",
+    "inputs": [
+      "estimate",
+      "bounds",
+      "interval type"
+    ],
+    "combine": "Align comparable estimands on a common axis.",
+    "invariant": "Identify level, method and target parameter.",
+    "avoid": "Overlap does not directly test a difference.",
+    "image": "stylebook/primitives/interval.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "survival": {
+    "name": "Survival steps",
+    "group": "Distributions and uncertainty",
+    "purpose": "Show the estimated probability of remaining event-free.",
+    "inputs": [
+      "event times",
+      "censors",
+      "risk counts"
+    ],
+    "combine": "Place a risk table on the same clock.",
+    "invariant": "Update only at failures and define entry time.",
+    "avoid": "Ordinary censoring assumptions may fail under informative loss.",
+    "image": "stylebook/primitives/survival.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "dotplot": {
+    "name": "Stacked observations",
+    "group": "Distributions and uncertainty",
+    "purpose": "Preserve individual counts at repeated values.",
+    "inputs": [
+      "observations",
+      "resolution"
+    ],
+    "combine": "Use one dot per unit alongside a summary.",
+    "invariant": "Keep the same stack increment and rounding rule.",
+    "avoid": "Do not read pile height as a continuous density.",
+    "image": "stylebook/primitives/dotplot.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "simplex": {
+    "name": "Composition triangle",
+    "group": "Distributions and uncertainty",
+    "purpose": "Locate a mixture subject to a sum constraint.",
+    "inputs": [
+      "three nonnegative shares",
+      "vertex order"
+    ],
+    "combine": "Match vertex names to the source categories.",
+    "invariant": "Normalize to unity and preserve barycentric coordinates.",
+    "avoid": "Unconstrained features cannot use this geometry.",
+    "image": "stylebook/primitives/simplex.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "missingness": {
+    "name": "Observation mask",
+    "group": "Distributions and uncertainty",
+    "purpose": "Expose which records lack which measurements.",
+    "inputs": [
+      "record IDs",
+      "variable IDs",
+      "availability"
+    ],
+    "combine": "Carry the same order into the value matrix.",
+    "invariant": "Separate missing, observed zero and inapplicable.",
+    "avoid": "A missingness pattern cannot establish its cause.",
+    "image": "stylebook/primitives/missingness.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "residual": {
+    "name": "Residual segment",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Show the signed gap between an observation and its fitted value.",
+    "inputs": [
+      "observation",
+      "fit",
+      "predictor value"
+    ],
+    "combine": "Pair with the fitted curve at identical x.",
+    "invariant": "Declare subtraction order and response scale.",
+    "avoid": "Orthogonal distance differs from a response residual.",
+    "image": "stylebook/primitives/residual.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "calibration": {
+    "name": "Reliability points",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Compare predicted probabilities with observed frequencies.",
+    "inputs": [
+      "bin means",
+      "event fractions",
+      "bin counts"
+    ],
+    "combine": "Pair with sample support per bin.",
+    "invariant": "Use identical probability scales and disclose binning.",
+    "avoid": "Sparse bins need uncertainty before interpreting departures.",
+    "image": "stylebook/primitives/calibration.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "confusion": {
+    "name": "Confusion counts",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Localize which classes are mistaken for each other.",
+    "inputs": [
+      "true labels",
+      "predicted labels",
+      "class order"
+    ],
+    "combine": "Add class totals before normalizing rows.",
+    "invariant": "State which axis is truth and how abstentions count.",
+    "avoid": "A row percentage alone hides class support.",
+    "image": "stylebook/primitives/confusion.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "roc": {
+    "name": "ROC path",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Trace sensitivity against false-positive rate.",
+    "inputs": [
+      "binary labels",
+      "scores",
+      "thresholds"
+    ],
+    "combine": "Mark the operating point of the deployed rule.",
+    "invariant": "Preserve ties and both class denominators.",
+    "avoid": "False-positive rate alone hides absolute workload.",
+    "image": "stylebook/primitives/roc.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "precision-recall": {
+    "name": "Precision and recall",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Show how retrieval purity changes with completeness.",
+    "inputs": [
+      "ranked labels",
+      "positive count"
+    ],
+    "combine": "Mark the prevalence baseline for the same population.",
+    "invariant": "State tie handling and behavior with no predicted positives.",
+    "avoid": "Changes in prevalence impede direct precision comparisons.",
+    "image": "stylebook/primitives/precision-recall.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "learning-curve": {
+    "name": "Learning history",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Expose when validation and training errors diverge.",
+    "inputs": [
+      "steps",
+      "matched losses",
+      "evaluation schedule"
+    ],
+    "combine": "Mark a checkpoint selected by the validation rule.",
+    "invariant": "Keep step units and smoothing consistent.",
+    "avoid": "A test curve must not guide model selection.",
+    "image": "stylebook/primitives/learning-curve.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "resource-budget": {
+    "name": "Resource allocation",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Locate the stage consuming a limited resource.",
+    "inputs": [
+      "stage costs",
+      "total limit",
+      "common units"
+    ],
+    "combine": "Place the remaining allowance against the same scale.",
+    "invariant": "Use additive costs and keep unused capacity visible.",
+    "avoid": "Concurrent runtimes cannot simply be summed.",
+    "image": "stylebook/primitives/resource-budget.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "pareto": {
+    "name": "Nondominated choices",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Find efficient candidates under competing objectives.",
+    "inputs": [
+      "candidate IDs",
+      "objective values",
+      "preferred directions"
+    ],
+    "combine": "Label a selected candidate and its constraints.",
+    "invariant": "Check dominance in the stated directions.",
+    "avoid": "Avoid implying feasibility between discrete candidates.",
+    "image": "stylebook/primitives/pareto.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "waterfall": {
+    "name": "Additive contributions",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Track positive and negative contributions to a total.",
+    "inputs": [
+      "baseline",
+      "ordered increments"
+    ],
+    "combine": "Link each contribution to its source term.",
+    "invariant": "Reconcile baseline plus increments to the final value.",
+    "avoid": "Interactions need an attribution rule before stacking.",
+    "image": "stylebook/primitives/waterfall.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "rank": {
+    "name": "Ordinal ranking",
+    "group": "Diagnostics and tradeoffs",
+    "purpose": "Show a rank change between two evaluations.",
+    "inputs": [
+      "item IDs",
+      "ranks",
+      "tie policy"
+    ],
+    "combine": "Carry item labels across both lists.",
+    "invariant": "Compare the same candidate pool and ranking direction.",
+    "avoid": "Rank gaps do not measure score gaps.",
+    "image": "stylebook/primitives/rank.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "latent": {
+    "name": "Unobserved cause",
+    "group": "Causal questions and follow-up",
+    "purpose": "Identify a hypothesized common parent that was not measured.",
+    "inputs": [
+      "variables",
+      "assumed directions",
+      "observation flags"
+    ],
+    "combine": "Place the latent node above its children.",
+    "invariant": "Distinguish assumptions from observed associations.",
+    "avoid": "Do not treat latent values as available covariates.",
+    "image": "stylebook/primitives/latent.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "intervention": {
+    "name": "Intervention target",
+    "group": "Causal questions and follow-up",
+    "purpose": "Identify a variable externally set by design.",
+    "inputs": [
+      "causal graph",
+      "target",
+      "assigned value"
+    ],
+    "combine": "Mark the severed incoming edge before tracing descendants.",
+    "invariant": "Remove all incoming arrows for a perfect intervention.",
+    "avoid": "Conditioning on the observed value is a different operation.",
+    "image": "stylebook/primitives/intervention.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "counterfactual": {
+    "name": "Potential outcome",
+    "group": "Causal questions and follow-up",
+    "purpose": "Expose the unobserved alternative for one unit.",
+    "inputs": [
+      "unit ID",
+      "treatment",
+      "observed outcome",
+      "alternative condition"
+    ],
+    "combine": "Pair the factual value with an explicit unknown.",
+    "invariant": "Hold unit and horizon fixed.",
+    "avoid": "Never draw an unobserved outcome as a second measurement.",
+    "image": "stylebook/primitives/counterfactual.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "collider": {
+    "name": "Common effect",
+    "group": "Causal questions and follow-up",
+    "purpose": "Identify where two causal paths converge.",
+    "inputs": [
+      "parent variables",
+      "shared child",
+      "assumed graph"
+    ],
+    "combine": "Mark selection on the child when applicable.",
+    "invariant": "Both arrowheads enter the same effect.",
+    "avoid": "Avoid treating every shared effect as an adjustment variable.",
+    "image": "stylebook/primitives/collider.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "instrument": {
+    "name": "Candidate instrument",
+    "group": "Causal questions and follow-up",
+    "purpose": "Locate the proposed source of exposure variation.",
+    "inputs": [
+      "candidate",
+      "exposure",
+      "outcome",
+      "assumed graph"
+    ],
+    "combine": "Draw the hypothesized indirect path through exposure.",
+    "invariant": "State relevance, independence and exclusion assumptions.",
+    "avoid": "A diagram cannot validate the instrument.",
+    "image": "stylebook/primitives/instrument.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "cohort": {
+    "name": "Entry cohort",
+    "group": "Causal questions and follow-up",
+    "purpose": "Show when distinct groups first become observable.",
+    "inputs": [
+      "entry dates",
+      "cohort sizes",
+      "end date"
+    ],
+    "combine": "Align entry and follow-up in calendar time.",
+    "invariant": "Keep eligibility and common cutoff explicit.",
+    "avoid": "Late entrants have less potential follow-up.",
+    "image": "stylebook/primitives/cohort.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "dose-response": {
+    "name": "Dose levels",
+    "group": "Causal questions and follow-up",
+    "purpose": "Locate responses at assigned exposure levels.",
+    "inputs": [
+      "doses",
+      "response summaries",
+      "units"
+    ],
+    "combine": "Include a zero-dose comparison where available.",
+    "invariant": "Space doses numerically and preserve actual support.",
+    "avoid": "Unsupported interpolation can imply a spurious optimum.",
+    "image": "stylebook/primitives/dose-response.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "censor": {
+    "name": "Censoring mark",
+    "group": "Causal questions and follow-up",
+    "purpose": "Show where observation ends without a known event.",
+    "inputs": [
+      "entry",
+      "last observed time",
+      "event flag"
+    ],
+    "combine": "Carry the same mark into a survival curve.",
+    "invariant": "Distinguish loss to follow-up from an event.",
+    "avoid": "A censored unit cannot be labeled event-free forever.",
+    "image": "stylebook/primitives/censor.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "risk-set": {
+    "name": "At-risk membership",
+    "group": "Causal questions and follow-up",
+    "purpose": "Identify the denominator immediately before an event.",
+    "inputs": [
+      "entry",
+      "exit",
+      "event time",
+      "tie convention"
+    ],
+    "combine": "Align membership with the survival step.",
+    "invariant": "Exclude prior exits and later entries.",
+    "avoid": "The original sample size is rarely the current denominator.",
+    "image": "stylebook/primitives/risk-set.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  },
+  "randomization": {
+    "name": "Assignment draw",
+    "group": "Causal questions and follow-up",
+    "purpose": "Expose the planned probability of each treatment arm.",
+    "inputs": [
+      "eligible unit",
+      "arm labels",
+      "allocation probabilities"
+    ],
+    "combine": "Separate assignment from subsequent adherence.",
+    "invariant": "Probabilities sum to one within each stratum.",
+    "avoid": "Realized group sizes need not equal expected proportions.",
+    "image": "stylebook/primitives/randomization.svg",
+    "provenance": "Original synthetic SVG in scripts/primitives.py. General design guidance.",
+    "status": "rendered"
+  }
+}

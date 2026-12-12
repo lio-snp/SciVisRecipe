@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Binned frequency</title>
+<desc>Illustrative synthetic example. Expose the frequency of values in contiguous bins.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">8</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13"></text><rect x="31" y="76" width="24" height="16" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="56" y="68" width="24" height="24" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="81" y="44" width="24" height="48" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="106" y="28" width="24" height="64" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="131" y="43" width="24" height="49" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="156" y="61" width="24" height="31" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="181" y="84" width="24" height="8" fill="#024638" stroke="none" stroke-width="1.5"/>
+<rect x="206" y="76" width="24" height="16" fill="#024638" stroke="none" stroke-width="1.5"/>
+</g>
+</svg>

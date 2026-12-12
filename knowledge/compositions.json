@@ -1,0 +1,857 @@
+{
+  "group-comparison": {
+    "title": "Rates against the pool",
+    "purpose": "Align subgroup rates with one pooled reference and show how group sizes enter the total.",
+    "inputs": [
+      "group sizes",
+      "success counts",
+      "pooling rule"
+    ],
+    "combine": "Align group estimates on a common rate axis. Extend the pooled rate through every row and print the fractions beside it.",
+    "invariant": "Recompute the pool from counts, weighting each case once.",
+    "avoid": "Do not infer a subgroup cause from arithmetic.",
+    "example": "A and B together give 17/20. The smaller group has only one success in four.",
+    "role": [
+      "expose_failure",
+      "summarize_evidence",
+      "validate_claim",
+      "compare_alternatives",
+      "motivate_problem"
+    ],
+    "perspective": [
+      "statistical"
+    ],
+    "image": "stylebook/compositions/group-comparison.svg",
+    "provenance": "Extends knowledge/patterns.json#group-comparison. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "weighted-pool"
+    ]
+  },
+  "nested-exceptions": {
+    "title": "Where the misses collect",
+    "purpose": "Locate exceptions inside a population partition by proportional area. Check where the numerator accumulates.",
+    "inputs": [
+      "exhaustive partition",
+      "case weights",
+      "exception flag"
+    ],
+    "combine": "Divide a unit grid into groups. Mark each exception inside its group and total them at the margin.",
+    "invariant": "One cell has the same mass everywhere. Each exception belongs to one group.",
+    "avoid": "Avoid area judgments for small differences. Require a disjoint partition.",
+    "example": "Three of four misses fall in B, which occupies just one quarter of the grid.",
+    "role": [
+      "expose_failure",
+      "change_belief",
+      "delimit_regime",
+      "motivate_problem"
+    ],
+    "perspective": [
+      "geometric"
+    ],
+    "image": "stylebook/compositions/nested-exceptions.svg",
+    "provenance": "Extends knowledge/patterns.json#nested-exceptions. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "tail-detail",
+      "weighted-pool"
+    ]
+  },
+  "error-geometry": {
+    "title": "A case beyond the boundary",
+    "purpose": "Test a membership rule against paired errors in a common metric. Link exceptions to the contributing cases.",
+    "inputs": [
+      "two signed errors per case",
+      "metric and threshold",
+      "paired sample IDs"
+    ],
+    "combine": "Lead from a two-coordinate observation into the error plane. Use an unheaded leader to locate its point against the set.",
+    "invariant": "Use the same sign convention, units and axis scale for both coordinates.",
+    "avoid": "Membership in a projection need not imply membership in a higher-dimensional set.",
+    "example": "Case P has residuals (3, 4). Its distance from zero is 5, outside the disk of radius 4.",
+    "role": [
+      "expose_failure",
+      "delimit_regime",
+      "explain_intuition",
+      "motivate_problem"
+    ],
+    "perspective": [
+      "geometric"
+    ],
+    "image": "stylebook/compositions/error-geometry.svg",
+    "provenance": "Extends knowledge/patterns.json#error-geometry. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "signed-residual",
+      "norm-components"
+    ]
+  },
+  "time-alignment": {
+    "title": "Response around an event",
+    "purpose": "Align event times to locate divergence and recovery relative to the same origin.",
+    "inputs": [
+      "event times",
+      "synchronized samples",
+      "units"
+    ],
+    "combine": "Register traces to the trigger. Compare changes vertically at each shared lag and mark the return to baseline.",
+    "invariant": "One offset and one vertical scale apply to both traces.",
+    "avoid": "Do not interpolate an unobserved interval.",
+    "example": "A peaks at the trigger. B peaks one tick later. Both return by tick 3.",
+    "role": [
+      "expose_failure",
+      "compare_alternatives",
+      "explain_mechanism",
+      "validate_claim"
+    ],
+    "perspective": [
+      "temporal"
+    ],
+    "image": "stylebook/compositions/time-alignment.svg",
+    "provenance": "Extends knowledge/patterns.json#time-alignment. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "event-alignment",
+      "linked-event"
+    ]
+  },
+  "operator-map": {
+    "title": "Action on a vector",
+    "purpose": "Bind the operand and the changed output to the term responsible for that change.",
+    "inputs": [
+      "operand",
+      "operator in a named basis",
+      "result"
+    ],
+    "combine": "Place input and result at a shared origin. Project their endpoints onto the changed coordinate and bind its multiplier locally.",
+    "invariant": "Apply the stated operator to the same vector in the same basis.",
+    "avoid": "Separate an algebraic action from its empirical consequences.",
+    "example": "Scaling only y by half sends (3, 2) to (3, 1).",
+    "role": [
+      "explain_intuition",
+      "explain_mechanism",
+      "define_task",
+      "show_workflow"
+    ],
+    "perspective": [
+      "geometric",
+      "structural"
+    ],
+    "image": "stylebook/compositions/operator-map.svg",
+    "provenance": "Extends knowledge/patterns.json#operator-map. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "term",
+      "norm-components"
+    ]
+  },
+  "indexed-coupling": {
+    "title": "From adjacency to edge",
+    "purpose": "Highlight an indexed entry and follow its two indices into the corresponding link or observable pattern.",
+    "inputs": [
+      "node order",
+      "edge list",
+      "matrix convention"
+    ],
+    "combine": "Align an adjacency table with a labeled network. Repeat the selected pair in the table and along its edge.",
+    "invariant": "For an undirected graph mark both symmetric cells. Preserve node order.",
+    "avoid": "Show index permutations explicitly. A nonzero entry alone does not establish influence.",
+    "example": "The two highlighted ones encode a single undirected B–C edge.",
+    "role": [
+      "explain_mechanism",
+      "define_task",
+      "show_workflow",
+      "compare_alternatives"
+    ],
+    "perspective": [
+      "relational",
+      "matrix_tensor"
+    ],
+    "image": "stylebook/compositions/indexed-coupling.svg",
+    "provenance": "Extends knowledge/patterns.json#indexed-coupling. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "node-to-cell"
+    ]
+  },
+  "sample-correspondence": {
+    "title": "Follow one encoded sample",
+    "purpose": "Trace one instance through the point where its representation changes. Preserve its source appearance.",
+    "inputs": [
+      "sample ID",
+      "ordered observations",
+      "encoding rule"
+    ],
+    "combine": "Start with a recognizable waveform. Align its threshold crossings to an encoded strip by sample index.",
+    "invariant": "Each code position comes from the observation directly above it.",
+    "avoid": "A single instance cannot support a frequency claim.",
+    "example": "For sample S, a strict positive threshold encodes six values as 011001.",
+    "role": [
+      "show_workflow",
+      "explain_intuition",
+      "define_task",
+      "expose_failure",
+      "explain_mechanism"
+    ],
+    "perspective": [
+      "semantic",
+      "qualitative"
+    ],
+    "image": "stylebook/compositions/sample-correspondence.svg",
+    "provenance": "Extends knowledge/patterns.json#sample-correspondence. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "threshold-gate",
+      "mapping"
+    ]
+  },
+  "state-sequence": {
+    "title": "Propagating states",
+    "purpose": "Locate the first change in an aligned representation sequence, keeping unchanged context recessive.",
+    "inputs": [
+      "initial state",
+      "update rule",
+      "ordered snapshots"
+    ],
+    "combine": "Repeat the fixed lattice along the update axis. Mark the current front separately from visited cells and dormant cells.",
+    "invariant": "Apply one simultaneous update per column of time. Keep the lattice extent fixed.",
+    "avoid": "Label inferred transitions and simulated states. Show elapsed time only when known.",
+    "example": "A front advances one site per step in both directions from the central seed. Solid sites form the front. Pale sites have already been visited.",
+    "role": [
+      "explain_mechanism",
+      "explain_intuition",
+      "show_workflow",
+      "expose_failure"
+    ],
+    "perspective": [
+      "dynamical",
+      "algorithmic"
+    ],
+    "image": "stylebook/compositions/state-sequence.svg",
+    "provenance": "Extends knowledge/patterns.json#state-sequence. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "update-frontier",
+      "states"
+    ]
+  },
+  "scale-expansion": {
+    "title": "An operation in context",
+    "purpose": "Expand the selected transformation at its parent location. Return each output to its named destination.",
+    "inputs": [
+      "parent array",
+      "window and stride",
+      "destination index"
+    ],
+    "combine": "Anchor a zoom to the selected input window. Show its local calculation and mark the corresponding output cell.",
+    "invariant": "Keep the window orientation and indexing through the reduction.",
+    "avoid": "Do not equate drawing size with computational cost.",
+    "example": "The upper-left 2 × 2 window averages to 3. The output returns to row 1, column 1.",
+    "role": [
+      "show_workflow",
+      "explain_mechanism",
+      "explain_intuition"
+    ],
+    "perspective": [
+      "multiscale",
+      "information_flow",
+      "local_transform"
+    ],
+    "image": "stylebook/compositions/scale-expansion.svg",
+    "provenance": "Extends knowledge/patterns.json#scale-expansion. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "zoom",
+      "pixel-neighborhood",
+      "sum-window"
+    ]
+  },
+  "typed-flow": {
+    "title": "Prediction and supervision",
+    "purpose": "Trace directed dependencies between ports. Distinguish supervision if present.",
+    "inputs": [
+      "input and target types",
+      "inference function",
+      "training objective"
+    ],
+    "combine": "Place the predictor on a continuous forward path. Bring the target into the loss on a separate training branch.",
+    "invariant": "Keep the target out of inference. Both quantities entering a loss use the same unit.",
+    "avoid": "Do not include a loss route in inference.",
+    "example": "Doubling 3 predicts 6. A training target of 5 gives squared error 1.",
+    "role": [
+      "show_workflow",
+      "define_task",
+      "explain_mechanism"
+    ],
+    "perspective": [
+      "information_flow"
+    ],
+    "image": "stylebook/compositions/typed-flow.svg",
+    "provenance": "Extends knowledge/patterns.json#typed-flow. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "term",
+      "contrast"
+    ]
+  },
+  "matched-intervention": {
+    "title": "Cut one incoming cause",
+    "purpose": "Pair two defined worlds. Mark the intervention, the severed dependencies and the target outcome.",
+    "inputs": [
+      "structural equations",
+      "fixed unit",
+      "intervened node and value"
+    ],
+    "combine": "Pair factual and intervened graphs in register. Replace the assignment at the cut, then recompute its descendants.",
+    "invariant": "Hold the exogenous value constant across both worlds.",
+    "avoid": "An observational difference cannot identify an intervention. Show assumed and identified quantities separately.",
+    "example": "With U = 2, X = U and Y = X + 1, setting X to 0 changes Y from 3 to 1.",
+    "role": [
+      "define_task",
+      "explain_mechanism",
+      "explain_intuition",
+      "compare_alternatives",
+      "isolate_effect"
+    ],
+    "perspective": [
+      "causal",
+      "counterfactual"
+    ],
+    "image": "stylebook/compositions/matched-intervention.svg",
+    "provenance": "Extends knowledge/patterns.json#matched-intervention. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "intervention-cut",
+      "model-twin"
+    ]
+  },
+  "field-location": {
+    "title": "Read a level set",
+    "purpose": "Locate samples or states on a defined field and identify which contour separates their outcomes.",
+    "inputs": [
+      "scalar field",
+      "domain and units",
+      "sample coordinates"
+    ],
+    "combine": "Nest contour lines around the extremum. Register a section through the center and locate the same sample on the section.",
+    "invariant": "The section evaluates the same field at the specified ordinate.",
+    "avoid": "A plausible height profile supplies no measurement.",
+    "example": "For f = x² + y², point P = (2, 0) lies on level 4 and on the y = 0 section.",
+    "role": [
+      "explain_intuition",
+      "delimit_regime",
+      "expose_failure",
+      "explain_mechanism"
+    ],
+    "perspective": [
+      "landscape"
+    ],
+    "image": "stylebook/compositions/field-location.svg",
+    "provenance": "Extends knowledge/patterns.json#field-location. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "field-probe"
+    ]
+  },
+  "resource-frontier": {
+    "title": "Feasible choices",
+    "purpose": "Compare achievable quality at common budgets. Mark dominated configurations and uncertainty before connecting points.",
+    "inputs": [
+      "budget unit",
+      "candidate costs and scores",
+      "repeat variation"
+    ],
+    "combine": "Use increasing cost horizontally and increasing quality vertically. Pair repeated budgets, mark ranges and separate dominated choices.",
+    "invariant": "A point dominates another only if no worse in either criterion and strictly better in at least one.",
+    "avoid": "Do not extrapolate beyond sampled budgets.",
+    "example": "Filled points have the highest score at each budget. Bars mark illustrative ranges. Open points are dominated.",
+    "role": [
+      "validate_claim",
+      "compare_alternatives",
+      "summarize_evidence"
+    ],
+    "perspective": [
+      "resource"
+    ],
+    "image": "stylebook/compositions/resource-frontier.svg",
+    "provenance": "Extends knowledge/patterns.json#resource-frontier. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "budget-match",
+      "dominance-witness"
+    ]
+  },
+  "gallery-pairs": {
+    "title": "Compare corresponding crops",
+    "purpose": "Compare equivalent crops of selected cases under the same conditions. Make selection and exclusions visible.",
+    "inputs": [
+      "selection policy",
+      "paired crops",
+      "common display scale"
+    ],
+    "combine": "Align crops by identity across two processing conditions. Place the full case list and selection basis alongside.",
+    "invariant": "Same framing, intensity limits and sample ID on each row.",
+    "avoid": "Show selection policy. Do not infer population performance from selected examples.",
+    "example": "Both toy masks are included. Removing isolated pixels erases a detached dot in A and leaves B intact. Here isolated means no occupied edge neighbor.",
+    "role": [
+      "compare_alternatives",
+      "expose_failure",
+      "summarize_evidence"
+    ],
+    "perspective": [
+      "semantic",
+      "qualitative"
+    ],
+    "image": "stylebook/compositions/gallery-pairs.svg",
+    "provenance": "Extends knowledge/patterns.json#gallery-pairs. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "paired-crop",
+      "pixel-neighborhood"
+    ]
+  },
+  "metric-profile": {
+    "title": "Reversals across measures",
+    "purpose": "Align metric rows by condition and preserve each unit. Identify reversals that a scalar average hides.",
+    "inputs": [
+      "metric definitions",
+      "per-condition values",
+      "better direction"
+    ],
+    "combine": "Use one row per measure. Directly label each endpoint, keep units local and mark the preferred direction.",
+    "invariant": "Each row has its own labeled scale. The same marker always denotes the same condition.",
+    "avoid": "Avoid area comparisons across mixed units.",
+    "example": "B has higher recall and lower precision than A. A also takes less time.",
+    "role": [
+      "compare_alternatives",
+      "summarize_evidence",
+      "validate_claim"
+    ],
+    "perspective": [
+      "multivariate"
+    ],
+    "image": "stylebook/compositions/metric-profile.svg",
+    "provenance": "Extends knowledge/patterns.json#metric-profile. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "contrast",
+      "baseline-difference"
+    ]
+  },
+  "filtration": {
+    "title": "Merge at a threshold",
+    "purpose": "Track a component through a filtration. Align the merge event with a change in the connectivity signature.",
+    "inputs": [
+      "fixed vertex set",
+      "distances and link rule",
+      "component counts"
+    ],
+    "combine": "Place the changing graph above a step function. Align a highlighted joining edge with the threshold that admits it.",
+    "invariant": "A pair joins at distance ≤ r. Include the equality case in the lower step.",
+    "avoid": "A cluster hierarchy without a defined filtration is insufficient.",
+    "example": "On a line with sites 0, 1, 4 and 5, two pairs form at 1 and merge at 3.",
+    "role": [
+      "explain_intuition",
+      "explain_mechanism",
+      "delimit_regime"
+    ],
+    "perspective": [
+      "topological",
+      "multiscale"
+    ],
+    "image": "stylebook/compositions/filtration.svg",
+    "provenance": "Extends knowledge/patterns.json#filtration. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "states",
+      "threshold-gate"
+    ]
+  },
+  "structural-contrast": {
+    "title": "One altered dependency",
+    "purpose": "Hold input and output ports fixed and highlight the altered internal dependency.",
+    "inputs": [
+      "two computation graphs",
+      "fixed ports",
+      "changed link"
+    ],
+    "combine": "Register the two paths at input, operator and output. Draw only the extra route in accent and evaluate both outputs.",
+    "invariant": "Use identical operand and operator parameters.",
+    "avoid": "A structural difference alone supports no accuracy gain.",
+    "example": "Adding the input as a skip connection changes the toy output from 4 to 6 for x = 2.",
+    "role": [
+      "explain_mechanism",
+      "compare_alternatives",
+      "change_belief",
+      "isolate_effect"
+    ],
+    "perspective": [
+      "structural"
+    ],
+    "image": "stylebook/compositions/structural-contrast.svg",
+    "provenance": "Extends knowledge/patterns.json#structural-contrast. Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "contrast",
+      "branch-expansion"
+    ]
+  },
+  "phase-sweep": {
+    "title": "Sampled regimes",
+    "purpose": "Locate qualitative behavior across tested parameter settings.",
+    "inputs": [
+      "parameter grid",
+      "classification criterion",
+      "representative traces"
+    ],
+    "combine": "Fill sampled settings with distinct regime symbols. Connect representative settings to their actual traces.",
+    "invariant": "Every trace uses its cell parameters and the same initial state.",
+    "avoid": "Leave unsampled settings blank and avoid tracing an inferred boundary as exact.",
+    "example": "For x(t+1) = a x(t), the sign alternates when a is negative and the magnitude grows when |a| > 1. The traces start at 1 and use separate vertical scales.",
+    "role": [
+      "delimit_regime",
+      "explain_intuition"
+    ],
+    "perspective": [
+      "phase",
+      "dynamical"
+    ],
+    "image": "stylebook/compositions/phase-sweep.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "states"
+    ]
+  },
+  "ablation-ladder": {
+    "title": "Nested additions",
+    "purpose": "Read incremental changes conditional on components already present.",
+    "inputs": [
+      "nested variants",
+      "common evaluation",
+      "scores"
+    ],
+    "combine": "Stack component masks in construction order. Align scores to the right and identify the increment at each switch.",
+    "invariant": "One setting changes per step under a matched evaluation protocol.",
+    "avoid": "Order-dependent increments cannot establish a standalone contribution.",
+    "example": "Adding A gives +4 points. Adding B after A gives one more point.",
+    "role": [
+      "isolate_effect",
+      "validate_claim"
+    ],
+    "perspective": [
+      "structural",
+      "statistical"
+    ],
+    "image": "stylebook/compositions/ablation-ladder.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "contrast",
+      "baseline-difference"
+    ]
+  },
+  "calibration-check": {
+    "title": "Reliability and support",
+    "purpose": "Compare predicted and observed frequencies while seeing sparse bins.",
+    "inputs": [
+      "probabilities",
+      "events per bin",
+      "bin counts"
+    ],
+    "combine": "Plot event rate against predicted probability with an identity line. Align a support strip directly below the probability axis.",
+    "invariant": "Use identical bins and a single population for both views.",
+    "avoid": "Sparse bins do not support precise estimates of a calibration gap.",
+    "example": "At predicted 0.8 the event occurs in 3/5 cases. The middle bin has four times as much support.",
+    "role": [
+      "expose_failure",
+      "validate_claim"
+    ],
+    "perspective": [
+      "statistical"
+    ],
+    "image": "stylebook/compositions/calibration-check.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "denominator-shift",
+      "baseline-difference"
+    ]
+  },
+  "solver-trace": {
+    "title": "Iterates and stopping",
+    "purpose": "Reveal why a computation stops when it does.",
+    "inputs": [
+      "update rule",
+      "initial state",
+      "residual and tolerance"
+    ],
+    "combine": "Follow the iterate through a contraction. Align the residual history by step and distinguish the first valid stop.",
+    "invariant": "Evaluate the stopping criterion on the displayed iterate, before taking the next step.",
+    "avoid": "Residual size alone need not bound solution error.",
+    "example": "Halving from 8 reaches the tolerance |x| ≤ 1 at step 3.",
+    "role": [
+      "explain_mechanism",
+      "document_protocol"
+    ],
+    "perspective": [
+      "algorithmic",
+      "dynamical"
+    ],
+    "image": "stylebook/compositions/solver-trace.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "stopping-rule",
+      "states"
+    ]
+  },
+  "tensor-slice": {
+    "title": "Reduce one axis",
+    "purpose": "Identify which entries contribute to an output slice.",
+    "inputs": [
+      "array shape",
+      "axis semantics",
+      "reduction rule"
+    ],
+    "combine": "Separate aligned channel planes, trace homologous entries and compute one output plane.",
+    "invariant": "Collapse only the named axis. Preserve spatial row and column indices.",
+    "avoid": "A slice cannot represent all channels when the omitted dimensions vary.",
+    "example": "Two channels sum elementwise. Row 1, column 2 becomes 2 + 5 = 7.",
+    "role": [
+      "show_workflow",
+      "explain_mechanism"
+    ],
+    "perspective": [
+      "matrix_tensor",
+      "information_flow"
+    ],
+    "image": "stylebook/compositions/tensor-slice.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "tensor-address",
+      "sum-window"
+    ]
+  },
+  "local-warp": {
+    "title": "A deformed neighborhood",
+    "purpose": "Distinguish shape distortion from a change in scale.",
+    "inputs": [
+      "coordinates",
+      "spatial map",
+      "landmark correspondence"
+    ],
+    "combine": "Align a reference mesh and its image. Recompute the grid and the same landmark under the map.",
+    "invariant": "Use a common scale and a stated forward mapping direction.",
+    "avoid": "Do not infer physical displacement from a fitted registration alone.",
+    "example": "A unit shear sends (1, 2) to (3, 2). Area is unchanged.",
+    "role": [
+      "explain_intuition",
+      "define_task"
+    ],
+    "perspective": [
+      "local_transform",
+      "geometric"
+    ],
+    "image": "stylebook/compositions/local-warp.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "slice-registration",
+      "mapping"
+    ]
+  },
+  "paired-effects": {
+    "title": "Within-unit changes",
+    "purpose": "Separate directional agreement from an average change.",
+    "inputs": [
+      "paired measurements",
+      "unit IDs",
+      "change definition"
+    ],
+    "combine": "Join matched endpoints and align a column of signed differences with the unit rows. Finish with the paired mean.",
+    "invariant": "Compute the mean over complete pairs, counting each unit once.",
+    "avoid": "Avoid connecting unpaired populations or silently excluding missing follow-ups.",
+    "example": "The three changes are +3, −1 and +1. Their mean is +1.",
+    "role": [
+      "compare_alternatives",
+      "summarize_evidence"
+    ],
+    "perspective": [
+      "statistical",
+      "relational"
+    ],
+    "image": "stylebook/compositions/paired-effects.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "paired-subjects",
+      "baseline-difference"
+    ]
+  },
+  "evidence-forest": {
+    "title": "Precision by cohort",
+    "purpose": "Reveal the relative precision of estimates against a shared null.",
+    "inputs": [
+      "point estimates",
+      "interval method",
+      "common effect unit"
+    ],
+    "combine": "Order cohorts by design. Align their intervals against a common null and print the bounds for precise reading.",
+    "invariant": "Use the same confidence level, effect direction and scale for every row.",
+    "avoid": "Interval overlap alone cannot test differences between cohorts.",
+    "example": "Only A has a displayed interval wholly above zero. Bounds are illustrative.",
+    "role": [
+      "quantify_uncertainty",
+      "summarize_evidence"
+    ],
+    "perspective": [
+      "statistical"
+    ],
+    "image": "stylebook/compositions/evidence-forest.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "uncertainty-crossing"
+    ]
+  },
+  "split-timeline": {
+    "title": "Rolling evaluation",
+    "purpose": "Audit which observations are available at each forecast origin.",
+    "inputs": [
+      "ordered records",
+      "forecast origin",
+      "gap and horizon"
+    ],
+    "combine": "Repeat the time axis across folds. Mark the expanding training prefix, waiting gap and held-out horizon.",
+    "invariant": "No record used for fitting may lie past its fold cutoff.",
+    "avoid": "A time split does not prevent leakage from globally fitted preprocessing.",
+    "example": "Two additional observations enter training at each origin. Each test follows a one-step gap.",
+    "role": [
+      "document_protocol",
+      "define_task"
+    ],
+    "perspective": [
+      "temporal",
+      "algorithmic"
+    ],
+    "image": "stylebook/compositions/split-timeline.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "fold-membership",
+      "observation-gap"
+    ]
+  },
+  "failure-atlas": {
+    "title": "Mistakes back to cases",
+    "purpose": "Ground a recurring confusion in inspectable examples.",
+    "inputs": [
+      "true and predicted classes",
+      "cell counts",
+      "case index"
+    ],
+    "combine": "Place errors in the off-diagonal cells. Lead from one cell to all its corresponding cases and show their predicted label.",
+    "invariant": "Case IDs and their true and predicted classes reconcile with the selected count.",
+    "avoid": "Visual similarity alone cannot establish the cause of a model error.",
+    "example": "Two true rings were classified as arcs. Both have gaps, suggesting a potential failure mode.",
+    "role": [
+      "expose_failure",
+      "motivate_problem"
+    ],
+    "perspective": [
+      "qualitative",
+      "matrix_tensor",
+      "semantic"
+    ],
+    "image": "stylebook/compositions/failure-atlas.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "mapping",
+      "paired-crop"
+    ]
+  },
+  "proof-bound": {
+    "title": "Tangent and gap",
+    "purpose": "Expose both the equality case and the slack in an inequality.",
+    "inputs": [
+      "function and domain",
+      "expansion point",
+      "bound identity"
+    ],
+    "combine": "Overlay a function and its tangent. Mark contact, then compare a second evaluation using the exact gap identity.",
+    "invariant": "The tangent shares the function value and derivative at the contact point.",
+    "avoid": "A plot over a finite range cannot establish a global inequality without proof.",
+    "example": "At x = 2, x² exceeds the tangent at 1 by exactly 1.",
+    "role": [
+      "explain_intuition",
+      "validate_claim"
+    ],
+    "perspective": [
+      "geometric"
+    ],
+    "image": "stylebook/compositions/proof-bound.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "local-tangent",
+      "constraint-slack"
+    ]
+  },
+  "perturbation-response": {
+    "title": "A tolerance test",
+    "purpose": "Identify how far an input can move before a specification fails.",
+    "inputs": [
+      "perturbation levels",
+      "reference outcome",
+      "allowed deviation"
+    ],
+    "combine": "Place measured deviations about zero. Shade the tolerance band and mark the first sampled violation on each side.",
+    "invariant": "Compute all deviations from the same baseline under a fixed acceptance rule.",
+    "avoid": "Do not label a sampled crossing as the exact critical value.",
+    "example": "A change of −2 or +2 crosses the band. Intermediate sampled changes remain inside.",
+    "role": [
+      "test_robustness",
+      "delimit_regime"
+    ],
+    "perspective": [
+      "statistical"
+    ],
+    "image": "stylebook/compositions/perturbation-response.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "baseline-difference",
+      "threshold-gate"
+    ]
+  },
+  "scale-breakdown": {
+    "title": "Where the budget goes",
+    "purpose": "Locate the largest contributor within a dominant cost.",
+    "inputs": [
+      "total cost",
+      "disjoint components",
+      "subcomponent costs"
+    ],
+    "combine": "Partition total length by cost. Expand the dominant segment onto its own normalized scale and print both denominators.",
+    "invariant": "Children sum to their parent and all costs share one accounting boundary.",
+    "avoid": "Overlapping work cannot be stacked as elapsed time.",
+    "example": "Of 100 ms, 60 ms go to search. Ranking consumes 45 of these 60 ms.",
+    "role": [
+      "summarize_evidence",
+      "explain_mechanism"
+    ],
+    "perspective": [
+      "resource",
+      "multiscale"
+    ],
+    "image": "stylebook/compositions/scale-breakdown.svg",
+    "provenance": "Original illustrative construction and editable artwork. No empirical data.",
+    "status": "rendered",
+    "micro": [
+      "zoom"
+    ]
+  }
+}

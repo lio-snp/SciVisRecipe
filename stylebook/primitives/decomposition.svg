@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Matrix factors</title>
+<desc>Illustrative synthetic example. Expose the inner dimension of a product.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="28" y="27" width="33" height="66" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="44" y="65" text-anchor="middle" fill="#2d3236" font-size="13">A</text><text x="77" y="65" text-anchor="middle" fill="#2d3236" font-size="13">×</text><rect x="93" y="27" width="55" height="33" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="121" y="48" text-anchor="middle" fill="#2d3236" font-size="13">B</text><text x="163" y="65" text-anchor="middle" fill="#2d3236" font-size="13">=</text><rect x="179" y="27" width="55" height="66" fill="#d5e6e2" stroke="#024638" stroke-width="1.5"/><text x="207" y="65" text-anchor="middle" fill="#2d3236" font-size="13">AB</text>
+</g>
+</svg>

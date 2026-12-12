@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local relationships · SciVisRecipe</title>
+<style>
+body{margin:auto;padding:1.5rem;max-width:76rem;font:1rem/1.48 Arial,Helvetica,sans-serif;color:#2d3236}
+header{max-width:50rem}h1,h2{font:normal 2.4rem/1.1 Georgia,serif;color:#024638}
+h2{font-size:1.8rem;margin:2.6rem 0 .8rem}h3{font-size:1.1rem;font-weight:500;margin:.6rem 0}
+a{color:#024638;text-underline-offset:.2em}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.8rem;margin-bottom:1rem}
+article{border-top:2px solid #5d9788;break-inside:avoid}
+article:target{border-color:#bf5700;background:#fafaf8}img{max-width:100%;height:auto;display:block;margin:auto}
+dl{display:grid;grid-template-columns:3.5rem 1fr;gap:.4rem;font-size:.94rem}dt{color:#024638}dd{margin:0}
+footer{font-size:.9rem}p{margin:.7rem 0}
+@media print{body{font-size:10pt}.grid{grid-template-columns:repeat(2,1fr)}nav,section>a{display:none}}
+</style></head><body id="top">
+<header><a href="../index.html">SciVisRecipe Stylebook</a> · L3
+<h1>Local relationships</h1>
+<p>Choose the relationship a reader needs to see. Open a diagram to edit its SVG,
+or follow the object links to inspect its L2 building blocks. Pair a local cue with
+a <a href="../compositions/index.html">whole-figure composition</a> only when it
+resolves a distinct question.</p>
+<p>These are original synthetic sketches. No empirical findings, owner acceptance or
+comparative evaluation are implied. The five categories extend
+<a href="../../knowledge/components.json">existing components</a>.
+Inspect the <a href="../../knowledge/micro.json">pattern records</a> for IDs and provenance. Read the <a href="review.md">screen review</a> for revisions and limits.
+The guidance sits outside the artwork. Preserve the manuscript's caption style and
+verify actual fonts, scales and contrast again at publication width.</p></header>
+<nav><a href="#family-mapping">Follow an object</a><a href="#family-term">Read a quantity</a><a href="#family-zoom">Resolve a detail</a><a href="#family-states">Locate a change</a><a href="#family-contrast">Compare conditions</a></nav>
+<section id="family-mapping"><h2>Follow an object</h2>
+<div class="grid"><article id="mapping">
+<h3><a href="#mapping">Track a selected case</a></h3>
+<a href="mapping.svg"><img src="mapping.svg" width="300" height="120"
+ alt="Recover a named outlier in a trace. Carry the ring and key across an unheaded guide."></a>
+<p>Recover a named outlier in a trace.</p>
+<dl><dt>Bring</dt><dd>Case key, coordinates and trace.</dd><dt>Draw</dt><dd>Carry the ring and key across an unheaded guide.</dd><dt>Keep</dt><dd>Both marks must refer to the same case.</dd><dt>Limit</dt><dd>Nearest neighbors cannot substitute for a missing key.</dd></dl>
+<footer>Objects · <a href="../primitives/point-cloud.svg">Point cloud</a> / <a href="../primitives/trajectory.svg">Sampled path</a></footer>
+</article><article id="index-permutation">
+<h3><a href="#index-permutation">Trace a reorder</a></h3>
+<a href="index-permutation.svg"><img src="index-permutation.svg" width="300" height="120"
+ alt="See which index moved after sorting. Connect each key to its new rank. Emphasize the selected path."></a>
+<p>See which index moved after sorting.</p>
+<dl><dt>Bring</dt><dd>Original IDs and sorted order.</dd><dt>Draw</dt><dd>Connect each key to its new rank. Emphasize the selected path.</dd><dt>Keep</dt><dd>Each key occurs once on both sides.</dd><dt>Limit</dt><dd>Filtering and duplication need explicit unmatched paths.</dd></dl>
+<footer>Objects · <a href="../primitives/permutation.svg">Permutation</a> / <a href="../primitives/matrix.svg">Indexed matrix</a></footer>
+</article><article id="split-lineage">
+<h3><a href="#split-lineage">Record a split</a></h3>
+<a href="split-lineage.svg"><img src="split-lineage.svg" width="300" height="120"
+ alt="Trace two descendants to one source. Fork a leader and show the retained parent prefix."></a>
+<p>Trace two descendants to one source.</p>
+<dl><dt>Bring</dt><dd>Parent ID and child assignments.</dd><dt>Draw</dt><dd>Fork a leader and show the retained parent prefix.</dd><dt>Keep</dt><dd>Child counts sum to the parent for a partition.</dd><dt>Limit</dt><dd>Overlapping samples require intersection counts.</dd></dl>
+<footer>Objects · <a href="../primitives/tree.svg">Rooted tree</a> / <a href="../primitives/cohort.svg">Entry cohort</a></footer>
+</article><article id="fold-membership">
+<h3><a href="#fold-membership">Locate held-out cases</a></h3>
+<a href="fold-membership.svg"><img src="fold-membership.svg" width="300" height="120"
+ alt="Reveal how held-out membership rotates. Place one mark per held-out case in a fold-by-case grid."></a>
+<p>Reveal how held-out membership rotates.</p>
+<dl><dt>Bring</dt><dd>Fold assignments per case.</dd><dt>Draw</dt><dd>Place one mark per held-out case in a fold-by-case grid.</dd><dt>Keep</dt><dd>Each case appears once in ordinary disjoint K-fold testing.</dd><dt>Limit</dt><dd>Repeated splits need a repetition axis.</dd></dl>
+<footer>Objects · <a href="../primitives/matrix.svg">Indexed matrix</a> / <a href="../primitives/cohort.svg">Entry cohort</a></footer>
+</article><article id="node-to-cell">
+<h3><a href="#node-to-cell">Bind a graph edge to a matrix cell</a></h3>
+<a href="node-to-cell.svg"><img src="node-to-cell.svg" width="300" height="120"
+ alt="Find a directed edge in an adjacency array. Repeat endpoint labels on the source row and target column."></a>
+<p>Find a directed edge in an adjacency array.</p>
+<dl><dt>Bring</dt><dd>Directed edges and row convention.</dd><dt>Draw</dt><dd>Repeat endpoint labels on the source row and target column.</dd><dt>Keep</dt><dd>Reversing a directed edge transposes its cell.</dd><dt>Limit</dt><dd>A symmetric view hides direction.</dd></dl>
+<footer>Objects · <a href="../primitives/node.svg">Graph vertex</a> / <a href="../primitives/edges.svg">Typed edge</a> / <a href="../primitives/matrix.svg">Indexed matrix</a></footer>
+</article><article id="token-span">
+<h3><a href="#token-span">Resolve offsets in text</a></h3>
+<a href="token-span.svg"><img src="token-span.svg" width="300" height="120"
+ alt="Identify exactly which tokens a phrase covers. Align token boundaries with a half-open range."></a>
+<p>Identify exactly which tokens a phrase covers.</p>
+<dl><dt>Bring</dt><dd>Tokenization and start/end offsets.</dd><dt>Draw</dt><dd>Align token boundaries with a half-open range.</dd><dt>Keep</dt><dd>Keep the same tokenizer and index origin.</dd><dt>Limit</dt><dd>Character positions need a separate conversion.</dd></dl>
+<footer>Objects · <a href="../primitives/token-sequence.svg">Token sequence</a></footer>
+</article><article id="tensor-address">
+<h3><a href="#tensor-address">Follow a slice index</a></h3>
+<a href="tensor-address.svg"><img src="tensor-address.svg" width="300" height="120"
+ alt="Locate a tensor element on one plane. Select the plane, then mark its row and column intersection."></a>
+<p>Locate a tensor element on one plane.</p>
+<dl><dt>Bring</dt><dd>Axis order and zero-based address.</dd><dt>Draw</dt><dd>Select the plane, then mark its row and column intersection.</dd><dt>Keep</dt><dd>Retain shape and axis order after slicing.</dd><dt>Limit</dt><dd>Flattening without strides loses the address.</dd></dl>
+<footer>Objects · <a href="../primitives/tensor-slice.svg">Tensor slice</a> / <a href="../primitives/matrix.svg">Indexed matrix</a></footer>
+</article><article id="paired-subjects">
+<h3><a href="#paired-subjects">Join repeated measurements</a></h3>
+<a href="paired-subjects.svg"><img src="paired-subjects.svg" width="300" height="120"
+ alt="Distinguish individual reversals from group change. Join observations within individuals on a common vertical scale."></a>
+<p>Distinguish individual reversals from group change.</p>
+<dl><dt>Bring</dt><dd>Matched IDs and two observed values per ID.</dd><dt>Draw</dt><dd>Join observations within individuals on a common vertical scale.</dd><dt>Keep</dt><dd>Preserve direction and missing pairs.</dd><dt>Limit</dt><dd>Independent samples cannot supply connecting lines.</dd></dl>
+<footer>Objects · <a href="../primitives/dotplot.svg">Stacked observations</a> / <a href="../primitives/cohort.svg">Entry cohort</a></footer>
+</article><article id="slice-registration">
+<h3><a href="#slice-registration">Register two views</a></h3>
+<a href="slice-registration.svg"><img src="slice-registration.svg" width="300" height="120"
+ alt="Detect an offset against common landmarks. Extend horizontal guides through corresponding landmarks."></a>
+<p>Detect an offset against common landmarks.</p>
+<dl><dt>Bring</dt><dd>Paired fiducials and registered frames.</dd><dt>Draw</dt><dd>Extend horizontal guides through corresponding landmarks.</dd><dt>Keep</dt><dd>Keep scale and orientation fixed.</dd><dt>Limit</dt><dd>Unregistered camera views need a mapping first.</dd></dl>
+<footer>Objects · <a href="../primitives/landmarks.svg">Landmark constellation</a> / <a href="../primitives/sample.svg">Identified sample</a></footer>
+</article><article id="linked-event">
+<h3><a href="#linked-event">Match an event across channels</a></h3>
+<a href="linked-event.svg"><img src="linked-event.svg" width="300" height="120"
+ alt="Locate a synchronized event in two sensor streams. Extend a time cursor through aligned tracks."></a>
+<p>Locate a synchronized event in two sensor streams.</p>
+<dl><dt>Bring</dt><dd>Clock mapping and event timestamp.</dd><dt>Draw</dt><dd>Extend a time cursor through aligned tracks.</dd><dt>Keep</dt><dd>Apply clock offsets before drawing the cursor.</dd><dt>Limit</dt><dd>Coincidence alone cannot establish a trigger.</dd></dl>
+<footer>Objects · <a href="../primitives/trajectory.svg">Sampled path</a> / <a href="../primitives/event-train.svg">Event train</a></footer>
+</article></div>
+<a href="#top">Back to categories ↑</a></section>
+<section id="family-term"><h2>Read a quantity</h2>
+<div class="grid"><article id="term">
+<h3><a href="#term">Attach a radius to its set</a></h3>
+<a href="term.svg"><img src="term.svg" width="300" height="120"
+ alt="Identify the length controlled by a symbol. Place r along the segment from center to boundary."></a>
+<p>Identify the length controlled by a symbol.</p>
+<dl><dt>Bring</dt><dd>Center, metric, radius and equation.</dd><dt>Draw</dt><dd>Place r along the segment from center to boundary.</dd><dt>Keep</dt><dd>Use equal axis scales for a Euclidean ball.</dd><dt>Limit</dt><dd>An anisotropic set needs a direction or metric.</dd></dl>
+<footer>Objects · <a href="../primitives/prediction-set.svg">Prediction region</a> / <a href="../primitives/basis.svg">Coordinate basis</a></footer>
+</article><article id="signed-residual">
+<h3><a href="#signed-residual">Measure a signed error</a></h3>
+<a href="signed-residual.svg"><img src="signed-residual.svg" width="300" height="120"
+ alt="Read the sign and magnitude of a miss. Draw the displacement from prediction to observation."></a>
+<p>Read the sign and magnitude of a miss.</p>
+<dl><dt>Bring</dt><dd>Observation and prediction at the same input.</dd><dt>Draw</dt><dd>Draw the displacement from prediction to observation.</dd><dt>Keep</dt><dd>State the subtraction order.</dd><dt>Limit</dt><dd>A distance alone loses sign.</dd></dl>
+<footer>Objects · <a href="../primitives/trajectory.svg">Sampled path</a> / <a href="../primitives/residual.svg">Residual segment</a></footer>
+</article><article id="edge-coefficient">
+<h3><a href="#edge-coefficient">Name a local multiplier</a></h3>
+<a href="edge-coefficient.svg"><img src="edge-coefficient.svg" width="300" height="120"
+ alt="Explain a contribution before aggregation. Put the factor on its directed edge and the product at its tip."></a>
+<p>Explain a contribution before aggregation.</p>
+<dl><dt>Bring</dt><dd>Input value and edge coefficient.</dd><dt>Draw</dt><dd>Put the factor on its directed edge and the product at its tip.</dd><dt>Keep</dt><dd>Preserve the sign and the multiplication order.</dd><dt>Limit</dt><dd>Nonlinear effects cannot be summarized by one constant.</dd></dl>
+<footer>Objects · <a href="../primitives/operation.svg">Operator</a> / <a href="../primitives/edges.svg">Typed edge</a></footer>
+</article><article id="sum-window">
+<h3><a href="#sum-window">Bind a sum to its support</a></h3>
+<a href="sum-window.svg"><img src="sum-window.svg" width="300" height="120"
+ alt="Show which samples enter one sum. Bracket exactly the included cells and write the sum above."></a>
+<p>Show which samples enter one sum.</p>
+<dl><dt>Bring</dt><dd>Sample values and inclusive index bounds.</dd><dt>Draw</dt><dd>Bracket exactly the included cells and write the sum above.</dd><dt>Keep</dt><dd>Match endpoint inclusion and indexing.</dd><dt>Limit</dt><dd>A weighted kernel needs its coefficients.</dd></dl>
+<footer>Objects · <a href="../primitives/stencil.svg">Discrete stencil</a> / <a href="../primitives/trajectory.svg">Sampled path</a></footer>
+</article><article id="norm-components">
+<h3><a href="#norm-components">Bind a norm to projections</a></h3>
+<a href="norm-components.svg"><img src="norm-components.svg" width="300" height="120"
+ alt="Explain the source of a vector magnitude. Place the components on perpendicular legs and the norm on the diagonal."></a>
+<p>Explain the source of a vector magnitude.</p>
+<dl><dt>Bring</dt><dd>Orthogonal components and units.</dd><dt>Draw</dt><dd>Place the components on perpendicular legs and the norm on the diagonal.</dd><dt>Keep</dt><dd>Use one length scale and an orthonormal basis.</dd><dt>Limit</dt><dd>An oblique basis needs a metric tensor.</dd></dl>
+<footer>Objects · <a href="../primitives/basis.svg">Coordinate basis</a> / <a href="../primitives/projection.svg">Orthogonal projection</a></footer>
+</article><article id="threshold-gate">
+<h3><a href="#threshold-gate">Locate an inclusive cutoff</a></h3>
+<a href="threshold-gate.svg"><img src="threshold-gate.svg" width="300" height="120"
+ alt="Resolve the state at a tie. Pair open and filled endpoints at the cutoff."></a>
+<p>Resolve the state at a tie.</p>
+<dl><dt>Bring</dt><dd>Threshold and exact inequality.</dd><dt>Draw</dt><dd>Pair open and filled endpoints at the cutoff.</dd><dt>Keep</dt><dd>The filled mark belongs to the included branch.</dd><dt>Limit</dt><dd>A soft gate needs its continuous response.</dd></dl>
+<footer>Objects · <a href="../primitives/gate.svg">Routing gate</a> / <a href="../primitives/step-response.svg">Step response</a></footer>
+</article><article id="unit-conversion">
+<h3><a href="#unit-conversion">Align equivalent scales</a></h3>
+<a href="unit-conversion.svg"><img src="unit-conversion.svg" width="300" height="120"
+ alt="Check whether different units encode the same length. Align paired ticks and label both units."></a>
+<p>Check whether different units encode the same length.</p>
+<dl><dt>Bring</dt><dd>Unit transform and range.</dd><dt>Draw</dt><dd>Align paired ticks and label both units.</dd><dt>Keep</dt><dd>Each paired position denotes one physical quantity.</dd><dt>Limit</dt><dd>Affine conversions with offsets need both origins.</dd></dl>
+<footer>Objects · <a href="../primitives/interval-track.svg">Duration track</a></footer>
+</article><article id="weighted-pool">
+<h3><a href="#weighted-pool">Explain a pooled rate</a></h3>
+<a href="weighted-pool.svg"><img src="weighted-pool.svg" width="300" height="120"
+ alt="Expose why equally averaging rates fails. Allocate one cell per case and fill successes within each group."></a>
+<p>Expose why equally averaging rates fails.</p>
+<dl><dt>Bring</dt><dd>Disjoint group sizes and success counts.</dd><dt>Draw</dt><dd>Allocate one cell per case and fill successes within each group.</dd><dt>Keep</dt><dd>Divide pooled successes by all eligible cases.</dd><dt>Limit</dt><dd>Sampling weights require weighted mass instead of raw counts.</dd></dl>
+<footer>Objects · <a href="../primitives/weights.svg">Population weights</a> / <a href="../primitives/cohort.svg">Entry cohort</a></footer>
+</article><article id="likelihood-area">
+<h3><a href="#likelihood-area">Separate density from probability</a></h3>
+<a href="likelihood-area.svg"><img src="likelihood-area.svg" width="300" height="120"
+ alt="Connect probability to integrated area. Shade only the region under the curve over the interval."></a>
+<p>Connect probability to integrated area.</p>
+<dl><dt>Bring</dt><dd>Normalized density and event interval.</dd><dt>Draw</dt><dd>Shade only the region under the curve over the interval.</dd><dt>Keep</dt><dd>Match support and integration variable.</dd><dt>Limit</dt><dd>A density ordinate alone gives no interval mass.</dd></dl>
+<footer>Objects · <a href="../primitives/density.svg">Probability density</a> / <a href="../primitives/interval.svg">Uncertainty interval</a></footer>
+</article><article id="constraint-slack">
+<h3><a href="#constraint-slack">Show unused capacity</a></h3>
+<a href="constraint-slack.svg"><img src="constraint-slack.svg" width="300" height="120"
+ alt="See how far a feasible allocation is from a bound. Bracket the unused segment on the same ruler as usage."></a>
+<p>See how far a feasible allocation is from a bound.</p>
+<dl><dt>Bring</dt><dd>Actual usage and upper limit.</dd><dt>Draw</dt><dd>Bracket the unused segment on the same ruler as usage.</dd><dt>Keep</dt><dd>Compute limit minus usage in the original units.</dd><dt>Limit</dt><dd>Violations need a signed overrun mark.</dd></dl>
+<footer>Objects · <a href="../primitives/resource-budget.svg">Resource allocation</a> / <a href="../primitives/interval.svg">Uncertainty interval</a></footer>
+</article></div>
+<a href="#top">Back to categories ↑</a></section>
+<section id="family-zoom"><h2>Resolve a detail</h2>
+<div class="grid"><article id="zoom">
+<h3><a href="#zoom">Enlarge a marked region</a></h3>
+<a href="zoom.svg"><img src="zoom.svg" width="300" height="120"
+ alt="Find the source of a high-resolution detail. Join matching corners without arrowheads and replicate the marks."></a>
+<p>Find the source of a high-resolution detail.</p>
+<dl><dt>Bring</dt><dd>Crop extent and scale factor.</dd><dt>Draw</dt><dd>Join matching corners without arrowheads and replicate the marks.</dd><dt>Keep</dt><dd>Preserve aspect, orientation and contents.</dd><dt>Limit</dt><dd>Resampled detail cannot support new resolution claims.</dd></dl>
+<footer>Objects · <a href="../primitives/sample.svg">Identified sample</a> / <a href="../primitives/bounding-box.svg">Detection box</a></footer>
+</article><article id="time-detail">
+<h3><a href="#time-detail">Stretch a short event</a></h3>
+<a href="time-detail.svg"><img src="time-detail.svg" width="300" height="120"
+ alt="Separate rapid changes inside a short window. Magnify time only and repeat the window limits."></a>
+<p>Separate rapid changes inside a short window.</p>
+<dl><dt>Bring</dt><dd>Timed samples and crop bounds.</dd><dt>Draw</dt><dd>Magnify time only and repeat the window limits.</dd><dt>Keep</dt><dd>Keep the vertical scale stable.</dd><dt>Limit</dt><dd>Do not compare slopes across the two time scales.</dd></dl>
+<footer>Objects · <a href="../primitives/trajectory.svg">Sampled path</a> / <a href="../primitives/interval-track.svg">Duration track</a></footer>
+</article><article id="pixel-neighborhood">
+<h3><a href="#pixel-neighborhood">Expose a stencil footprint</a></h3>
+<a href="pixel-neighborhood.svg"><img src="pixel-neighborhood.svg" width="300" height="120"
+ alt="See the neighbors consumed by one update. Highlight the center and color only participating neighbors."></a>
+<p>See the neighbors consumed by one update.</p>
+<dl><dt>Bring</dt><dd>Grid, offsets and boundary rule.</dd><dt>Draw</dt><dd>Highlight the center and color only participating neighbors.</dd><dt>Keep</dt><dd>Retain orientation and kernel support.</dd><dt>Limit</dt><dd>A square crop can hide excluded diagonals.</dd></dl>
+<footer>Objects · <a href="../primitives/stencil.svg">Discrete stencil</a> / <a href="../primitives/matrix.svg">Indexed matrix</a></footer>
+</article><article id="graph-ego">
+<h3><a href="#graph-ego">Extract a one-hop neighborhood</a></h3>
+<a href="graph-ego.svg"><img src="graph-ego.svg" width="300" height="120"
+ alt="Identify immediate contacts and their internal links. Ring the center and retain edges between its immediate neighbors."></a>
+<p>Identify immediate contacts and their internal links.</p>
+<dl><dt>Bring</dt><dd>Adjacency and center ID.</dd><dt>Draw</dt><dd>Ring the center and retain edges between its immediate neighbors.</dd><dt>Keep</dt><dd>Define directed reachability before extracting.</dd><dt>Limit</dt><dd>A neighborhood cannot establish global connectivity.</dd></dl>
+<footer>Objects · <a href="../primitives/node.svg">Graph vertex</a> / <a href="../primitives/edges.svg">Typed edge</a></footer>
+</article><article id="layer-cutaway">
+<h3><a href="#layer-cutaway">Reveal a hidden plane</a></h3>
+<a href="layer-cutaway.svg"><img src="layer-cutaway.svg" width="300" height="120"
+ alt="Show where an interior layer sits in depth. Offset the selected plane while preserving the stacking order."></a>
+<p>Show where an interior layer sits in depth.</p>
+<dl><dt>Bring</dt><dd>Ordered planes and depth index.</dd><dt>Draw</dt><dd>Offset the selected plane while preserving the stacking order.</dd><dt>Keep</dt><dd>Disclose the artificial separation.</dd><dt>Limit</dt><dd>Exploded distance is unrelated to physical spacing.</dd></dl>
+<footer>Objects · <a href="../primitives/tensor-slice.svg">Tensor slice</a> / <a href="../primitives/voxel.svg">Volume element</a></footer>
+</article><article id="branch-expansion">
+<h3><a href="#branch-expansion">Open one operator</a></h3>
+<a href="branch-expansion.svg"><img src="branch-expansion.svg" width="300" height="120"
+ alt="Locate the internal order of a composite transformation. Retain both port names when exposing the two inner steps."></a>
+<p>Locate the internal order of a composite transformation.</p>
+<dl><dt>Bring</dt><dd>Input/output ports and operator definition.</dd><dt>Draw</dt><dd>Retain both port names when exposing the two inner steps.</dd><dt>Keep</dt><dd>Composition order must match the formula.</dd><dt>Limit</dt><dd>Unknown internals should remain opaque.</dd></dl>
+<footer>Objects · <a href="../primitives/operation.svg">Operator</a> / <a href="../primitives/gate.svg">Routing gate</a></footer>
+</article><article id="tail-detail">
+<h3><a href="#tail-detail">Recover sparse tail counts</a></h3>
+<a href="tail-detail.svg"><img src="tail-detail.svg" width="300" height="120"
+ alt="Make rare observations visible without changing their weight. Repeat the selected bins with direct counts and an explicit vertical multiplier."></a>
+<p>Make rare observations visible without changing their weight.</p>
+<dl><dt>Bring</dt><dd>Bin edges and counts.</dd><dt>Draw</dt><dd>Repeat the selected bins with direct counts and an explicit vertical multiplier.</dd><dt>Keep</dt><dd>Preserve the original edges and denominator.</dd><dt>Limit</dt><dd>Do not renormalize the tail silently.</dd></dl>
+<footer>Objects · <a href="../primitives/histogram.svg">Binned frequency</a></footer>
+</article><article id="field-probe">
+<h3><a href="#field-probe">Read a local field value</a></h3>
+<a href="field-probe.svg"><img src="field-probe.svg" width="300" height="120"
+ alt="Connect a scalar value to a sampled location. Place a crosshair on its contour and attach the reading."></a>
+<p>Connect a scalar value to a sampled location.</p>
+<dl><dt>Bring</dt><dd>Field definition, units and probe coordinates.</dd><dt>Draw</dt><dd>Place a crosshair on its contour and attach the reading.</dd><dt>Keep</dt><dd>Use the same coordinate system as the field.</dd><dt>Limit</dt><dd>Do not invent precision between coarse contours.</dd></dl>
+<footer>Objects · <a href="../primitives/field.svg">Scalar field</a> / <a href="../primitives/level-set.svg">Isoline</a></footer>
+</article><article id="omitted-interval">
+<h3><a href="#omitted-interval">Expose an omitted range</a></h3>
+<a href="omitted-interval.svg"><img src="omitted-interval.svg" width="300" height="120"
+ alt="Separate distant clusters without implying uniform distance. Break the ruler and label both cut points."></a>
+<p>Separate distant clusters without implying uniform distance.</p>
+<dl><dt>Bring</dt><dd>Observed extent and omitted bounds.</dd><dt>Draw</dt><dd>Break the ruler and label both cut points.</dd><dt>Keep</dt><dd>Mark the excluded range and any hidden observations.</dd><dt>Limit</dt><dd>Use a full axis when ratios or slopes matter.</dd></dl>
+<footer>Objects · <a href="../primitives/interval-track.svg">Duration track</a></footer>
+</article><article id="local-tangent">
+<h3><a href="#local-tangent">Mark a local approximation</a></h3>
+<a href="local-tangent.svg"><img src="local-tangent.svg" width="300" height="120"
+ alt="Distinguish local slope from global shape. Pass a short tangent through the marked point."></a>
+<p>Distinguish local slope from global shape.</p>
+<dl><dt>Bring</dt><dd>Differentiable curve, contact point and derivative.</dd><dt>Draw</dt><dd>Pass a short tangent through the marked point.</dd><dt>Keep</dt><dd>Use the derivative in the displayed coordinate system.</dd><dt>Limit</dt><dd>Avoid at corners or discontinuities.</dd></dl>
+<footer>Objects · <a href="../primitives/trajectory.svg">Sampled path</a> / <a href="../primitives/gradient.svg">Local gradient</a></footer>
+</article></div>
+<a href="#top">Back to categories ↑</a></section>
+<section id="family-states"><h2>Locate a change</h2>
+<div class="grid"><article id="states">
+<h3><a href="#states">Locate a change in snapshots</a></h3>
+<a href="states.svg"><img src="states.svg" width="300" height="120"
+ alt="Find when a feature first appears. Repeat the same landmarks and label each observation time."></a>
+<p>Find when a feature first appears.</p>
+<dl><dt>Bring</dt><dd>Ordered snapshots, times and shared registration.</dd><dt>Draw</dt><dd>Repeat the same landmarks and label each observation time.</dd><dt>Keep</dt><dd>Keep the field of view fixed and show unequal intervals.</dd><dt>Limit</dt><dd>Do not infer a continuous trajectory from snapshots.</dd></dl>
+<footer>Objects · <a href="../primitives/sample.svg">Identified sample</a> / <a href="../primitives/landmarks.svg">Landmark constellation</a></footer>
+</article><article id="observation-gap">
+<h3><a href="#observation-gap">Break a trace at missing times</a></h3>
+<a href="observation-gap.svg"><img src="observation-gap.svg" width="300" height="120"
+ alt="Show where observation stopped. End segments at valid samples and leave missing time blank."></a>
+<p>Show where observation stopped.</p>
+<dl><dt>Bring</dt><dd>Observation times and availability mask.</dd><dt>Draw</dt><dd>End segments at valid samples and leave missing time blank.</dd><dt>Keep</dt><dd>Keep the elapsed time proportional through the gap.</dd><dt>Limit</dt><dd>A solid interpolation would imply observed continuity.</dd></dl>
+<footer>Objects · <a href="../primitives/trajectory.svg">Sampled path</a> / <a href="../primitives/missingness.svg">Observation mask</a></footer>
+</article><article id="event-alignment">
+<h3><a href="#event-alignment">Compare event-relative timing</a></h3>
+<a href="event-alignment.svg"><img src="event-alignment.svg" width="300" height="120"
+ alt="See different response lags after individual events. Shift both clocks to event zero and retain physical durations."></a>
+<p>See different response lags after individual events.</p>
+<dl><dt>Bring</dt><dd>Per-case event times and response timestamps.</dd><dt>Draw</dt><dd>Shift both clocks to event zero and retain physical durations.</dd><dt>Keep</dt><dd>Apply the same event definition to each case.</dd><dt>Limit</dt><dd>Alignment removes absolute timing information.</dd></dl>
+<footer>Objects · <a href="../primitives/event-train.svg">Event train</a> / <a href="../primitives/trajectory.svg">Sampled path</a></footer>
+</article><article id="update-frontier">
+<h3><a href="#update-frontier">Expose the search frontier</a></h3>
+<a href="update-frontier.svg"><img src="update-frontier.svg" width="300" height="120"
+ alt="Distinguish expanded nodes from pending neighbors. Encode expanded nodes solid and the pending boundary as rings."></a>
+<p>Distinguish expanded nodes from pending neighbors.</p>
+<dl><dt>Bring</dt><dd>Visited set, pending set and graph.</dd><dt>Draw</dt><dd>Encode expanded nodes solid and the pending boundary as rings.</dd><dt>Keep</dt><dd>Classify all nodes at the same iteration.</dd><dt>Limit</dt><dd>A ring cannot imply a guaranteed next choice.</dd></dl>
+<footer>Objects · <a href="../primitives/node.svg">Graph vertex</a> / <a href="../primitives/edges.svg">Typed edge</a></footer>
+</article><article id="queue-transition">
+<h3><a href="#queue-transition">Show a FIFO update</a></h3>
+<a href="queue-transition.svg"><img src="queue-transition.svg" width="300" height="120"
+ alt="Follow what leaves and what remains after a pop. Align the survivors and leave a gap at the previous head."></a>
+<p>Follow what leaves and what remains after a pop.</p>
+<dl><dt>Bring</dt><dd>Queue order and removed ID.</dd><dt>Draw</dt><dd>Align the survivors and leave a gap at the previous head.</dd><dt>Keep</dt><dd>Preserve item order and the single deletion.</dd><dt>Limit</dt><dd>A priority queue needs its own selection rule.</dd></dl>
+<footer>Objects · <a href="../primitives/queue.svg">FIFO queue</a> / <a href="../primitives/operation.svg">Operator</a></footer>
+</article><article id="frozen-path">
+<h3><a href="#frozen-path">Separate updates from execution</a></h3>
+<a href="frozen-path.svg"><img src="frozen-path.svg" width="300" height="120"
+ alt="Show a module used in prediction with fixed weights. Keep the forward path intact. Route updates only to the trainable module."></a>
+<p>Show a module used in prediction with fixed weights.</p>
+<dl><dt>Bring</dt><dd>Forward graph and optimizer targets.</dd><dt>Draw</dt><dd>Keep the forward path intact. Route updates only to the trainable module.</dd><dt>Keep</dt><dd>Frozen weights may still pass activations.</dd><dt>Limit</dt><dd>Do not infer blocked gradients from freezing alone.</dd></dl>
+<footer>Objects · <a href="../primitives/operation.svg">Operator</a> / <a href="../primitives/edges.svg">Typed edge</a></footer>
+</article><article id="intervention-cut">
+<h3><a href="#intervention-cut">Mark a severed input</a></h3>
+<a href="intervention-cut.svg"><img src="intervention-cut.svg" width="300" height="120"
+ alt="Distinguish a forced value from conditioning. Cut the incoming edge and retain the outgoing effect path."></a>
+<p>Distinguish a forced value from conditioning.</p>
+<dl><dt>Bring</dt><dd>Causal graph and ideal intervention.</dd><dt>Draw</dt><dd>Cut the incoming edge and retain the outgoing effect path.</dd><dt>Keep</dt><dd>Only incoming links to the intervened node are removed.</dd><dt>Limit</dt><dd>Use a mechanism change for a soft intervention.</dd></dl>
+<footer>Objects · <a href="../primitives/intervention.svg">Intervention target</a> / <a href="../primitives/edges.svg">Typed edge</a></footer>
+</article><article id="hysteresis-loop">
+<h3><a href="#hysteresis-loop">Separate switching directions</a></h3>
+<a href="hysteresis-loop.svg"><img src="hysteresis-loop.svg" width="300" height="120"
+ alt="Identify different thresholds on up and down sweeps. Label each switch and put a direction arrow on its traversal."></a>
+<p>Identify different thresholds on up and down sweeps.</p>
+<dl><dt>Bring</dt><dd>Paired sweeps, direction and switching thresholds.</dd><dt>Draw</dt><dd>Label each switch and put a direction arrow on its traversal.</dd><dt>Keep</dt><dd>Retain traversal order and both thresholds.</dd><dt>Limit</dt><dd>Unordered scatter cannot establish history dependence.</dd></dl>
+<footer>Objects · <a href="../primitives/step-response.svg">Step response</a> / <a href="../primitives/trajectory.svg">Sampled path</a></footer>
+</article><article id="stopping-rule">
+<h3><a href="#stopping-rule">Separate best and stop times</a></h3>
+<a href="stopping-rule.svg"><img src="stopping-rule.svg" width="300" height="120"
+ alt="Explain a checkpoint selected before training ended. Mark the minimum and count subsequent failures before stopping."></a>
+<p>Explain a checkpoint selected before training ended.</p>
+<dl><dt>Bring</dt><dd>Validation scores, optimization direction and patience.</dd><dt>Draw</dt><dd>Mark the minimum and count subsequent failures before stopping.</dd><dt>Keep</dt><dd>Use validation data only for selection.</dd><dt>Limit</dt><dd>A held-out test curve is unsuitable for tuning.</dd></dl>
+<footer>Objects · <a href="../primitives/learning-curve.svg">Learning history</a></footer>
+</article><article id="censor-tick">
+<h3><a href="#censor-tick">Distinguish censoring from events</a></h3>
+<a href="censor-tick.svg"><img src="censor-tick.svg" width="300" height="120"
+ alt="Identify a subject leaving observation without a recorded event. Place a short tick on the plateau and reserve drops for events."></a>
+<p>Identify a subject leaving observation without a recorded event.</p>
+<dl><dt>Bring</dt><dd>Event times and censoring flags.</dd><dt>Draw</dt><dd>Place a short tick on the plateau and reserve drops for events.</dd><dt>Keep</dt><dd>Update the risk set after censoring without a survival drop.</dd><dt>Limit</dt><dd>Competing events need an explicit estimand.</dd></dl>
+<footer>Objects · <a href="../primitives/survival.svg">Survival steps</a> / <a href="../primitives/censor.svg">Censoring mark</a></footer>
+</article></div>
+<a href="#top">Back to categories ↑</a></section>
+<section id="family-contrast"><h2>Compare conditions</h2>
+<div class="grid"><article id="contrast">
+<h3><a href="#contrast">Isolate one changed input</a></h3>
+<a href="contrast.svg"><img src="contrast.svg" width="300" height="120"
+ alt="Identify how a response changes when only the gain doubles. Overlay both responses on the same zero baseline."></a>
+<p>Identify how a response changes when only the gain doubles.</p>
+<dl><dt>Bring</dt><dd>Matched input sequence and two gains.</dd><dt>Draw</dt><dd>Overlay both responses on the same zero baseline.</dd><dt>Keep</dt><dd>Fix sampling, offset and all other parameters.</dd><dt>Limit</dt><dd>Nonlinear saturation would invalidate simple doubling.</dd></dl>
+<footer>Objects · <a href="../primitives/trajectory.svg">Sampled path</a> / <a href="../primitives/operation.svg">Operator</a></footer>
+</article><article id="baseline-difference">
+<h3><a href="#baseline-difference">Center changes on zero</a></h3>
+<a href="baseline-difference.svg"><img src="baseline-difference.svg" width="300" height="120"
+ alt="Locate positive and negative deviations from a common reference. Subtract the same baseline and anchor every stem at zero."></a>
+<p>Locate positive and negative deviations from a common reference.</p>
+<dl><dt>Bring</dt><dd>Matched scores and baseline.</dd><dt>Draw</dt><dd>Subtract the same baseline and anchor every stem at zero.</dd><dt>Keep</dt><dd>Preserve units and label the reference.</dd><dt>Limit</dt><dd>Relative change needs a nonzero denominator.</dd></dl>
+<footer>Objects · <a href="../primitives/residual.svg">Residual segment</a> / <a href="../primitives/dotplot.svg">Stacked observations</a></footer>
+</article><article id="uncertainty-crossing">
+<h3><a href="#uncertainty-crossing">Check whether an interval spans zero</a></h3>
+<a href="uncertainty-crossing.svg"><img src="uncertainty-crossing.svg" width="300" height="120"
+ alt="Identify which estimated differences remain compatible with zero. Use a shared zero line across directly estimated difference intervals."></a>
+<p>Identify which estimated differences remain compatible with zero.</p>
+<dl><dt>Bring</dt><dd>Contrast estimates and interval definition.</dd><dt>Draw</dt><dd>Use a shared zero line across directly estimated difference intervals.</dd><dt>Keep</dt><dd>Keep confidence level and construction identical.</dd><dt>Limit</dt><dd>Marginal interval overlap does not test paired differences.</dd></dl>
+<footer>Objects · <a href="../primitives/interval.svg">Uncertainty interval</a> / <a href="../primitives/dotplot.svg">Stacked observations</a></footer>
+</article><article id="extra-region">
+<h3><a href="#extra-region">Isolate added support</a></h3>
+<a href="extra-region.svg"><img src="extra-region.svg" width="300" height="120"
+ alt="Distinguish added area from the full expanded region. Fill the outer shape, then mask the original interior."></a>
+<p>Distinguish added area from the full expanded region.</p>
+<dl><dt>Bring</dt><dd>Nested boundaries and shared coordinates.</dd><dt>Draw</dt><dd>Fill the outer shape, then mask the original interior.</dd><dt>Keep</dt><dd>Show removed area too if sets are not nested.</dd><dt>Limit</dt><dd>A projected area cannot establish higher-dimensional volume.</dd></dl>
+<footer>Objects · <a href="../primitives/prediction-set.svg">Prediction region</a> / <a href="../primitives/contour.svg">Object outline</a></footer>
+</article><article id="paired-crop">
+<h3><a href="#paired-crop">Compare registered details</a></h3>
+<a href="paired-crop.svg"><img src="paired-crop.svg" width="300" height="120"
+ alt="Locate a changed pixel in matched crops. Use the same corner features as anchors and outline the changed cell."></a>
+<p>Locate a changed pixel in matched crops.</p>
+<dl><dt>Bring</dt><dd>Aligned images, crop and identical intensity scale.</dd><dt>Draw</dt><dd>Use the same corner features as anchors and outline the changed cell.</dd><dt>Keep</dt><dd>Retain the original values inside both windows.</dd><dt>Limit</dt><dd>Different preprocessing may create artificial contrast.</dd></dl>
+<footer>Objects · <a href="../primitives/sample.svg">Identified sample</a> / <a href="../primitives/mask.svg">Binary mask</a></footer>
+</article><article id="missing-zero">
+<h3><a href="#missing-zero">Reserve a mark for missingness</a></h3>
+<a href="missing-zero.svg"><img src="missing-zero.svg" width="300" height="120"
+ alt="Prevent missing entries from looking like measured zeros. Overlay a cross only where no observation exists."></a>
+<p>Prevent missing entries from looking like measured zeros.</p>
+<dl><dt>Bring</dt><dd>Value array and observation mask.</dd><dt>Draw</dt><dd>Overlay a cross only where no observation exists.</dd><dt>Keep</dt><dd>Zero remains a valid numeric value.</dd><dt>Limit</dt><dd>Structural exclusions may require a third mark.</dd></dl>
+<footer>Objects · <a href="../primitives/missingness.svg">Observation mask</a> / <a href="../primitives/matrix.svg">Indexed matrix</a></footer>
+</article><article id="budget-match">
+<h3><a href="#budget-match">Compare at equal cost</a></h3>
+<a href="budget-match.svg"><img src="budget-match.svg" width="300" height="120"
+ alt="Read performance at a common compute budget. Place a vertical ruler through two observed operating points."></a>
+<p>Read performance at a common compute budget.</p>
+<dl><dt>Bring</dt><dd>Cost metric, measured budgets and scores.</dd><dt>Draw</dt><dd>Place a vertical ruler through two observed operating points.</dd><dt>Keep</dt><dd>Include identical cost components and units.</dd><dt>Limit</dt><dd>Do not extrapolate past an observed budget.</dd></dl>
+<footer>Objects · <a href="../primitives/resource-budget.svg">Resource allocation</a> / <a href="../primitives/learning-curve.svg">Learning history</a></footer>
+</article><article id="dominance-witness">
+<h3><a href="#dominance-witness">Identify a dominated choice</a></h3>
+<a href="dominance-witness.svg"><img src="dominance-witness.svg" width="300" height="120"
+ alt="Show which alternative improves both objectives. Shade the better quadrant relative to B and name a strict witness."></a>
+<p>Show which alternative improves both objectives.</p>
+<dl><dt>Bring</dt><dd>Paired objective values and preferred directions.</dd><dt>Draw</dt><dd>Shade the better quadrant relative to B and name a strict witness.</dd><dt>Keep</dt><dd>Compare feasible choices on the same workload.</dd><dt>Limit</dt><dd>Overlapping uncertainty may weaken a dominance claim.</dd></dl>
+<footer>Objects · <a href="../primitives/pareto.svg">Nondominated choices</a> / <a href="../primitives/resource-budget.svg">Resource allocation</a></footer>
+</article><article id="model-twin">
+<h3><a href="#model-twin">Label paired potential outcomes</a></h3>
+<a href="model-twin.svg"><img src="model-twin.svg" width="300" height="120"
+ alt="Separate a modeled alternative from the factual outcome. Fork from one unit and use a dashed branch for the modeled alternative."></a>
+<p>Separate a modeled alternative from the factual outcome.</p>
+<dl><dt>Bring</dt><dd>Shared unit, fixed context and potential outcomes.</dd><dt>Draw</dt><dd>Fork from one unit and use a dashed branch for the modeled alternative.</dd><dt>Keep</dt><dd>Hold background variables fixed across the two worlds.</dd><dt>Limit</dt><dd>Do not present both outcomes as observed for one unit.</dd></dl>
+<footer>Objects · <a href="../primitives/counterfactual.svg">Potential outcome</a> / <a href="../primitives/latent.svg">Unobserved cause</a></footer>
+</article><article id="denominator-shift">
+<h3><a href="#denominator-shift">Track a changing denominator</a></h3>
+<a href="denominator-shift.svg"><img src="denominator-shift.svg" width="300" height="120"
+ alt="See why a rate can rise with the same numerator. Keep each case in the same slot and cross out excluded cases."></a>
+<p>See why a rate can rise with the same numerator.</p>
+<dl><dt>Bring</dt><dd>Eligibility rule and counts at each stage.</dd><dt>Draw</dt><dd>Keep each case in the same slot and cross out excluded cases.</dd><dt>Keep</dt><dd>Show which cases leave the denominator.</dd><dt>Limit</dt><dd>Selection changes cannot establish improved performance.</dd></dl>
+<footer>Objects · <a href="../primitives/cohort.svg">Entry cohort</a> / <a href="../primitives/weights.svg">Population weights</a></footer>
+</article></div>
+<a href="#top">Back to categories ↑</a></section>
+</body></html>

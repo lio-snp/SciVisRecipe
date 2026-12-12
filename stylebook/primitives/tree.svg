@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Rooted tree</title>
+<desc>Illustrative synthetic example. Expose ancestry and depth.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="130.00,18.00 82.00,57.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="130.00,18.00 178.00,57.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="82.00,57.00 48.00,96.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="82.00,57.00 116.00,96.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="178.00,57.00 178.00,96.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="130" cy="18" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="82" cy="57" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="178" cy="57" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="48" cy="96" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="116" cy="96" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="178" cy="96" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+</g>
+</svg>

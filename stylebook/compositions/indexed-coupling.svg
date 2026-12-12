@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<title>From adjacency to edge</title>
+<desc>Illustrative example. The two highlighted ones encode a single undirected B–C edge.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
+<rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<rect x="56" y="37" width="36" height="36" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<text x="74.0" y="60.0" fill="#183642" text-anchor="middle">0</text>
+<rect x="94" y="37" width="36" height="36" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<text x="112.0" y="60.0" fill="#183642" text-anchor="middle">1</text>
+<rect x="132" y="37" width="36" height="36" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<text x="150.0" y="60.0" fill="#183642" text-anchor="middle">0</text>
+<rect x="56" y="75" width="36" height="36" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<text x="74.0" y="98.0" fill="#183642" text-anchor="middle">1</text>
+<rect x="94" y="75" width="36" height="36" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<text x="112.0" y="98.0" fill="#183642" text-anchor="middle">0</text>
+<rect x="132" y="75" width="36" height="36" fill="#ffdfbc" stroke="#ac450d" stroke-width="1.5"/>
+<text x="150.0" y="98.0" fill="#ac450d" text-anchor="middle">1</text>
+<rect x="56" y="113" width="36" height="36" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<text x="74.0" y="136.0" fill="#183642" text-anchor="middle">0</text>
+<rect x="94" y="113" width="36" height="36" fill="#ffdfbc" stroke="#ac450d" stroke-width="1.5"/>
+<text x="112.0" y="136.0" fill="#ac450d" text-anchor="middle">1</text>
+<rect x="132" y="113" width="36" height="36" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<text x="150.0" y="136.0" fill="#183642" text-anchor="middle">0</text>
+<text x="74" y="27" fill="#183642" text-anchor="middle">A</text>
+<text x="37" y="60" fill="#183642" text-anchor="middle">A</text>
+<text x="112" y="27" fill="#183642" text-anchor="middle">B</text>
+<text x="37" y="98" fill="#183642" text-anchor="middle">B</text>
+<text x="150" y="27" fill="#183642" text-anchor="middle">C</text>
+<text x="37" y="136" fill="#183642" text-anchor="middle">C</text>
+<polyline points="269,50 322,127" stroke="#00655e" stroke-width="2" fill="none"/>
+<polyline points="322,127 373,50" stroke="#ac450d" stroke-width="3" fill="none"/>
+<polyline points="171,93 222,93 222,159 345,159 345,92" stroke="#ac450d" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<circle cx="269" cy="50" r="15" fill="#ffffff" stroke="#00655e" stroke-width="1.8"/>
+<text x="269" y="55" fill="#183642" text-anchor="middle">A</text>
+<circle cx="322" cy="127" r="15" fill="#ffffff" stroke="#ac450d" stroke-width="1.8"/>
+<text x="322" y="132" fill="#183642" text-anchor="middle">B</text>
+<circle cx="373" cy="50" r="15" fill="#ffffff" stroke="#ac450d" stroke-width="1.8"/>
+<text x="373" y="55" fill="#183642" text-anchor="middle">C</text>
+</svg>

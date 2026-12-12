@@ -199,6 +199,72 @@
       "applies": {},
       "inherit": false,
       "later_evidence": "The label clears the edge on the revised 504 pt proof."
+    },
+    {
+      "author": "owner",
+      "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+      "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+      "exclude": {},
+      "adjustment": 0,
+      "later_evidence": "stylebook/index.html#controls",
+      "id": "direct-paper-labels",
+      "targets": [
+        "habitat-links@2",
+        "residual-shell@1",
+        "spectral-filter@1",
+        "patch-router@1"
+      ],
+      "dimension": "paper typography",
+      "decision": "scoped preference",
+      "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+      "applies": {
+        "purpose": "research"
+      },
+      "inherit": true
+    },
+    {
+      "author": "owner",
+      "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+      "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+      "exclude": {},
+      "adjustment": 0,
+      "later_evidence": "stylebook/index.html#controls",
+      "id": "habitat-hues",
+      "targets": [
+        "habitat-links@2"
+      ],
+      "dimension": "palette and graphical elements",
+      "decision": "positive partial feedback",
+      "lesson": "Retain evergreen hues, disks, markers and connectivity encoding for this comparison. Figure, typography and package acceptance remain open.",
+      "applies": {
+        "objects": [
+          "graph"
+        ]
+      },
+      "inherit": false
+    },
+    {
+      "id": "close-ranks",
+      "author": "local agent",
+      "revision": "seed-sensitivity@1",
+      "source": "research/seed-sensitivity/README.md",
+      "targets": [
+        "metric-profile"
+      ],
+      "dimension": "reported precision",
+      "decision": "conditional guidance",
+      "lesson": "When order depends on a difference near display resolution, label paired values at reported precision and preserve ties.",
+      "applies": {
+        "evidence": "heldout_result",
+        "inputs": [
+          "metric_values",
+          "matched_conditions"
+        ]
+      },
+      "exclude": {},
+      "inherit": true,
+      "adjustment": 0,
+      "later_evidence": null
     }
   ]
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Local gradient</title>
+<desc>Illustrative synthetic example. Show the direction of fastest local increase.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="105" cy="63" r="44" fill="none" stroke="#d9dde0" stroke-width="1.8"/><circle cx="105" cy="63" r="25" fill="none" stroke="#024638" stroke-width="1.8"/><circle cx="130" cy="63" r="4" fill="#024638" stroke="none" stroke-width="1.8"/><polyline points="130.00,63.00 193.00,63.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><polyline points="186.00,60.00 193.00,63.00 186.00,66.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><text x="163" y="48" text-anchor="middle" fill="#bf5700" font-size="13">∇f</text><text x="106" y="67" text-anchor="middle" fill="#2d3236" font-size="13">f</text><text x="93" y="117" text-anchor="middle" fill="#2d3236" font-size="13">f increases outwards</text>
+</g>
+</svg>

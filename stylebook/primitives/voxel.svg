@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Volume element</title>
+<desc>Illustrative synthetic example. Locate a single cell in a discretized volume.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="70.00,37.00 142.00,37.00 174.00,13.00 102.00,13.00 70.00,37.00" fill="#d5e6e2" stroke="#024638" stroke-width="1" stroke-dasharray="none"/><polyline points="142.00,37.00 174.00,13.00 174.00,85.00 142.00,109.00 142.00,37.00" fill="#87b0a6" stroke="#024638" stroke-width="1" stroke-dasharray="none"/><rect x="70" y="37" width="72" height="72" fill="#ffffff" stroke="#024638" stroke-width="1.5"/><text x="106" y="77" text-anchor="middle" fill="#2d3236" font-size="13">i, j, k</text>
+</g>
+</svg>

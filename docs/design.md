@@ -18,17 +18,23 @@ Layout fractions apply to a particular construction and exclude page margins. Eq
 
 ## Resolve typography and size
 
-[The resolver](../scripts/style.py) reads the recipe's `id`, `profile` and `layout`. It checks layout compatibility. The profile selects the single-column type scale. The layout's geometry remains in the editable drawing. For the same double-column construction, compare two style families in independent output directories.
+[The resolver](../scripts/style.py) reads the recipe's `id`, rhetorical `profile` and `layout`. Publication selects a width and base sizes. The optional `appearance` object selects typography, palette, marks, text and paper_font. In auto mode an explicit argument wins over appearance, then the profile supplies a fallback. A paper font suggests manuscript, a stand-alone claim suggests mixed, theory suggests serif and the other views start with scientific. Override any choice after viewing the actual marks. A paper may share an appearance across all figures.
 
 ```sh
-python3 scripts/render.py all --out /tmp/scivis-legacy
-python3 scripts/render.py all --style editorial --out /tmp/scivis-editorial
+python3 scripts/render.py habitat-links --out /tmp/paper
+python3 scripts/render.py habitat-links --paper-font "Times New Roman" --out /tmp/times
+python3 scripts/render.py habitat-links --text standalone --out /tmp/teaser
+python3 scripts/render.py patch-router --typography scientific --palette berry --marks light --out /tmp/route
+python3 scripts/render.py all --style legacy --out /tmp/archive
 ```
 
-* `legacy` preserves the reviewed figures with bold DejaVu Sans titles. Its transform heads measure 3.2 × 3.2 pt.
-* `editorial` uses regular DejaVu Serif titles, blue and berry accents, lighter token-based strokes and fills, and 5 × 4 pt transform heads. Use a separate output directory to protect the reviewed examples.
+The 504 pt examples have fixed geometry. Compose a new page for a different width. The explicit legacy preset replays old labels, DejaVu Sans and standard marks. The editorial preset preserves the earlier bundle of serif headings, berry accents and lighter strokes. Use separate switches for controlled changes. See [the four trials and actual faces](typography.md).
 
-Both use DejaVu Sans body text and MathText's `stix` font set. The Survey's preferred STIX Two Math is a separate font. For a venue-specific version, check glyph coverage and record resolved faces and PDF embedding. The double-column page is 504 pt, or 7 in, yielding 2100 px at 300 dpi. The nine text roles include separate panel labels, titles, axis labels, ticks, legends, module labels, annotations, formulas and symbols. Keep the manuscript caption and review metadata outside the picture.
+### Write labels by meaning
+
+Choose a panel identifier for a manuscript reference, a condition for the scope of a view, an object name for a referent and a module name for an operation. Keep a formula or explanatory note next to its operand. Use source text for the sample origin. The manuscript template typesets the caption outside the figure. A colored callout or a frame can reserve space for a local exception. A brief navigational heading helps distinguish matched views. Use a conclusion when the reader needs a supported takeaway in the absence of surrounding prose.
+
+The renderer places the text requested by the drawing. The drawing must implement its `text` alternatives. The manuscript trial of [habitat-links](../examples/habitat-links/draw.py) uses an interval over a sweep, a single map condition and an event label. The stand-alone trial adds a claim. The [routing diagram](../examples/patch-router/draw.py) places module names along the path. Repeating a heavy sentence and gray subheading is a poor starting point for these paper uses.
 
 For a new single-column drawing, compose directly at the chosen width. Here a subject keeps its shape and color across a change of state. Pass the same paper identity map and family to subsequent figures.
 
@@ -51,7 +57,7 @@ The `single` setting uses 252 pt and the upper end of each applicable Survey ran
 
 ## Bind marks to evidence
 
-* The [UT Austin orange](https://umac.utexas.edu/brand-center/colors/) and [HKU green](https://www.hku.hk/f/page/8008/HKU_Brand_Guidelines.pdf) are base palette anchors. Use `encodings.importance` to control emphasis independently. The three fixtures have unrelated local entity maps. A conflicting paper identity raises an error. Select one family for a paper before freezing its colors.
+* The [UT Austin orange](https://umac.utexas.edu/brand-center/colors/) and [HKU green](https://www.hku.hk/f/page/8008/HKU_Brand_Guidelines.pdf) are base palette anchors. Use `encodings.importance` to control emphasis independently. The archived fixtures have unrelated local entity maps. A conflicting paper identity raises an error. Select one family for a paper before freezing its colors.
 * For a trajectory or repeated marker, keep the entity's color and shape stable. Use fill or overlay to encode state and a ring to show selection. For a matrix, choose a sequential scale for magnitude or a diverging scale centered on a meaningful reference. Preserve source channels in a natural-image gallery. Keep crops and intensity transformations explicit.
 * Choose `connector` by meaning. Correspondence and magnification have no arrowhead. A transform points to its output. Dependency, supervision and projection use open heads. Label supervision and distinguish it from inference. Reserve causal arrows for a stated causal model.
 * Clip a difference fill to the added region. A region's area can encode a quantity only when the mapping is defined. Start with `spacing_pt` and adjust using rendered text extents. Measure the label gap from the mark's edge. Route inset connectors around unrelated objects.
@@ -61,3 +67,9 @@ The `single` setting uses 252 pt and the upper end of each applicable Survey ran
 Each render writes PNG, PDF, outlined SVG and `resolved.json`. The [patch example](../examples/patch-router/resolved.json) shows the resolved settings alongside the text roles and colors used, connector styles, marker states and explicit line overrides. Geometry, direct Matplotlib patches, patch intensities and hand-tuned offsets remain in [draw.py](../examples/patch-router/draw.py). Inspect those sources for drawing-specific exceptions outside the shared helpers.
 
 [Review the placed PDF and size-matched rasters](review.md). Check bounds, font substitution, endpoints, sample identities and formula alignment. Compare a grayscale proof and a color-vision simulation where available. Record which checks ran, what changed and which limitations remain. A successful configuration check establishes only that the requested tokens resolve.
+
+## Rebuild the handbook
+
+Edit the introductory HTML directly. Run `python3 scripts/stylebook.py --out stylebook` to regenerate the controlled exports and L1 plates. Run `python3 scripts/primitives.py`, `python3 scripts/micro.py`, `python3 scripts/compositions.py` and `python3 scripts/applications.py` for the four chapters. Edit the L3 SVGs directly. The other generators draw their original miniatures. These commands replace generated files, so use a separate checkout for experiments.
+
+When macOS denies writes to an existing Matplotlib home directory, the rendering entry point reuses the local font index in a temporary directory. An explicit MPLCONFIGDIR takes precedence. A brand new empty cache still requires working OS font enumeration. A successful `python3 -S scripts/validate.py` checks the frozen legacy contract with no local font discovery.

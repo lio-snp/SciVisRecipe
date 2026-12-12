@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Potential outcome</title>
+<desc>Illustrative synthetic example. Expose the unobserved alternative for one unit.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="55" y="65" text-anchor="middle" fill="#2d3236" font-size="13">unit 7</text><polyline points="84.00,60.00 117.00,30.00" fill="none" stroke="#68737d" stroke-width="1.5" stroke-dasharray="none"/><text x="154" y="34" text-anchor="middle" fill="#2d3236" font-size="13">Y(1)</text><circle cx="210" cy="30" r="16" fill="#d5e6e2" stroke="#024638" stroke-width="1.8"/><text x="210" y="35" text-anchor="middle" fill="#2d3236" font-size="13">5</text>
+<polyline points="84.00,60.00 117.00,90.00" fill="none" stroke="#68737d" stroke-width="1.5" stroke-dasharray="none"/><text x="154" y="94" text-anchor="middle" fill="#2d3236" font-size="13">Y(0)</text><circle cx="210" cy="90" r="16" fill="#ffffff" stroke="#024638" stroke-width="1.8"/><text x="210" y="95" text-anchor="middle" fill="#2d3236" font-size="13">?</text>
+</g>
+</svg>

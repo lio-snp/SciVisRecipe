@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 import lineage
+import library
 import planning
 import references
 from style import resolve
@@ -68,7 +69,15 @@ def artifacts(folder, proof, style):
               f"{folder.name}/{name} differs from review. Reinspect before updating the record.")
 
 
+def archived_face(names, weight):
+    """Verify the archived contract without probing fonts installed on this computer."""
+    check(names == ["DejaVu Sans"] and weight in (400, 700), "Unexpected archive font")
+    return dict(family=names[0], requested=names, unavailable=[],
+                postscript="DejaVuSans-Bold" if weight == 700 else "DejaVuSans")
+
+
 def main():
+    library.check_library()
     lineage.validate()
     references.validate()
     seeds = records(read("recipes.json"))
@@ -143,7 +152,8 @@ def main():
                 "reading_order geometry_pt encoding bindings references alternative avoid caption review", key)
         check(recipe["id"] == key, key)
         spec = json.loads((folder / "resolved.json").read_text(encoding="utf-8"))
-        check(all(spec[k] == v for k, v in resolve(design, recipe).items()), f"{key}: resolved style")
+        archive = resolve(design, recipe, family=reviews["preset"], face_lookup=archived_face)
+        check(all(spec[k] == v for k, v in archive.items()), f"{key}: resolved style")
         check([spec["width_pt"], spec["height_pt"]] == proofs[key]["size_pt"], key)
         check(recipe["profile"] in index["recipes"][key]["profile"], key)
         check(recipe["layout"] in design["profiles"][recipe["profile"]]["layouts"], key)
@@ -158,7 +168,8 @@ def main():
             check(refs[ref]["publication_view"] and transfer, f"{key}: uninspected reference {ref}")
         check((folder / recipe["review"]).read_text(encoding="utf-8").strip(), key)
         artifacts(folder, proofs[key], design["render"])
-    print(f"Structure verified: {len(seeds)} seeds, {len(refs)} observations, "
+    print("Visual library", {name: len(library.catalog(name)) for name in [*library.LAYERS, "atlas"]})
+    print(f"Structure verified: {len(seeds)} seeds, {len(refs)} audit observations, "
           f"{len(examples)} example bundles. No visual or efficacy score.")
 
 

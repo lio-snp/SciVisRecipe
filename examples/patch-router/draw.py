@@ -57,9 +57,15 @@ def draw(Page, design):
             p.ax.add_patch(Rectangle((x, y), size, size, fill=False,
                                      ec=c[color], lw=width, zorder=5))
 
+    original = design["text"] == "original"
+    stage = "panel_title" if original else "module"
+    item = "panel_title" if original else "object"
+    if design["text"] == "standalone":
+        p.text(240, 152, "Routing changes patch values and retains their addresses",
+               "conclusion", align="center", backgroundcolor="white")
     for x, title in [(10, "Synthetic input"), (132, "Patch gate"), (406, "Reassembly")]:
-        p.text(x, 13, title, "panel_title")
-    p.text(262, 13, "Routed patches", "panel_title")
+        p.text(x, 13, title, stage)
+    p.text(262, 13, "Routed patches", stage)
     raster(image, 10, 32, 88)
     raster(restored, 406, 32, 88)
     for k in (1, 2, 3):
@@ -81,7 +87,7 @@ def draw(Page, design):
         p.connector((371, y), (401, 69 if high else 83), "transform", color)
         p.ax.add_patch(FancyBboxPatch((261, y-23), 106, 46, boxstyle="round,pad=0,rounding_size=3",
                                       facecolor=c["paper"], ec=c[color], lw=.8))
-        p.text(267, y-12, name, "panel_title", color)
+        p.text(267, y-12, name, item, color)
         p.text(284, y-12, formula, "formula", color)
         batch = np.argwhere(bright == high)
         p.text(361, y-12, f"n = {len(batch)}", "annotation", color, "right")
@@ -95,14 +101,14 @@ def draw(Page, design):
     p.text(119, 136, r"$\mu(P)\geq 0.5\ \to\ \mathrm{H}$, else L", "formula")
     p.text(406, 136, "Original indices", "annotation")
     p.line([(10, 152), (494, 152)], "grid")
-    p.text(10, 169, "Patch (2, 3)", "panel_title", "focal")
+    p.text(10, 169, "Patch (2, 3)", item, "focal")
     raster(tiles[i, j], 14, 180, 60)
     selected(14, 180, 60)
     p.connector((79, 210), (101, 210), "transform")
     p.text(111, 199, r"$\mu(P)=\frac{1}{16}\sum_{a,b}P_{ab}$", "formula")
     p.text(111, 219, f"{means[i,j]:.4f}  {relation}  0.5", color="focal")
     p.connector((204, 210), (229, 210), "transform")
-    p.text(243, 199, f"Route {route_name}", "panel_title", "anchor")
+    p.text(243, 199, f"Route {route_name}", stage, "anchor")
     p.text(243, 219, operation, "formula")
     p.connector((315, 210), (340, 210), "transform")
     raster(output[i, j], 350, 180, 60)
@@ -112,5 +118,5 @@ def draw(Page, design):
             p.text(x+7.5+15*col, 187.5+15*r, f"{value:g}".lstrip("0"), "annotation",
                    "ink" if value >= .55 else "white", "center")
     p.text(422, 199, "Return to", "annotation")
-    p.text(422, 218, "(2, 3)", "panel_title", "focal")
+    p.text(422, 218, "(2, 3)", item, "focal")
     return p

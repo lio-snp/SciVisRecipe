@@ -45,7 +45,10 @@ def draw(Page, design):
     p.text(21, 220, "Image under A", color="anchor")
     p.line([(87, 220), (96, 220), (111, 170)], "anchor")
 
-    p.text(265, 21, "One direction contracts", "panel_title")
+    if design["text"] != "local":
+        standalone = design["text"] == "standalone"
+        p.text(265, 15 if standalone else 21, "One direction contracts",
+               "conclusion" if standalone else "panel_title")
     p.text(265, 45, r"$A=uu^{\mathsf{T}}+\frac{1}{4}vv^{\mathsf{T}}$", "formula")
     p.text(383, 42, r"$[A]_{(u,v)}=$", "formula")
     for x0, dx in ((432, 3), (486, -3)):

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Embedded neighborhood</title>
+<desc>Illustrative synthetic example. Locate semantic neighbors in a reduced space.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="46" cy="56" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="57" cy="57" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="52" cy="72" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="85" cy="80" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="77" cy="67" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="109" cy="88" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="140" cy="39" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="156" cy="25" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="172" cy="35" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="188" cy="24" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="206" cy="44" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><circle cx="151" cy="46" r="7" fill="#ffffff" stroke="#bf5700" stroke-width="1.8"/><circle cx="151" cy="46" r="3" fill="#bf5700" stroke="none" stroke-width="1.8"/><text x="151" y="71" text-anchor="middle" fill="#bf5700" font-size="13">S7</text>
+</g>
+</svg>

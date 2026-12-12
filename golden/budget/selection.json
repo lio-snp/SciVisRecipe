@@ -1,0 +1,236 @@
+{
+  "task": {
+    "material": {
+      "excerpt": "A decoder must fit a 6 ms budget. Which candidate gives the most correct outputs at that cap? Would changing the budget change the answer?",
+      "source": {
+        "columns": [
+          "candidate",
+          "latency_ms",
+          "correct"
+        ],
+        "rows": [
+          [
+            "A",
+            2,
+            71
+          ],
+          [
+            "B",
+            4,
+            80
+          ],
+          [
+            "C",
+            5,
+            75
+          ],
+          [
+            "D",
+            6,
+            85
+          ],
+          [
+            "E",
+            8,
+            91
+          ],
+          [
+            "F",
+            9,
+            86
+          ]
+        ],
+        "cap_ms": 6,
+        "protocol": "One constructed latency per candidate under identical load. Identical 100 prompts, one output each."
+      }
+    },
+    "claim": "The best feasible candidate differs from the unconstrained winner.",
+    "prior": "The highest score wins.",
+    "gap": "Which options are dominated and which satisfy the latency cap?",
+    "position": "experiment",
+    "role": "compare_alternatives",
+    "relation": "tradeoff",
+    "objects": [
+      "resource",
+      "metric"
+    ],
+    "inputs": [
+      "metric_units",
+      "metric_values",
+      "quality",
+      "budgets",
+      "cost_units",
+      "matched_conditions"
+    ],
+    "focal_inputs": [
+      "budgets",
+      "cost_units"
+    ],
+    "audience": "specialist",
+    "evidence": "synthetic",
+    "purpose": "research"
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "resource-frontier",
+      "profile": "empirical",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Compare achievable quality at common budgets. Mark dominated configurations and uncertainty before connecting points.",
+      "perspective": "resource",
+      "fit": {
+        "relation": "tradeoff",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric",
+          "resource"
+        ],
+        "focal_inputs": [
+          "budgets",
+          "cost_units"
+        ],
+        "supported_by": [
+          "budgets",
+          "cost_units",
+          "matched_conditions",
+          "quality"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 4,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric",
+            "resource"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not extrapolate beyond sampled budgets.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/resource-frontier.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "budget-match",
+          "dominance-witness"
+        ],
+        "proposed_recipes": [
+          "budget-choice"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "metric-profile",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Align metric rows by condition and preserve each unit. Identify reversals that a scalar average hides.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "tradeoff",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric",
+          "resource"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric",
+            "resource"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [],
+  "illustrations": [],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which options are dominated and which satisfy the latency cap?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

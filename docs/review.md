@@ -15,11 +15,13 @@ The following publication pages were opened as images before drawing. Each publi
 
 ## Proof at final width
 
+These commands reproduce the archived bundles. Omit `--style legacy` for new defaults. See the [current comparison](typography.md) for the separate proof set.
+
 [The review manifest](../knowledge/reviews.json) records the environment, measurements and reviewed files. Use the example's `review.md` for the visual observations. Run these commands from the repository root with Ghostscript and librsvg available to reproduce the screen proofs in a scratch directory.
 
 ```sh
 proofs=$(mktemp -d)
-python3 scripts/render.py all --out "$proofs"
+python3 scripts/render.py all --style legacy --out "$proofs"
 for dir in "$proofs"/*; do
   gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -r144 -sOutputFile="$dir/color.png" "$dir/figure.pdf"
   gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pnggray -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -r96 -sOutputFile="$dir/gray.png" "$dir/figure.pdf"

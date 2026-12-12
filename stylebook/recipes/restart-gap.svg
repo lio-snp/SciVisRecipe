@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<title>Recovery after a restart · Constructed illustration</title><desc>The reference reaches 80 jobs/min at +2. Run B has no readings at +1 or +2 and first reaches an observed 80 at +3.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow006980" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#006980"/></marker><marker id="arrow9A4D00" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9A4D00"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="12" y="19" text-anchor="start" font-size="13" fill="#24292F">jobs/min</text>
+<polyline points="110,32 110,124" fill="none" stroke="#BFC7CB" stroke-width="2" stroke-dasharray="4 3"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="116" y="19" text-anchor="start" font-size="13" fill="#24292F">restart</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="26" y="128" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<polyline points="47,124 318,124" fill="none" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="26" y="48" text-anchor="middle" font-size="13" fill="#24292F">80</text>
+<polyline points="47,44 318,44" fill="none" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="46" y="146" text-anchor="middle" font-size="13" fill="#24292F">-1</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="110" y="146" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="174" y="146" text-anchor="middle" font-size="13" fill="#24292F">1</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="238" y="146" text-anchor="middle" font-size="13" fill="#24292F">2</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="302" y="146" text-anchor="middle" font-size="13" fill="#24292F">3</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="327" y="146" text-anchor="middle" font-size="13" fill="#24292F">min</text>
+<polyline points="46,44 110,124 174,84 238,44 302,32" fill="none" stroke="#006980" stroke-width="2"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="257" y="23" text-anchor="middle" font-size="13" fill="#006980">Ref.</text>
+<polyline points="46,58 110,116" fill="none" stroke="#9A4D00" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="46" cy="58" r="4" stroke="#9A4D00" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="110" cy="116" r="4" stroke="#9A4D00" stroke-width="2" fill="#FFFFFF"/>
+<circle cx="302" cy="44" r="4" stroke="#9A4D00" stroke-width="2" fill="#FFFFFF"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="320" y="52" text-anchor="middle" font-size="13" fill="#9A4D00">B</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="223" y="110" text-anchor="middle" font-size="13" fill="#9A4D00">B offline</text>
+</svg>

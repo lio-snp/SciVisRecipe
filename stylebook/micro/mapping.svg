@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Track a selected case</title>
+<desc id="note">Recover a named outlier in a trace. Carry the ring and key across an unheaded guide. Original synthetic diagram. No measured data or external artwork. Applies the existing mapping component in knowledge/components.json.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<circle cx="32" cy="62" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="51" cy="77" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="66" cy="60" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="83" cy="79" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="79" cy="37" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="43" cy="45" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="103" cy="33" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<circle cx="103" cy="33" r="10" stroke="#BF5700" stroke-width="1.6" fill="none"/>
+<path d="M114 33 L198 33" stroke="#68737D" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+<path d="M156 83 L188 72 L209 33 L231 79 L268 68" stroke="#024638" stroke-width="2" fill="none"/>
+<circle cx="209" cy="33" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<circle cx="209" cy="33" r="10" stroke="#BF5700" stroke-width="1.6" fill="none"/>
+<text x="151" y="24" fill="#BF5700" font-size="14">K7</text>
+</g>
+</svg>

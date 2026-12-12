@@ -1,0 +1,68 @@
+{
+  "task": {
+    "material": {
+      "excerpt": "The supplement already reports the disposition of all applications. An editor asks for a plot to show how many entries are unclassified. Are any records missing?",
+      "source": {
+        "table": "S1",
+        "columns": [
+          "stage",
+          "included",
+          "excluded",
+          "received"
+        ],
+        "rows": [
+          [
+            "screening",
+            42,
+            8,
+            50
+          ],
+          [
+            "review",
+            39,
+            3,
+            42
+          ]
+        ],
+        "protocol": "Sequential stages. Only included records proceed. Each decision is exclusive."
+      }
+    },
+    "claim": "All submitted records have a disposition at each applicable stage.",
+    "prior": "Stage totals may omit records.",
+    "gap": "Do included and excluded counts exhaust each stage intake?",
+    "position": "appendix",
+    "role": "summarize_evidence",
+    "relation": "aggregate_local",
+    "objects": [
+      "group",
+      "sample"
+    ],
+    "inputs": [
+      "group_counts",
+      "denominators"
+    ],
+    "focal_inputs": [],
+    "audience": "specialist",
+    "evidence": "synthetic",
+    "purpose": "research",
+    "existing": [
+      {
+        "id": "Table S1",
+        "inspection": "Rows sum to 50 and 42. The second intake equals the first included count.",
+        "covers": [
+          "Do included and excluded counts exhaust each stage intake?"
+        ]
+      }
+    ]
+  },
+  "status": "planning only",
+  "action": "keep",
+  "candidates": [],
+  "blocked": [],
+  "illustrations": [],
+  "evidence": "synthetic",
+  "reason": "Gap already covered.",
+  "existing": [
+    "Table S1"
+  ]
+}

@@ -21,7 +21,9 @@ class StyleTests(unittest.TestCase):
         source = recipe("spectral-filter")
         single = resolve(DESIGN, source, publication="single")
         self.assertEqual(single["width_pt"], 252)
-        self.assertEqual(single["roles"]["formula"]["size_pt"], 11)
+        self.assertEqual(single["roles"]["formula"]["size_pt"], 11.5)
+        base = resolve(DESIGN, source, publication="single", typography="scientific")
+        self.assertEqual(base["roles"]["formula"]["size_pt"], 11)
         source["profile"], source["layout"] = "architecture", "operator_zoom"
         self.assertEqual(resolve(DESIGN, source, publication="single")["roles"]["formula"]["size_pt"], 10)
         with self.assertRaises(ValueError):
@@ -74,6 +76,67 @@ class StyleTests(unittest.TestCase):
             self.assertIn(b"DejaVuSerif", (folder / "figure.pdf").read_bytes())
             self.assertNotEqual((folder / "figure.png").read_bytes(),
                                 (ROOT / "examples" / name / "figure.png").read_bytes())
+
+
+class ControlledProofs(unittest.TestCase):
+    def test_weight_layout_and_font_are_independent(self):
+        from functools import partial
+        import runpy
+        from render import configure
+        configure()
+        source = recipe("habitat-links")
+        draw = runpy.run_path(str(ROOT / "examples/habitat-links/draw.py"))["draw"]
+        rendered = []
+        for options in (dict(family="legacy"), dict(family="legacy", typography="regular"),
+                        dict(typography="regular"), {}):
+            spec = resolve(DESIGN, source, **options)
+            page = draw(partial(Page, spec=spec), {**DESIGN, **spec})
+            page.fig.canvas.draw()
+            boxes = [t.get_window_extent() for t in page.ax.texts]
+            for i, box in enumerate(boxes):
+                self.assertFalse(any(box.overlaps(other) for other in boxes[:i]))
+            labels = [(t.get_text(), t.get_position()) for t in page.ax.texts]
+            for t in page.ax.texts:
+                t.set_visible(False)
+            page.fig.canvas.draw()
+            rendered.append((spec, labels, bytes(page.fig.canvas.buffer_rgba())))
+        original, regular, local, auto = rendered
+        self.assertEqual(original[1], regular[1])
+        self.assertEqual(local[1], auto[1])
+        self.assertNotEqual(regular[1], local[1])
+        self.assertEqual([x[0]["roles"]["panel_title"]["weight"] for x in rendered], [700,400,400,400])
+        for spec, _, pixels in rendered[1:]:
+            self.assertEqual(spec["colors"], original[0]["colors"])
+            self.assertEqual(pixels, original[2])
+
+    def test_mixed_equation_clears_residual_axis(self):
+        from functools import partial
+        import runpy
+        source = recipe("residual-shell")
+        spec = resolve(DESIGN, source, text="standalone")
+        draw = runpy.run_path(str(ROOT / "examples/residual-shell/draw.py"))["draw"]
+        page = draw(partial(Page, spec=spec), {**DESIGN, **spec})
+        page.fig.canvas.draw()
+        labels = {t.get_text(): t.get_window_extent() for t in page.ax.texts}
+        self.assertLess(labels[r"$e_t=y_t-\hat{y}_t$"].x1, labels["$e_6$"].x0)
+
+    def test_profile_resolution_and_missing_face(self):
+        spec = resolve(DESIGN, recipe("patch-router"), paper_font="UnavailableTestFamily_xyz")
+        role = spec["roles"]["module"]
+        self.assertEqual(spec["typography"], "manuscript")
+        self.assertEqual(role["unavailable"][0], "UnavailableTestFamily_xyz")
+        self.assertIn(role["family"], role["requested"][1:])
+        label = Page(70, spec).text(10, 20, "A", "module")
+        self.assertEqual(label.get_fontfamily(), [role["family"]])
+        self.assertEqual(label.get_weight(), 400)
+        for name in ("scientific", "serif", "manuscript", "mixed"):
+            folder = ROOT / "stylebook/type" / name
+            saved = json.loads((folder / "resolved.json").read_text())
+            self.assertEqual(saved["typography"], name)
+            for key in ("conclusion", "object", "panel_label"):
+                ps = saved["roles"][key]["postscript"]
+                self.assertIn(ps, saved["export"]["svg_outlines"])
+                self.assertIn(ps.encode(), (folder / "figure.pdf").read_bytes())
 
 
 if __name__ == "__main__":

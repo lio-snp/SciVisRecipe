@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>FIFO queue</title>
+<desc>Illustrative synthetic example. Show the item due for service first.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="28.00,59.00 62.00,59.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="55.00,56.00 62.00,59.00 55.00,62.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="198.00,59.00 232.00,59.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="225.00,56.00 232.00,59.00 225.00,62.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="38" y="85" text-anchor="middle" fill="#2d3236" font-size="13">in</text><text x="218" y="85" text-anchor="middle" fill="#2d3236" font-size="13">out</text><rect x="68" y="40" width="40" height="38" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="88" y="64" text-anchor="middle" fill="#2d3236" font-size="13">C</text>
+<rect x="110" y="40" width="40" height="38" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="130" y="64" text-anchor="middle" fill="#2d3236" font-size="13">B</text>
+<rect x="152" y="40" width="40" height="38" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="172" y="64" text-anchor="middle" fill="#2d3236" font-size="13">A</text>
+</g>
+</svg>

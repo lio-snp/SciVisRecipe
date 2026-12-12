@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Survival steps</title>
+<desc>Illustrative synthetic example. Show the estimated probability of remaining event-free.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">days</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13">1</text><polyline points="30.00,16.00 63.00,16.00 63.00,35.00 145.00,35.00 145.00,63.50 228.00,63.50" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="102.00,29.00 102.00,41.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><polyline points="228.00,57.00 228.00,70.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/>
+</g>
+</svg>

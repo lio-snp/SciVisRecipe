@@ -5,7 +5,6 @@ from math import sqrt
 from pathlib import Path
 import sys
 
-import matplotlib as mpl
 
 from draw import network, sweep, thresholds
 
@@ -13,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from scripts.render import DESIGN, Page as Canvas
 from scripts.style import resolve
+import matplotlib as mpl
 
 
 def snapshots(Page, design):
@@ -71,7 +71,7 @@ if __name__ == "__main__":
     mpl.rcdefaults()
     mpl.rcParams.update({"font.family": DESIGN["render"]["sans"], "mathtext.fontset": DESIGN["render"]["math"],
                          "lines.scale_dashes": False})
-    spec = resolve(DESIGN, dict(id="habitat-links", profile="diagnostic", layout="ordered_states"))
+    spec = resolve(DESIGN, dict(id="habitat-links", profile="diagnostic", layout="ordered_states"), family="legacy")
     for name, func in [("first", first), ("maps", snapshots)]:
         canvas = func(partial(Canvas, spec=spec), DESIGN)
         canvas.fig.savefig(args.out / (name+".png"), dpi=spec["dpi"], facecolor="white")

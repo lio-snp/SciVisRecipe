@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<title>Compare corresponding crops</title>
+<desc>Illustrative example. Both toy masks are included. Removing isolated pixels erases a detached dot in A and leaves B intact. Here isolated means no occupied edge neighbor.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
+<rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="126" y="19" fill="#183642" text-anchor="middle">source</text>
+<text x="253" y="19" fill="#183642" text-anchor="middle">filtered</text>
+<text x="48" y="63" fill="#183642" text-anchor="middle">A</text>
+<rect x="76" y="28" width="100" height="60" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<rect x="106" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="116" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="106" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="106" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="116" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="116" y="68" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="68" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="156" y="28" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="203" y="28" width="100" height="60" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="243" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="223" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="263" y="48" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="243" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="263" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="243" y="68" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="68" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<text x="48" y="137" fill="#183642" text-anchor="middle">B</text>
+<rect x="76" y="102" width="100" height="60" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<rect x="106" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="116" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="96" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="106" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="106" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="116" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="116" y="142" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="126" y="142" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="203" y="102" width="100" height="60" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="243" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="223" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="263" y="122" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="233" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="243" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="263" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="243" y="142" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<rect x="253" y="142" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
+<text x="360" y="63" fill="#ac450d" text-anchor="middle">1 lost</text>
+<text x="360" y="137" fill="#183642" text-anchor="middle">intact</text>
+</svg>

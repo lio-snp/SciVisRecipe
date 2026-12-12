@@ -1,6 +1,6 @@
 # Visual review · 12 December 2026
 
-Reviewed locally at a 7 × 4 inch placement (504 × 288 PDF points, 2100 × 1200 PNG pixels). The source is [draw.py](draw.py). Rebuild with `python3 scripts/render.py residual-shell`. See the [recipe](recipe.json) and publication views 11 and 05 in the [reference register](../../knowledge/references.json).
+Reviewed locally at a 7 × 4 inch placement (504 × 288 PDF points, 2100 × 1200 PNG pixels). The source is [draw.py](draw.py). Rebuild with `python3 scripts/render.py residual-shell --style legacy`. See the [recipe](recipe.json) and publication views 11 and 05 in the [reference register](../../knowledge/references.json).
 
 The first color PDF proof at 144 dpi showed unit tick labels colliding with the disk and two diamonds crowding the outer stroke. I removed the redundant ticks, moved the selected synthetic examples deeper into the annulus and recomputed their paths. I shaded the two error gaps and gave the boundary label more room.
 

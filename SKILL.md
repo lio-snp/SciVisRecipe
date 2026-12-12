@@ -23,15 +23,17 @@ Substitute the paper's own file for the example. Inspect the returned decision a
 
 ## 2. Look at the source figures before drawing
 
-Choose a small set by scientific relationship. Use [the resolver](docs/references.md) to locate sources such as `python3 scripts/references.py user-ref-04`. Read the [observations](knowledge/references.json) separately from [prior adaptations](knowledge/adaptations.json). Open the publication page or authorized original **as an image**. Check the locator against its caption. Record date, actual version and page, visible structure, a relationship to borrow, what would be misleading to copy, and rights status. Record an unavailable image as unseen. If possible inspect another relevant source and identify it explicitly. Never label an audit transcription, URL, text extraction or someone else's inspection as your own viewing.
+Choose a small set by scientific relationship. Search [the atlas](docs/atlas.md) with `python3 scripts/find.py --layer atlas --query "permutation"`. Open the listed version and inspect it yourself. Use [the resolver](docs/references.md) to locate sources such as `python3 scripts/references.py user-ref-04`. Read the [observations](knowledge/references.json) separately from [prior adaptations](knowledge/adaptations.json). Open the publication page or authorized original **as an image**. Check the locator against its caption. Record date, actual version and page, visible structure, a relationship to borrow, what would be misleading to copy, and rights status. Record an unavailable image as unseen. If possible inspect another relevant source and identify it explicitly. Never label an audit transcription, URL, text extraction or someone else's inspection as your own viewing.
 
 ## 3. Compare perspectives
 
 Compare scientifically distinct perspectives when evidence supports them. Explain which inference each enables and what it loses. If only one is justified, give the limiting reason. Separate what the reader should see first from context, supporting evidence and details that can be omitted.
 
+Use the [visual handbook](stylebook/index.html) alongside task retrieval. Open an actual SVG from the returned visual guidance. Follow the L5 plan to an L4 reading order, an L3 local relationship, its L2 objects and L1 style. A proposed plan requires fresh checks of all evidence and inputs. Compare an alternative that changes what the reader can infer. See [examples of decisions to draw, keep or defer](golden/README.md).
+
 Choose [components](knowledge/components.json) for the missing relation. Specify an actual object or operation, its inputs, output, coordinates, identifiers and invariants for each. Bind formula terms locally. Name the additional question each secondary view answers and how the same object links back. Compress familiar steps. Record the visible reference feature, the new application and the transfer limit separately. If borrowing from a worked illustration, open its recipe, parent history, source, proofs and review. Filter [feedback](knowledge/feedback.json) by task and version. Keep the demonstrations' unresolved style preference visible.
 
-Choose a compatible layout, publication width and style family in [the design guide](docs/design.md). Use the resolved specification for typography, semantic connectors, marker state and fills. Keep entity identity consistent across the paper. Choose frames, color, alignment and density according to scientific meaning. Preserve native image intensities and signed quantitative scales where relevant. Keep the manuscript caption and review notes outside the artwork.
+Decide separately whether the reader needs an identifier, condition, object name, stage label, equation, local callout, evidence note or one stand-alone conclusion. Drop repeated top sentences and gray second lines when the same information is visible locally. Preserve scope, units and evidence status. Leave the manuscript caption to its template. Choose a compatible layout, publication width, type profile, palette and marks in [the design guide](docs/design.md). Use the resolved specification for typography, semantic connectors, marker state and fills. Keep entity identity consistent across the paper. Choose frames, color, alignment and density according to scientific meaning. Preserve native image intensities and signed quantitative scales where relevant. Keep the manuscript caption and review notes outside the artwork.
 
 ## 4. Draw and render
 
@@ -41,7 +43,7 @@ Create an editable source and a recipe alongside it. Use the same input througho
 python3 scripts/render.py residual-shell --out /tmp/scivis-proof
 ```
 
-This regenerates the documented example. For new work build the requested figure with the paper's data and a new source. Export PNG, PDF and SVG at the intended dimensions. Preserve aspect and physical type size. Check the PDF page, fonts and SVG rendering independently.
+This regenerates the documented example. For new work build the requested figure with the paper's data and a new source. Export PNG, PDF and SVG at the intended dimensions. Preserve aspect and physical type size. Compare requested faces with skipped candidates, actual PDF subsets and SVG glyphs. Check Greek letters, signs, scripts, fractions, units and inline math in [placed proofs](docs/typography.md). Use legacy only to replay archived artwork.
 
 ## 5. Inspect, revise and record
 

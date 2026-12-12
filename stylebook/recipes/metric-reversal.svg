@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<title>A model ranking depends on the endpoint · Constructed illustration</title><desc>A has lower error (2 vs 4 percent) and size (4 vs 8 MB) but higher latency (9 vs 3 ms). Each ruler spans 0–10 in its own unit.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow224A79" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224A79"/></marker><marker id="arrow953F67" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#953F67"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<circle cx="126" cy="15" r="4" stroke="#224A79" stroke-width="2" fill="#224A79"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="142" y="20" text-anchor="middle" font-size="13" fill="#224A79">A</text>
+<circle cx="180" cy="15" r="4" stroke="#953F67" stroke-width="2" fill="#FFFFFF"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="196" y="20" text-anchor="middle" font-size="13" fill="#953F67">B</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="285" y="20" text-anchor="middle" font-size="13" fill="#24292F">lower is better</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="12" y="61" text-anchor="start" font-size="13" fill="#24292F">Error (%)</text>
+<polyline points="118,57 318,57" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="105" y="61" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="337" y="61" text-anchor="middle" font-size="13" fill="#24292F">10</text>
+<circle cx="158" cy="57" r="4" stroke="#224A79" stroke-width="2" fill="#224A79"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="158" y="47" text-anchor="middle" font-size="13" fill="#224A79">2</text>
+<circle cx="198" cy="57" r="4" stroke="#953F67" stroke-width="2" fill="#FFFFFF"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="198" y="47" text-anchor="middle" font-size="13" fill="#953F67">4</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="12" y="103" text-anchor="start" font-size="13" fill="#24292F">Delay (ms)</text>
+<polyline points="118,99 318,99" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="105" y="103" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="337" y="103" text-anchor="middle" font-size="13" fill="#24292F">10</text>
+<circle cx="298" cy="99" r="4" stroke="#224A79" stroke-width="2" fill="#224A79"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="298" y="89" text-anchor="middle" font-size="13" fill="#224A79">9</text>
+<circle cx="178" cy="99" r="4" stroke="#953F67" stroke-width="2" fill="#FFFFFF"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="178" y="89" text-anchor="middle" font-size="13" fill="#953F67">3</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="12" y="145" text-anchor="start" font-size="13" fill="#24292F">Size (MB)</text>
+<polyline points="118,141 318,141" fill="none" stroke="#BFC7CB" stroke-width="2"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="105" y="145" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="337" y="145" text-anchor="middle" font-size="13" fill="#24292F">10</text>
+<circle cx="198" cy="141" r="4" stroke="#224A79" stroke-width="2" fill="#224A79"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="198" y="131" text-anchor="middle" font-size="13" fill="#224A79">4</text>
+<circle cx="278" cy="141" r="4" stroke="#953F67" stroke-width="2" fill="#FFFFFF"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="278" y="131" text-anchor="middle" font-size="13" fill="#953F67">8</text>
+</svg>

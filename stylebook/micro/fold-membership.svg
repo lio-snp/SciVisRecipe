@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Locate held-out cases</title>
+<desc id="note">Reveal how held-out membership rotates. Place one mark per held-out case in a fold-by-case grid. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="94" y="30" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="94" y="53" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="94" y="76" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="117" y="30" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="117" y="53" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="117" y="76" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="140" y="30" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="140" y="53" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="140" y="76" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="163" y="30" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="163" y="53" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="163" y="76" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="186" y="30" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="186" y="53" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="186" y="76" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="209" y="30" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="209" y="53" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<rect x="209" y="76" width="23" height="23" fill="#FFFFFF" stroke="#68737D" stroke-width="0.8"/>
+<text x="60" y="46" fill="#2D3236" font-size="14">Fold 1</text>
+<text x="60" y="69" fill="#2D3236" font-size="14">Fold 2</text>
+<text x="60" y="92" fill="#2D3236" font-size="14">Fold 3</text>
+<circle cx="105.5" cy="41.5" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="105.5" y="22" fill="#2D3236" font-size="14">A</text>
+<circle cx="128.5" cy="64.5" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="128.5" y="22" fill="#2D3236" font-size="14">B</text>
+<circle cx="151.5" cy="87.5" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="151.5" y="22" fill="#2D3236" font-size="14">C</text>
+<circle cx="174.5" cy="41.5" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="174.5" y="22" fill="#2D3236" font-size="14">D</text>
+<circle cx="197.5" cy="64.5" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="197.5" y="22" fill="#2D3236" font-size="14">E</text>
+<circle cx="220.5" cy="87.5" r="5" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
+<text x="220.5" y="22" fill="#2D3236" font-size="14">F</text>
+<text x="163" y="114" fill="#BF5700" font-size="13">Held out</text>
+</g>
+</svg>

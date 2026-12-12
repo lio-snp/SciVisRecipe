@@ -1,0 +1,309 @@
+{
+  "task": {
+    "material": {
+      "excerpt": "An alarm trips at the first sample at or above 6 V. A recorder outage interrupts the ramp. Can we claim a two-second difference between the physical crossings?",
+      "source": {
+        "seconds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "A": [
+          1,
+          2,
+          4,
+          6,
+          7,
+          8,
+          8,
+          9
+        ],
+        "B": [
+          1,
+          2,
+          3,
+          null,
+          null,
+          7,
+          8,
+          9
+        ],
+        "threshold_V": 6,
+        "protocol": "Both channels start together, sample at 1 Hz, and report volts. Null means no record."
+      }
+    },
+    "claim": "First recorded alarms differ by two seconds. Physical crossing times remain unknown.",
+    "prior": "Time of detection equals time of crossing.",
+    "gap": "Which samples support each detection, and where are readings missing?",
+    "position": "limitation",
+    "role": "expose_failure",
+    "relation": "state_change",
+    "objects": [
+      "time_series",
+      "event"
+    ],
+    "inputs": [
+      "ordered_states",
+      "shared_frame",
+      "time_index",
+      "clock_alignment"
+    ],
+    "focal_inputs": [
+      "time_index",
+      "clock_alignment"
+    ],
+    "audience": "general",
+    "evidence": "synthetic",
+    "purpose": "research"
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "time-alignment",
+      "profile": "diagnostic",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Align event times to locate divergence and recovery relative to the same origin.",
+      "perspective": "temporal",
+      "fit": {
+        "relation": "state_change",
+        "role": "expose_failure",
+        "objects": [
+          "event",
+          "time_series"
+        ],
+        "focal_inputs": [
+          "clock_alignment",
+          "time_index"
+        ],
+        "supported_by": [
+          "clock_alignment",
+          "ordered_states",
+          "shared_frame",
+          "time_index"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 4,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "states",
+          "job": "Locate a change between ordered observations.",
+          "binding": [
+            "event",
+            "time_series"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+          "variants": [
+            "aligned snapshots",
+            "overlaid tracks",
+            "event strip"
+          ],
+          "output": "Aligned sequence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not interpolate an unobserved interval.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/time-alignment.svg",
+        "components": {
+          "states": "stylebook/micro/states.svg"
+        },
+        "related_micro": [
+          "event-alignment",
+          "linked-event"
+        ],
+        "proposed_recipes": [
+          "restart-gap"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "state-sequence",
+      "profile": "diagnostic",
+      "layout": "ordered_states",
+      "reading": {
+        "order": [
+          "initial state",
+          "change",
+          "consequence"
+        ],
+        "gate": "Hold coordinates fixed. Identify unobserved intervals and avoid time claims without a scale."
+      },
+      "focus": "Locate the first change in an aligned representation sequence, keeping unchanged context recessive.",
+      "perspective": "dynamical",
+      "fit": {
+        "relation": "state_change",
+        "role": "expose_failure",
+        "objects": [
+          "time_series"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "ordered_states",
+          "shared_frame"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 0,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "states",
+          "job": "Locate a change between ordered observations.",
+          "binding": [
+            "time_series"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+          "variants": [
+            "aligned snapshots",
+            "overlaid tracks",
+            "event strip"
+          ],
+          "output": "Aligned sequence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Label inferred transitions and simulated states. Show elapsed time only when known.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/state-sequence.svg",
+        "components": {
+          "states": "stylebook/micro/states.svg"
+        },
+        "related_micro": [
+          "update-frontier",
+          "states"
+        ],
+        "proposed_recipes": [
+          "cache-eviction"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "field-location",
+      "missing": [
+        "coordinates",
+        "field_definition",
+        "id_map",
+        "locations"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "filtration",
+      "missing": [
+        "connectivity",
+        "filtration",
+        "id_map"
+      ],
+      "reasons": [
+        "no shared scientific object",
+        "different rhetorical job"
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "residual-shell",
+      "source": "examples/residual-shell/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "residual-shell@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "residual-shell@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which samples support each detection, and where are readings missing?",
+    "compress": [],
+    "context": "Time of detection equals time of crossing."
+  }
+}

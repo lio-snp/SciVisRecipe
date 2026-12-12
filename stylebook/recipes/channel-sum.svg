@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<title>Collapse the channel axis · Constructed illustration</title><desc>With unit weights and zero bias, the upper-right location contributes 2 + 5 = 7. The output still has two rows and two columns.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow425E22" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#425E22"/></marker><marker id="arrow7346A1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7346A1"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="56" y="19" text-anchor="middle" font-size="13" fill="#24292F">C1</text>
+<rect x="18" y="30" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="36" y="54" text-anchor="middle" font-size="16" fill="#24292F">1</text>
+<rect x="57" y="30" width="37" height="37" fill="#7346A1" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="75" y="54" text-anchor="middle" font-size="16" fill="#FFFFFF">2</text>
+<rect x="18" y="69" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="36" y="93" text-anchor="middle" font-size="16" fill="#24292F">3</text>
+<rect x="57" y="69" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="75" y="93" text-anchor="middle" font-size="16" fill="#24292F">0</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="180" y="19" text-anchor="middle" font-size="13" fill="#24292F">C2</text>
+<rect x="142" y="30" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="160" y="54" text-anchor="middle" font-size="16" fill="#24292F">4</text>
+<rect x="181" y="30" width="37" height="37" fill="#7346A1" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="199" y="54" text-anchor="middle" font-size="16" fill="#FFFFFF">5</text>
+<rect x="142" y="69" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="160" y="93" text-anchor="middle" font-size="16" fill="#24292F">0</text>
+<rect x="181" y="69" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="199" y="93" text-anchor="middle" font-size="16" fill="#24292F">2</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="304" y="19" text-anchor="middle" font-size="13" fill="#24292F">Output</text>
+<rect x="266" y="30" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="284" y="54" text-anchor="middle" font-size="16" fill="#24292F">5</text>
+<rect x="305" y="30" width="37" height="37" fill="#7346A1" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="323" y="54" text-anchor="middle" font-size="16" fill="#FFFFFF">7</text>
+<rect x="266" y="69" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="284" y="93" text-anchor="middle" font-size="16" fill="#24292F">3</text>
+<rect x="305" y="69" width="37" height="37" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="323" y="93" text-anchor="middle" font-size="16" fill="#24292F">2</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="118" y="74" text-anchor="middle" font-size="20" fill="#24292F">+</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="242" y="74" text-anchor="middle" font-size="20" fill="#24292F">=</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="180" y="139" text-anchor="middle" font-size="15" fill="#7346A1">(row 1, col 2)     2 + 5 + 0 = 7</text>
+</svg>

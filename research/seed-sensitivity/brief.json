@@ -1,0 +1,10 @@
+{
+  "id": "seed-sensitivity", "source": "nestor", "locator": "Table 4, PDF p. 24, rows 1–8",
+  "claim": "Among the paired 200M ablations the order of rows 1 and 6 changes between two seeds.",
+  "prior": "The rank from a single run might be stable.",
+  "gap": "Which configurations exchange order and how large is the within-row change relative to the differences between models?",
+  "position": "analysis", "role": "compare_alternatives", "relation": "tradeoff",
+  "audience": "specialist", "purpose": "research", "objects": ["metric", "resource"],
+  "inputs": ["metric_values", "metric_units", "matched_conditions", "budgets", "quality", "cost_units"],
+  "focal_inputs": ["metric_values", "metric_units"], "evidence": "heldout_result"
+}

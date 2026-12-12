@@ -141,25 +141,36 @@ def event_plot(page, local, full):
             for row, filled in [(before, False), (after, True)]:
                 page.ax.plot(at, y(row[idx]), "o" if idx == 2 else "s", ms=4.6, mec=page.colors[accent],
                              mew=.95, mfc=page.colors[accent] if filled else "white", zorder=5)
-    page.text(x(mid), 28, "Neighbors without connectivity", "annotation", "slate", "center")
+    if page.spec["text"] == "original":
+        page.text(x(mid), 28, "Neighbors without connectivity", "annotation", "slate", "center")
+
     page.text(x(mid), 40, rf"${local}\leq r < {full}$ m", "formula", "ink", "center")
     page.text(x(mid), y(2)-9, "2 components", "axis_label", "ink", "center")
     page.text(x(mid), y(0)-9, "0 isolated patches", "axis_label", "anchor", "center")
     page.text(x(local)+6, y(.72), "A–B", "annotation", "anchor")
-    page.text(x(full)-6, y(1.53), "L–M", "annotation", "focal", "right")
+    event = "L–M" if page.spec["text"] == "original" else f"L–M connects at {full} m"
+    page.text(x(full)-6, y(1.53), event, "annotation", "focal", "right")
     page.text(x(mid), 181, r"Link range $r$ (m)", "axis_label", "ink", "center")
 
 
 def draw(Page, design):
     page = Page(192)
     local, full = thresholds()
-    page.text(10, 12, f"Every patch has a neighbor at {local} m", "panel_title")
-    page.text(10, 28, "24 synthetic patches", "annotation", "slate")
+    original = design["text"] == "original"
+    if original:
+        page.text(10, 12, f"Every patch has a neighbor at {local} m", "panel_title")
+        page.text(10, 28, "24 synthetic patches", "annotation", "slate")
+    else:
+        if design["text"] == "standalone":
+            page.text(10, 9, "Every patch has a neighbor, yet two groups remain", "conclusion")
+        page.text(10, 23, rf"$r={local}$ m", "condition")
+        page.text(64, 23, "24 synthetic patches", "source")
     network(page, (22, 161), .208, local)
     page.line([(10, 147), (51.6, 147)], "ink", 1.25)
     page.text(30.8, 156, "200 m", "tick", "ink", "center")
     page.text(165, 151, "Two groups of 12", "axis_label", "anchor", "center")
     page.text(10, 179, r"Solid links  $d_{ij}\leq r$     ·     disks of radius $r/2$", "axis_label")
-    page.text(317, 12, f"The network connects at {full} m", "panel_title")
+    if original:
+        page.text(317, 12, f"The network connects at {full} m", "panel_title")
     event_plot(page, local, full)
     return page

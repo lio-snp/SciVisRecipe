@@ -2,6 +2,16 @@
 
 Use [the skill](SKILL.md) to find a relationship missing from a paper, choose how a reader can verify it and produce an editable figure. A section supplies a question. The available objects and evidence determine what can be shown.
 
+## Open the working edition
+
+Download or clone the checkout and open the [offline Stylebook](stylebook/index.html) in a browser. Switch the four habitat proofs in place, inspect the [typography evidence](docs/typography.md), or browse [objects](stylebook/primitives/index.html), [local relationships](stylebook/micro/index.html), [whole compositions](stylebook/compositions/index.html) and [adaptive recipes](stylebook/recipes/index.html).
+
+[Scope, maturity and gaps](docs/progress.md) · [113 figure readings](docs/atlas.md) · [Ten agent decisions](golden/README.md) · [Research use on published data](research/seed-sensitivity/README.md)
+
+![New habitat paper trial](stylebook/auto/habitat-links/figure.png)
+
+The map shows 24 synthetic patches at 140 m. The curve varies the link range. All patches have a neighbor while two components remain separate until 240 m. The owner liked the earlier palette and graphics. Review of this lettering remains open.
+
 ## Follow one question from a table to a revised figure
 
 [Can every patch have a neighbor while the landscape is disconnected?](examples/habitat-links/README.md) Follow the decision to add a figure, compare two rendered options and inspect the change after review. The case uses a synthetic spatial network.
@@ -15,6 +25,8 @@ python3 scripts/portfolio.py portfolio/paper.json
 python3 scripts/find.py --task evals/tasks/shadow-boundary.json
 python3 scripts/find.py --task evals/tasks/sensor-lag.json --json
 python3 scripts/find.py --coverage
+python3 scripts/find.py --layer L4 --perspective matrix_tensor
+python3 scripts/find.py --layer atlas --query "attention map"
 ```
 
 For the roof sequence, the classifier's rule can explain a change in label. Registered frames can show what changed in the image. They answer different questions about the same roof. For the storm, daily maxima cannot establish which station peaked first. The planner withholds a timing comparison.
@@ -32,7 +44,7 @@ An agent reads the paper and explicitly records claims, evidence and reader assu
 
 ## Worked constructions
 
-The seven [original seeds](knowledge/recipes.json) remain available. These synthetic constructions exercise the renderer and numerical checks. The original three still have an open style preference issue. Follow each recipe to its sources, caption and review.
+The seven [original seeds](knowledge/recipes.json) remain available. These synthetic constructions exercise the renderer and numerical checks. These links preserve legacy typography for comparison. The [new trials](stylebook/index.html#transfer) use task-specific labels. Follow each recipe to its sources, caption and review.
 
 | Scientific check | Editable source | Proofs |
 | --- | --- | --- |
@@ -50,10 +62,13 @@ python3 scripts/validate.py
 python3 scripts/evaluate.py
 python3 -m unittest discover -s tests -v
 proofs=$(mktemp -d)
-python3 scripts/render.py all --out "$proofs/legacy"
+python3 scripts/render.py all --out "$proofs/auto"
+python3 scripts/render.py all --style legacy --out "$proofs/legacy"
+python3 scripts/stylebook.py --out "$proofs/book"
+python3 scripts/golden.py all --out "$proofs/golden"
 python3 scripts/render.py all --style editorial --out "$proofs/editorial"
 ```
 
-Replace `all` with an example ID for a single bundle. Omitting `--out` replaces the legacy exports in place. SVG text uses outlines and PDF embeds font subsets. Edit labels and equations in the source. Follow [the proof procedure](docs/review.md) before recording a review.
+Replace `all` with an example ID for a single bundle. Omitting `--out` writes to the ignored proofs directory. Use explicit `--style legacy` for archived exports. SVG text uses outlines and PDF embeds font subsets. Edit labels and equations in the source. Follow [the proof procedure](docs/review.md) before recording a review.
 
-The fourteen audit observations are inherited. Four have additional public figure inspections. Third-party artwork stays outside the repository. [Open work](ROADMAP.md) includes independent transfer, preference and placement checks.
+The fourteen audit observations are inherited. The [new atlas crosswalk](docs/atlas.md) distinguishes observed publication figures from tentative or unavailable matches. Third-party artwork stays outside the repository. [Open work](ROADMAP.md) includes independent transfer, preference and placement checks.

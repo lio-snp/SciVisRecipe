@@ -6,52 +6,141 @@
   "style": "legacy",
   "width_pt": 504,
   "dpi": 300,
+  "typography": "legacy",
+  "palette": "evergreen",
+  "marks": "standard",
+  "text": "original",
   "mathtext": "stix",
   "roles": {
     "panel_label": {
       "size_pt": 10,
       "weight": 700,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans-Bold",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "panel_title": {
       "size_pt": 9.5,
       "weight": 700,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans-Bold",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "axis_label": {
       "size_pt": 8.5,
       "weight": 400,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "tick": {
       "size_pt": 7.5,
       "weight": 400,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "legend": {
       "size_pt": 7.5,
       "weight": 400,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "module": {
       "size_pt": 8.5,
       "weight": 400,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "annotation": {
       "size_pt": 7.5,
       "weight": 400,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "formula": {
       "size_pt": 10.5,
       "weight": 400,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     },
     "symbol": {
       "size_pt": 8,
       "weight": 400,
-      "family": "DejaVu Sans"
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
     }
   },
   "colors": {
@@ -366,6 +455,20 @@
         "width_pt": 0.85,
         "linestyle": "-"
       }
+    ]
+  },
+  "export": {
+    "pdf_faces": [
+      "DejaVuSans",
+      "DejaVuSans-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "svg_outlines": [
+      "DejaVuSans",
+      "DejaVuSans-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
     ]
   }
 }

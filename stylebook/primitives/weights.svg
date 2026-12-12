@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Population weights</title>
+<desc>Illustrative synthetic example. Show how many observations contribute to each group.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="30" y="45" width="180" height="29" fill="#024638" stroke="none" stroke-width="1.5"/><rect x="210" y="45" width="20" height="29" fill="#bf5700" stroke="none" stroke-width="1.5"/><text x="120" y="64" text-anchor="middle" fill="#ffffff" font-size="13">90%</text><text x="220" y="37" text-anchor="middle" fill="#bf5700" font-size="13">10%</text>
+</g>
+</svg>

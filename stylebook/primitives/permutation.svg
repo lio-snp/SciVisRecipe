@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Permutation</title>
+<desc>Illustrative synthetic example. Reveal exactly where reordered items move.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="70" y="25" text-anchor="middle" fill="#2d3236" font-size="13">A</text><polyline points="84.00,21.00 176.00,71.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><text x="190" y="75" text-anchor="middle" fill="#2d3236" font-size="13">A</text>
+<text x="70" y="50" text-anchor="middle" fill="#2d3236" font-size="13">B</text><polyline points="84.00,46.00 176.00,21.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="190" y="25" text-anchor="middle" fill="#2d3236" font-size="13">B</text>
+<text x="70" y="75" text-anchor="middle" fill="#2d3236" font-size="13">C</text><polyline points="84.00,71.00 176.00,96.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="190" y="100" text-anchor="middle" fill="#2d3236" font-size="13">C</text>
+<text x="70" y="100" text-anchor="middle" fill="#2d3236" font-size="13">D</text><polyline points="84.00,96.00 176.00,46.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="190" y="50" text-anchor="middle" fill="#2d3236" font-size="13">D</text>
+</g>
+</svg>

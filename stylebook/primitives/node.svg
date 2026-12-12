@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Graph vertex</title>
+<desc>Illustrative synthetic example. Identify one entity and its incident ports.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="130" cy="60" r="16" fill="#d5e6e2" stroke="#024638" stroke-width="1.8"/><text x="130" y="65" text-anchor="middle" fill="#2d3236" font-size="13">A</text><polyline points="69.00,28.00 116.00,52.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="69.00,92.00 116.00,68.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="146.00,60.00 204.00,60.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="56" y="31" text-anchor="middle" fill="#2d3236" font-size="13">p</text><text x="56" y="96" text-anchor="middle" fill="#2d3236" font-size="13">q</text><text x="216" y="65" text-anchor="middle" fill="#2d3236" font-size="13">r</text>
+</g>
+</svg>

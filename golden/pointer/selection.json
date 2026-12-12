@@ -1,0 +1,502 @@
+{
+  "task": {
+    "material": {
+      "excerpt": "A sparse message layer stores destinations in an order different from its sources. The reviewer reads the highlighted coefficient backwards. Identify the sender, receiver and contribution.",
+      "source": {
+        "rows_receive": [
+          "A",
+          "C",
+          "B"
+        ],
+        "columns_send": [
+          "B",
+          "C",
+          "A"
+        ],
+        "weights": [
+          [
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "input": {
+          "A": 2,
+          "B": 1,
+          "C": 4
+        },
+        "selected": [
+          "A",
+          "C"
+        ],
+        "protocol": "Unitless. All entries stored. A zero has no edge. The layer sums incoming weighted features."
+      }
+    },
+    "claim": "The selected link carries twelve units from C into A before aggregation.",
+    "prior": "The first subscript is the sender.",
+    "gap": "How does a cell map to a directed message in a permuted array?",
+    "position": "method",
+    "role": "explain_mechanism",
+    "relation": "structure_effect",
+    "objects": [
+      "matrix",
+      "graph",
+      "representation"
+    ],
+    "inputs": [
+      "axis_indices",
+      "id_map",
+      "links",
+      "values",
+      "operation",
+      "ports",
+      "edge_types",
+      "equation",
+      "term_map"
+    ],
+    "focal_inputs": [
+      "axis_indices",
+      "links"
+    ],
+    "audience": "specialist",
+    "evidence": "synthetic",
+    "purpose": "research"
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "indexed-coupling",
+      "profile": "architecture",
+      "layout": "indexed_pair",
+      "reading": {
+        "order": [
+          "named rows and columns",
+          "selected entries",
+          "corresponding links"
+        ],
+        "gate": "Check both indices and every nonzero contribution. Keep any changes of order visible."
+      },
+      "focus": "Highlight an indexed entry and follow its two indices into the corresponding link or observable pattern.",
+      "perspective": "relational",
+      "fit": {
+        "relation": "structure_effect",
+        "role": "explain_mechanism",
+        "objects": [
+          "graph",
+          "matrix",
+          "representation"
+        ],
+        "focal_inputs": [
+          "axis_indices",
+          "links"
+        ],
+        "supported_by": [
+          "axis_indices",
+          "id_map",
+          "links",
+          "values"
+        ]
+      },
+      "score": {
+        "objects": 6,
+        "focal_inputs": 4,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "matrix",
+          "job": "Expose a selected relation inside an indexed array.",
+          "binding": [
+            "graph",
+            "matrix",
+            "representation"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Name axis order, shape, units and slice. Preserve signed versus unsigned scales. Distinguish masked entries from zero.",
+          "variants": [
+            "sparse cell map",
+            "aligned tensor slices",
+            "matrix with dimension braces"
+          ],
+          "output": "Indexed cell or tensor slice"
+        },
+        {
+          "component": "mapping",
+          "job": "Recover a source object after a change of representation.",
+          "binding": [
+            "graph",
+            "matrix",
+            "representation"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+          "variants": [
+            "matching keyed marks",
+            "paired guides",
+            "lookup strip"
+          ],
+          "output": "Cross-view correspondence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Show index permutations explicitly. A nonzero entry alone does not establish influence.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/indexed-coupling.svg",
+        "components": {
+          "matrix": "stylebook/primitives/matrix.svg",
+          "mapping": "stylebook/micro/mapping.svg"
+        },
+        "related_micro": [
+          "node-to-cell"
+        ],
+        "proposed_recipes": [
+          "port-direction"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "operator-map",
+      "profile": "architecture",
+      "layout": "equation_map",
+      "reading": {
+        "highlighted_terms": [
+          2,
+          4
+        ],
+        "order": [
+          "object",
+          "operator",
+          "result"
+        ],
+        "gate": "Map each highlighted term to a specific vector, path or region. Use symbols alongside color."
+      },
+      "focus": "Bind the operand and the changed output to the term responsible for that change.",
+      "perspective": "geometric",
+      "fit": {
+        "relation": "structure_effect",
+        "role": "explain_mechanism",
+        "objects": [
+          "graph",
+          "matrix",
+          "representation"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "equation",
+          "operation",
+          "ports",
+          "term_map"
+        ]
+      },
+      "score": {
+        "objects": 6,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "operation",
+          "job": "Make the transformation visible at its interface.",
+          "binding": [
+            "graph",
+            "matrix",
+            "representation"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Match dimensions and units at each port. Draw shared parameters once or key every reuse. Distinguish repeated calls from independent weights.",
+          "variants": [
+            "branch and merge",
+            "shared operator with multiple calls",
+            "direct input-output pair"
+          ],
+          "output": "Named operation with directed input and output ports"
+        },
+        {
+          "component": "term",
+          "job": "Explain one symbol by pointing to its operand or action.",
+          "binding": [
+            "graph",
+            "matrix",
+            "representation"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Use the paper's symbol and sign. A term must identify a particular object, edge, state or region with the same units.",
+          "variants": [
+            "local expression",
+            "bracket on a segment",
+            "shared symbol on edge and term"
+          ],
+          "output": "Term-to-mark binding"
+        }
+      ],
+      "omit": [],
+      "avoid": "Separate an algebraic action from its empirical consequences.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/operator-map.svg",
+        "components": {
+          "operation": "stylebook/primitives/operation.svg",
+          "term": "stylebook/micro/term.svg"
+        },
+        "related_micro": [
+          "term",
+          "norm-components"
+        ],
+        "proposed_recipes": [],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "typed-flow",
+      "profile": "architecture",
+      "layout": "dependency_path",
+      "reading": {
+        "order": [
+          "required input",
+          "decisive link",
+          "dependent output"
+        ],
+        "gate": "Resolve edge meanings and check port dimensions. Separate any supervision path."
+      },
+      "focus": "Trace directed dependencies between ports. Distinguish supervision if present.",
+      "perspective": "information_flow",
+      "fit": {
+        "relation": "structure_effect",
+        "role": "explain_mechanism",
+        "objects": [
+          "graph",
+          "representation"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "edge_types",
+          "operation",
+          "ports"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "operation",
+          "job": "Make the transformation visible at its interface.",
+          "binding": [
+            "graph",
+            "representation"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Match dimensions and units at each port. Draw shared parameters once or key every reuse. Distinguish repeated calls from independent weights.",
+          "variants": [
+            "branch and merge",
+            "shared operator with multiple calls",
+            "direct input-output pair"
+          ],
+          "output": "Named operation with directed input and output ports"
+        },
+        {
+          "component": "edges",
+          "job": "Distinguish what flows from what constrains the computation.",
+          "binding": [
+            "graph",
+            "representation"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Resolve each edge as transform, dependency, supervision, projection, correspondence or magnification. Separate any training-only loss path.",
+          "variants": [
+            "directed flow",
+            "open dependency",
+            "side loss branch",
+            "unheaded leader"
+          ],
+          "output": "Typed links between named ports"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not include a loss route in inference.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/typed-flow.svg",
+        "components": {
+          "operation": "stylebook/primitives/operation.svg",
+          "edges": "stylebook/primitives/edges.svg"
+        },
+        "related_micro": [
+          "term",
+          "contrast"
+        ],
+        "proposed_recipes": [
+          "dual-head-loss"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "sample-correspondence",
+      "missing": [
+        "representation",
+        "sample_ids",
+        "samples"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "scale-expansion",
+      "missing": [
+        "extent"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "patch-router",
+      "source": "examples/patch-router/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "patch-router@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "patch-router@1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectral-filter",
+      "source": "examples/spectral-filter/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "theoretical_result",
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "spectral-filter@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "spectral-filter@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "How does a cell map to a directed message in a permuted array?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

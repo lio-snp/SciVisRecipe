@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Lag correlation</title>
+<desc>Illustrative synthetic example. Reveal periodic dependence and its sign.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,56.00 230.00,56.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="16" y="60" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="30" y="113" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="215" y="113" text-anchor="middle" fill="#2d3236" font-size="13">lag 10</text><polyline points="30.00,56.00 30.00,13.00" fill="none" stroke="#024638" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="50.00,56.00 50.00,44.00" fill="none" stroke="#024638" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="70.00,56.00 70.00,78.00" fill="none" stroke="#bf5700" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="90.00,56.00 90.00,69.00" fill="none" stroke="#bf5700" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="110.00,56.00 110.00,44.00" fill="none" stroke="#024638" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="130.00,56.00 130.00,30.00" fill="none" stroke="#024638" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="150.00,56.00 150.00,50.00" fill="none" stroke="#024638" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="170.00,56.00 170.00,72.00" fill="none" stroke="#bf5700" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="190.00,56.00 190.00,62.00" fill="none" stroke="#bf5700" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="210.00,56.00 210.00,51.00" fill="none" stroke="#024638" stroke-width="4" stroke-dasharray="none"/>
+<polyline points="230.00,56.00 230.00,42.00" fill="none" stroke="#024638" stroke-width="4" stroke-dasharray="none"/>
+</g>
+</svg>

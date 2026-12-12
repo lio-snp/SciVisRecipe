@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Typed edge</title>
+<desc>Illustrative synthetic example. Separate directed computation from an auxiliary dependency.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="46.00,40.00 124.00,40.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="117.00,37.00 124.00,40.00 117.00,43.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="138" y="45" text-anchor="start" fill="#2d3236" font-size="13">data</text><polyline points="46.00,78.00 124.00,78.00" fill="none" stroke="#68737d" stroke-width="2" stroke-dasharray="5 4"/><text x="138" y="83" text-anchor="start" fill="#2d3236" font-size="13">constraint</text>
+</g>
+</svg>

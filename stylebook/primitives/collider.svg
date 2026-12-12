@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Common effect</title>
+<desc>Illustrative synthetic example. Identify where two causal paths converge.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="63" cy="30" r="16" fill="#d5e6e2" stroke="#024638" stroke-width="1.8"/><text x="63" y="35" text-anchor="middle" fill="#2d3236" font-size="13">X</text><circle cx="197" cy="30" r="16" fill="#d5e6e2" stroke="#024638" stroke-width="1.8"/><text x="197" y="35" text-anchor="middle" fill="#2d3236" font-size="13">Y</text><circle cx="130" cy="87" r="16" fill="#fae4d1" stroke="#024638" stroke-width="1.8"/><text x="130" y="92" text-anchor="middle" fill="#2d3236" font-size="13">C</text><polyline points="78.00,43.00 114.00,74.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="110.65,67.16 114.00,74.00 106.74,71.71" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="182.00,43.00 146.00,74.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="153.26,71.71 146.00,74.00 149.35,67.16" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+</g>
+</svg>

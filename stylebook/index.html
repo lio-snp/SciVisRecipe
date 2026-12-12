@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciVisRecipe · A field guide to scientific figures</title>
+<style>
+:root{--ink:#183832;--green:#024638;--sand:#f6f5ef;--rust:#a94808}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main,header,footer{max-width:920px;padding:0 28px;margin:auto}
+header{padding-top:48px}
+h1,h2,h3{font:normal 2.25rem/1.1 Georgia,serif;letter-spacing:-.02em;margin:1rem 0}
+h1{font-size:clamp(2.4rem,6vw,4.7rem);max-width:780px}h3{font-size:1.6rem}
+p{max-width:72ch}
+a{color:var(--green);text-underline-offset:.2em}
+nav{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+section{border-top:1px solid #b5c7bd;margin:3rem 0;padding-top:1.5rem}
+small,.kicker{color:var(--rust);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+figure{background:white;padding:18px 12px;margin:1.2rem 0;break-inside:avoid}
+img{display:block;margin:auto;max-width:100%;width:504pt}
+figcaption{max-width:672px;margin:12px auto 0;font-size:.89rem}
+.links{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.links a{border-top:3px solid var(--green);padding-top:.8rem;text-decoration:none}
+.links a:hover{background:#e8ebe1}.links span{display:block;font:1.6rem Georgia;margin:.4rem 0}
+button{font:inherit;border:1px solid #729289;background:white;color:inherit;padding:.5em 1em;cursor:pointer}
+button[aria-pressed=true]{background:var(--green);color:white}
+#chooser{display:flex;gap:5px;flex-wrap:wrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dd{margin:0}dt{color:var(--rust)}
+footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px solid #bf5700}
+@media print{body{background:white}#chooser,nav{display:none}figure[hidden]{display:block}h2,h3{break-after:avoid}}
+</style>
+<header>
+<div class="kicker">SciVisRecipe &nbsp; / &nbsp; v0.1 working edition</div>
+<h1>What does the reader need to see?</h1>
+<p>Follow an object, isolate a change or compare evidence. Start with the relationship. Then choose the few labels and marks that let a reader recover it.</p>
+<nav><a href="#controls">Text experiment</a><a href="#type">Type &amp; math</a><a href="#color">Color</a><a href="#marks">Marks</a><a href="#transfer">Worked figures</a><a href="#evidence">Evidence</a></nav>
+<div class="links">
+<a href="primitives/index.html"><small>L2</small><span>Primitives ↗</span>Which object carries the evidence?</a>
+<a href="micro/index.html"><small>L3</small><span>Micro-patterns ↗</span>How can one detail stay identifiable?</a>
+<a href="compositions/index.html"><small>L4</small><span>Compositions ↗</span>Which view makes the relationship legible?</a>
+<a href="recipes/index.html"><small>L5</small><span>Recipes ↗</span>What assumptions travel with the design?</a>
+</div>
+</header>
+<main>
+<section id="controls">
+<small>L1 &nbsp; / &nbsp; controlled comparison</small>
+<h2>Read the bridge before the explanation</h2>
+<p>Switch versions in place. Compare A to B for weight, B to C for organization, C to D for ordinary type. Every graph uses the same 24 synthetic centers, disks, edges, endpoint rules and colors. The snapshot is at 140 m. The chart sweeps 128–264 m.</p>
+<div id="chooser"></div>
+<div id="proofs" aria-live="polite">
+<figure data-tab="A · Original"><img src="../examples/habitat-links/figure.svg" alt="Original network and connectivity chart with two bold sentence headings"><figcaption>A &nbsp; Two 9.5 pt DejaVu Sans headings at 700 repeat facts already visible below. <a href="../examples/habitat-links/figure.pdf">PDF</a></figcaption></figure>
+<figure data-tab="B · Weight"><img src="weight/habitat-links/figure.svg" alt="Original labels at regular weight"><figcaption>B &nbsp; Change only title weight to 400. Both introductory blocks still ask to be read first. <a href="weight/habitat-links/figure.pdf">PDF</a></figcaption></figure>
+<figure data-tab="C · Organization"><img src="local/habitat-links/figure.svg" alt="Map condition beside the sample size, interval above the shaded span"><figcaption>C &nbsp; Keep DejaVu Sans regular and STIX. Move the joining event to its step. The interval and the map condition have different scopes. <a href="local/habitat-links/figure.pdf">PDF</a></figcaption></figure>
+<figure data-tab="D · Pairing"><img src="auto/habitat-links/figure.svg" alt="Arial map and step chart with STIX variables"><figcaption>D &nbsp; Arial leaves more room around the event label. MathText retains STIX. This working choice awaits the owner's review. <a href="auto/habitat-links/figure.pdf">PDF</a></figcaption></figure>
+</div>
+<p><em>Example paper caption.</em> Every synthetic patch has a neighbor at 140 m. Two components remain until the L–M edge enters at 240 m. Open markers show left limits and solid markers show attained counts. Disks have radius <i>r</i>/2.</p>
+<p>The journal template owns the caption. Inside the figure, keep the condition, evidence status and rule beside the marks. Give a stand-alone teaser one claim when it must travel alone.</p>
+<figure><img src="standalone/habitat-links/figure.svg" alt="Teaser with one takeaway and synthetic status"><figcaption>Teaser &nbsp; A regular serif statement and a compact sample note accompany the same comparison. The notes next to the bridge explain the dashed line without a legend.</figcaption></figure>
+</section>
+<section id="type">
+<small>L1 &nbsp; / &nbsp; placed typography</small>
+<h2>Read a symbol in context</h2>
+<p>These 504 pt plates show a synthetic velocity update. Compare the fraction, Greek letter, subscript and inverse seconds against ordinary labels. The panel identifier is deliberately heavier for navigation. Each linked report records requests, skipped candidates, roles and observed export faces.</p>
+<figure><img src="type/scientific/figure.svg" alt="Arial with STIX symbols"><figcaption><a href="type/scientific/resolved.json">Scientific</a> · Evergreen. Regular Arial and STIX variables for dense axes. Separate stroke and endpoint color support comparisons.</figcaption></figure>
+<figure><img src="type/manuscript/figure.svg" alt="Times body with STIX symbols"><figcaption><a href="type/manuscript/resolved.json">Manuscript</a> · Mineral. Times New Roman and STIX match a Times paper. Supply the actual manuscript face when known.</figcaption></figure>
+<figure><img src="type/serif/figure.svg" alt="STIXGeneral across text and equations"><figcaption><a href="type/serif/resolved.json">Serif</a> · Tide. STIXGeneral and STIX with 0.5 pt more space in formula and symbol sizes. Inspect scripts in a dense derivation.</figcaption></figure>
+<figure><img src="type/mixed/figure.svg" alt="STIX Two Text statement with Arial and sans math"><figcaption><a href="type/mixed/resolved.json">Mixed</a> · Orchard. STIX Two Text for the statement, Arial labels and DejaVu Sans math. Allow room for the broader expression.</figcaption></figure>
+</section>
+<section id="color"><small>L1 &nbsp; / &nbsp; palettes</small>
+<h2>Keep identity across a change</h2>
+<figure><img src="palettes/figure.svg" alt="Six palette families illustrate a reference series and an excursion above a threshold"><figcaption>Schematic. Circles trace the reference and diamonds trace the comparison. Only the final two diamonds exceed the dashed threshold. The tinted strip identifies the excursion region. <a href="palettes/figure.pdf">Print proof</a></figcaption></figure>
+<dl><dt>Evergreen</dt><dd>Preserve the habitat map’s green links and orange unresolved bridge.</dd>
+<dt>Berry</dt><dd>Contrast two intervention paths. Reinforce with a broken or intact edge.</dd>
+<dt>Tide</dt><dd>Separate a field from an excursion without tinting source imagery.</dd>
+<dt>Orchard</dt><dd>Keep categories stable through a permutation. Carry IDs as well.</dd>
+<dt>Mineral</dt><dd>Use distinct endpoints for paired observations. Position carries magnitude.</dd>
+<dt>Graphite</dt><dd>For grayscale output rely on shape and stroke pattern where tones converge.</dd></dl>
+</section>
+<section id="marks"><small>L1 → L3 &nbsp; / &nbsp; local grammar</small>
+<h2>Follow a trace, or follow a computation?</h2>
+<figure><img src="routes/figure.svg" alt="Eight types of connectors and a cell magnification"><figcaption>Use an unheaded guide for identity. Dashed guides delimit the crop. A ring selects one particle within that cell. The frame identifies a changed scale. <a href="routes/figure.pdf">PDF</a></figcaption></figure>
+<p>An arrow can express a transformation, dependency or axis direction. Indicate which input changes. Use a frame to delimit scope and a fill for membership or support. In a sampled grid, show the actual cells before considering interpolated boundaries.</p>
+</section>
+<section id="transfer"><small>Across tasks</small>
+<h2>Keep different reading orders</h2>
+<figure><img src="auto/spectral-filter/figure.svg" alt="A projected unit circle with a component calculation"><figcaption><a href="auto/spectral-filter/figure.pdf">Theory</a> · Follow the projected vector into the coefficient table. The change from 0.6 to 0.15 supplies the conclusion.</figcaption></figure>
+<figure><img src="auto/patch-router/figure.svg" alt="Synthetic patch routing with indexed reconstruction"><figcaption><a href="auto/patch-router/figure.pdf">Architecture</a> · Module names navigate the overview. Track the same orange outline through the gate, branch and return address.</figcaption></figure>
+<figure><img src="auto/residual-shell/figure.svg" alt="Two forecast cases linked to points and subgroup counts"><figcaption><a href="auto/residual-shell/figure.pdf">Motivation</a> · Selected traces identify individual points. Equal-mass markers preserve the 90 to 10 ratio in the synthetic population.</figcaption></figure>
+<figure><img src="../research/seed-sensitivity/figure.svg" alt="Published paired losses over two seeds"><figcaption><a href="../research/seed-sensitivity/README.md">Research analysis</a> · Published 200M runs from Chu et al., Table 4. Two close values change order. Read the labels at the ends of each pair before interpreting the difference.</figcaption></figure>
+</section>
+<section id="evidence">
+<h2>What has been checked?</h2>
+<p>Miniatures illustrate design decisions. Their live SVG labels can substitute fonts. The publication proofs above use outlines. Review at 7 inches wide, adjusting for display scale. On narrow screens open the linked PDF. This edition has local agent reviews and no package acceptance or controlled quality score.</p>
+<nav><a href="../docs/progress.md">Scope and gaps</a><a href="../docs/atlas.md">Figure readings</a><a href="../docs/typography.md">Proof notes</a><a href="../golden/README.md">Agent runs</a><a href="../scripts/stylebook.py">Editable plates</a></nav>
+</section>
+</main>
+<footer>SciVisRecipe &nbsp; / &nbsp; 12 December 2026</footer>
+<script>
+const proofs = [...document.querySelectorAll('#proofs figure')];
+const buttons = proofs.map((fig,i) => {
+  const button = document.createElement('button');
+  button.textContent = fig.dataset.tab;
+  button.onclick = () => show(i);
+  document.getElementById('chooser').append(button);
+  return button;
+});
+function show(index) {
+  proofs.forEach((fig,i) => {
+    fig.hidden = i !== index;
+    buttons[i].setAttribute('aria-pressed',String(i === index));
+  });
+}
+show(3);
+</script>
+</html>

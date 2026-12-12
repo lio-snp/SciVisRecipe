@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<title>Inspect the errors behind one off-diagonal count · Constructed illustration</title><desc>Of ten O records, two are predicted as 0. Records 04 and 08 exhaust that cell. One of ten zeros is predicted as O.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow314B85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#314B85"/></marker><marker id="arrowA53B2D" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A53B2D"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="110" y="18" text-anchor="middle" font-size="13" fill="#24292F">Prediction</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="83" y="41" text-anchor="middle" font-size="13" fill="#24292F">O</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="40" y="77" text-anchor="middle" font-size="13" fill="#24292F">O</text>
+<rect x="59" y="47" width="48" height="48" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="83" y="77" text-anchor="middle" font-size="16" fill="#24292F">8</text>
+<rect x="109" y="47" width="48" height="48" fill="#A53B2D" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="133" y="77" text-anchor="middle" font-size="16" fill="#FFFFFF">2</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="133" y="41" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="40" y="127" text-anchor="middle" font-size="13" fill="#24292F">0</text>
+<rect x="59" y="97" width="48" height="48" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="83" y="127" text-anchor="middle" font-size="16" fill="#24292F">1</text>
+<rect x="109" y="97" width="48" height="48" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="133" y="127" text-anchor="middle" font-size="16" fill="#24292F">9</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="27" y="43" text-anchor="middle" font-size="13" fill="#24292F">True</text>
+<polyline points="160,71 187,71 187,108 202,108" fill="none" stroke="#A53B2D" stroke-width="1.5"/>
+<polyline points="187,71 202,71" fill="none" stroke="#A53B2D" stroke-width="1.5"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="272" y="41" text-anchor="middle" font-size="13" fill="#24292F">ID     true → read</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="272" y="76" text-anchor="middle" font-size="16" fill="#A53B2D">#04     O → 0</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="272" y="113" text-anchor="middle" font-size="16" fill="#A53B2D">#08     O → 0</text>
+</svg>

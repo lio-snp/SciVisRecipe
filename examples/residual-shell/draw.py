@@ -39,9 +39,12 @@ def draw(Page, design):
     center = np.array([153, 140])
     radius = 96
     xy = center + points * [radius, -radius]
-    p.text(12, 12, "Forecast errors", "panel_title")
-    p.text(102, 12, r"$e_t=y_t-\hat{y}_t$", "formula")
-    p.text(285, 12, "100 synthetic cases", "annotation", "slate", "right")
+    original = design["text"] == "original"
+    label = "panel_title" if original else "object"
+    p.text(12, 12, "Forecast errors", label)
+    formula_x = 88 if design["mathtext"] == "dejavusans" else 102
+    p.text(formula_x, 12, r"$e_t=y_t-\hat{y}_t$", "formula")
+    p.text(285, 12, "100 synthetic cases", "annotation" if original else "source", "slate", "right")
     for scale, fill, style in [(SCALE, "added_region", "extension"), (1, "base", "boundary")]:
         f, s = design["fills"][fill], design["strokes"][style]
         p.ax.add_patch(Circle(center, radius*scale, color="white"))
@@ -78,7 +81,7 @@ def draw(Page, design):
         x, y = xy[i]
         p.connector((x, y), (314, top), "correspondence", "focal", .8, via=[(289, top)])
         marker(i, 318, top, 5.2)
-        p.text(327, top, name, "panel_title", "focal")
+        p.text(327, top, name, label, "focal")
         p.text(492, top, r"$(e_{12},e_6)=$" + f" ({points[i,0]:.2f}, {points[i,1]:.2f})",
                "annotation", align="right")
         base = top + 47
@@ -92,8 +95,12 @@ def draw(Page, design):
         for k in [5, 11]:
             p.ax.plot(times[k], base-28*actual[j,k], "o", ms=3.7, color=c["focal"])
     p.line([(313, 182), (494, 182)], "grid")
-    p.text(314, 196, "Inside original set", "panel_title")
-    p.text(493, 196, f"{hit.sum()} / 100", "panel_title", align="right")
+    if design["text"] == "standalone":
+        p.text(314, 196, "Half the tail falls outside", "conclusion")
+        p.text(493, 196, f"{hit.sum()}/100 inside", "annotation", align="right")
+    else:
+        p.text(314, 196, "Inside original set", label)
+        p.text(493, 196, f"{hit.sum()} / 100", label, align="right")
     for i in range(100):
         marker(i, 318+8.8*(i//5)+(6 if i >= 90 else 0), 211+8.2*(i%5), 4.1)
     p.text(314, 258, f"Routine  {hit[:90].sum()}/90 ({hit[:90].mean():.0%})", color="anchor")

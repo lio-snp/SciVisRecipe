@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<title id="name">Break a trace at missing times</title>
+<desc id="note">Show where observation stopped. End segments at valid samples and leave missing time blank. Original synthetic diagram. No measured data or external artwork.</desc>
+<rect width="300" height="120" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<path d="M21 77 L48 45 L88 64 M195 36 L242 52 L274 25" stroke="#024638" stroke-width="2" fill="none"/>
+<circle cx="21" cy="77" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="48" cy="45" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="88" cy="64" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="195" cy="36" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="242" cy="52" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<circle cx="274" cy="25" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
+<path d="M88 95 L195 95" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<path d="M88 90 L88 100" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<path d="M195 90 L195 100" stroke="#BF5700" stroke-width="1.5" fill="none"/>
+<text x="141.5" y="86" fill="#BF5700" font-size="14">Unobserved</text>
+</g>
+</svg>

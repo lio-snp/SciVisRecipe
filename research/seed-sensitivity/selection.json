@@ -1,0 +1,222 @@
+{
+  "task": {
+    "id": "seed-sensitivity",
+    "source": "nestor",
+    "locator": "Table 4, PDF p. 24, rows 1–8",
+    "claim": "Among the paired 200M ablations the order of rows 1 and 6 changes between two seeds.",
+    "prior": "The rank from a single run might be stable.",
+    "gap": "Which configurations exchange order and how large is the within-row change relative to the differences between models?",
+    "position": "analysis",
+    "role": "compare_alternatives",
+    "relation": "tradeoff",
+    "audience": "specialist",
+    "purpose": "research",
+    "objects": [
+      "metric",
+      "resource"
+    ],
+    "inputs": [
+      "metric_values",
+      "metric_units",
+      "matched_conditions",
+      "budgets",
+      "quality",
+      "cost_units"
+    ],
+    "focal_inputs": [
+      "metric_values",
+      "metric_units"
+    ],
+    "evidence": "heldout_result"
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "metric-profile",
+      "profile": "diagnostic",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Align metric rows by condition and preserve each unit. Identify reversals that a scalar average hides.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "tradeoff",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric",
+          "resource"
+        ],
+        "focal_inputs": [
+          "metric_units",
+          "metric_values"
+        ],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 4,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [
+        {
+          "id": "close-ranks",
+          "author": "local agent",
+          "revision": "seed-sensitivity@1",
+          "source": "research/seed-sensitivity/README.md",
+          "targets": [
+            "metric-profile"
+          ],
+          "dimension": "reported precision",
+          "decision": "conditional guidance",
+          "lesson": "When order depends on a difference near display resolution, label paired values at reported precision and preserve ties.",
+          "applies": {
+            "evidence": "heldout_result",
+            "inputs": [
+              "metric_values",
+              "matched_conditions"
+            ]
+          },
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "metric-profile"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric",
+            "resource"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "resource-frontier",
+      "profile": "diagnostic",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Compare achievable quality at common budgets. Mark dominated configurations and uncertainty before connecting points.",
+      "perspective": "resource",
+      "fit": {
+        "relation": "tradeoff",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric",
+          "resource"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "budgets",
+          "cost_units",
+          "matched_conditions",
+          "quality"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric",
+            "resource"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not extrapolate beyond sampled budgets.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/resource-frontier.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "budget-match",
+          "dominance-witness"
+        ],
+        "proposed_recipes": [
+          "budget-choice"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [],
+  "illustrations": [],
+  "evidence": "heldout_result",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which configurations exchange order and how large is the within-row change relative to the differences between models?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

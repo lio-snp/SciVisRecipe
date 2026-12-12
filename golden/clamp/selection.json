@@ -1,0 +1,126 @@
+{
+  "task": {
+    "material": {
+      "excerpt": "Consider a deterministic controller. Fix the input and replace the intermediate gate rule by a constant. The output still depends on the input through the bypass. What changes?",
+      "source": {
+        "u": 3,
+        "equations": [
+          "g = 2u",
+          "y = u + g"
+        ],
+        "do_g": 1,
+        "target": "y",
+        "protocol": "The same input and output rule apply to both worlds. No random disturbances."
+      }
+    },
+    "claim": "Setting the gate breaks one dependency while the bypass survives.",
+    "prior": "The clamp disconnects every path from input to output.",
+    "gap": "Which edge is removed under the intervention, and what is the resulting output?",
+    "position": "problem_setup",
+    "role": "define_task",
+    "relation": "intervention",
+    "objects": [
+      "graph",
+      "intervention"
+    ],
+    "inputs": [
+      "causal_model",
+      "intervention",
+      "target",
+      "matched_conditions"
+    ],
+    "focal_inputs": [
+      "intervention"
+    ],
+    "audience": "specialist",
+    "evidence": "conceptual_illustration",
+    "purpose": "research"
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "matched-intervention",
+      "profile": "theory",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Pair two defined worlds. Mark the intervention, the severed dependencies and the target outcome.",
+      "perspective": "causal",
+      "fit": {
+        "relation": "intervention",
+        "role": "define_task",
+        "objects": [
+          "graph",
+          "intervention"
+        ],
+        "focal_inputs": [
+          "intervention"
+        ],
+        "supported_by": [
+          "causal_model",
+          "intervention",
+          "matched_conditions",
+          "target"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 2,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "graph",
+            "intervention"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "An observational difference cannot identify an intervention. Show assumed and identified quantities separately.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/matched-intervention.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "intervention-cut",
+          "model-twin"
+        ],
+        "proposed_recipes": [
+          "forced-valve"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [],
+  "illustrations": [],
+  "evidence": "conceptual_illustration",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which edge is removed under the intervention, and what is the resulting output?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

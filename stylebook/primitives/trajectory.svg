@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Sampled path</title>
+<desc>Illustrative synthetic example. Show a variable evolving over time.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">10 s</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13"></text><polyline points="30.00,80.00 50.00,71.00 70.00,72.00 90.00,44.00 110.00,52.00 130.00,37.00 150.00,24.00 170.00,35.00 190.00,52.00 210.00,70.00 230.00,63.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="30" cy="80" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="50" cy="71" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="70" cy="72" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="90" cy="44" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="52" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="130" cy="37" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="150" cy="24" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="170" cy="35" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="190" cy="52" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="210" cy="70" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="230" cy="63" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+</g>
+</svg>

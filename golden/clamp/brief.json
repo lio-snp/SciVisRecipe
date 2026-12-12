@@ -1,0 +1,37 @@
+{
+  "material": {
+    "excerpt": "Consider a deterministic controller. Fix the input and replace the intermediate gate rule by a constant. The output still depends on the input through the bypass. What changes?",
+    "source": {
+      "u": 3,
+      "equations": [
+        "g = 2u",
+        "y = u + g"
+      ],
+      "do_g": 1,
+      "target": "y",
+      "protocol": "The same input and output rule apply to both worlds. No random disturbances."
+    }
+  },
+  "claim": "Setting the gate breaks one dependency while the bypass survives.",
+  "prior": "The clamp disconnects every path from input to output.",
+  "gap": "Which edge is removed under the intervention, and what is the resulting output?",
+  "position": "problem_setup",
+  "role": "define_task",
+  "relation": "intervention",
+  "objects": [
+    "graph",
+    "intervention"
+  ],
+  "inputs": [
+    "causal_model",
+    "intervention",
+    "target",
+    "matched_conditions"
+  ],
+  "focal_inputs": [
+    "intervention"
+  ],
+  "audience": "specialist",
+  "evidence": "conceptual_illustration",
+  "purpose": "research"
+}

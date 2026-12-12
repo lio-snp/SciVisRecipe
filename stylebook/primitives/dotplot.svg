@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Stacked observations</title>
+<desc>Illustrative synthetic example. Preserve individual counts at repeated values.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">10</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13"></text><circle cx="50" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="50" cy="74" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="70" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="90" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="90" cy="74" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="90" cy="63" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="90" cy="52" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="74" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="63" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="52" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="41" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="30" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="130" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="170" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="190" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="190" cy="74" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="190" cy="63" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="190" cy="52" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="210" cy="85" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="210" cy="74" r="4.5" fill="#024638" stroke="none" stroke-width="1.8"/>
+</g>
+</svg>

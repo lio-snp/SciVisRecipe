@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Many-way incidence</title>
+<desc>Illustrative synthetic example. Show one relation involving several members jointly.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="110" cy="60" rx="79" ry="42" fill="#d5e6e2" stroke="#024638"/><circle cx="67" cy="46" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="110" cy="80" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="155" cy="55" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="220" cy="63" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><text x="113" y="43" text-anchor="middle" fill="#2d3236" font-size="13">H</text>
+</g>
+</svg>

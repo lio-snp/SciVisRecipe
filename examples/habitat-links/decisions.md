@@ -33,6 +33,10 @@ Evidence — synthetic, draw.py, POINTS and exact pair-distance sweep.
 
 History · habitat-links@2 · threshold readability — When two graph events are close on the count scale, check the last jump at placement size. If compressed, enlarge the event window, keep the full sweep available and distinguish attained values from left limits.
 
+History · habitat-links@2 · paper typography — For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.
+
+History · habitat-links@2 · palette and graphical elements — Retain evergreen hues, disks, markers and connectivity encoding for this comparison. Figure, typography and package acceptance remain open.
+
 **filtration** — Track a component through a filtration. Align the merge event with a change in the connectivity signature.
 
 Read diagnostic / ordered_states in this order — initial state → change → consequence.

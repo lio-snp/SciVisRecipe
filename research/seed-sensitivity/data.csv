@@ -1,0 +1,5 @@
+row,short_name,stored_M,relative_flops,seed42,seed43
+1,MoE,787,1.00,3.108,3.113
+5,Single column,787,1.00,3.116,3.113
+6,Earlier schedule,935,1.06,3.107,3.124
+8,NESTOR,762,0.98,3.092,3.088

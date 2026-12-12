@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<title>The marginal gain depends on what is enabled · Constructed illustration</title><desc>Latency falls from 20 to 14 ms with caching and to 12 ms with both options. Prefetch saves 2 ms conditional on caching.</desc>
+<defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow006980" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#006980"/></marker><marker id="arrow9A4D00" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9A4D00"/></marker></defs>
+<rect width="360" height="160" fill="white"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="35" y="24" text-anchor="middle" font-size="13" fill="#24292F">Cache</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="103" y="24" text-anchor="middle" font-size="13" fill="#24292F">Prefetch</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="205" y="24" text-anchor="middle" font-size="13" fill="#24292F">Time (ms)</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="317" y="24" text-anchor="middle" font-size="13" fill="#24292F">Change</text>
+<rect x="28" y="42" width="14" height="14" fill="#FFFFFF" stroke="#006980" stroke-width="1"/>
+<rect x="96" y="42" width="14" height="14" fill="#FFFFFF" stroke="#006980" stroke-width="1"/>
+<rect x="148" y="41" width="120" height="16" fill="#006980" stroke="none" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="282" y="53" text-anchor="middle" font-size="13" fill="#24292F">20</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="317" y="53" text-anchor="middle" font-size="13" fill="#9A4D00">—</text>
+<rect x="28" y="84" width="14" height="14" fill="#006980" stroke="#006980" stroke-width="1"/>
+<rect x="96" y="84" width="14" height="14" fill="#FFFFFF" stroke="#006980" stroke-width="1"/>
+<rect x="148" y="83" width="84" height="16" fill="#006980" stroke="none" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="246" y="95" text-anchor="middle" font-size="13" fill="#24292F">14</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="317" y="95" text-anchor="middle" font-size="13" fill="#9A4D00">−6</text>
+<rect x="28" y="126" width="14" height="14" fill="#006980" stroke="#006980" stroke-width="1"/>
+<rect x="96" y="126" width="14" height="14" fill="#006980" stroke="#006980" stroke-width="1"/>
+<rect x="148" y="125" width="72" height="16" fill="#006980" stroke="none" stroke-width="1"/>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="234" y="137" text-anchor="middle" font-size="13" fill="#24292F">12</text>
+<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="317" y="137" text-anchor="middle" font-size="13" fill="#9A4D00">−2</text>
+</svg>

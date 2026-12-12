@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Uncertainty interval</title>
+<desc>Illustrative synthetic example. Locate an estimate and its uncertainty against a null.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="74.00,18.00 74.00,89.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="4 3"/><text x="74" y="105" text-anchor="middle" fill="#2d3236" font-size="13">0</text><polyline points="52.00,59.00 204.00,59.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="137" cy="59" r="6" fill="#024638" stroke="none" stroke-width="1.8"/><text x="137" y="37" text-anchor="middle" fill="#2d3236" font-size="13">95% CI</text><polyline points="52.00,51.00 52.00,67.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="204.00,51.00 204.00,67.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+</g>
+</svg>

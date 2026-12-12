@@ -1,0 +1,798 @@
+{
+  "mapping": {
+    "title": "Track a selected case",
+    "family": "mapping",
+    "primitives": [
+      "point-cloud",
+      "trajectory"
+    ],
+    "purpose": "Recover a named outlier in a trace.",
+    "inputs": "Case key, coordinates and trace.",
+    "combine": "Carry the ring and key across an unheaded guide.",
+    "invariant": "Both marks must refer to the same case.",
+    "avoid": "Nearest neighbors cannot substitute for a missing key.",
+    "image": "stylebook/micro/mapping.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork. Applies the existing mapping component in knowledge/components.json.",
+    "status": "rendered"
+  },
+  "index-permutation": {
+    "title": "Trace a reorder",
+    "family": "mapping",
+    "primitives": [
+      "permutation",
+      "matrix"
+    ],
+    "purpose": "See which index moved after sorting.",
+    "inputs": "Original IDs and sorted order.",
+    "combine": "Connect each key to its new rank. Emphasize the selected path.",
+    "invariant": "Each key occurs once on both sides.",
+    "avoid": "Filtering and duplication need explicit unmatched paths.",
+    "image": "stylebook/micro/index-permutation.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "split-lineage": {
+    "title": "Record a split",
+    "family": "mapping",
+    "primitives": [
+      "tree",
+      "cohort"
+    ],
+    "purpose": "Trace two descendants to one source.",
+    "inputs": "Parent ID and child assignments.",
+    "combine": "Fork a leader and show the retained parent prefix.",
+    "invariant": "Child counts sum to the parent for a partition.",
+    "avoid": "Overlapping samples require intersection counts.",
+    "image": "stylebook/micro/split-lineage.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "fold-membership": {
+    "title": "Locate held-out cases",
+    "family": "mapping",
+    "primitives": [
+      "matrix",
+      "cohort"
+    ],
+    "purpose": "Reveal how held-out membership rotates.",
+    "inputs": "Fold assignments per case.",
+    "combine": "Place one mark per held-out case in a fold-by-case grid.",
+    "invariant": "Each case appears once in ordinary disjoint K-fold testing.",
+    "avoid": "Repeated splits need a repetition axis.",
+    "image": "stylebook/micro/fold-membership.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "node-to-cell": {
+    "title": "Bind a graph edge to a matrix cell",
+    "family": "mapping",
+    "primitives": [
+      "node",
+      "edges",
+      "matrix"
+    ],
+    "purpose": "Find a directed edge in an adjacency array.",
+    "inputs": "Directed edges and row convention.",
+    "combine": "Repeat endpoint labels on the source row and target column.",
+    "invariant": "Reversing a directed edge transposes its cell.",
+    "avoid": "A symmetric view hides direction.",
+    "image": "stylebook/micro/node-to-cell.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "token-span": {
+    "title": "Resolve offsets in text",
+    "family": "mapping",
+    "primitives": [
+      "token-sequence"
+    ],
+    "purpose": "Identify exactly which tokens a phrase covers.",
+    "inputs": "Tokenization and start/end offsets.",
+    "combine": "Align token boundaries with a half-open range.",
+    "invariant": "Keep the same tokenizer and index origin.",
+    "avoid": "Character positions need a separate conversion.",
+    "image": "stylebook/micro/token-span.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "tensor-address": {
+    "title": "Follow a slice index",
+    "family": "mapping",
+    "primitives": [
+      "tensor-slice",
+      "matrix"
+    ],
+    "purpose": "Locate a tensor element on one plane.",
+    "inputs": "Axis order and zero-based address.",
+    "combine": "Select the plane, then mark its row and column intersection.",
+    "invariant": "Retain shape and axis order after slicing.",
+    "avoid": "Flattening without strides loses the address.",
+    "image": "stylebook/micro/tensor-address.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "paired-subjects": {
+    "title": "Join repeated measurements",
+    "family": "mapping",
+    "primitives": [
+      "dotplot",
+      "cohort"
+    ],
+    "purpose": "Distinguish individual reversals from group change.",
+    "inputs": "Matched IDs and two observed values per ID.",
+    "combine": "Join observations within individuals on a common vertical scale.",
+    "invariant": "Preserve direction and missing pairs.",
+    "avoid": "Independent samples cannot supply connecting lines.",
+    "image": "stylebook/micro/paired-subjects.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "slice-registration": {
+    "title": "Register two views",
+    "family": "mapping",
+    "primitives": [
+      "landmarks",
+      "sample"
+    ],
+    "purpose": "Detect an offset against common landmarks.",
+    "inputs": "Paired fiducials and registered frames.",
+    "combine": "Extend horizontal guides through corresponding landmarks.",
+    "invariant": "Keep scale and orientation fixed.",
+    "avoid": "Unregistered camera views need a mapping first.",
+    "image": "stylebook/micro/slice-registration.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "linked-event": {
+    "title": "Match an event across channels",
+    "family": "mapping",
+    "primitives": [
+      "trajectory",
+      "event-train"
+    ],
+    "purpose": "Locate a synchronized event in two sensor streams.",
+    "inputs": "Clock mapping and event timestamp.",
+    "combine": "Extend a time cursor through aligned tracks.",
+    "invariant": "Apply clock offsets before drawing the cursor.",
+    "avoid": "Coincidence alone cannot establish a trigger.",
+    "image": "stylebook/micro/linked-event.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "term": {
+    "title": "Attach a radius to its set",
+    "family": "term",
+    "primitives": [
+      "prediction-set",
+      "basis"
+    ],
+    "purpose": "Identify the length controlled by a symbol.",
+    "inputs": "Center, metric, radius and equation.",
+    "combine": "Place r along the segment from center to boundary.",
+    "invariant": "Use equal axis scales for a Euclidean ball.",
+    "avoid": "An anisotropic set needs a direction or metric.",
+    "image": "stylebook/micro/term.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork. Applies the existing term component in knowledge/components.json.",
+    "status": "rendered"
+  },
+  "signed-residual": {
+    "title": "Measure a signed error",
+    "family": "term",
+    "primitives": [
+      "trajectory",
+      "residual"
+    ],
+    "purpose": "Read the sign and magnitude of a miss.",
+    "inputs": "Observation and prediction at the same input.",
+    "combine": "Draw the displacement from prediction to observation.",
+    "invariant": "State the subtraction order.",
+    "avoid": "A distance alone loses sign.",
+    "image": "stylebook/micro/signed-residual.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "edge-coefficient": {
+    "title": "Name a local multiplier",
+    "family": "term",
+    "primitives": [
+      "operation",
+      "edges"
+    ],
+    "purpose": "Explain a contribution before aggregation.",
+    "inputs": "Input value and edge coefficient.",
+    "combine": "Put the factor on its directed edge and the product at its tip.",
+    "invariant": "Preserve the sign and the multiplication order.",
+    "avoid": "Nonlinear effects cannot be summarized by one constant.",
+    "image": "stylebook/micro/edge-coefficient.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "sum-window": {
+    "title": "Bind a sum to its support",
+    "family": "term",
+    "primitives": [
+      "stencil",
+      "trajectory"
+    ],
+    "purpose": "Show which samples enter one sum.",
+    "inputs": "Sample values and inclusive index bounds.",
+    "combine": "Bracket exactly the included cells and write the sum above.",
+    "invariant": "Match endpoint inclusion and indexing.",
+    "avoid": "A weighted kernel needs its coefficients.",
+    "image": "stylebook/micro/sum-window.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "norm-components": {
+    "title": "Bind a norm to projections",
+    "family": "term",
+    "primitives": [
+      "basis",
+      "projection"
+    ],
+    "purpose": "Explain the source of a vector magnitude.",
+    "inputs": "Orthogonal components and units.",
+    "combine": "Place the components on perpendicular legs and the norm on the diagonal.",
+    "invariant": "Use one length scale and an orthonormal basis.",
+    "avoid": "An oblique basis needs a metric tensor.",
+    "image": "stylebook/micro/norm-components.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "threshold-gate": {
+    "title": "Locate an inclusive cutoff",
+    "family": "term",
+    "primitives": [
+      "gate",
+      "step-response"
+    ],
+    "purpose": "Resolve the state at a tie.",
+    "inputs": "Threshold and exact inequality.",
+    "combine": "Pair open and filled endpoints at the cutoff.",
+    "invariant": "The filled mark belongs to the included branch.",
+    "avoid": "A soft gate needs its continuous response.",
+    "image": "stylebook/micro/threshold-gate.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "unit-conversion": {
+    "title": "Align equivalent scales",
+    "family": "term",
+    "primitives": [
+      "interval-track"
+    ],
+    "purpose": "Check whether different units encode the same length.",
+    "inputs": "Unit transform and range.",
+    "combine": "Align paired ticks and label both units.",
+    "invariant": "Each paired position denotes one physical quantity.",
+    "avoid": "Affine conversions with offsets need both origins.",
+    "image": "stylebook/micro/unit-conversion.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "weighted-pool": {
+    "title": "Explain a pooled rate",
+    "family": "term",
+    "primitives": [
+      "weights",
+      "cohort"
+    ],
+    "purpose": "Expose why equally averaging rates fails.",
+    "inputs": "Disjoint group sizes and success counts.",
+    "combine": "Allocate one cell per case and fill successes within each group.",
+    "invariant": "Divide pooled successes by all eligible cases.",
+    "avoid": "Sampling weights require weighted mass instead of raw counts.",
+    "image": "stylebook/micro/weighted-pool.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "likelihood-area": {
+    "title": "Separate density from probability",
+    "family": "term",
+    "primitives": [
+      "density",
+      "interval"
+    ],
+    "purpose": "Connect probability to integrated area.",
+    "inputs": "Normalized density and event interval.",
+    "combine": "Shade only the region under the curve over the interval.",
+    "invariant": "Match support and integration variable.",
+    "avoid": "A density ordinate alone gives no interval mass.",
+    "image": "stylebook/micro/likelihood-area.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "constraint-slack": {
+    "title": "Show unused capacity",
+    "family": "term",
+    "primitives": [
+      "resource-budget",
+      "interval"
+    ],
+    "purpose": "See how far a feasible allocation is from a bound.",
+    "inputs": "Actual usage and upper limit.",
+    "combine": "Bracket the unused segment on the same ruler as usage.",
+    "invariant": "Compute limit minus usage in the original units.",
+    "avoid": "Violations need a signed overrun mark.",
+    "image": "stylebook/micro/constraint-slack.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "zoom": {
+    "title": "Enlarge a marked region",
+    "family": "zoom",
+    "primitives": [
+      "sample",
+      "bounding-box"
+    ],
+    "purpose": "Find the source of a high-resolution detail.",
+    "inputs": "Crop extent and scale factor.",
+    "combine": "Join matching corners without arrowheads and replicate the marks.",
+    "invariant": "Preserve aspect, orientation and contents.",
+    "avoid": "Resampled detail cannot support new resolution claims.",
+    "image": "stylebook/micro/zoom.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork. Applies the existing zoom component in knowledge/components.json.",
+    "status": "rendered"
+  },
+  "time-detail": {
+    "title": "Stretch a short event",
+    "family": "zoom",
+    "primitives": [
+      "trajectory",
+      "interval-track"
+    ],
+    "purpose": "Separate rapid changes inside a short window.",
+    "inputs": "Timed samples and crop bounds.",
+    "combine": "Magnify time only and repeat the window limits.",
+    "invariant": "Keep the vertical scale stable.",
+    "avoid": "Do not compare slopes across the two time scales.",
+    "image": "stylebook/micro/time-detail.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "pixel-neighborhood": {
+    "title": "Expose a stencil footprint",
+    "family": "zoom",
+    "primitives": [
+      "stencil",
+      "matrix"
+    ],
+    "purpose": "See the neighbors consumed by one update.",
+    "inputs": "Grid, offsets and boundary rule.",
+    "combine": "Highlight the center and color only participating neighbors.",
+    "invariant": "Retain orientation and kernel support.",
+    "avoid": "A square crop can hide excluded diagonals.",
+    "image": "stylebook/micro/pixel-neighborhood.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "graph-ego": {
+    "title": "Extract a one-hop neighborhood",
+    "family": "zoom",
+    "primitives": [
+      "node",
+      "edges"
+    ],
+    "purpose": "Identify immediate contacts and their internal links.",
+    "inputs": "Adjacency and center ID.",
+    "combine": "Ring the center and retain edges between its immediate neighbors.",
+    "invariant": "Define directed reachability before extracting.",
+    "avoid": "A neighborhood cannot establish global connectivity.",
+    "image": "stylebook/micro/graph-ego.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "layer-cutaway": {
+    "title": "Reveal a hidden plane",
+    "family": "zoom",
+    "primitives": [
+      "tensor-slice",
+      "voxel"
+    ],
+    "purpose": "Show where an interior layer sits in depth.",
+    "inputs": "Ordered planes and depth index.",
+    "combine": "Offset the selected plane while preserving the stacking order.",
+    "invariant": "Disclose the artificial separation.",
+    "avoid": "Exploded distance is unrelated to physical spacing.",
+    "image": "stylebook/micro/layer-cutaway.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "branch-expansion": {
+    "title": "Open one operator",
+    "family": "zoom",
+    "primitives": [
+      "operation",
+      "gate"
+    ],
+    "purpose": "Locate the internal order of a composite transformation.",
+    "inputs": "Input/output ports and operator definition.",
+    "combine": "Retain both port names when exposing the two inner steps.",
+    "invariant": "Composition order must match the formula.",
+    "avoid": "Unknown internals should remain opaque.",
+    "image": "stylebook/micro/branch-expansion.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "tail-detail": {
+    "title": "Recover sparse tail counts",
+    "family": "zoom",
+    "primitives": [
+      "histogram"
+    ],
+    "purpose": "Make rare observations visible without changing their weight.",
+    "inputs": "Bin edges and counts.",
+    "combine": "Repeat the selected bins with direct counts and an explicit vertical multiplier.",
+    "invariant": "Preserve the original edges and denominator.",
+    "avoid": "Do not renormalize the tail silently.",
+    "image": "stylebook/micro/tail-detail.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "field-probe": {
+    "title": "Read a local field value",
+    "family": "zoom",
+    "primitives": [
+      "field",
+      "level-set"
+    ],
+    "purpose": "Connect a scalar value to a sampled location.",
+    "inputs": "Field definition, units and probe coordinates.",
+    "combine": "Place a crosshair on its contour and attach the reading.",
+    "invariant": "Use the same coordinate system as the field.",
+    "avoid": "Do not invent precision between coarse contours.",
+    "image": "stylebook/micro/field-probe.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "omitted-interval": {
+    "title": "Expose an omitted range",
+    "family": "zoom",
+    "primitives": [
+      "interval-track"
+    ],
+    "purpose": "Separate distant clusters without implying uniform distance.",
+    "inputs": "Observed extent and omitted bounds.",
+    "combine": "Break the ruler and label both cut points.",
+    "invariant": "Mark the excluded range and any hidden observations.",
+    "avoid": "Use a full axis when ratios or slopes matter.",
+    "image": "stylebook/micro/omitted-interval.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "local-tangent": {
+    "title": "Mark a local approximation",
+    "family": "zoom",
+    "primitives": [
+      "trajectory",
+      "gradient"
+    ],
+    "purpose": "Distinguish local slope from global shape.",
+    "inputs": "Differentiable curve, contact point and derivative.",
+    "combine": "Pass a short tangent through the marked point.",
+    "invariant": "Use the derivative in the displayed coordinate system.",
+    "avoid": "Avoid at corners or discontinuities.",
+    "image": "stylebook/micro/local-tangent.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "states": {
+    "title": "Locate a change in snapshots",
+    "family": "states",
+    "primitives": [
+      "sample",
+      "landmarks"
+    ],
+    "purpose": "Find when a feature first appears.",
+    "inputs": "Ordered snapshots, times and shared registration.",
+    "combine": "Repeat the same landmarks and label each observation time.",
+    "invariant": "Keep the field of view fixed and show unequal intervals.",
+    "avoid": "Do not infer a continuous trajectory from snapshots.",
+    "image": "stylebook/micro/states.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork. Applies the existing states component in knowledge/components.json.",
+    "status": "rendered"
+  },
+  "observation-gap": {
+    "title": "Break a trace at missing times",
+    "family": "states",
+    "primitives": [
+      "trajectory",
+      "missingness"
+    ],
+    "purpose": "Show where observation stopped.",
+    "inputs": "Observation times and availability mask.",
+    "combine": "End segments at valid samples and leave missing time blank.",
+    "invariant": "Keep the elapsed time proportional through the gap.",
+    "avoid": "A solid interpolation would imply observed continuity.",
+    "image": "stylebook/micro/observation-gap.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "event-alignment": {
+    "title": "Compare event-relative timing",
+    "family": "states",
+    "primitives": [
+      "event-train",
+      "trajectory"
+    ],
+    "purpose": "See different response lags after individual events.",
+    "inputs": "Per-case event times and response timestamps.",
+    "combine": "Shift both clocks to event zero and retain physical durations.",
+    "invariant": "Apply the same event definition to each case.",
+    "avoid": "Alignment removes absolute timing information.",
+    "image": "stylebook/micro/event-alignment.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "update-frontier": {
+    "title": "Expose the search frontier",
+    "family": "states",
+    "primitives": [
+      "node",
+      "edges"
+    ],
+    "purpose": "Distinguish expanded nodes from pending neighbors.",
+    "inputs": "Visited set, pending set and graph.",
+    "combine": "Encode expanded nodes solid and the pending boundary as rings.",
+    "invariant": "Classify all nodes at the same iteration.",
+    "avoid": "A ring cannot imply a guaranteed next choice.",
+    "image": "stylebook/micro/update-frontier.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "queue-transition": {
+    "title": "Show a FIFO update",
+    "family": "states",
+    "primitives": [
+      "queue",
+      "operation"
+    ],
+    "purpose": "Follow what leaves and what remains after a pop.",
+    "inputs": "Queue order and removed ID.",
+    "combine": "Align the survivors and leave a gap at the previous head.",
+    "invariant": "Preserve item order and the single deletion.",
+    "avoid": "A priority queue needs its own selection rule.",
+    "image": "stylebook/micro/queue-transition.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "frozen-path": {
+    "title": "Separate updates from execution",
+    "family": "states",
+    "primitives": [
+      "operation",
+      "edges"
+    ],
+    "purpose": "Show a module used in prediction with fixed weights.",
+    "inputs": "Forward graph and optimizer targets.",
+    "combine": "Keep the forward path intact. Route updates only to the trainable module.",
+    "invariant": "Frozen weights may still pass activations.",
+    "avoid": "Do not infer blocked gradients from freezing alone.",
+    "image": "stylebook/micro/frozen-path.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "intervention-cut": {
+    "title": "Mark a severed input",
+    "family": "states",
+    "primitives": [
+      "intervention",
+      "edges"
+    ],
+    "purpose": "Distinguish a forced value from conditioning.",
+    "inputs": "Causal graph and ideal intervention.",
+    "combine": "Cut the incoming edge and retain the outgoing effect path.",
+    "invariant": "Only incoming links to the intervened node are removed.",
+    "avoid": "Use a mechanism change for a soft intervention.",
+    "image": "stylebook/micro/intervention-cut.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "hysteresis-loop": {
+    "title": "Separate switching directions",
+    "family": "states",
+    "primitives": [
+      "step-response",
+      "trajectory"
+    ],
+    "purpose": "Identify different thresholds on up and down sweeps.",
+    "inputs": "Paired sweeps, direction and switching thresholds.",
+    "combine": "Label each switch and put a direction arrow on its traversal.",
+    "invariant": "Retain traversal order and both thresholds.",
+    "avoid": "Unordered scatter cannot establish history dependence.",
+    "image": "stylebook/micro/hysteresis-loop.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "stopping-rule": {
+    "title": "Separate best and stop times",
+    "family": "states",
+    "primitives": [
+      "learning-curve"
+    ],
+    "purpose": "Explain a checkpoint selected before training ended.",
+    "inputs": "Validation scores, optimization direction and patience.",
+    "combine": "Mark the minimum and count subsequent failures before stopping.",
+    "invariant": "Use validation data only for selection.",
+    "avoid": "A held-out test curve is unsuitable for tuning.",
+    "image": "stylebook/micro/stopping-rule.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "censor-tick": {
+    "title": "Distinguish censoring from events",
+    "family": "states",
+    "primitives": [
+      "survival",
+      "censor"
+    ],
+    "purpose": "Identify a subject leaving observation without a recorded event.",
+    "inputs": "Event times and censoring flags.",
+    "combine": "Place a short tick on the plateau and reserve drops for events.",
+    "invariant": "Update the risk set after censoring without a survival drop.",
+    "avoid": "Competing events need an explicit estimand.",
+    "image": "stylebook/micro/censor-tick.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "contrast": {
+    "title": "Isolate one changed input",
+    "family": "contrast",
+    "primitives": [
+      "trajectory",
+      "operation"
+    ],
+    "purpose": "Identify how a response changes when only the gain doubles.",
+    "inputs": "Matched input sequence and two gains.",
+    "combine": "Overlay both responses on the same zero baseline.",
+    "invariant": "Fix sampling, offset and all other parameters.",
+    "avoid": "Nonlinear saturation would invalidate simple doubling.",
+    "image": "stylebook/micro/contrast.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork. Applies the existing contrast component in knowledge/components.json.",
+    "status": "rendered"
+  },
+  "baseline-difference": {
+    "title": "Center changes on zero",
+    "family": "contrast",
+    "primitives": [
+      "residual",
+      "dotplot"
+    ],
+    "purpose": "Locate positive and negative deviations from a common reference.",
+    "inputs": "Matched scores and baseline.",
+    "combine": "Subtract the same baseline and anchor every stem at zero.",
+    "invariant": "Preserve units and label the reference.",
+    "avoid": "Relative change needs a nonzero denominator.",
+    "image": "stylebook/micro/baseline-difference.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "uncertainty-crossing": {
+    "title": "Check whether an interval spans zero",
+    "family": "contrast",
+    "primitives": [
+      "interval",
+      "dotplot"
+    ],
+    "purpose": "Identify which estimated differences remain compatible with zero.",
+    "inputs": "Contrast estimates and interval definition.",
+    "combine": "Use a shared zero line across directly estimated difference intervals.",
+    "invariant": "Keep confidence level and construction identical.",
+    "avoid": "Marginal interval overlap does not test paired differences.",
+    "image": "stylebook/micro/uncertainty-crossing.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "extra-region": {
+    "title": "Isolate added support",
+    "family": "contrast",
+    "primitives": [
+      "prediction-set",
+      "contour"
+    ],
+    "purpose": "Distinguish added area from the full expanded region.",
+    "inputs": "Nested boundaries and shared coordinates.",
+    "combine": "Fill the outer shape, then mask the original interior.",
+    "invariant": "Show removed area too if sets are not nested.",
+    "avoid": "A projected area cannot establish higher-dimensional volume.",
+    "image": "stylebook/micro/extra-region.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "paired-crop": {
+    "title": "Compare registered details",
+    "family": "contrast",
+    "primitives": [
+      "sample",
+      "mask"
+    ],
+    "purpose": "Locate a changed pixel in matched crops.",
+    "inputs": "Aligned images, crop and identical intensity scale.",
+    "combine": "Use the same corner features as anchors and outline the changed cell.",
+    "invariant": "Retain the original values inside both windows.",
+    "avoid": "Different preprocessing may create artificial contrast.",
+    "image": "stylebook/micro/paired-crop.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "missing-zero": {
+    "title": "Reserve a mark for missingness",
+    "family": "contrast",
+    "primitives": [
+      "missingness",
+      "matrix"
+    ],
+    "purpose": "Prevent missing entries from looking like measured zeros.",
+    "inputs": "Value array and observation mask.",
+    "combine": "Overlay a cross only where no observation exists.",
+    "invariant": "Zero remains a valid numeric value.",
+    "avoid": "Structural exclusions may require a third mark.",
+    "image": "stylebook/micro/missing-zero.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "budget-match": {
+    "title": "Compare at equal cost",
+    "family": "contrast",
+    "primitives": [
+      "resource-budget",
+      "learning-curve"
+    ],
+    "purpose": "Read performance at a common compute budget.",
+    "inputs": "Cost metric, measured budgets and scores.",
+    "combine": "Place a vertical ruler through two observed operating points.",
+    "invariant": "Include identical cost components and units.",
+    "avoid": "Do not extrapolate past an observed budget.",
+    "image": "stylebook/micro/budget-match.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "dominance-witness": {
+    "title": "Identify a dominated choice",
+    "family": "contrast",
+    "primitives": [
+      "pareto",
+      "resource-budget"
+    ],
+    "purpose": "Show which alternative improves both objectives.",
+    "inputs": "Paired objective values and preferred directions.",
+    "combine": "Shade the better quadrant relative to B and name a strict witness.",
+    "invariant": "Compare feasible choices on the same workload.",
+    "avoid": "Overlapping uncertainty may weaken a dominance claim.",
+    "image": "stylebook/micro/dominance-witness.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "model-twin": {
+    "title": "Label paired potential outcomes",
+    "family": "contrast",
+    "primitives": [
+      "counterfactual",
+      "latent"
+    ],
+    "purpose": "Separate a modeled alternative from the factual outcome.",
+    "inputs": "Shared unit, fixed context and potential outcomes.",
+    "combine": "Fork from one unit and use a dashed branch for the modeled alternative.",
+    "invariant": "Hold background variables fixed across the two worlds.",
+    "avoid": "Do not present both outcomes as observed for one unit.",
+    "image": "stylebook/micro/model-twin.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  },
+  "denominator-shift": {
+    "title": "Track a changing denominator",
+    "family": "contrast",
+    "primitives": [
+      "cohort",
+      "weights"
+    ],
+    "purpose": "See why a rate can rise with the same numerator.",
+    "inputs": "Eligibility rule and counts at each stage.",
+    "combine": "Keep each case in the same slot and cross out excluded cases.",
+    "invariant": "Show which cases leave the denominator.",
+    "avoid": "Selection changes cannot establish improved performance.",
+    "image": "stylebook/micro/denominator-shift.svg",
+    "provenance": "Original synthetic diagram. No measured data or external artwork.",
+    "status": "rendered"
+  }
+}

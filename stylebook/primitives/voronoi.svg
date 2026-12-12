@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Nearest-site cells</title>
+<desc>Illustrative synthetic example. Reveal regions assigned to the nearest site.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="40" y="12" width="180" height="96" fill="#ffffff" stroke="#68737d" stroke-width="1.5"/><polyline points="40.00,12.00 130.00,12.00 130.00,56.00 78.00,108.00 40.00,108.00" fill="#d5e6e2" stroke="none" stroke-width="0" stroke-dasharray="none"/><polyline points="78.00,108.00 130.00,56.00 182.00,108.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="130.00,12.00 130.00,56.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="98" cy="56" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="162" cy="56" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<circle cx="130" cy="88" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+</g>
+</svg>

@@ -1,0 +1,858 @@
+{
+  "queue-burden": {
+    "title": "Where the delays accumulate",
+    "version": 1,
+    "status": "proposed",
+    "role": "change_belief",
+    "perspective": "geometric",
+    "composition": "nested-exceptions",
+    "purpose": "Show how a small service queue can account for most delays.",
+    "inputs": [
+      "one queue per request",
+      "delay rule and window",
+      "counts by queue and delay"
+    ],
+    "combine": "Give each request equal area. Partition by queue before filling delayed requests. Compare delayed cells across the partition.",
+    "invariant": "Both queues use the same clock and threshold. Include on-time requests in the denominator.",
+    "avoid": "Overlapping queues would double-count requests. Use an incidence table for multiple memberships.",
+    "recipe": "Of 40 requests, queue A has 2 delays in 32 and B has 6 in 8. B contributes 6/8 of all delays.",
+    "style": {
+      "profile": "teaser",
+      "palette": "evergreen",
+      "typography": "mixed",
+      "placement": "single",
+      "text": "For a standalone teaser, state the share once. Put queue totals under their cells and key the filled state.",
+      "strategy": "standalone"
+    },
+    "variants": [
+      "For thousands of requests, use exact area rectangles and print both counts."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/queue-burden.svg"
+  },
+  "review-backlog": {
+    "title": "The shift behind a pooled rate",
+    "version": 1,
+    "status": "proposed",
+    "role": "expose_failure",
+    "perspective": "statistical",
+    "composition": "group-comparison",
+    "purpose": "Explain a fall in overall completion despite gains in each difficulty stratum.",
+    "inputs": [
+      "period labels",
+      "fixed difficulty rubric",
+      "completed and assigned counts per cell"
+    ],
+    "combine": "Pair periods within each row. Align all rates to one scale and place fractions alongside. Compute the pooled row last.",
+    "invariant": "Use the period-specific denominators as weights. Keep the difficulty definition fixed.",
+    "avoid": "If case labels changed, reclassify before comparing. Composition alone cannot explain why assignments changed.",
+    "recipe": "Easy completion rises from 8/9 to 1/1 and hard from 0/1 to 3/9. The mix shifts and pooled completion falls from 8/10 to 4/10.",
+    "style": {
+      "profile": "motivation",
+      "palette": "berry",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Put the periods on the count columns. Mark the pooled row with a rule and retain the tiny denominators.",
+      "strategy": "local"
+    },
+    "variants": [
+      "With many strata, append a fixed-mix estimate and declare the reference weights."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/review-backlog.svg"
+  },
+  "restart-gap": {
+    "title": "Recovery after a restart",
+    "version": 1,
+    "status": "proposed",
+    "role": "expose_failure",
+    "perspective": "temporal",
+    "composition": "time-alignment",
+    "purpose": "Distinguish an observed recovery from a period when logging stopped.",
+    "inputs": [
+      "restart timestamp",
+      "sample timestamps",
+      "throughput units",
+      "logging availability"
+    ],
+    "combine": "Rebase both runs to their own restart. Align the zero tick. Break the trace wherever the logger was offline.",
+    "invariant": "Use elapsed minutes and the same throughput scale. Preserve missing samples separately from measured zeros.",
+    "avoid": "Without synchronized event logs, display wall time and a range of plausible offsets.",
+    "recipe": "The reference reaches 80 jobs/min at +2. Run B has no readings at +1 or +2 and first reaches an observed 80 at +3.",
+    "style": {
+      "profile": "motivation",
+      "palette": "tide",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Label the restart at zero and the gap at the break. Describe the recovery criterion in the caption.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For variable sampling, replace connecting segments with timestamped points."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/restart-gap.svg"
+  },
+  "drainage-ridge": {
+    "title": "Which basin contains a release?",
+    "version": 1,
+    "status": "proposed",
+    "role": "delimit_regime",
+    "perspective": "landscape",
+    "composition": "field-location",
+    "purpose": "Separate the two basins of an analytic gradient flow near an unstable equilibrium.",
+    "inputs": [
+      "field and direction of flow",
+      "initial states",
+      "stationary points",
+      "domain"
+    ],
+    "combine": "Plot the potential on the state axis. Mark the stationary divider and annotate descent on either side.",
+    "invariant": "Compute the derivative using the displayed potential. Keep release positions distinct from attractors.",
+    "avoid": "A section through a higher-dimensional landscape need not show the true basin boundary.",
+    "recipe": "For V(x) = (x² − 1)² and dx/dt = −V′(x), releases at ±0.2 descend to ±1 respectively. Exactly zero stays fixed.",
+    "style": {
+      "profile": "diagnostic",
+      "palette": "orchard",
+      "typography": "serif",
+      "placement": "single",
+      "text": "Attach the formula to the profile. Put signs on the state axis and direction arrows on the flanks.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For a measured two-dimensional field, trace trajectories from the measured vector field and flag interpolation."
+    ],
+    "evidence": "theoretical_result",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/drainage-ridge.svg"
+  },
+  "cache-eviction": {
+    "title": "Why the cache misses again",
+    "version": 1,
+    "status": "proposed",
+    "role": "explain_mechanism",
+    "perspective": "algorithmic",
+    "composition": "state-sequence",
+    "purpose": "Locate the access that evicts a later request under least-recently-used replacement.",
+    "inputs": [
+      "ordered accesses",
+      "initial contents",
+      "capacity",
+      "replacement policy"
+    ],
+    "combine": "Stack snapshots by request. Place the most recent item first. Show the displaced item on the same row as the miss.",
+    "invariant": "Hits update recency. Compare equal capacities and preserve the actual ordering of ties.",
+    "avoid": "Concurrent access without a known serialization requires a partial order.",
+    "recipe": "A two-slot cache starts [A,B]. Access B hits and gives [B,A]. C evicts A, so a later A misses and displaces B.",
+    "style": {
+      "profile": "architecture",
+      "palette": "mineral",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Put the slot convention over the stack and the hit state by each event. Explain initialization once.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For a policy comparison, align a FIFO trace by access and mark the first diverging eviction."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/cache-eviction.svg"
+  },
+  "port-direction": {
+    "title": "Read a directed transfer matrix",
+    "version": 1,
+    "status": "proposed",
+    "role": "define_task",
+    "perspective": "relational",
+    "composition": "indexed-coupling",
+    "purpose": "Resolve whether a matrix row denotes an incoming or outgoing flow.",
+    "inputs": [
+      "source and target order",
+      "directed counts",
+      "self-transfer convention"
+    ],
+    "combine": "Use source rows and target columns. Pick an asymmetric pair and draw the same two values on opposite arrows.",
+    "invariant": "The selected ordered pair and units must agree in both views. Distinguish a zero count from an unavailable route.",
+    "avoid": "A symmetric similarity matrix cannot establish a transport direction.",
+    "recipe": "For transfers from A to B the row A entry is 7. The reverse entry is 2. Both graph arrows repeat the same counts.",
+    "style": {
+      "profile": "theory",
+      "palette": "tide",
+      "typography": "manuscript",
+      "placement": "single",
+      "text": "Place source and target names next to the indices and avoid an extra explanatory heading.",
+      "strategy": "local"
+    },
+    "variants": [
+      "If the matrix is normalized, display row totals and label the arrows as probabilities."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/port-direction.svg"
+  },
+  "dual-head-loss": {
+    "title": "Training targets and inference ports",
+    "version": 1,
+    "status": "proposed",
+    "role": "show_workflow",
+    "perspective": "information_flow",
+    "composition": "typed-flow",
+    "purpose": "Identify which output survives when an auxiliary training objective is removed.",
+    "inputs": [
+      "encoder output",
+      "head shapes",
+      "loss operands",
+      "deployment path"
+    ],
+    "combine": "Fork one latent representation into task and auxiliary heads. Route target labels only into their loss ports.",
+    "invariant": "The auxiliary head must consume the same latent object. Distinguish a training-only operand from a prediction.",
+    "avoid": "If deployment requires both heads, the auxiliary route cannot be omitted.",
+    "recipe": "An 8-vector feeds a 3-logit classifier and a scalar depth head. Only the class logits are returned at inference.",
+    "style": {
+      "profile": "architecture",
+      "palette": "evergreen",
+      "typography": "scientific",
+      "placement": "double",
+      "text": "Name dimensions at ports. Use dashes on the training-only route and place the target by its own loss.",
+      "strategy": "local"
+    },
+    "variants": [
+      "If gradients matter, add a separate reverse-mode view and specify detached branches."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/dual-head-loss.svg"
+  },
+  "bypass-reach": {
+    "title": "A shortcut changes path length",
+    "version": 1,
+    "status": "proposed",
+    "role": "explain_mechanism",
+    "perspective": "structural",
+    "composition": "structural-contrast",
+    "purpose": "Expose a new shortest dependency path when adding a bypass.",
+    "inputs": [
+      "two directed computation graphs",
+      "matched endpoints",
+      "edge counting convention"
+    ],
+    "combine": "Align the input, two transforms and merge node. Keep the original chain visible under the added edge.",
+    "invariant": "Count edges between identical ports. Confirm that tensor shapes permit the merge.",
+    "avoid": "A shorter path establishes no empirical speedup or improvement in gradient norms.",
+    "recipe": "The chain x → F → G → y takes three edges. A direct x → y connection reduces the minimum to one while preserving the chain.",
+    "style": {
+      "profile": "architecture",
+      "palette": "graphite",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Put path lengths beside the matched rows. Label the added route at its bend.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For asynchronous execution, replace edge count with separately measured critical-path times."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/bypass-reach.svg"
+  },
+  "forced-valve": {
+    "title": "Replacing an assignment rule",
+    "version": 1,
+    "status": "proposed",
+    "role": "isolate_effect",
+    "perspective": "counterfactual",
+    "composition": "matched-intervention",
+    "purpose": "Expose the difference between setting a control and observing it under its ordinary rule.",
+    "inputs": [
+      "structural equations",
+      "fixed background state",
+      "replaced equation",
+      "outcome target"
+    ],
+    "combine": "Align the two worlds. Mark the broken incoming edge at the intervened valve. Keep the direct background effect visible.",
+    "invariant": "Hold the same background U in both worlds. Recompute downstream variables after assignment.",
+    "avoid": "Observed strata cannot identify these responses without causal assumptions.",
+    "recipe": "Assume V = U and Y = U + 2V with U = 1. Under the assignment V = 0 the target falls from 3 to 1.",
+    "style": {
+      "profile": "theory",
+      "palette": "berry",
+      "typography": "serif",
+      "placement": "single",
+      "text": "Write the assignment at the altered node. Put the outcome equation beside its common input.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For stochastic background states, report the averaging distribution and propagate each shared draw."
+    ],
+    "evidence": "theoretical_result",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/forced-valve.svg"
+  },
+  "level-set-merge": {
+    "title": "A valley disappears into a larger basin",
+    "version": 1,
+    "status": "proposed",
+    "role": "explain_intuition",
+    "perspective": "topological",
+    "composition": "filtration",
+    "purpose": "Find the height where two connected components become one in a sublevel filtration.",
+    "inputs": [
+      "ordered spatial samples",
+      "interpolation rule",
+      "inclusive threshold",
+      "adjacency"
+    ],
+    "combine": "Draw the profile once. Place threshold lines through the valley and saddle and repeat each sublevel set as a strip under the same axis.",
+    "invariant": "Use linear interpolation and closed sublevel sets. Compute strip endpoints from the profile.",
+    "avoid": "Thresholding isolated observations without a neighborhood relation cannot determine connectivity.",
+    "recipe": "At x = 0,1,2,3,4 the heights are 4,0,2,0,4. The set f ≤ 1 has two intervals. At height 2 they meet at x = 2.",
+    "style": {
+      "profile": "theory",
+      "palette": "evergreen",
+      "typography": "serif",
+      "placement": "single",
+      "text": "Name each threshold beside its strip. Bind the merger to the central peak.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For noisy measurements, show the lifetime of each component and report the noise model."
+    ],
+    "evidence": "theoretical_result",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/level-set-merge.svg"
+  },
+  "quadratic-slack": {
+    "title": "How loose is the tangent bound?",
+    "version": 1,
+    "status": "proposed",
+    "role": "explain_intuition",
+    "perspective": "geometric",
+    "composition": "proof-bound",
+    "purpose": "Make the equality condition and the size of a convexity gap visible in the same coordinates.",
+    "inputs": [
+      "function and domain",
+      "supporting line",
+      "contact point",
+      "evaluation point"
+    ],
+    "combine": "Draw curve and tangent. Mark contact with a dot. At the evaluation point draw a vertical segment between the two values.",
+    "invariant": "Evaluate both functions at identical x. A perpendicular distance is a different quantity.",
+    "avoid": "A sampled plot cannot prove a global inequality. Supply the algebra in the surrounding text.",
+    "recipe": "On [0,2], x² ≥ 2x − 1. Contact occurs at 1 and the vertical slack at 2 is (2 − 1)² = 1.",
+    "style": {
+      "profile": "theory",
+      "palette": "tide",
+      "typography": "serif",
+      "placement": "single",
+      "text": "Write expressions next to their curves and reserve space beside the vertical gap.",
+      "strategy": "local"
+    },
+    "variants": [
+      "If the bound holds only on a subdomain, delimit this interval before drawing any continuation."
+    ],
+    "evidence": "theoretical_result",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/quadratic-slack.svg"
+  },
+  "channel-sum": {
+    "title": "Collapse the channel axis",
+    "version": 1,
+    "status": "proposed",
+    "role": "explain_mechanism",
+    "perspective": "matrix_tensor",
+    "composition": "tensor-slice",
+    "purpose": "Explain how a pointwise reduction keeps spatial locations aligned.",
+    "inputs": [
+      "channel order",
+      "spatial extents",
+      "reduction coefficients",
+      "bias convention"
+    ],
+    "combine": "Place the two slices beside their sum. Mark one shared row and column and expand its arithmetic below.",
+    "invariant": "Maintain the same spatial index and orientation in every slice. Include the bias even when zero.",
+    "avoid": "A spatial convolution requires a neighborhood footprint. A single corresponding cell is insufficient.",
+    "recipe": "With unit weights and zero bias, the upper-right location contributes 2 + 5 = 7. The output still has two rows and two columns.",
+    "style": {
+      "profile": "architecture",
+      "palette": "orchard",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Use slice names over the matrices and attach one worked sum to the indexed location.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For signed weights, add the coefficients above each source and show cancellation at one cell."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/channel-sum.svg"
+  },
+  "shear-cell": {
+    "title": "A sheared cell keeps its area",
+    "version": 1,
+    "status": "proposed",
+    "role": "define_task",
+    "perspective": "local_transform",
+    "composition": "local-warp",
+    "purpose": "Distinguish local angle distortion from area change under a shear.",
+    "inputs": [
+      "coordinate map",
+      "source grid",
+      "shared axis scale",
+      "cell identifier"
+    ],
+    "combine": "Map every vertex. Outline the same lower-left cell in both grids and place the determinant beside the deformed grid.",
+    "invariant": "Keep axes equally scaled and use the same origin convention. Apply the full transform to the selected cell.",
+    "avoid": "For a nonlinear map, a determinant at one point does not give an exact finite-cell area.",
+    "recipe": "The shear (x,y) → (x + y/2,y) has determinant 1. Each unit square becomes a parallelogram with base and height 1.",
+    "style": {
+      "profile": "theory",
+      "palette": "mineral",
+      "typography": "serif",
+      "placement": "single",
+      "text": "Use one mapping formula and a direct cell-area label. Keep the paired grids free of header rows.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For a spatially varying warp, add a local magnification and label where the Jacobian is evaluated."
+    ],
+    "evidence": "theoretical_result",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/shear-cell.svg"
+  },
+  "budget-choice": {
+    "title": "A deployment budget rules out the best score",
+    "version": 1,
+    "status": "proposed",
+    "role": "compare_alternatives",
+    "perspective": "resource",
+    "composition": "resource-frontier",
+    "purpose": "Select the best feasible configuration while retaining dominated alternatives.",
+    "inputs": [
+      "fixed evaluation split",
+      "device and batch size",
+      "latency statistic",
+      "score and uncertainty",
+      "hard budget"
+    ],
+    "combine": "Plot each measured pair and mark the budget. Use an open symbol for a dominated point and identify the feasible winner.",
+    "invariant": "Lower latency and higher accuracy are desirable. Assess uncertainty before declaring dominance.",
+    "avoid": "Do not connect sparse runs as if interpolation were attainable on hardware.",
+    "recipe": "Treat (ms, %) pairs A (2,70), B (4,82), C (5,76), D (8,90) as exact toy values. At 6 ms choose B. C loses on both axes.",
+    "style": {
+      "profile": "empirical",
+      "palette": "tide",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Name each run at its point and write the constraint on the budget line.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For repeated trials, add intervals on both axes and flag unresolved ties."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/budget-choice.svg"
+  },
+  "metric-reversal": {
+    "title": "A model ranking depends on the endpoint",
+    "version": 1,
+    "status": "proposed",
+    "role": "compare_alternatives",
+    "perspective": "multivariate",
+    "composition": "metric-profile",
+    "purpose": "Expose a ranking reversal between error, delay and model size.",
+    "inputs": [
+      "model IDs",
+      "metric directions and units",
+      "evaluation cohort",
+      "metric values"
+    ],
+    "combine": "Arrange a pair of marks on a separate ruler for each endpoint. Keep model symbols constant and print the raw values.",
+    "invariant": "Label each scale independently. Lower is better for the three illustrated quantities.",
+    "avoid": "Do not join values across different units into an area or score without a defensible utility model.",
+    "recipe": "A has lower error (2 vs 4 percent) and size (4 vs 8 MB) but higher latency (9 vs 3 ms). Each ruler spans 0–10 in its own unit.",
+    "style": {
+      "profile": "empirical",
+      "palette": "berry",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Use a shared symbol key and unit-bearing row labels. State the preference direction once.",
+      "strategy": "local"
+    },
+    "variants": [
+      "If one endpoint is a constraint, shade its admissible range before ranking feasible runs."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/metric-reversal.svg"
+  },
+  "boundary-crops": {
+    "title": "A narrow opening lost in a mask",
+    "version": 1,
+    "status": "proposed",
+    "role": "expose_failure",
+    "perspective": "qualitative",
+    "composition": "gallery-pairs",
+    "purpose": "Show which narrow structures a fill operation erases.",
+    "inputs": [
+      "paired binary masks",
+      "registration",
+      "crop rule",
+      "pixel scale"
+    ],
+    "combine": "Align input and output masks by case. Preserve the exact pixel grid. Include an unchanged example selected by the same rule.",
+    "invariant": "Use identical crop limits and nearest-neighbor enlargement. Keep the foreground convention fixed.",
+    "avoid": "Two handpicked crops cannot estimate the frequency of failure.",
+    "recipe": "Display both toy masks. Filling one-pixel horizontal gaps closes the first opening. A two-pixel gap in the second remains.",
+    "style": {
+      "profile": "gallery",
+      "palette": "graphite",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Label rows with the original gap width and columns with the operation state.",
+      "strategy": "local"
+    },
+    "variants": [
+      "With many cases, sample uniformly within prespecified width strata and publish counts."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/boundary-crops.svg"
+  },
+  "confused-glyphs": {
+    "title": "Inspect the errors behind one off-diagonal count",
+    "version": 1,
+    "status": "proposed",
+    "role": "motivate_problem",
+    "perspective": "semantic",
+    "composition": "failure-atlas",
+    "purpose": "Identify a recurring substitution and link it to the records responsible.",
+    "inputs": [
+      "true and predicted labels",
+      "record IDs",
+      "full confusion counts",
+      "case selection rule"
+    ],
+    "combine": "Select one off-diagonal cell. List all its cases beside it with the same source and target labels.",
+    "invariant": "Validate the count against unique records and preserve the reference-to-prediction orientation.",
+    "avoid": "When showing a subset, state the selection rule. Visual similarity alone cannot identify the cause.",
+    "recipe": "Of ten O records, two are predicted as 0. Records 04 and 08 exhaust that cell. One of ten zeros is predicted as O.",
+    "style": {
+      "profile": "diagnostic",
+      "palette": "mineral",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Use row and column names to disambiguate the characters. Preserve raw transcription in each case.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For long sequences, highlight only the differing span and retain enough context for disambiguation."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/confused-glyphs.svg"
+  },
+  "step-stability": {
+    "title": "When a scalar update starts oscillating",
+    "version": 1,
+    "status": "proposed",
+    "role": "delimit_regime",
+    "perspective": "phase",
+    "composition": "phase-sweep",
+    "purpose": "Separate monotone decay, sign alternation and failure to contract.",
+    "inputs": [
+      "update law",
+      "positive curvature values",
+      "step sizes",
+      "regime criteria"
+    ],
+    "combine": "Classify each setting by its multiplier. Use one cell per tested pair. Distinguish exact zero and neutral magnitude.",
+    "invariant": "For x′ = (1 − ah)x, contraction requires |1 − ah| < 1. Treat equality separately.",
+    "avoid": "A one-dimensional linear recurrence cannot certify a nonlinear optimizer.",
+    "recipe": "Take steps a = 0.25, 0.5, 1, 2 and curvatures h = 1, 2, 4. At h = 2, a = 1 gives −1 and never decays for nonzero starts.",
+    "style": {
+      "profile": "theory",
+      "palette": "orchard",
+      "typography": "serif",
+      "placement": "single",
+      "text": "Use symbols for signs and exact zero. Define each regime by the cell key.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For sampled nonlinear runs, specify a finite horizon and add a separate undecided state."
+    ],
+    "evidence": "theoretical_result",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/step-stability.svg"
+  },
+  "cache-ablation": {
+    "title": "The marginal gain depends on what is enabled",
+    "version": 1,
+    "status": "proposed",
+    "role": "isolate_effect",
+    "perspective": "structural",
+    "composition": "ablation-ladder",
+    "purpose": "Read the incremental savings of two nested optimizations.",
+    "inputs": [
+      "component switches",
+      "matched workload",
+      "latency statistic",
+      "replicate policy"
+    ],
+    "combine": "Align an inclusion matrix with cost bars. Order by addition and label changes relative to the preceding row.",
+    "invariant": "Each adjacent pair changes exactly one switch. Preserve the measurement scope and run order.",
+    "avoid": "Without the prefetch-only run, this sequence cannot estimate the isolated prefetch effect or an interaction.",
+    "recipe": "Latency falls from 20 to 14 ms with caching and to 12 ms with both options. Prefetch saves 2 ms conditional on caching.",
+    "style": {
+      "profile": "empirical",
+      "palette": "tide",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Name each switch once and put milliseconds on the cost scale. Display conditional deltas by their endpoints.",
+      "strategy": "local"
+    },
+    "variants": [
+      "With a full factorial design, replace the ladder with an interaction plot."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/cache-ablation.svg"
+  },
+  "bin-support": {
+    "title": "A reliability gap in a sparse bin",
+    "version": 1,
+    "status": "proposed",
+    "role": "validate_claim",
+    "perspective": "statistical",
+    "composition": "calibration-check",
+    "purpose": "Assess whether the largest calibration discrepancy occurs in a poorly supported bin.",
+    "inputs": [
+      "predicted probabilities",
+      "outcomes",
+      "bin edges",
+      "held-out cohort"
+    ],
+    "combine": "Plot the predicted mean against the event fraction. Place success and total counts beside each point and add a diagonal reference.",
+    "invariant": "Use bin means, identical cases for both coordinates and a separate missing state for empty bins.",
+    "avoid": "A large point difference in a tiny bin gives weak population evidence. Add uncertainty for inferential use.",
+    "recipe": "Predicted means 0.2, 0.5 and 0.8 correspond to 8/40, 18/40 and 1/2 events. The last gap is −0.3 on just two trials.",
+    "style": {
+      "profile": "diagnostic",
+      "palette": "berry",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Distinguish observed fractions from sample counts and mark the sparse point with an open circle.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For many bins, move counts to aligned lower bars and label the edge inclusion convention."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/bin-support.svg"
+  },
+  "paired-runs": {
+    "title": "An average improvement with a losing run",
+    "version": 1,
+    "status": "proposed",
+    "role": "summarize_evidence",
+    "perspective": "statistical",
+    "composition": "paired-effects",
+    "purpose": "Distinguish the average score difference from the proportion of positive changes.",
+    "inputs": [
+      "paired run IDs",
+      "before and after scores",
+      "score units",
+      "missing-pair policy"
+    ],
+    "combine": "Compute after minus before per pair. Use a common zero and add the equal-weight mean as its own summary row.",
+    "invariant": "The same test items and run IDs must feed each difference. Report exclusions before averaging.",
+    "avoid": "Do not pair unrelated seeds or imply that runs are independent subjects.",
+    "recipe": "Accuracy changes of −2, +1, +1 and +4 percentage points yield a mean of +1. Three of the four paired runs improve.",
+    "style": {
+      "profile": "empirical",
+      "palette": "mineral",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Print the subtraction order on the axis. Separate the summary by a rule.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For correlated runs on one cohort, estimate sampling uncertainty at the underlying unit level."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/paired-runs.svg"
+  },
+  "interval-by-site": {
+    "title": "Unequal precision across sites",
+    "version": 1,
+    "status": "proposed",
+    "role": "quantify_uncertainty",
+    "perspective": "statistical",
+    "composition": "evidence-forest",
+    "purpose": "Compare the uncertainty of site estimates against their common null.",
+    "inputs": [
+      "site IDs",
+      "estimand",
+      "interval construction and level",
+      "point estimates and endpoints"
+    ],
+    "combine": "Plot one horizontal interval per site. Fix a common zero line and include the estimate inside each interval.",
+    "invariant": "Use the same difference definition, units and interval method throughout.",
+    "avoid": "Different zero crossings alone do not establish between-site heterogeneity. Test the contrast directly.",
+    "recipe": "Toy differences in seconds with assumed symmetric 95% intervals are A 2 [1,3], B 2 [−1,5], C −1 [−3,1]. Sites A and B have equal estimates.",
+    "style": {
+      "profile": "empirical",
+      "palette": "graphite",
+      "typography": "manuscript",
+      "placement": "single",
+      "text": "Print the interval level and scale once. Keep site identifiers adjacent to their rows.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For ratios, use a log axis and shift the reference to one."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/interval-by-site.svg"
+  },
+  "tolerance-samples": {
+    "title": "The first tested perturbation outside tolerance",
+    "version": 1,
+    "status": "proposed",
+    "role": "test_robustness",
+    "perspective": "statistical",
+    "composition": "perturbation-response",
+    "purpose": "Bound the observed range of acceptable shifts without inventing a continuous threshold.",
+    "inputs": [
+      "perturbation grid",
+      "baseline error",
+      "fixed tolerance",
+      "measured responses"
+    ],
+    "combine": "Draw a horizontal acceptance limit and a point at every sampled magnitude. Flag the first observed failure.",
+    "invariant": "State which direction is harmful and whether equality passes. Use one unit throughout the sweep.",
+    "avoid": "Untested points may fail earlier. Do not infer a guaranteed radius from a coarse sweep.",
+    "recipe": "At shifts 0,1,2,3,4 px, errors are 1,2,2,4,7%. A 4% inclusive limit admits 3 px. The first observed failure is 4 px.",
+    "style": {
+      "profile": "diagnostic",
+      "palette": "evergreen",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Label the limit where it meets the response. Keep the discrete marks unjoined.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For asymmetric perturbations, split positive and negative directions at the shared zero."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/tolerance-samples.svg"
+  },
+  "fixed-point-stop": {
+    "title": "The first iterate that passes the stopping test",
+    "version": 1,
+    "status": "proposed",
+    "role": "document_protocol",
+    "perspective": "algorithmic",
+    "composition": "solver-trace",
+    "purpose": "Audit a numerical stopping decision using the evaluated state and its residual.",
+    "inputs": [
+      "initial state",
+      "recurrence",
+      "residual definition",
+      "tolerance",
+      "iteration cap"
+    ],
+    "combine": "Use one column per iterate and align the residual marks below it. Stop the trace at the first passing evaluation.",
+    "invariant": "Use the residual of the displayed state. Distinguish equality under ≤ from a strict test.",
+    "avoid": "A small residual need not imply a small state error for an ill-conditioned problem.",
+    "recipe": "With x₀ = 0 and x′ = (x + 1)/2, the test |1 − x| ≤ 0.125 first passes at k = 3 where x = 0.875. The cap is 8.",
+    "style": {
+      "profile": "supplement",
+      "palette": "orchard",
+      "typography": "serif",
+      "placement": "single",
+      "text": "Place the threshold beside the guide and show state values directly above each mark.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For long runs use a log residual axis and flag zero residuals explicitly."
+    ],
+    "evidence": "theoretical_result",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/fixed-point-stop.svg"
+  },
+  "rolling-embargo": {
+    "title": "Which records were available at forecast time?",
+    "version": 1,
+    "status": "proposed",
+    "role": "document_protocol",
+    "perspective": "temporal",
+    "composition": "split-timeline",
+    "purpose": "Make a one-period availability gap visible in an expanding-window evaluation.",
+    "inputs": [
+      "forecast origins",
+      "event and label release dates",
+      "training windows",
+      "evaluation horizon"
+    ],
+    "combine": "Align folds by calendar period. Fill train and test blocks differently. Outline the withheld period and leave future cells blank.",
+    "invariant": "Apply the embargo to preprocessing and label access as well as model fitting.",
+    "avoid": "If availability varies by record, a fixed calendar gap may fail to prevent leakage.",
+    "recipe": "Fold A fits months 1–3, omits 4 and scores 5–6. Fold B fits 1–5, omits 6 and scores 7–8. Month 5 is available by the second fit.",
+    "style": {
+      "profile": "supplement",
+      "palette": "berry",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Label the time unit and mark each gap explicitly. Explain label release in the caption.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For rolling windows with fixed length, show the months that expire at each origin."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/rolling-embargo.svg"
+  },
+  "runtime-ledger": {
+    "title": "What dominates a serial runtime?",
+    "version": 1,
+    "status": "proposed",
+    "role": "summarize_evidence",
+    "perspective": "multiscale",
+    "composition": "scale-breakdown",
+    "purpose": "Expose the subroutine that consumes most of a serial stage without counting the stage twice.",
+    "inputs": [
+      "exclusive stage times",
+      "parent-child mapping",
+      "synchronization rule",
+      "common run ID"
+    ],
+    "combine": "Partition the end-to-end time. Split only the dominant parent below its original extent, keeping the same time scale.",
+    "invariant": "Children sum to the parent. Include unallocated time and use a single clock.",
+    "avoid": "Overlapping GPU kernels or asynchronous waits need a timeline, since inclusive durations need not add.",
+    "recipe": "A serial 100 ms run spends 20 ms reading, 60 ms computing and 20 ms writing. Compute divides into a 45 ms solve and 15 ms update.",
+    "style": {
+      "profile": "supplement",
+      "palette": "tide",
+      "typography": "scientific",
+      "placement": "single",
+      "text": "Print the unit once, keep parent and child labels inside their extents and use plain guides for containment.",
+      "strategy": "local"
+    },
+    "variants": [
+      "For replicated traces, decompose each run before reporting averages. Medians need not add."
+    ],
+    "evidence": "synthetic",
+    "provenance": "Original design and constructed example in scripts/applications.py. No external artwork.",
+    "image": "stylebook/recipes/runtime-ledger.svg"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "material": {
+    "excerpt": "A perturbation is admitted if its Euclidean norm is at most five. Does checking the absolute value of each coordinate against five suffice?",
+    "source": {
+      "radius": 5,
+      "points": {
+        "P": [
+          3,
+          4
+        ],
+        "Q": [
+          4,
+          4
+        ],
+        "R": [
+          2,
+          1
+        ]
+      },
+      "domain": "First quadrant of the unitless plane. The same IDs are used for points and squared norms."
+    }
+  },
+  "claim": "A coordinate-wise check admits a point outside the disk.",
+  "prior": "Two coordinates below the limit imply a feasible point.",
+  "gap": "Which of the three points does the box admit incorrectly?",
+  "position": "theory",
+  "role": "explain_intuition",
+  "relation": "constraint",
+  "objects": [
+    "field",
+    "parameter_space",
+    "set"
+  ],
+  "inputs": [
+    "coordinates",
+    "field_definition",
+    "id_map",
+    "locations"
+  ],
+  "focal_inputs": [
+    "field_definition",
+    "locations"
+  ],
+  "audience": "general",
+  "evidence": "theoretical_result",
+  "purpose": "research"
+}

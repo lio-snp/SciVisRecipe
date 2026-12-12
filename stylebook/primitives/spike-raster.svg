@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Trial raster</title>
+<desc>Illustrative synthetic example. Distinguish synchrony from activity in a single trial.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">10 s</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13"></text><text x="18" y="29" text-anchor="middle" fill="#2d3236" font-size="13">1</text><polyline points="39.00,18.00 39.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="61.00,18.00 61.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="64.00,18.00 64.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="93.00,18.00 93.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="146.00,18.00 146.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="174.00,18.00 174.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="182.00,18.00 182.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="223.00,18.00 223.00,30.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<text x="18" y="47" text-anchor="middle" fill="#2d3236" font-size="13">2</text><polyline points="51.00,36.00 51.00,48.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="94.00,36.00 94.00,48.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="101.00,36.00 101.00,48.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="113.00,36.00 113.00,48.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="178.00,36.00 178.00,48.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="193.00,36.00 193.00,48.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<text x="18" y="65" text-anchor="middle" fill="#2d3236" font-size="13">3</text><polyline points="56.00,54.00 56.00,66.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="93.00,54.00 93.00,66.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="174.00,54.00 174.00,66.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<text x="18" y="83" text-anchor="middle" fill="#2d3236" font-size="13">4</text><polyline points="92.00,72.00 92.00,84.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="117.00,72.00 117.00,84.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+<polyline points="181.00,72.00 181.00,84.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
+</g>
+</svg>

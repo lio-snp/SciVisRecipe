@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<title>Rates against the pool</title>
+<desc>Illustrative example. A and B together give 17/20. The smaller group has only one success in four.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
+<rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="58" y="44" fill="#183642" text-anchor="end">A</text>
+<polyline points="76,39 316,39" stroke="#a6b9be" stroke-width="1" fill="none"/>
+<circle cx="316.0" cy="39" r="6" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<text x="365" y="44" fill="#183642" text-anchor="middle">16/16</text>
+<text x="58" y="87" fill="#183642" text-anchor="end">B</text>
+<polyline points="76,82 316,82" stroke="#a6b9be" stroke-width="1" fill="none"/>
+<circle cx="136.0" cy="82" r="6" fill="#ac450d" stroke="none" stroke-width="1.8"/>
+<text x="365" y="87" fill="#183642" text-anchor="middle">1/4</text>
+<text x="58" y="130" fill="#183642" text-anchor="end">Pool</text>
+<polyline points="76,125 316,125" stroke="#a6b9be" stroke-width="1" fill="none"/>
+<circle cx="280.0" cy="125" r="6" fill="#00655e" stroke="none" stroke-width="1.8"/>
+<text x="365" y="130" fill="#183642" text-anchor="middle">17/20</text>
+<polyline points="280,17 280,138" stroke="#00655e" stroke-width="1.4" fill="none" stroke-dasharray="4 4"/>
+<text x="76" y="161" fill="#183642" text-anchor="middle">0%</text>
+<text x="136" y="161" fill="#183642" text-anchor="middle">25%</text>
+<text x="196" y="161" fill="#183642" text-anchor="middle">50%</text>
+<text x="256" y="161" fill="#183642" text-anchor="middle">75%</text>
+<text x="316" y="161" fill="#183642" text-anchor="middle">100%</text>
+</svg>

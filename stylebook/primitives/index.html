@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scientific primitives · SciVisRecipe</title>
+<style>
+body{margin:auto;max-width:1380px;padding:2em;color:#2d3236;font:16px/1.5 Arial,sans-serif}
+h1,h2,h3{font-weight:400;margin:0}h1,h2{font-family:Georgia,serif}h2{margin-top:2em}
+a{color:#024638;text-underline-offset:.2em}nav{display:flex;flex-wrap:wrap;gap:.5em 2em}
+header{max-width:75ch}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:2em}
+article{border-top:1px solid #bccac7;margin-top:1em;padding:.8em 0;font-size:15px}
+article:target{border-color:#bf5700;background:#fffbf6}img{display:block;margin:.8em auto;max-width:100%}
+dt{color:#024638;float:left;clear:left}dd{margin:0 0 .55em 5em}p{max-width:70ch}
+</style><header><h1>Scientific primitives</h1>
+<p>Choose a scientific object, then check which measurements and assumptions it needs.
+Open a drawing to edit the SVG. These original, synthetic sketches isolate one visual idea each.
+Supply the full scales, units, uncertainty and caption when adapting one for a paper.</p>
+<p>Green often carries the object and orange a selected part or contrast. Assign new colors by meaning
+when combining objects. Live text follows the local browser font stack. Check it again after export.</p>
+<p><a href="../../knowledge/primitives.json">Catalog and provenance</a> ·
+<a href="../../scripts/primitives.py">Drawing source</a></p></header><nav><a href="#group-1">Samples and support</a>
+<a href="#group-2">Time and dynamics</a>
+<a href="#group-3">Geometry and fields</a>
+<a href="#group-4">Arrays and transforms</a>
+<a href="#group-5">Graphs and computation</a>
+<a href="#group-6">Distributions and uncertainty</a>
+<a href="#group-7">Diagnostics and tradeoffs</a>
+<a href="#group-8">Causal questions and follow-up</a></nav><main><h2 id="group-1">Samples and support</h2><div class="grid">
+<article id="sample"><h3><a href="#sample">Identified sample</a></h3>
+<a href="sample.svg"><img src="sample.svg" alt="Keep one observation recognizable across a transformation."></a>
+<p>Keep one observation recognizable across a transformation.</p><dl><dt>Inputs</dt><dd>sample_ids, samples</dd><dt>Combine</dt><dd>Reuse its ID beside the encoded feature.</dd><dt>Preserve</dt><dd>Preserve orientation, intensity range and crop.</dd><dt>Limit</dt><dd>A chosen case cannot establish prevalence.</dd></dl><a href="sample.svg">sample.svg</a></article>
+<article id="mask"><h3><a href="#mask">Binary mask</a></h3>
+<a href="mask.svg"><img src="mask.svg" alt="Separate included pixels from background."></a>
+<p>Separate included pixels from background.</p><dl><dt>Inputs</dt><dd>pixel grid, membership flag</dd><dt>Combine</dt><dd>Overlay the boundary on the source image.</dd><dt>Preserve</dt><dd>Register the same pixel centers and define foreground.</dd><dt>Limit</dt><dd>Unknown labels need a third state.</dd></dl><a href="mask.svg">mask.svg</a></article>
+<article id="landmarks"><h3><a href="#landmarks">Landmark constellation</a></h3>
+<a href="landmarks.svg"><img src="landmarks.svg" alt="Locate corresponding points on a deformable object."></a>
+<p>Locate corresponding points on a deformable object.</p><dl><dt>Inputs</dt><dd>point IDs, coordinates, visibility</dd><dt>Combine</dt><dd>Pair with displacement vectors by ID.</dd><dt>Preserve</dt><dd>Keep handedness and anatomical ordering.</dd><dt>Limit</dt><dd>Do not connect points with unknown correspondence.</dd></dl><a href="landmarks.svg">landmarks.svg</a></article>
+<article id="bounding-box"><h3><a href="#bounding-box">Detection box</a></h3>
+<a href="bounding-box.svg"><img src="bounding-box.svg" alt="Expose the spatial extent of a detection."></a>
+<p>Expose the spatial extent of a detection.</p><dl><dt>Inputs</dt><dd>corner coordinates, class, image dimensions</dd><dt>Combine</dt><dd>Compare against a reference box in the same frame.</dd><dt>Preserve</dt><dd>Declare endpoint inclusion and normalize only once.</dd><dt>Limit</dt><dd>An enclosing box does not specify occupied pixels.</dd></dl><a href="bounding-box.svg">bounding-box.svg</a></article>
+<article id="contour"><h3><a href="#contour">Object outline</a></h3>
+<a href="contour.svg"><img src="contour.svg" alt="Reveal local bends and concavities."></a>
+<p>Reveal local bends and concavities.</p><dl><dt>Inputs</dt><dd>ordered boundary, closure flag</dd><dt>Combine</dt><dd>Place landmarks at known boundary positions.</dd><dt>Preserve</dt><dd>Retain holes and the ordering of boundary points.</dd><dt>Limit</dt><dd>Do not close an incompletely observed boundary.</dd></dl><a href="contour.svg">contour.svg</a></article>
+<article id="point-cloud"><h3><a href="#point-cloud">Point cloud</a></h3>
+<a href="point-cloud.svg"><img src="point-cloud.svg" alt="Show gaps and clusters among unconnected observations."></a>
+<p>Show gaps and clusters among unconnected observations.</p><dl><dt>Inputs</dt><dd>coordinates, point IDs, coordinate units</dd><dt>Combine</dt><dd>Add a hull for the observed extent.</dd><dt>Preserve</dt><dd>Keep axis scales commensurate for distance judgments.</dd><dt>Limit</dt><dd>Dense overlap can hide repeated points.</dd></dl><a href="point-cloud.svg">point-cloud.svg</a></article>
+<article id="voxel"><h3><a href="#voxel">Volume element</a></h3>
+<a href="voxel.svg"><img src="voxel.svg" alt="Locate a single cell in a discretized volume."></a>
+<p>Locate a single cell in a discretized volume.</p><dl><dt>Inputs</dt><dd>three indices, cell spacing, grid origin</dd><dt>Combine</dt><dd>Key it to its corresponding planar slice.</dd><dt>Preserve</dt><dd>Keep the axis order and physical aspect ratio.</dd><dt>Limit</dt><dd>A cube misrepresents anisotropic sampling without a scale note.</dd></dl><a href="voxel.svg">voxel.svg</a></article>
+<article id="mesh"><h3><a href="#mesh">Triangular mesh</a></h3>
+<a href="mesh.svg"><img src="mesh.svg" alt="Expose which vertices share faces."></a>
+<p>Expose which vertices share faces.</p><dl><dt>Inputs</dt><dd>vertex locations, face indices</dd><dt>Combine</dt><dd>Shade a scalar per face or per vertex.</dd><dt>Preserve</dt><dd>Maintain all incidences and the face winding convention.</dd><dt>Limit</dt><dd>Connecting nearby points can invent adjacency.</dd></dl><a href="mesh.svg">mesh.svg</a></article>
+<article id="spectrum"><h3><a href="#spectrum">Spectral peaks</a></h3>
+<a href="spectrum.svg"><img src="spectrum.svg" alt="Locate energy by frequency."></a>
+<p>Locate energy by frequency.</p><dl><dt>Inputs</dt><dd>frequencies, amplitudes, normalization</dd><dt>Combine</dt><dd>Mark a passband against the same frequency axis.</dd><dt>Preserve</dt><dd>Specify frequency units and amplitude versus power.</dd><dt>Limit</dt><dd>A magnitude spectrum loses phase.</dd></dl><a href="spectrum.svg">spectrum.svg</a></article>
+<article id="token-sequence"><h3><a href="#token-sequence">Token sequence</a></h3>
+<a href="token-sequence.svg"><img src="token-sequence.svg" alt="Show the units exposed to a language model."></a>
+<p>Show the units exposed to a language model.</p><dl><dt>Inputs</dt><dd>text, token boundaries, positions</dd><dt>Combine</dt><dd>Index attention columns by token position.</dd><dt>Preserve</dt><dd>Retain whitespace, special tokens and repeated instances.</dd><dt>Limit</dt><dd>A word split is not necessarily a tokenizer split.</dd></dl><a href="token-sequence.svg">token-sequence.svg</a></article>
+</div>
+<h2 id="group-2">Time and dynamics</h2><div class="grid">
+<article id="trajectory"><h3><a href="#trajectory">Sampled path</a></h3>
+<a href="trajectory.svg"><img src="trajectory.svg" alt="Show a variable evolving over time."></a>
+<p>Show a variable evolving over time.</p><dl><dt>Inputs</dt><dd>timestamps, values, gaps</dd><dt>Combine</dt><dd>Align events and mark the forecast origin.</dd><dt>Preserve</dt><dd>Place observations at their actual times.</dd><dt>Limit</dt><dd>Break the line at unobserved intervals.</dd></dl><a href="trajectory.svg">trajectory.svg</a></article>
+<article id="event-train"><h3><a href="#event-train">Event train</a></h3>
+<a href="event-train.svg"><img src="event-train.svg" alt="Locate discrete occurrences without implying duration."></a>
+<p>Locate discrete occurrences without implying duration.</p><dl><dt>Inputs</dt><dd>event times, observation window</dd><dt>Combine</dt><dd>Align to a continuous trace using a common clock.</dd><dt>Preserve</dt><dd>Preserve coincidences and the exposure window.</dd><dt>Limit</dt><dd>A tick cannot represent a sustained exposure.</dd></dl><a href="event-train.svg">event-train.svg</a></article>
+<article id="spike-raster"><h3><a href="#spike-raster">Trial raster</a></h3>
+<a href="spike-raster.svg"><img src="spike-raster.svg" alt="Distinguish synchrony from activity in a single trial."></a>
+<p>Distinguish synchrony from activity in a single trial.</p><dl><dt>Inputs</dt><dd>trial IDs, spike times, alignment event</dd><dt>Combine</dt><dd>Add a pooled histogram on the same time axis.</dd><dt>Preserve</dt><dd>State row order and trial-specific exposure.</dd><dt>Limit</dt><dd>Do not align unrelated clocks.</dd></dl><a href="spike-raster.svg">spike-raster.svg</a></article>
+<article id="interval-track"><h3><a href="#interval-track">Duration track</a></h3>
+<a href="interval-track.svg"><img src="interval-track.svg" alt="Expose overlap between active windows."></a>
+<p>Expose overlap between active windows.</p><dl><dt>Inputs</dt><dd>start times, stop times, lane IDs</dd><dt>Combine</dt><dd>Place shared milestones across lanes.</dd><dt>Preserve</dt><dd>Preserve elapsed width and endpoint convention.</dd><dt>Limit</dt><dd>An uncertain date range need not imply continuous activity.</dd></dl><a href="interval-track.svg">interval-track.svg</a></article>
+<article id="step-response"><h3><a href="#step-response">Step response</a></h3>
+<a href="step-response.svg"><img src="step-response.svg" alt="Show transient overshoot after a known input change."></a>
+<p>Show transient overshoot after a known input change.</p><dl><dt>Inputs</dt><dd>step time, setpoint, response samples</dd><dt>Combine</dt><dd>Overlay the setpoint at comparable units.</dd><dt>Preserve</dt><dd>Keep the pre-step baseline and sampling delay.</dd><dt>Limit</dt><dd>A coincident jump alone does not establish a response.</dd></dl><a href="step-response.svg">step-response.svg</a></article>
+<article id="phase-portrait"><h3><a href="#phase-portrait">Phase path</a></h3>
+<a href="phase-portrait.svg"><img src="phase-portrait.svg" alt="Show how two state variables co-evolve."></a>
+<p>Show how two state variables co-evolve.</p><dl><dt>Inputs</dt><dd>synchronous states, temporal order</dd><dt>Combine</dt><dd>Place a direction arrow along the path.</dd><dt>Preserve</dt><dd>Keep both coordinates from the same time.</dd><dt>Limit</dt><dd>A projected crossing need not be a recurrent state.</dd></dl><a href="phase-portrait.svg">phase-portrait.svg</a></article>
+<article id="recurrence-map"><h3><a href="#recurrence-map">Recurrence plot</a></h3>
+<a href="recurrence-map.svg"><img src="recurrence-map.svg" alt="Locate repeated states across pairs of times."></a>
+<p>Locate repeated states across pairs of times.</p><dl><dt>Inputs</dt><dd>state vectors, distance metric, threshold</dd><dt>Combine</dt><dd>Match each axis to the event track.</dd><dt>Preserve</dt><dd>Apply one threshold and explain the self-diagonal.</dd><dt>Limit</dt><dd>A main diagonal alone reveals no periodicity.</dd></dl><a href="recurrence-map.svg">recurrence-map.svg</a></article>
+<article id="spectrogram"><h3><a href="#spectrogram">Time-frequency tiles</a></h3>
+<a href="spectrogram.svg"><img src="spectrogram.svg" alt="Localize changing energy in frequency and time."></a>
+<p>Localize changing energy in frequency and time.</p><dl><dt>Inputs</dt><dd>windowed power, hop size, frequency bins</dd><dt>Combine</dt><dd>Align with the original time trace.</dd><dt>Preserve</dt><dd>Retain window length, scale and frequency direction.</dd><dt>Limit</dt><dd>Do not imply temporal resolution finer than the window.</dd></dl><a href="spectrogram.svg">spectrogram.svg</a></article>
+<article id="lag-correlation"><h3><a href="#lag-correlation">Lag correlation</a></h3>
+<a href="lag-correlation.svg"><img src="lag-correlation.svg" alt="Reveal periodic dependence and its sign."></a>
+<p>Reveal periodic dependence and its sign.</p><dl><dt>Inputs</dt><dd>lag indices, paired samples, normalization</dd><dt>Combine</dt><dd>Mark candidate lags on a time trace.</dd><dt>Preserve</dt><dd>Define lag direction and treatment of missing pairs.</dd><dt>Limit</dt><dd>Correlation peaks alone do not identify a causal lag.</dd></dl><a href="lag-correlation.svg">lag-correlation.svg</a></article>
+<article id="seasonal-cycle"><h3><a href="#seasonal-cycle">Cyclic profile</a></h3>
+<a href="seasonal-cycle.svg"><img src="seasonal-cycle.svg" alt="Show adjacency across a period boundary."></a>
+<p>Show adjacency across a period boundary.</p><dl><dt>Inputs</dt><dd>period, phase bins, bin statistics</dd><dt>Combine</dt><dd>Repeat the same phase origin across cohorts.</dd><dt>Preserve</dt><dd>Use equal angles for equal phase intervals.</dd><dt>Limit</dt><dd>A cyclic axis misleads for a one-off trend.</dd></dl><a href="seasonal-cycle.svg">seasonal-cycle.svg</a></article>
+</div>
+<h2 id="group-3">Geometry and fields</h2><div class="grid">
+<article id="field"><h3><a href="#field">Scalar field</a></h3>
+<a href="field.svg"><img src="field.svg" alt="Locate high and low values on a spatial domain."></a>
+<p>Locate high and low values on a spatial domain.</p><dl><dt>Inputs</dt><dd>coordinates, field_definition</dd><dt>Combine</dt><dd>Overlay observed locations and a level set.</dd><dt>Preserve</dt><dd>Keep units, domain mask and normalization explicit.</dd><dt>Limit</dt><dd>Do not invent a continuous field from isolated samples.</dd></dl><a href="field.svg">field.svg</a></article>
+<article id="prediction-set"><h3><a href="#prediction-set">Prediction region</a></h3>
+<a href="prediction-set.svg"><img src="prediction-set.svg" alt="Show which candidate outcomes satisfy a rule."></a>
+<p>Show which candidate outcomes satisfy a rule.</p><dl><dt>Inputs</dt><dd>score, threshold, coordinates</dd><dt>Combine</dt><dd>Add observed hits and misses at their true coordinates.</dd><dt>Preserve</dt><dd>Declare the metric, boundary convention and target space.</dd><dt>Limit</dt><dd>A planar slice cannot establish joint coverage.</dd></dl><a href="prediction-set.svg">prediction-set.svg</a></article>
+<article id="level-set"><h3><a href="#level-set">Isoline</a></h3>
+<a href="level-set.svg"><img src="level-set.svg" alt="Identify positions sharing one scalar value."></a>
+<p>Identify positions sharing one scalar value.</p><dl><dt>Inputs</dt><dd>scalar field, level, domain</dd><dt>Combine</dt><dd>Annotate the level beside the curve.</dd><dt>Preserve</dt><dd>Use the same interpolation as the parent field.</dd><dt>Limit</dt><dd>Avoid smooth contours across unknown cells.</dd></dl><a href="level-set.svg">level-set.svg</a></article>
+<article id="vector-field"><h3><a href="#vector-field">Vector field</a></h3>
+<a href="vector-field.svg"><img src="vector-field.svg" alt="Expose local direction and magnitude at many sites."></a>
+<p>Expose local direction and magnitude at many sites.</p><dl><dt>Inputs</dt><dd>locations, vector components, units</dd><dt>Combine</dt><dd>Overlay an observed path with distinct marks.</dd><dt>Preserve</dt><dd>Preserve direction and declare any arrow rescaling.</dd><dt>Limit</dt><dd>Static vectors need not trace a time-dependent path.</dd></dl><a href="vector-field.svg">vector-field.svg</a></article>
+<article id="gradient"><h3><a href="#gradient">Local gradient</a></h3>
+<a href="gradient.svg"><img src="gradient.svg" alt="Show the direction of fastest local increase."></a>
+<p>Show the direction of fastest local increase.</p><dl><dt>Inputs</dt><dd>scalar function, evaluation point, metric</dd><dt>Combine</dt><dd>Anchor the vector on a labeled level set.</dd><dt>Preserve</dt><dd>Respect the coordinate metric and sign.</dd><dt>Limit</dt><dd>A gradient is undefined at some nonsmooth points.</dd></dl><a href="gradient.svg">gradient.svg</a></article>
+<article id="basis"><h3><a href="#basis">Coordinate basis</a></h3>
+<a href="basis.svg"><img src="basis.svg" alt="Distinguish coordinate directions and their scale."></a>
+<p>Distinguish coordinate directions and their scale.</p><dl><dt>Inputs</dt><dd>origin, basis vectors</dd><dt>Combine</dt><dd>Decompose a vector in these directions.</dd><dt>Preserve</dt><dd>Preserve lengths and included angles.</dd><dt>Limit</dt><dd>Do not imply orthogonality for an arbitrary basis.</dd></dl><a href="basis.svg">basis.svg</a></article>
+<article id="convex-hull"><h3><a href="#convex-hull">Convex hull</a></h3>
+<a href="convex-hull.svg"><img src="convex-hull.svg" alt="Show the smallest convex enclosure of observed points."></a>
+<p>Show the smallest convex enclosure of observed points.</p><dl><dt>Inputs</dt><dd>point coordinates, metric space</dd><dt>Combine</dt><dd>Draw the enclosed observations over the fill.</dd><dt>Preserve</dt><dd>Use actual extreme points and close the polygon.</dd><dt>Limit</dt><dd>Interior regions may contain no observations.</dd></dl><a href="convex-hull.svg">convex-hull.svg</a></article>
+<article id="voronoi"><h3><a href="#voronoi">Nearest-site cells</a></h3>
+<a href="voronoi.svg"><img src="voronoi.svg" alt="Reveal regions assigned to the nearest site."></a>
+<p>Reveal regions assigned to the nearest site.</p><dl><dt>Inputs</dt><dd>sites, metric, clipping domain</dd><dt>Combine</dt><dd>Mark query locations against the partition.</dd><dt>Preserve</dt><dd>Bisectors must follow the stated metric.</dd><dt>Limit</dt><dd>A nearest-site cell need not be reachable.</dd></dl><a href="voronoi.svg">voronoi.svg</a></article>
+<article id="projection"><h3><a href="#projection">Orthogonal projection</a></h3>
+<a href="projection.svg"><img src="projection.svg" alt="Separate a vector into in-plane and normal parts."></a>
+<p>Separate a vector into in-plane and normal parts.</p><dl><dt>Inputs</dt><dd>vector, subspace, inner product</dd><dt>Combine</dt><dd>Add a right angle at the projected endpoint.</dd><dt>Preserve</dt><dd>Use the same basis and metric for both parts.</dd><dt>Limit</dt><dd>An oblique projection does not force perpendicularity.</dd></dl><a href="projection.svg">projection.svg</a></article>
+<article id="geodesic"><h3><a href="#geodesic">Shortest admissible path</a></h3>
+<a href="geodesic.svg"><img src="geodesic.svg" alt="Distinguish an obstacle-constrained distance from a chord."></a>
+<p>Distinguish an obstacle-constrained distance from a chord.</p><dl><dt>Inputs</dt><dd>domain, forbidden region, endpoints</dd><dt>Combine</dt><dd>Contrast with the straight segment.</dd><dt>Preserve</dt><dd>Preserve admissibility and the path cost metric.</dd><dt>Limit</dt><dd>Do not label a heuristic route optimal without checking it.</dd></dl><a href="geodesic.svg">geodesic.svg</a></article>
+</div>
+<h2 id="group-4">Arrays and transforms</h2><div class="grid">
+<article id="matrix"><h3><a href="#matrix">Indexed matrix</a></h3>
+<a href="matrix.svg"><img src="matrix.svg" alt="Locate a relation at a particular row and column."></a>
+<p>Locate a relation at a particular row and column.</p><dl><dt>Inputs</dt><dd>axis_indices, values</dd><dt>Combine</dt><dd>Carry row and column IDs to the source objects.</dd><dt>Preserve</dt><dd>Preserve order, polarity and masked entries.</dd><dt>Limit</dt><dd>Cell adjacency need not be spatial.</dd></dl><a href="matrix.svg">matrix.svg</a></article>
+<article id="tensor-slice"><h3><a href="#tensor-slice">Tensor slice</a></h3>
+<a href="tensor-slice.svg"><img src="tensor-slice.svg" alt="Expose a plane selected from a higher-order array."></a>
+<p>Expose a plane selected from a higher-order array.</p><dl><dt>Inputs</dt><dd>shape, fixed index, axis order</dd><dt>Combine</dt><dd>Show its unstacked matrix alongside the stack.</dd><dt>Preserve</dt><dd>Fix every omitted dimension explicitly.</dd><dt>Limit</dt><dd>A slice is not an average over channels.</dd></dl><a href="tensor-slice.svg">tensor-slice.svg</a></article>
+<article id="permutation"><h3><a href="#permutation">Permutation</a></h3>
+<a href="permutation.svg"><img src="permutation.svg" alt="Reveal exactly where reordered items move."></a>
+<p>Reveal exactly where reordered items move.</p><dl><dt>Inputs</dt><dd>old indices, new indices</dd><dt>Combine</dt><dd>Reuse the order for all linked arrays.</dd><dt>Preserve</dt><dd>Map each index once in each direction.</dd><dt>Limit</dt><dd>Filtering is not a bijection.</dd></dl><a href="permutation.svg">permutation.svg</a></article>
+<article id="embedding"><h3><a href="#embedding">Embedded neighborhood</a></h3>
+<a href="embedding.svg"><img src="embedding.svg" alt="Locate semantic neighbors in a reduced space."></a>
+<p>Locate semantic neighbors in a reduced space.</p><dl><dt>Inputs</dt><dd>sample IDs, projected coordinates, projection method</dd><dt>Combine</dt><dd>Attach original samples by ID.</dd><dt>Preserve</dt><dd>Disclose fitting population and whether axes are comparable.</dd><dt>Limit</dt><dd>Projected distances can distort the original geometry.</dd></dl><a href="embedding.svg">embedding.svg</a></article>
+<article id="covariance-ellipse"><h3><a href="#covariance-ellipse">Covariance ellipse</a></h3>
+<a href="covariance-ellipse.svg"><img src="covariance-ellipse.svg" alt="Expose variation along correlated directions."></a>
+<p>Expose variation along correlated directions.</p><dl><dt>Inputs</dt><dd>center, covariance matrix, scale factor</dd><dt>Combine</dt><dd>Draw the principal axes through the center.</dd><dt>Preserve</dt><dd>Scale radii by square roots of eigenvalues.</dd><dt>Limit</dt><dd>Do not assign probability content without a model.</dd></dl><a href="covariance-ellipse.svg">covariance-ellipse.svg</a></article>
+<article id="feature-vector"><h3><a href="#feature-vector">Signed feature vector</a></h3>
+<a href="feature-vector.svg"><img src="feature-vector.svg" alt="Compare positive and negative components of one sample."></a>
+<p>Compare positive and negative components of one sample.</p><dl><dt>Inputs</dt><dd>feature IDs, signed values, common scale</dd><dt>Combine</dt><dd>Align feature rows with model coefficients.</dd><dt>Preserve</dt><dd>Keep the zero line and preprocessing visible.</dd><dt>Limit</dt><dd>Raw magnitudes in incompatible units cannot share a scale.</dd></dl><a href="feature-vector.svg">feature-vector.svg</a></article>
+<article id="stencil"><h3><a href="#stencil">Discrete stencil</a></h3>
+<a href="stencil.svg"><img src="stencil.svg" alt="Show which adjacent cells enter a local update."></a>
+<p>Show which adjacent cells enter a local update.</p><dl><dt>Inputs</dt><dd>offsets, coefficients, boundary rule</dd><dt>Combine</dt><dd>Center it on the receiving cell of the matrix.</dd><dt>Preserve</dt><dd>Preserve orientation and coefficient signs.</dd><dt>Limit</dt><dd>A boundary cell may require different neighbors.</dd></dl><a href="stencil.svg">stencil.svg</a></article>
+<article id="attention"><h3><a href="#attention">Attention row</a></h3>
+<a href="attention.svg"><img src="attention.svg" alt="Show how one query distributes mass over keys."></a>
+<p>Show how one query distributes mass over keys.</p><dl><dt>Inputs</dt><dd>query ID, key IDs, normalized weights</dd><dt>Combine</dt><dd>Align keys with the original tokens.</dd><dt>Preserve</dt><dd>Keep head, layer, masking and normalization axis fixed.</dd><dt>Limit</dt><dd>Weights alone do not establish explanatory importance.</dd></dl><a href="attention.svg">attention.svg</a></article>
+<article id="decomposition"><h3><a href="#decomposition">Matrix factors</a></h3>
+<a href="decomposition.svg"><img src="decomposition.svg" alt="Expose the inner dimension of a product."></a>
+<p>Expose the inner dimension of a product.</p><dl><dt>Inputs</dt><dd>factor shapes, product order</dd><dt>Combine</dt><dd>Align the contracted dimensions and output.</dd><dt>Preserve</dt><dd>Check conformability and mark approximate products.</dd><dt>Limit</dt><dd>Shapes alone cannot prove low reconstruction error.</dd></dl><a href="decomposition.svg">decomposition.svg</a></article>
+<article id="kernel"><h3><a href="#kernel">Kernel footprint</a></h3>
+<a href="kernel.svg"><img src="kernel.svg" alt="Expose how influence decays with offset."></a>
+<p>Expose how influence decays with offset.</p><dl><dt>Inputs</dt><dd>offsets, bandwidth, kernel rule</dd><dt>Combine</dt><dd>Center the footprint over contributor locations.</dd><dt>Preserve</dt><dd>Specify normalization and support truncation.</dd><dt>Limit</dt><dd>A smoothing kernel does not describe empirical uncertainty.</dd></dl><a href="kernel.svg">kernel.svg</a></article>
+</div>
+<h2 id="group-5">Graphs and computation</h2><div class="grid">
+<article id="operation"><h3><a href="#operation">Operator</a></h3>
+<a href="operation.svg"><img src="operation.svg" alt="Make a transformation and its interface visible."></a>
+<p>Make a transformation and its interface visible.</p><dl><dt>Inputs</dt><dd>operation, ports</dd><dt>Combine</dt><dd>Place shapes or units at the ports.</dd><dt>Preserve</dt><dd>Match dimensions and label parameter sharing explicitly.</dd><dt>Limit</dt><dd>An operator name alone cannot establish trainability.</dd></dl><a href="operation.svg">operation.svg</a></article>
+<article id="edges"><h3><a href="#edges">Typed edge</a></h3>
+<a href="edges.svg"><img src="edges.svg" alt="Separate directed computation from an auxiliary dependency."></a>
+<p>Separate directed computation from an auxiliary dependency.</p><dl><dt>Inputs</dt><dd>edge_types, ports</dd><dt>Combine</dt><dd>Use the same key on each module boundary.</dd><dt>Preserve</dt><dd>Assign direction and meaning to each line style.</dd><dt>Limit</dt><dd>Data flow alone is insufficient evidence of causality.</dd></dl><a href="edges.svg">edges.svg</a></article>
+<article id="node"><h3><a href="#node">Graph vertex</a></h3>
+<a href="node.svg"><img src="node.svg" alt="Identify one entity and its incident ports."></a>
+<p>Identify one entity and its incident ports.</p><dl><dt>Inputs</dt><dd>vertex ID, port names, adjacency</dd><dt>Combine</dt><dd>Bind observations to ports by ID.</dd><dt>Preserve</dt><dd>Preserve entity identity and port order.</dd><dt>Limit</dt><dd>Node size should not suggest an unmeasured attribute.</dd></dl><a href="node.svg">node.svg</a></article>
+<article id="hyperedge"><h3><a href="#hyperedge">Many-way incidence</a></h3>
+<a href="hyperedge.svg"><img src="hyperedge.svg" alt="Show one relation involving several members jointly."></a>
+<p>Show one relation involving several members jointly.</p><dl><dt>Inputs</dt><dd>member IDs, relation ID</dd><dt>Combine</dt><dd>Repeat members across overlapping group boundaries.</dd><dt>Preserve</dt><dd>Preserve the complete incidence set.</dd><dt>Limit</dt><dd>A clique implies pairwise links that may not exist.</dd></dl><a href="hyperedge.svg">hyperedge.svg</a></article>
+<article id="tree"><h3><a href="#tree">Rooted tree</a></h3>
+<a href="tree.svg"><img src="tree.svg" alt="Expose ancestry and depth."></a>
+<p>Expose ancestry and depth.</p><dl><dt>Inputs</dt><dd>root, parent IDs, child IDs</dd><dt>Combine</dt><dd>Bind summaries to internal nodes.</dd><dt>Preserve</dt><dd>Keep each parent relation and any meaningful branch length.</dd><dt>Limit</dt><dd>A shared child requires a more general graph.</dd></dl><a href="tree.svg">tree.svg</a></article>
+<article id="component"><h3><a href="#component">Connected component</a></h3>
+<a href="component.svg"><img src="component.svg" alt="Identify mutually reachable groups in an undirected graph."></a>
+<p>Identify mutually reachable groups in an undirected graph.</p><dl><dt>Inputs</dt><dd>vertices, undirected edges</dd><dt>Combine</dt><dd>Show the specific edge that would join two groups.</dd><dt>Preserve</dt><dd>Compute membership from paths and retain isolated vertices.</dd><dt>Limit</dt><dd>Spatial proximity is insufficient to establish connectivity.</dd></dl><a href="component.svg">component.svg</a></article>
+<article id="queue"><h3><a href="#queue">FIFO queue</a></h3>
+<a href="queue.svg"><img src="queue.svg" alt="Show the item due for service first."></a>
+<p>Show the item due for service first.</p><dl><dt>Inputs</dt><dd>ordered items, service end</dd><dt>Combine</dt><dd>Route the departing item to a processor.</dd><dt>Preserve</dt><dd>Enqueue and dequeue at opposite ends.</dd><dt>Limit</dt><dd>A priority scheduler needs an explicit ordering key.</dd></dl><a href="queue.svg">queue.svg</a></article>
+<article id="stack"><h3><a href="#stack">LIFO stack</a></h3>
+<a href="stack.svg"><img src="stack.svg" alt="Expose the most recently stored item."></a>
+<p>Expose the most recently stored item.</p><dl><dt>Inputs</dt><dd>push order, top pointer</dd><dt>Combine</dt><dd>Show a pop at the same end as a push.</dd><dt>Preserve</dt><dd>Retain the order of older entries.</dd><dt>Limit</dt><dd>Simultaneous random access requires a different model.</dd></dl><a href="stack.svg">stack.svg</a></article>
+<article id="gate"><h3><a href="#gate">Routing gate</a></h3>
+<a href="gate.svg"><img src="gate.svg" alt="Expose which branch is active for a given input."></a>
+<p>Expose which branch is active for a given input.</p><dl><dt>Inputs</dt><dd>predicate, value, output ports</dd><dt>Combine</dt><dd>Attach the tested value at the decision point.</dd><dt>Preserve</dt><dd>Cover equality and distinguish hard from soft routing.</dd><dt>Limit</dt><dd>Do not suppress other nonzero branches of a soft gate.</dd></dl><a href="gate.svg">gate.svg</a></article>
+<article id="memory-bank"><h3><a href="#memory-bank">Addressed slots</a></h3>
+<a href="memory-bank.svg"><img src="memory-bank.svg" alt="Locate the entry accessed by an operation."></a>
+<p>Locate the entry accessed by an operation.</p><dl><dt>Inputs</dt><dd>addresses, values, read index</dd><dt>Combine</dt><dd>Use the same address beside the reader.</dd><dt>Preserve</dt><dd>Retain indexing origin and validity bits.</dd><dt>Limit</dt><dd>A single highlighted row misstates a distributed read.</dd></dl><a href="memory-bank.svg">memory-bank.svg</a></article>
+</div>
+<h2 id="group-6">Distributions and uncertainty</h2><div class="grid">
+<article id="weights"><h3><a href="#weights">Population weights</a></h3>
+<a href="weights.svg"><img src="weights.svg" alt="Show how many observations contribute to each group."></a>
+<p>Show how many observations contribute to each group.</p><dl><dt>Inputs</dt><dd>group_counts, denominators</dd><dt>Combine</dt><dd>Pair the area share with within-group estimates.</dd><dt>Preserve</dt><dd>Check the partition and weight rule before pooling.</dd><dt>Limit</dt><dd>Overlapping groups cannot fill a simple partition.</dd></dl><a href="weights.svg">weights.svg</a></article>
+<article id="histogram"><h3><a href="#histogram">Binned frequency</a></h3>
+<a href="histogram.svg"><img src="histogram.svg" alt="Expose the frequency of values in contiguous bins."></a>
+<p>Expose the frequency of values in contiguous bins.</p><dl><dt>Inputs</dt><dd>bin edges, counts</dd><dt>Combine</dt><dd>Mark a decision threshold against the bin boundaries.</dd><dt>Preserve</dt><dd>Use density heights for unequal widths when area encodes mass.</dd><dt>Limit</dt><dd>Wide bins can conceal multimodality.</dd></dl><a href="histogram.svg">histogram.svg</a></article>
+<article id="density"><h3><a href="#density">Probability density</a></h3>
+<a href="density.svg"><img src="density.svg" alt="Show how continuous probability accumulates over a range."></a>
+<p>Show how continuous probability accumulates over a range.</p><dl><dt>Inputs</dt><dd>density function, support</dd><dt>Combine</dt><dd>Shade an interval under the curve.</dd><dt>Preserve</dt><dd>Normalize area and retain the density units.</dd><dt>Limit</dt><dd>Height is not point probability.</dd></dl><a href="density.svg">density.svg</a></article>
+<article id="ecdf"><h3><a href="#ecdf">Empirical CDF</a></h3>
+<a href="ecdf.svg"><img src="ecdf.svg" alt="Read the observed fraction at or below a threshold."></a>
+<p>Read the observed fraction at or below a threshold.</p><dl><dt>Inputs</dt><dd>sorted observations, sample size</dd><dt>Combine</dt><dd>Add a guide at a specified quantile.</dd><dt>Preserve</dt><dd>Combine ties into one jump and use a right-continuous step.</dd><dt>Limit</dt><dd>Do not interpolate an empirical step as observed mass.</dd></dl><a href="ecdf.svg">ecdf.svg</a></article>
+<article id="quantiles"><h3><a href="#quantiles">Quartile box</a></h3>
+<a href="quantiles.svg"><img src="quantiles.svg" alt="Summarize the middle half and tails of a sample."></a>
+<p>Summarize the middle half and tails of a sample.</p><dl><dt>Inputs</dt><dd>quartiles, whisker convention</dd><dt>Combine</dt><dd>Overlay raw values when the sample is small.</dd><dt>Preserve</dt><dd>State the quantile and whisker definitions.</dd><dt>Limit</dt><dd>A box can conceal separated modes.</dd></dl><a href="quantiles.svg">quantiles.svg</a></article>
+<article id="interval"><h3><a href="#interval">Uncertainty interval</a></h3>
+<a href="interval.svg"><img src="interval.svg" alt="Locate an estimate and its uncertainty against a null."></a>
+<p>Locate an estimate and its uncertainty against a null.</p><dl><dt>Inputs</dt><dd>estimate, bounds, interval type</dd><dt>Combine</dt><dd>Align comparable estimands on a common axis.</dd><dt>Preserve</dt><dd>Identify level, method and target parameter.</dd><dt>Limit</dt><dd>Overlap does not directly test a difference.</dd></dl><a href="interval.svg">interval.svg</a></article>
+<article id="survival"><h3><a href="#survival">Survival steps</a></h3>
+<a href="survival.svg"><img src="survival.svg" alt="Show the estimated probability of remaining event-free."></a>
+<p>Show the estimated probability of remaining event-free.</p><dl><dt>Inputs</dt><dd>event times, censors, risk counts</dd><dt>Combine</dt><dd>Place a risk table on the same clock.</dd><dt>Preserve</dt><dd>Update only at failures and define entry time.</dd><dt>Limit</dt><dd>Ordinary censoring assumptions may fail under informative loss.</dd></dl><a href="survival.svg">survival.svg</a></article>
+<article id="dotplot"><h3><a href="#dotplot">Stacked observations</a></h3>
+<a href="dotplot.svg"><img src="dotplot.svg" alt="Preserve individual counts at repeated values."></a>
+<p>Preserve individual counts at repeated values.</p><dl><dt>Inputs</dt><dd>observations, resolution</dd><dt>Combine</dt><dd>Use one dot per unit alongside a summary.</dd><dt>Preserve</dt><dd>Keep the same stack increment and rounding rule.</dd><dt>Limit</dt><dd>Do not read pile height as a continuous density.</dd></dl><a href="dotplot.svg">dotplot.svg</a></article>
+<article id="simplex"><h3><a href="#simplex">Composition triangle</a></h3>
+<a href="simplex.svg"><img src="simplex.svg" alt="Locate a mixture subject to a sum constraint."></a>
+<p>Locate a mixture subject to a sum constraint.</p><dl><dt>Inputs</dt><dd>three nonnegative shares, vertex order</dd><dt>Combine</dt><dd>Match vertex names to the source categories.</dd><dt>Preserve</dt><dd>Normalize to unity and preserve barycentric coordinates.</dd><dt>Limit</dt><dd>Unconstrained features cannot use this geometry.</dd></dl><a href="simplex.svg">simplex.svg</a></article>
+<article id="missingness"><h3><a href="#missingness">Observation mask</a></h3>
+<a href="missingness.svg"><img src="missingness.svg" alt="Expose which records lack which measurements."></a>
+<p>Expose which records lack which measurements.</p><dl><dt>Inputs</dt><dd>record IDs, variable IDs, availability</dd><dt>Combine</dt><dd>Carry the same order into the value matrix.</dd><dt>Preserve</dt><dd>Separate missing, observed zero and inapplicable.</dd><dt>Limit</dt><dd>A missingness pattern cannot establish its cause.</dd></dl><a href="missingness.svg">missingness.svg</a></article>
+</div>
+<h2 id="group-7">Diagnostics and tradeoffs</h2><div class="grid">
+<article id="residual"><h3><a href="#residual">Residual segment</a></h3>
+<a href="residual.svg"><img src="residual.svg" alt="Show the signed gap between an observation and its fitted value."></a>
+<p>Show the signed gap between an observation and its fitted value.</p><dl><dt>Inputs</dt><dd>observation, fit, predictor value</dd><dt>Combine</dt><dd>Pair with the fitted curve at identical x.</dd><dt>Preserve</dt><dd>Declare subtraction order and response scale.</dd><dt>Limit</dt><dd>Orthogonal distance differs from a response residual.</dd></dl><a href="residual.svg">residual.svg</a></article>
+<article id="calibration"><h3><a href="#calibration">Reliability points</a></h3>
+<a href="calibration.svg"><img src="calibration.svg" alt="Compare predicted probabilities with observed frequencies."></a>
+<p>Compare predicted probabilities with observed frequencies.</p><dl><dt>Inputs</dt><dd>bin means, event fractions, bin counts</dd><dt>Combine</dt><dd>Pair with sample support per bin.</dd><dt>Preserve</dt><dd>Use identical probability scales and disclose binning.</dd><dt>Limit</dt><dd>Sparse bins need uncertainty before interpreting departures.</dd></dl><a href="calibration.svg">calibration.svg</a></article>
+<article id="confusion"><h3><a href="#confusion">Confusion counts</a></h3>
+<a href="confusion.svg"><img src="confusion.svg" alt="Localize which classes are mistaken for each other."></a>
+<p>Localize which classes are mistaken for each other.</p><dl><dt>Inputs</dt><dd>true labels, predicted labels, class order</dd><dt>Combine</dt><dd>Add class totals before normalizing rows.</dd><dt>Preserve</dt><dd>State which axis is truth and how abstentions count.</dd><dt>Limit</dt><dd>A row percentage alone hides class support.</dd></dl><a href="confusion.svg">confusion.svg</a></article>
+<article id="roc"><h3><a href="#roc">ROC path</a></h3>
+<a href="roc.svg"><img src="roc.svg" alt="Trace sensitivity against false-positive rate."></a>
+<p>Trace sensitivity against false-positive rate.</p><dl><dt>Inputs</dt><dd>binary labels, scores, thresholds</dd><dt>Combine</dt><dd>Mark the operating point of the deployed rule.</dd><dt>Preserve</dt><dd>Preserve ties and both class denominators.</dd><dt>Limit</dt><dd>False-positive rate alone hides absolute workload.</dd></dl><a href="roc.svg">roc.svg</a></article>
+<article id="precision-recall"><h3><a href="#precision-recall">Precision and recall</a></h3>
+<a href="precision-recall.svg"><img src="precision-recall.svg" alt="Show how retrieval purity changes with completeness."></a>
+<p>Show how retrieval purity changes with completeness.</p><dl><dt>Inputs</dt><dd>ranked labels, positive count</dd><dt>Combine</dt><dd>Mark the prevalence baseline for the same population.</dd><dt>Preserve</dt><dd>State tie handling and behavior with no predicted positives.</dd><dt>Limit</dt><dd>Changes in prevalence impede direct precision comparisons.</dd></dl><a href="precision-recall.svg">precision-recall.svg</a></article>
+<article id="learning-curve"><h3><a href="#learning-curve">Learning history</a></h3>
+<a href="learning-curve.svg"><img src="learning-curve.svg" alt="Expose when validation and training errors diverge."></a>
+<p>Expose when validation and training errors diverge.</p><dl><dt>Inputs</dt><dd>steps, matched losses, evaluation schedule</dd><dt>Combine</dt><dd>Mark a checkpoint selected by the validation rule.</dd><dt>Preserve</dt><dd>Keep step units and smoothing consistent.</dd><dt>Limit</dt><dd>A test curve must not guide model selection.</dd></dl><a href="learning-curve.svg">learning-curve.svg</a></article>
+<article id="resource-budget"><h3><a href="#resource-budget">Resource allocation</a></h3>
+<a href="resource-budget.svg"><img src="resource-budget.svg" alt="Locate the stage consuming a limited resource."></a>
+<p>Locate the stage consuming a limited resource.</p><dl><dt>Inputs</dt><dd>stage costs, total limit, common units</dd><dt>Combine</dt><dd>Place the remaining allowance against the same scale.</dd><dt>Preserve</dt><dd>Use additive costs and keep unused capacity visible.</dd><dt>Limit</dt><dd>Concurrent runtimes cannot simply be summed.</dd></dl><a href="resource-budget.svg">resource-budget.svg</a></article>
+<article id="pareto"><h3><a href="#pareto">Nondominated choices</a></h3>
+<a href="pareto.svg"><img src="pareto.svg" alt="Find efficient candidates under competing objectives."></a>
+<p>Find efficient candidates under competing objectives.</p><dl><dt>Inputs</dt><dd>candidate IDs, objective values, preferred directions</dd><dt>Combine</dt><dd>Label a selected candidate and its constraints.</dd><dt>Preserve</dt><dd>Check dominance in the stated directions.</dd><dt>Limit</dt><dd>Avoid implying feasibility between discrete candidates.</dd></dl><a href="pareto.svg">pareto.svg</a></article>
+<article id="waterfall"><h3><a href="#waterfall">Additive contributions</a></h3>
+<a href="waterfall.svg"><img src="waterfall.svg" alt="Track positive and negative contributions to a total."></a>
+<p>Track positive and negative contributions to a total.</p><dl><dt>Inputs</dt><dd>baseline, ordered increments</dd><dt>Combine</dt><dd>Link each contribution to its source term.</dd><dt>Preserve</dt><dd>Reconcile baseline plus increments to the final value.</dd><dt>Limit</dt><dd>Interactions need an attribution rule before stacking.</dd></dl><a href="waterfall.svg">waterfall.svg</a></article>
+<article id="rank"><h3><a href="#rank">Ordinal ranking</a></h3>
+<a href="rank.svg"><img src="rank.svg" alt="Show a rank change between two evaluations."></a>
+<p>Show a rank change between two evaluations.</p><dl><dt>Inputs</dt><dd>item IDs, ranks, tie policy</dd><dt>Combine</dt><dd>Carry item labels across both lists.</dd><dt>Preserve</dt><dd>Compare the same candidate pool and ranking direction.</dd><dt>Limit</dt><dd>Rank gaps do not measure score gaps.</dd></dl><a href="rank.svg">rank.svg</a></article>
+</div>
+<h2 id="group-8">Causal questions and follow-up</h2><div class="grid">
+<article id="latent"><h3><a href="#latent">Unobserved cause</a></h3>
+<a href="latent.svg"><img src="latent.svg" alt="Identify a hypothesized common parent that was not measured."></a>
+<p>Identify a hypothesized common parent that was not measured.</p><dl><dt>Inputs</dt><dd>variables, assumed directions, observation flags</dd><dt>Combine</dt><dd>Place the latent node above its children.</dd><dt>Preserve</dt><dd>Distinguish assumptions from observed associations.</dd><dt>Limit</dt><dd>Do not treat latent values as available covariates.</dd></dl><a href="latent.svg">latent.svg</a></article>
+<article id="intervention"><h3><a href="#intervention">Intervention target</a></h3>
+<a href="intervention.svg"><img src="intervention.svg" alt="Identify a variable externally set by design."></a>
+<p>Identify a variable externally set by design.</p><dl><dt>Inputs</dt><dd>causal graph, target, assigned value</dd><dt>Combine</dt><dd>Mark the severed incoming edge before tracing descendants.</dd><dt>Preserve</dt><dd>Remove all incoming arrows for a perfect intervention.</dd><dt>Limit</dt><dd>Conditioning on the observed value is a different operation.</dd></dl><a href="intervention.svg">intervention.svg</a></article>
+<article id="counterfactual"><h3><a href="#counterfactual">Potential outcome</a></h3>
+<a href="counterfactual.svg"><img src="counterfactual.svg" alt="Expose the unobserved alternative for one unit."></a>
+<p>Expose the unobserved alternative for one unit.</p><dl><dt>Inputs</dt><dd>unit ID, treatment, observed outcome, alternative condition</dd><dt>Combine</dt><dd>Pair the factual value with an explicit unknown.</dd><dt>Preserve</dt><dd>Hold unit and horizon fixed.</dd><dt>Limit</dt><dd>Never draw an unobserved outcome as a second measurement.</dd></dl><a href="counterfactual.svg">counterfactual.svg</a></article>
+<article id="collider"><h3><a href="#collider">Common effect</a></h3>
+<a href="collider.svg"><img src="collider.svg" alt="Identify where two causal paths converge."></a>
+<p>Identify where two causal paths converge.</p><dl><dt>Inputs</dt><dd>parent variables, shared child, assumed graph</dd><dt>Combine</dt><dd>Mark selection on the child when applicable.</dd><dt>Preserve</dt><dd>Both arrowheads enter the same effect.</dd><dt>Limit</dt><dd>Avoid treating every shared effect as an adjustment variable.</dd></dl><a href="collider.svg">collider.svg</a></article>
+<article id="instrument"><h3><a href="#instrument">Candidate instrument</a></h3>
+<a href="instrument.svg"><img src="instrument.svg" alt="Locate the proposed source of exposure variation."></a>
+<p>Locate the proposed source of exposure variation.</p><dl><dt>Inputs</dt><dd>candidate, exposure, outcome, assumed graph</dd><dt>Combine</dt><dd>Draw the hypothesized indirect path through exposure.</dd><dt>Preserve</dt><dd>State relevance, independence and exclusion assumptions.</dd><dt>Limit</dt><dd>A diagram cannot validate the instrument.</dd></dl><a href="instrument.svg">instrument.svg</a></article>
+<article id="cohort"><h3><a href="#cohort">Entry cohort</a></h3>
+<a href="cohort.svg"><img src="cohort.svg" alt="Show when distinct groups first become observable."></a>
+<p>Show when distinct groups first become observable.</p><dl><dt>Inputs</dt><dd>entry dates, cohort sizes, end date</dd><dt>Combine</dt><dd>Align entry and follow-up in calendar time.</dd><dt>Preserve</dt><dd>Keep eligibility and common cutoff explicit.</dd><dt>Limit</dt><dd>Late entrants have less potential follow-up.</dd></dl><a href="cohort.svg">cohort.svg</a></article>
+<article id="dose-response"><h3><a href="#dose-response">Dose levels</a></h3>
+<a href="dose-response.svg"><img src="dose-response.svg" alt="Locate responses at assigned exposure levels."></a>
+<p>Locate responses at assigned exposure levels.</p><dl><dt>Inputs</dt><dd>doses, response summaries, units</dd><dt>Combine</dt><dd>Include a zero-dose comparison where available.</dd><dt>Preserve</dt><dd>Space doses numerically and preserve actual support.</dd><dt>Limit</dt><dd>Unsupported interpolation can imply a spurious optimum.</dd></dl><a href="dose-response.svg">dose-response.svg</a></article>
+<article id="censor"><h3><a href="#censor">Censoring mark</a></h3>
+<a href="censor.svg"><img src="censor.svg" alt="Show where observation ends without a known event."></a>
+<p>Show where observation ends without a known event.</p><dl><dt>Inputs</dt><dd>entry, last observed time, event flag</dd><dt>Combine</dt><dd>Carry the same mark into a survival curve.</dd><dt>Preserve</dt><dd>Distinguish loss to follow-up from an event.</dd><dt>Limit</dt><dd>A censored unit cannot be labeled event-free forever.</dd></dl><a href="censor.svg">censor.svg</a></article>
+<article id="risk-set"><h3><a href="#risk-set">At-risk membership</a></h3>
+<a href="risk-set.svg"><img src="risk-set.svg" alt="Identify the denominator immediately before an event."></a>
+<p>Identify the denominator immediately before an event.</p><dl><dt>Inputs</dt><dd>entry, exit, event time, tie convention</dd><dt>Combine</dt><dd>Align membership with the survival step.</dd><dt>Preserve</dt><dd>Exclude prior exits and later entries.</dd><dt>Limit</dt><dd>The original sample size is rarely the current denominator.</dd></dl><a href="risk-set.svg">risk-set.svg</a></article>
+<article id="randomization"><h3><a href="#randomization">Assignment draw</a></h3>
+<a href="randomization.svg"><img src="randomization.svg" alt="Expose the planned probability of each treatment arm."></a>
+<p>Expose the planned probability of each treatment arm.</p><dl><dt>Inputs</dt><dd>eligible unit, arm labels, allocation probabilities</dd><dt>Combine</dt><dd>Separate assignment from subsequent adherence.</dd><dt>Preserve</dt><dd>Probabilities sum to one within each stratum.</dd><dt>Limit</dt><dd>Realized group sizes need not equal expected proportions.</dd></dl><a href="randomization.svg">randomization.svg</a></article>
+</div></main></html>

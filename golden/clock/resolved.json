@@ -1,0 +1,415 @@
+{
+  "recipe": "clock",
+  "profile": "diagnostic",
+  "layout": "matched_series",
+  "publication": "single",
+  "style": "auto",
+  "width_pt": 252,
+  "dpi": 300,
+  "typography": "scientific",
+  "palette": "graphite",
+  "marks": "standard",
+  "text": "local",
+  "mathtext": "stix",
+  "roles": {
+    "panel_label": {
+      "size_pt": 9.5,
+      "weight": 700,
+      "family": "Arial",
+      "postscript": "Arial-BoldMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "panel_title": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "axis_label": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "tick": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "legend": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "annotation": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "formula": {
+      "size_pt": 10,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "symbol": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    }
+  },
+  "colors": {
+    "ink": "#2D3236",
+    "slate": "#68737D",
+    "anchor": "#24292F",
+    "focal": "#656970",
+    "warm_sand": "#BCBEC0",
+    "jade": "#8F9399",
+    "blue": "#4E78A7",
+    "violet": "#806FA3",
+    "grid": "#D9DDE0",
+    "paper": "#FAFAF8",
+    "white": "#FFFFFF"
+  },
+  "entities": {},
+  "strokes": {
+    "primary": {
+      "width_pt": 1.25,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "reference": {
+      "width_pt": 1,
+      "dash_pt": [
+        4,
+        2
+      ],
+      "color": "slate"
+    },
+    "boundary": {
+      "width_pt": 1.1,
+      "dash_pt": [],
+      "color": "anchor"
+    },
+    "extension": {
+      "width_pt": 1.1,
+      "dash_pt": [
+        3,
+        2
+      ],
+      "color": "focal"
+    },
+    "axis": {
+      "width_pt": 0.75,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "leader": {
+      "width_pt": 0.65,
+      "dash_pt": [],
+      "color": "slate"
+    },
+    "inset": {
+      "width_pt": 0.7,
+      "dash_pt": [
+        2.5,
+        2
+      ],
+      "color": "slate"
+    },
+    "loss": {
+      "width_pt": 0.9,
+      "dash_pt": [
+        4,
+        1.5,
+        1,
+        1.5
+      ],
+      "color": "blue"
+    },
+    "grid": {
+      "width_pt": 0.45,
+      "dash_pt": [],
+      "color": "grid"
+    }
+  },
+  "fills": {
+    "base": {
+      "color": "jade",
+      "opacity": 0.13,
+      "stroke": "boundary"
+    },
+    "added_region": {
+      "color": "warm_sand",
+      "opacity": 0.38,
+      "stroke": "extension"
+    },
+    "context": {
+      "color": "paper",
+      "opacity": 1,
+      "stroke": "leader"
+    },
+    "observed_sample": {
+      "color": null,
+      "opacity": 1,
+      "stroke": null
+    }
+  },
+  "connectors": {
+    "axis": {
+      "stroke": "axis",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "positive coordinate direction"
+    },
+    "vector": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "geometric displacement"
+    },
+    "transform": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "input to output"
+    },
+    "dependency": {
+      "stroke": "reference",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "conditioning input to consumer"
+    },
+    "supervision": {
+      "stroke": "loss",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "target to loss"
+    },
+    "projection": {
+      "stroke": "leader",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 3,
+      "meaning": "map to labeled space or axis"
+    },
+    "correspondence": {
+      "stroke": "leader",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "same instance in linked views"
+    },
+    "magnification": {
+      "stroke": "inset",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "source extent to inset edge"
+    }
+  },
+  "states": {
+    "covered": {
+      "face": "entity",
+      "edge_pt": 0.45
+    },
+    "missed": {
+      "face": "white",
+      "edge_pt": 0.95
+    },
+    "active": {
+      "face": "entity",
+      "edge_pt": 0.8
+    },
+    "frozen": {
+      "face": "white",
+      "edge_pt": 0.8
+    },
+    "uncertain": {
+      "face": "white",
+      "edge_pt": 0.8,
+      "overlay": "x"
+    }
+  },
+  "selected": {
+    "shape": "ring",
+    "size_pt": 8,
+    "edge": "ink",
+    "edge_pt": 0.8,
+    "face": null
+  },
+  "importance": {
+    "primary": "ink",
+    "secondary": "slate",
+    "guide": "grid"
+  },
+  "scales": {
+    "sequential": "viridis",
+    "diverging": "RdBu_r",
+    "normalized_intensity": "gray",
+    "natural_image": "preserve source channels"
+  },
+  "height_pt": 180.0,
+  "used": {
+    "roles": [
+      {
+        "role": "condition",
+        "color": "ink"
+      },
+      {
+        "role": "tick",
+        "color": "ink"
+      },
+      {
+        "role": "annotation",
+        "color": "ink"
+      },
+      {
+        "role": "axis_label",
+        "color": "ink"
+      },
+      {
+        "role": "source",
+        "color": "ink"
+      }
+    ],
+    "connectors": [],
+    "markers": [],
+    "line_overrides": [
+      {
+        "color": "ink",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "slate",
+        "width_pt": 0.8,
+        "linestyle": "--"
+      }
+    ]
+  },
+  "export": {
+    "pdf_faces": [
+      "ArialMT"
+    ],
+    "svg_outlines": [
+      "ArialMT"
+    ]
+  }
+}

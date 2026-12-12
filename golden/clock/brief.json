@@ -1,0 +1,62 @@
+{
+  "material": {
+    "excerpt": "An alarm trips at the first sample at or above 6 V. A recorder outage interrupts the ramp. Can we claim a two-second difference between the physical crossings?",
+    "source": {
+      "seconds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "A": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        8,
+        9
+      ],
+      "B": [
+        1,
+        2,
+        3,
+        null,
+        null,
+        7,
+        8,
+        9
+      ],
+      "threshold_V": 6,
+      "protocol": "Both channels start together, sample at 1 Hz, and report volts. Null means no record."
+    }
+  },
+  "claim": "First recorded alarms differ by two seconds. Physical crossing times remain unknown.",
+  "prior": "Time of detection equals time of crossing.",
+  "gap": "Which samples support each detection, and where are readings missing?",
+  "position": "limitation",
+  "role": "expose_failure",
+  "relation": "state_change",
+  "objects": [
+    "time_series",
+    "event"
+  ],
+  "inputs": [
+    "ordered_states",
+    "shared_frame",
+    "time_index",
+    "clock_alignment"
+  ],
+  "focal_inputs": [
+    "time_index",
+    "clock_alignment"
+  ],
+  "audience": "general",
+  "evidence": "synthetic",
+  "purpose": "research"
+}

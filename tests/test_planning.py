@@ -94,7 +94,7 @@ class Decisions(unittest.TestCase):
         paper = read("portfolio/paper.json")
         rows = plan(paper)["decisions"]
         self.assertEqual([r["action"] for r in rows], ["propose", "propose", "keep", "reuse", "defer"])
-        self.assertEqual([f["id"] for f in rows[0]["history"]], ["style-shortfall"])
+        self.assertEqual([f["id"] for f in rows[0]["history"]], ["style-shortfall", "direct-paper-labels"])
         first = rows[0]["candidates"][0]
         self.assertEqual({r["component"] for r in first["omit"]}, {"sample", "operation"})
         self.assertEqual(rows[3]["existing"], [rows[0]["id"]])

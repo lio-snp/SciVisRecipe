@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<title>Covariance ellipse</title>
+<desc>Illustrative synthetic example. Expose variation along correlated directions.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-22 130 60)"><ellipse cx="130" cy="60" rx="94" ry="29" fill="#d5e6e2" stroke="#024638"/><polyline points="36.00,60.00 224.00,60.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="130.00,31.00 130.00,89.00" fill="none" stroke="#bf5700" stroke-width="2" stroke-dasharray="none"/><circle cx="130" cy="60" r="4" fill="#024638" stroke="none" stroke-width="1.8"/></g>
+</g>
+</svg>
