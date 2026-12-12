@@ -1,0 +1,60 @@
+{
+  "id": "readout",
+  "version": 1,
+  "parents": [
+    "dual-head-loss@2"
+  ],
+  "state": "reviewed",
+  "title": "Opposite depth errors, one loss",
+  "claim": "Holding the class scores fixed, two depths equally far from the target yield the same training objective.",
+  "role": "explain_mechanism",
+  "perspective": "geometric",
+  "composition": "operator-map",
+  "profile": "architecture",
+  "layout": "equation_map",
+  "appearance": {
+    "typography": "scientific",
+    "palette": "evergreen",
+    "text": "local"
+  },
+  "evidence": "synthetic",
+  "references": [
+    "policy-1",
+    "nestor-1"
+  ],
+  "placement": "504 pt wide in the methods section. Use the recomposed 252 pt detail beside the objective definition.",
+  "inputs": [
+    "studies/dual-head-loss/draw.py",
+    "scenes/readout/brief.json"
+  ],
+  "primitives": [
+    "mask",
+    "operation"
+  ],
+  "micro": [
+    "term",
+    "contrast"
+  ],
+  "components": [
+    "operation",
+    "term",
+    "contrast"
+  ],
+  "reading": "Compare the two markers at one height on the loss curve. Follow the leaders up for the signed errors. Read the operation to find where the sign disappears.",
+  "invariant": "Use one synthetic mask, all three logits, the same target and a normalized depth error. Only u varies. Keep the hypothetical point distinct from the model output.",
+  "expand": "Draw both sides of the minimum at equal horizontal scale. Give the conditional loss and its normalized operand separate visual scopes.",
+  "compress": "The parent study supplies the full encoder and both heads. Retain the mask, logits, prediction and class target for this calculation.",
+  "materials": "Vector mask cells preserve one sample. A sampled analytic curve makes equal outputs visible. A photo would imply an unsupported depth observation.",
+  "transfer": "Use the separate operation, function and alternatives of policy-1 in the lower left. Carry distinct case identities into the companion plot as in nestor-1.",
+  "variants": {
+    "draft": "Inspect the failed leader and grid layout. Exclude this proof from comparisons.",
+    "open": "Use proximity on white when the operation is already familiar. Reserve the same row positions and point sizes as grouped.",
+    "grouped": "Use the brief's selected panel around the operation, dashed border around its formula, bracket around conditions and open labels on the curve.",
+    "detail": "For one column use serif text with STIX math. Split the normalized residual and objective into two rows and replace the plot with signed substitutions.",
+    "light": "Prefer a panel alone here after placement review. It already owns the one formula. Retain grouped for tasks where the local function needs a distinct scope."
+  },
+  "alternative": "Following data flow alone shows which labels enter training. The chosen operator map reveals the two-to-one relation.",
+  "lesson": "Keep explanatory groups free of operation arrows. Route point labels on the opposite side from axis projections where there is space.",
+  "limit": "For unequal weights or another penalty, verify the algebra and resample the function. This construction cannot establish model quality.",
+  "caption": "A synthetic falling bar gives a fixed orientation loss C and a predicted depth of 1.75 m. The depth target is 2.25 m. Reflecting only the depth estimate across that target to 2.75 m gives the same total loss. The reflected point is a hypothetical input to the objective."
+}

@@ -1,0 +1,718 @@
+{
+  "recipe": "rim",
+  "profile": "motivation",
+  "layout": "field_links",
+  "publication": "double",
+  "style": "auto",
+  "width_pt": 504,
+  "dpi": 300,
+  "typography": "scientific",
+  "palette": "tide",
+  "marks": "standard",
+  "text": "local",
+  "mathtext": "stix",
+  "roles": {
+    "panel_label": {
+      "size_pt": 10,
+      "weight": 700,
+      "family": "Arial",
+      "postscript": "Arial-BoldMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "panel_title": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "axis_label": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "tick": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "legend": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "module": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "annotation": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "formula": {
+      "size_pt": 10.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "symbol": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    }
+  },
+  "colors": {
+    "ink": "#2D3236",
+    "slate": "#68737D",
+    "anchor": "#006980",
+    "focal": "#9A4D00",
+    "warm_sand": "#E1AC68",
+    "jade": "#69ABBD",
+    "blue": "#4E78A7",
+    "violet": "#806FA3",
+    "grid": "#D9DDE0",
+    "paper": "#FAFAF8",
+    "white": "#FFFFFF"
+  },
+  "entities": {
+    "A": {
+      "color": "anchor",
+      "shape": "circle",
+      "hex": "#006980"
+    },
+    "B": {
+      "color": "focal",
+      "shape": "diamond",
+      "hex": "#9A4D00"
+    }
+  },
+  "strokes": {
+    "primary": {
+      "width_pt": 1.25,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "reference": {
+      "width_pt": 1,
+      "dash_pt": [
+        4,
+        2
+      ],
+      "color": "slate"
+    },
+    "boundary": {
+      "width_pt": 1.1,
+      "dash_pt": [],
+      "color": "anchor"
+    },
+    "extension": {
+      "width_pt": 1.1,
+      "dash_pt": [
+        3,
+        2
+      ],
+      "color": "focal"
+    },
+    "axis": {
+      "width_pt": 0.75,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "leader": {
+      "width_pt": 0.65,
+      "dash_pt": [],
+      "color": "slate"
+    },
+    "inset": {
+      "width_pt": 0.7,
+      "dash_pt": [
+        2.5,
+        2
+      ],
+      "color": "slate"
+    },
+    "loss": {
+      "width_pt": 0.9,
+      "dash_pt": [
+        4,
+        1.5,
+        1,
+        1.5
+      ],
+      "color": "blue"
+    },
+    "grid": {
+      "width_pt": 0.45,
+      "dash_pt": [],
+      "color": "grid"
+    }
+  },
+  "fills": {
+    "base": {
+      "color": "jade",
+      "opacity": 0.13,
+      "stroke": "boundary"
+    },
+    "added_region": {
+      "color": "warm_sand",
+      "opacity": 0.38,
+      "stroke": "extension"
+    },
+    "context": {
+      "color": "paper",
+      "opacity": 1,
+      "stroke": "leader"
+    },
+    "observed_sample": {
+      "color": null,
+      "opacity": 1,
+      "stroke": null
+    }
+  },
+  "connectors": {
+    "axis": {
+      "stroke": "axis",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "positive coordinate direction"
+    },
+    "vector": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "geometric displacement"
+    },
+    "transform": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "input to output"
+    },
+    "dependency": {
+      "stroke": "reference",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "conditioning input to consumer"
+    },
+    "supervision": {
+      "stroke": "loss",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "target to loss"
+    },
+    "projection": {
+      "stroke": "leader",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 3,
+      "meaning": "map to labeled space or axis"
+    },
+    "correspondence": {
+      "stroke": "leader",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "same instance in linked views"
+    },
+    "magnification": {
+      "stroke": "inset",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "source extent to inset edge"
+    }
+  },
+  "states": {
+    "covered": {
+      "face": "entity",
+      "edge_pt": 0.45
+    },
+    "missed": {
+      "face": "white",
+      "edge_pt": 0.95
+    },
+    "active": {
+      "face": "entity",
+      "edge_pt": 0.8
+    },
+    "frozen": {
+      "face": "white",
+      "edge_pt": 0.8
+    },
+    "uncertain": {
+      "face": "white",
+      "edge_pt": 0.8,
+      "overlay": "x"
+    },
+    "probe": {
+      "face": "entity",
+      "edge_pt": 0.7
+    }
+  },
+  "selected": {
+    "shape": "ring",
+    "size_pt": 8,
+    "edge": "ink",
+    "edge_pt": 0.8,
+    "face": null
+  },
+  "importance": {
+    "primary": "ink",
+    "secondary": "slate",
+    "guide": "grid"
+  },
+  "scales": {
+    "sequential": "viridis",
+    "diverging": "RdBu_r",
+    "normalized_intensity": "gray",
+    "natural_image": "preserve source channels"
+  },
+  "relief": {
+    "camera": {
+      "origin": [
+        316,
+        177
+      ],
+      "pitch": 10.7,
+      "height_pt": 1.03,
+      "azimuth": 16,
+      "elevation": 31
+    },
+    "points": 625,
+    "triangles": 1152,
+    "min_twice_area_pt2": 8.901708382971783,
+    "levels": [
+      20,
+      40,
+      60,
+      80
+    ],
+    "limits": [
+      0,
+      100
+    ],
+    "colors": "shelf",
+    "stride": 4
+  },
+  "decision": {
+    "view": "surface-first",
+    "via": "gallery-pairs",
+    "section": "introduction"
+  },
+  "height_pt": 277.0,
+  "used": {
+    "roles": [
+      {
+        "role": "tick",
+        "color": "ink"
+      },
+      {
+        "role": "formula",
+        "color": "ink"
+      },
+      {
+        "role": "axis_label",
+        "color": "ink"
+      },
+      {
+        "role": "panel_label",
+        "color": "ink"
+      },
+      {
+        "role": "object",
+        "color": "ink"
+      },
+      {
+        "role": "panel_label",
+        "color": "anchor"
+      },
+      {
+        "role": "panel_label",
+        "color": "focal"
+      },
+      {
+        "role": "condition",
+        "color": "ink"
+      },
+      {
+        "role": "annotation",
+        "color": "ink"
+      },
+      {
+        "role": "condition",
+        "color": "anchor"
+      },
+      {
+        "role": "condition",
+        "color": "focal"
+      }
+    ],
+    "connectors": [
+      {
+        "kind": "magnification",
+        "color": "white",
+        "width_pt": 0.7
+      },
+      {
+        "kind": "correspondence",
+        "color": "anchor",
+        "width_pt": 0.65
+      },
+      {
+        "kind": "correspondence",
+        "color": "focal",
+        "width_pt": 0.65
+      }
+    ],
+    "markers": [
+      {
+        "entity": "A",
+        "state": "probe",
+        "size_pt": 6,
+        "selected": false
+      },
+      {
+        "entity": "B",
+        "state": "probe",
+        "size_pt": 6,
+        "selected": false
+      },
+      {
+        "entity": "A",
+        "state": "probe",
+        "size_pt": 5.7,
+        "selected": false
+      },
+      {
+        "entity": "B",
+        "state": "probe",
+        "size_pt": 7,
+        "selected": false
+      }
+    ],
+    "line_overrides": [
+      {
+        "color": "slate",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "slate",
+        "width_pt": 0.45,
+        "linestyle": "-"
+      },
+      {
+        "color": "ink",
+        "width_pt": 0.7,
+        "linestyle": "-"
+      },
+      {
+        "color": "ink",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "white",
+        "width_pt": 0.7,
+        "linestyle": [
+          0,
+          [
+            2.5,
+            2
+          ]
+        ]
+      },
+      {
+        "color": "anchor",
+        "width_pt": 1.8,
+        "linestyle": "-"
+      },
+      {
+        "color": "focal",
+        "width_pt": 1.8,
+        "linestyle": "-"
+      },
+      {
+        "color": "white",
+        "width_pt": 0.75,
+        "linestyle": "-"
+      },
+      {
+        "color": "anchor",
+        "width_pt": 2,
+        "linestyle": "-"
+      },
+      {
+        "color": "anchor",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "focal",
+        "width_pt": 2,
+        "linestyle": "-"
+      },
+      {
+        "color": "focal",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      }
+    ],
+    "windows": [
+      {
+        "source_xywh": [
+          68,
+          0,
+          444,
+          331
+        ],
+        "extent_pt": [
+          7,
+          135.76,
+          125.99,
+          30
+        ],
+        "clipped": false
+      },
+      {
+        "source_xywh": [
+          270,
+          178,
+          41,
+          41
+        ],
+        "extent_pt": [
+          17.699999999999996,
+          124.30000000000001,
+          247.3,
+          140.7
+        ],
+        "clipped": false
+      }
+    ],
+    "groups": [
+      {
+        "meaning": "callout",
+        "align": "left",
+        "rows": [
+          [
+            "A   along rim",
+            "condition",
+            "anchor"
+          ],
+          [
+            "$D = 6.65$",
+            "formula"
+          ]
+        ],
+        "anchor_pt": [
+          343.19455765793515,
+          212.53110880854817
+        ],
+        "appearance": "tint",
+        "color": "anchor",
+        "spacing": {
+          "pad_x_pt": 4,
+          "pad_y_pt": 3,
+          "gap_pt": 2,
+          "clearance_pt": 4
+        },
+        "stroke_pt": 0,
+        "dash_pt": [],
+        "fill": [
+          0.8529411764705882,
+          0.906470588235294,
+          0.9113725490196078,
+          1
+        ],
+        "bounds_pt": [
+          357.595,
+          190.031,
+          418.282,
+          217.031
+        ]
+      },
+      {
+        "meaning": "callout",
+        "align": "left",
+        "rows": [
+          [
+            "B   across rim",
+            "condition",
+            "focal"
+          ],
+          [
+            "$D = 60.44$",
+            "formula"
+          ]
+        ],
+        "anchor_pt": [
+          238.71599882767993,
+          126.89806224099331
+        ],
+        "appearance": "tint",
+        "color": "focal",
+        "spacing": {
+          "pad_x_pt": 4,
+          "pad_y_pt": 3,
+          "gap_pt": 2,
+          "clearance_pt": 4
+        },
+        "stroke_pt": 0,
+        "dash_pt": [],
+        "fill": [
+          0.9314509803921568,
+          0.8921960784313725,
+          0.8461176470588235,
+          1
+        ],
+        "bounds_pt": [
+          251.716,
+          104.398,
+          317.716,
+          131.398
+        ]
+      }
+    ]
+  },
+  "export": {
+    "pdf_faces": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "svg_outlines": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  }
+}

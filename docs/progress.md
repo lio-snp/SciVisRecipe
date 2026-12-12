@@ -24,9 +24,11 @@ At 7a0907d the repository held one base palette and an alternate preset, no inde
 | Micro-patterns | 50 | 50 rendered local relationships | 0 | [L3](../stylebook/micro/index.html). Check identity under permutation on unseen material. |
 | Composition patterns | 30 | 30 illustrated, 17 with operational input gates | 0 | [L4](../stylebook/compositions/index.html). The remaining 13 need positive and missing-input cases before ranking. |
 | Figure recipes | 30 | 4 reviewed worked bundles and 26 proposed plans with editable sketches | 0 plans | [Plans](../stylebook/recipes/index.html) and [worked bundles](../README.md#worked-constructions). Three sketch families now have a separate placed variant. Seven short seeds excluded. |
-| Deeply read reference figures | 100 | 113 source-inspected across 25 PDFs | 0 | [Readings](atlas.md). Verify eight audit-only sources and one tentative match if originals become available. |
+| Deeply read reference figures | 100 | 114 source-inspected across 26 PDFs | 0 | [Readings](atlas.md). Verify eight audit-only sources and one tentative match if originals become available. |
 | Agent Golden cases | 10 | 10 executed and locally reviewed | 0 | [Five synthetic drawings, four omissions and one public-data figure](../golden/README.md). Recheck omission decisions independently and run a matched comparison. |
 | Complete visual Stylebook | 1 | 1 browsable working edition | 0 editions | [Offline HTML](../stylebook/index.html). Check narrow layouts and print with an external reader. Acceptance open. |
+
+The [scene extension](scenes.md) makes three additional versioned applications searchable. One measured grouping primitive, four local uses and their embedded alternatives are listed separately from the original inventory. The original targets and 60-item baseline audit remain fixed. No application increments the count of owner-approved designs.
 
 **Counts measure coverage.** A diagram can qualify as a documented design decision while its use in a research paper remains untested. Each ID counts once in its layer. Alias tags, alternate colors, lettered subpanels, named variants, cross-links, audits without a viewed source and repeated exports add zero. A projection glyph and a composition using a projection have different scientific jobs. A drawing in the Golden set contributes no extra recipe count. Full designs accepted by the owner remain at zero. The owner liked the habitat colors and graphical elements. The new lettering, individual figures and package await judgment.
 

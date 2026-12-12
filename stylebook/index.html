@@ -18,22 +18,23 @@ section{border-top:1px solid #b5c7bd;margin:3rem 0;padding-top:1.5rem}
 small,.kicker{color:var(--rust);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
 figure{background:white;padding:18px 12px;margin:1.2rem 0;break-inside:avoid}
 img{display:block;margin:auto;max-width:100%;width:504pt}
+.single img{width:252pt}
 figcaption{max-width:672px;margin:12px auto 0;font-size:.89rem}
 .links{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
 .links a{border-top:3px solid var(--green);padding-top:.8rem;text-decoration:none}
 .links a:hover{background:#e8ebe1}.links span{display:block;font:1.6rem Georgia;margin:.4rem 0}
 button{font:inherit;border:1px solid #729289;background:white;color:inherit;padding:.5em 1em;cursor:pointer}
 button[aria-pressed=true]{background:var(--green);color:white}
-#chooser{display:flex;gap:5px;flex-wrap:wrap}
+.chooser, #chooser{display:flex;gap:5px;flex-wrap:wrap}
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dd{margin:0}dt{color:var(--rust)}
 footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px solid #bf5700}
-@media print{body{background:white}#chooser,nav{display:none}figure[hidden]{display:block}h2,h3{break-after:avoid}}
+@media print{body{background:white}.chooser,#chooser,nav{display:none}figure[hidden]{display:block}h2,h3{break-after:avoid}}
 </style>
 <header>
 <div class="kicker">SciVisRecipe &nbsp; / &nbsp; v0.1 working edition</div>
 <h1>What does the reader need to see?</h1>
 <p>Follow an object, isolate a change or compare evidence. Start with the relationship. Then choose the few labels and marks that let a reader recover it.</p>
-<nav><a href="studies/index.html">Case studies</a><a href="studies/audit.html">Scope and gaps</a><a href="#controls">Text experiment</a><a href="#type">Type &amp; math</a><a href="#color">Color</a><a href="#marks">Marks</a><a href="#transfer">Worked figures</a><a href="#evidence">Evidence</a></nav>
+<nav><a href="#scenes">Opening scenes</a><a href="#groups">Text groups</a><a href="studies/index.html">Case studies</a><a href="studies/audit.html">Scope and gaps</a><a href="#controls">Text experiment</a><a href="#type">Type &amp; math</a><a href="#color">Color</a><a href="#marks">Marks</a><a href="#transfer">Worked figures</a><a href="#evidence">Evidence</a></nav>
 <div class="links">
 <a href="primitives/index.html"><small>L2</small><span>Primitives ↗</span>Which object carries the evidence?</a>
 <a href="micro/index.html"><small>L3</small><span>Micro-patterns ↗</span>How can one detail stay identifiable?</a>
@@ -42,6 +43,45 @@ footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px
 </div>
 </header>
 <main>
+<section id="scenes">
+<small>Fig. 1 &nbsp; / &nbsp; A photographed edge</small>
+<h2>Which way did the window move?</h2>
+<p>Follow the circle and diamond from one point on the cup. The photograph makes the difference visible. The surface asks where else a small change survives. Both start with the same 41 × 41 pixels.</p>
+<div id="scene-options" class="chooser" role="group" aria-label="Reading order"></div>
+<div id="rim">
+<figure data-tab="Photograph"><img src="../scenes/rim/photo/figure.svg" alt="Two eight-pixel translations of a coffee rim give mean differences of 6.65 and 60.44.">
+<figcaption><strong>Photograph.</strong> Start with the task. The square is the reference window. The circle magnifies its surroundings. Compare the faint and dark residuals on a single scale.<br><a href="../scenes/rim/photo/figure.pdf">PDF</a> · <a href="../scenes/rim/photo/figure.svg">SVG</a> · <a href="../scenes/rim/photo/figure.png">PNG</a> · <a href="../scenes/rim/photo/resolved.json">Faces &amp; marks</a></figcaption></figure>
+<figure data-tab="Cost surface"><img src="../scenes/rim/relief/figure.svg" alt="One path stays low and one climbs the cost surface.">
+<figcaption><strong>Cost surface.</strong> Start with the trough. Color and height share one scale. The translucent-looking walls indicate depth. Count sampling intervals in the image plane before comparing distances.<br><a href="../scenes/rim/relief/figure.pdf">PDF</a> · <a href="../scenes/rim/relief/figure.svg">SVG</a> · <a href="../scenes/rim/relief/figure.png">PNG</a> · <a href="../scenes/rim/relief/resolved.json">Faces &amp; marks</a></figcaption></figure>
+<figure data-tab="Analysis" class="single"><img src="../scenes/rim/analysis/figure.svg" alt="An offset map and two positive sections.">
+<figcaption><strong>Analysis.</strong> Audit both coordinates in a column. The vertical axis follows increasing image rows. Every integer location has a computed cost.<br><a href="../scenes/rim/analysis/figure.pdf">PDF</a> · <a href="../scenes/rim/analysis/figure.svg">SVG</a> · <a href="../scenes/rim/analysis/figure.png">PNG</a> · <a href="../scenes/rim/analysis/resolved.json">Faces &amp; marks</a></figcaption></figure>
+<figure data-tab="Idealization" class="single"><img src="../scenes/rim/ideal/figure.svg" alt="An illustrated cup and a perfectly straight strip.">
+<figcaption><strong>Idealization.</strong> A separate thought experiment replaces the curved rim with a uniform stripe. Its exact symmetry explains the limiting case. Real texture breaks it.<br><a href="../scenes/rim/ideal/figure.pdf">PDF</a> · <a href="../scenes/rim/ideal/figure.svg">SVG</a> · <a href="../scenes/rim/ideal/figure.png">PNG</a> · <a href="../scenes/rim/ideal/resolved.json">Faces &amp; marks</a></figcaption></figure>
+</div>
+<p>Rachel Michetti’s <a href="../scenes/rim/reference.md">CC0 photograph</a> supplies one selected example. The shifts are constructed. Inspect the <a href="../scenes/rim/photo-draft/figure.png">first magnifier</a>, <a href="../scenes/rim/relief-draft/figure.png">first projection</a> and <a href="../scenes/rim/ideal.md">illustration assumptions</a>.</p>
+<nav><a href="../scenes/rim/brief.json">Brief</a><a href="../scenes/rim/selection.json">Selection</a><a href="../scenes/rim/draw.py">Edit</a><a href="../scenes/rim/recipe.json">Recipe &amp; captions</a><a href="../scenes/rim/review.md">Review</a></nav></section>
+<section id="groups">
+<small>Methods &nbsp; / &nbsp; Same words, values and positions</small>
+<h2>What belongs inside the operation?</h2>
+<p>Read the two marks at equal height first. Switch the treatment of the loss formula and the conditions on the left. The three wide controls keep all labels fixed.</p>
+<div id="type-options" class="chooser" role="group" aria-label="Treatment of the formula and cases"></div>
+<div id="loss">
+<figure data-tab="Open"><img src="../scenes/readout/open/figure.svg" alt="Two depth errors with equal loss and a fully open equation.">
+<figcaption><strong>Open.</strong> Whitespace assigns the operands. Try this beside prose that already names the operator.<br><a href="../scenes/readout/open/figure.pdf">PDF</a> · <a href="../scenes/readout/open/figure.svg">SVG</a> · <a href="../scenes/readout/open/figure.png">PNG</a> · <a href="../scenes/readout/open/resolved.json">Faces &amp; marks</a></figcaption></figure>
+<figure data-tab="Nested formula"><img src="../scenes/readout/grouped/figure.svg" alt="A gray module contains the loss equation in a dashed frame.">
+<figcaption><strong>Nested formula.</strong> The block owns the operation. Dashes isolate a function, while the blue bracket binds cases. The inner edge competes with this short fraction at small sizes.<br><a href="../scenes/readout/grouped/figure.pdf">PDF</a> · <a href="../scenes/readout/grouped/figure.svg">SVG</a> · <a href="../scenes/readout/grouped/figure.png">PNG</a> · <a href="../scenes/readout/grouped/resolved.json">Faces &amp; marks</a></figcaption></figure>
+<figure data-tab="Module alone"><img src="../scenes/readout/light/figure.svg" alt="The loss retains its module and the cases their bracket.">
+<figcaption><strong>Module alone.</strong> One operation contains a single equation. Removing the inner rule gives the fraction more room visually. This is a local preference.<br><a href="../scenes/readout/light/figure.pdf">PDF</a> · <a href="../scenes/readout/light/figure.svg">SVG</a> · <a href="../scenes/readout/light/figure.png">PNG</a> · <a href="../scenes/readout/light/resolved.json">Faces &amp; marks</a></figcaption></figure>
+<figure data-tab="Single column" class="single"><img src="../scenes/readout/detail/figure.svg" alt="The normalized residual has its own line.">
+<figcaption><strong>Single column.</strong> Recompose a definition at a line break. The input and counterfactual stay beside the same module. This detail omits the plot.<br><a href="../scenes/readout/detail/figure.pdf">PDF</a> · <a href="../scenes/readout/detail/figure.svg">SVG</a> · <a href="../scenes/readout/detail/figure.png">PNG</a> · <a href="../scenes/readout/detail/resolved.json">Faces &amp; marks</a></figcaption></figure>
+</div>
+<p><a href="../docs/scenes.md">Choosing boundaries</a> · <a href="../knowledge/groups.json">Spacing and roles</a> · <a href="../scripts/groups.py">Measured groups</a> · <a href="../scenes/readout/draft/figure.png">First draft</a></p>
+<nav><a href="../scenes/readout/brief.json">Brief</a><a href="../scenes/readout/selection.json">Selection</a><a href="../scenes/readout/draw.py">Edit</a><a href="../scenes/readout/recipe.json">Recipe &amp; captions</a><a href="../scenes/readout/review.md">Review</a></nav></section>
+<section id="crossing"><small>Opening comparison &nbsp; / &nbsp; Published data</small>
+<h2>Does the order persist?</h2>
+<figure data-tab="Two seeds" class="single"><img src="../scenes/paired-runs/final/figure.svg" alt="The lead between the earlier schedule and MoE changes at the second seed.">
+<figcaption><strong>Two seeds.</strong> Here a crossing suffices. Open labels describe order. The aligned footer makes unequal resources visible. Secondary reading of NESTOR Table 4, rows 1 and 6.<br><a href="../scenes/paired-runs/final/figure.pdf">PDF</a> · <a href="../scenes/paired-runs/final/figure.svg">SVG</a> · <a href="../scenes/paired-runs/final/figure.png">PNG</a> · <a href="../scenes/paired-runs/final/resolved.json">Faces &amp; marks</a></figcaption></figure>
+<nav><a href="../scenes/paired-runs/brief.json">Brief</a><a href="../scenes/paired-runs/selection.json">Selection</a><a href="../scenes/paired-runs/draw.py">Edit</a><a href="../scenes/paired-runs/recipe.json">Recipe &amp; captions</a><a href="../scenes/paired-runs/review.md">Review</a></nav></section>
 <section id="cases">
 <small>In context &nbsp; / &nbsp; From an object to a paper figure</small>
 <h2>Why does only one trace pass?</h2>
@@ -110,20 +150,25 @@ footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px
 </main>
 <footer>SciVisRecipe &nbsp; / &nbsp; 12 December 2026</footer>
 <script>
-const proofs = [...document.querySelectorAll('#proofs figure')];
-const buttons = proofs.map((fig,i) => {
-  const button = document.createElement('button');
-  button.textContent = fig.dataset.tab;
-  button.onclick = () => show(i);
-  document.getElementById('chooser').append(button);
-  return button;
-});
-function show(index) {
-  proofs.forEach((fig,i) => {
-    fig.hidden = i !== index;
-    buttons[i].setAttribute('aria-pressed',String(i === index));
+function compare(container, chooser, initial) {
+  const figures = [...document.querySelectorAll(container + ' figure')];
+  const buttons = figures.map((fig,i) => {
+    const button = document.createElement('button');
+    button.textContent = fig.dataset.tab;
+    button.onclick = () => show(i);
+    document.getElementById(chooser).append(button);
+    return button;
   });
+  function show(index) {
+    figures.forEach((fig,i) => {
+      fig.hidden = i !== index;
+      buttons[i].setAttribute('aria-pressed',String(i === index));
+    });
+  }
+  show(initial);
 }
-show(3);
+compare('#rim','scene-options',0);
+compare('#loss','type-options',0);
+compare('#proofs','chooser',3);
 </script>
 </html>

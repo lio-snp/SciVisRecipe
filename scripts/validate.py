@@ -81,6 +81,30 @@ def archived_face(names, weight):
                 postscript="DejaVuSans-Bold" if weight == 700 else "DejaVuSans")
 
 
+def check_scenes(manifest):
+    """Check new routes against inspected references and placed artifacts."""
+    layers = {k: library.placed_views(k) for k in ("L1", *library.LAYERS, "atlas")}
+    for key, view in library.load("views").items():
+        node = lineage.NODES[view["version"]]
+        check(node["kind"] == "scene", key)
+        folder = Path(node["artifact"]).parent
+        proof = Path(view["image"])
+        check(proof.parent.parent == folder and str(proof.parent) in manifest["proofs"], key)
+        check(set(view["components"]) <= planning.COMPONENTS.keys(), key)
+        check(set(view["requires"]) <= set(planning.INPUTS), key)
+        check(set(view["references"]) <= layers["atlas"].keys(), key)
+        check(set(view["links"]) == {"L1", *library.LAYERS}, key)
+        for layer, devices in view["links"].items():
+            check(set(devices) <= layers[layer].keys(), key)
+    placements = {}
+    for record in (ROOT / "scenes").glob("*/*/resolved.json"):
+        size = json.loads(record.read_text())["publication"]
+        name = str(record.parent.relative_to(ROOT))
+        check(size in ("single", "double"), name)
+        placements[name] = size
+    return placements
+
+
 def check_studies(design):
     rows = library.studies()
     routes = library.load("study_routes")
@@ -111,6 +135,7 @@ def check_studies(design):
         placements[f"studies/{key}/context"] = "single"
         placements[f"studies/{key}/full"] = "double"
     manifest = library.load("placements")
+    placements.update(check_scenes(manifest))
     check(placements.keys() == manifest["proofs"].keys(), "Placement inventory")
     for name, publication in placements.items():
         folder = ROOT / name
@@ -125,8 +150,11 @@ def check_studies(design):
         for file in ("figure.pdf", "figure.png", "figure.svg", "resolved.json"):
             check(f"{name}/{file}" in manifest["sha256"], name)
         source = folder if name.startswith("research/") else folder.parent
-        files = ["draw.py", "README.md"] if source == folder else [
-            "draw.py", "recipe.json", "reference.md", "review.md"]
+        if name.startswith("scenes/"):
+            files = ["draw.py", "brief.json", "selection.json", "recipe.json", "review.md"]
+        else:
+            files = ["draw.py", "README.md"] if source == folder else [
+                "draw.py", "recipe.json", "reference.md", "review.md"]
         check(all(str((source / f).relative_to(ROOT)) in manifest["sha256"] for f in files), name)
     for path, digest in manifest["sha256"].items():
         check(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest,
@@ -230,7 +258,7 @@ def main():
     check_studies(design)
     print("Visual library", {name: len(library.catalog(name)) for name in [*library.LAYERS, "atlas"]})
     print(f"Structure verified: {len(seeds)} seeds, {len(refs)} audit observations, "
-          f"{len(examples)} original bundles, {len(library.studies())} studies and one transfer exercise. "
+          f"{len(examples)} original bundles, {len(library.studies())} studies, one transfer exercise and scene placements. "
           "No visual or efficacy score.")
 
 

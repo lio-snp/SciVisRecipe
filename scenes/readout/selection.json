@@ -1,0 +1,546 @@
+{
+  "task": {
+    "claim": "At fixed orientation logits, reflecting a depth estimate across its target preserves the training loss.",
+    "prior": "Knowing the loss might recover a depth error including its direction.",
+    "gap": "Where does the operation lose the sign and how do two distinct depth estimates map to the same output?",
+    "position": "method",
+    "role": "explain_mechanism",
+    "relation": "transformation",
+    "audience": "specialist",
+    "purpose": "research",
+    "objects": [
+      "model_module",
+      "equation",
+      "sample",
+      "metric"
+    ],
+    "evidence": "synthetic",
+    "inputs": [
+      "edge_types",
+      "ports",
+      "operation",
+      "equation",
+      "term_map",
+      "sample_ids",
+      "samples",
+      "matched_conditions"
+    ],
+    "focal_inputs": [
+      "operation",
+      "equation"
+    ],
+    "additions": [
+      {
+        "component": "term",
+        "question": "Which operand changes when depth is reflected?",
+        "binding": "operation"
+      },
+      {
+        "component": "contrast",
+        "question": "Does the opposite signed error yield the same total?",
+        "binding": "model_module"
+      }
+    ],
+    "existing": [
+      {
+        "id": "dual-head-loss@2",
+        "covers": [
+          "Which heads are needed for inference?"
+        ],
+        "inspection": "The full architecture evaluates only the original prediction."
+      }
+    ],
+    "presentation": {
+      "entry": "Two marked depths on opposite sides of one target sit at the same height.",
+      "tension": "The scalar hides the direction of error.",
+      "basis": "One fixed synthetic mask, the original logits and a counterfactual reflected estimate.",
+      "materials": [
+        "vector"
+      ],
+      "background": "plain",
+      "density": "dense",
+      "ownership": [
+        "module",
+        "formula",
+        "explanation",
+        "callout"
+      ],
+      "placement": "double"
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "operator-map",
+      "profile": "architecture",
+      "layout": "equation_map",
+      "reading": {
+        "highlighted_terms": [
+          2,
+          4
+        ],
+        "order": [
+          "object",
+          "operator",
+          "result"
+        ],
+        "gate": "Map each highlighted term to a specific vector, path or region. Use symbols alongside color."
+      },
+      "focus": "Bind the operand and the changed output to the term responsible for that change.",
+      "perspective": "geometric",
+      "fit": {
+        "relation": "transformation",
+        "role": "explain_mechanism",
+        "objects": [
+          "equation",
+          "model_module"
+        ],
+        "focal_inputs": [
+          "equation",
+          "operation"
+        ],
+        "supported_by": [
+          "equation",
+          "operation",
+          "ports",
+          "term_map"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 4,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "operation",
+          "job": "Make the transformation visible at its interface.",
+          "binding": [
+            "equation",
+            "model_module"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Match dimensions and units at each port. Draw shared parameters once or key every reuse. Distinguish repeated calls from independent weights.",
+          "variants": [
+            "branch and merge",
+            "shared operator with multiple calls",
+            "direct input-output pair"
+          ],
+          "output": "Named operation with directed input and output ports"
+        },
+        {
+          "component": "term",
+          "job": "Explain one symbol by pointing to its operand or action.",
+          "binding": [
+            "equation",
+            "model_module"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Use the paper's symbol and sign. A term must identify a particular object, edge, state or region with the same units.",
+          "variants": [
+            "local expression",
+            "bracket on a segment",
+            "shared symbol on edge and term"
+          ],
+          "output": "Term-to-mark binding"
+        },
+        {
+          "component": "contrast",
+          "job": "Does the opposite signed error yield the same total?",
+          "binding": [
+            "model_module"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [
+        {
+          "component": "term",
+          "reason": "already covered or known"
+        }
+      ],
+      "avoid": "Separate an algebraic action from its empirical consequences.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/operator-map.svg",
+        "components": {
+          "operation": "stylebook/primitives/operation.svg",
+          "term": "stylebook/micro/term.svg",
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "term",
+          "norm-components"
+        ],
+        "proposed_recipes": [],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "typed-flow",
+      "profile": "architecture",
+      "layout": "dependency_path",
+      "reading": {
+        "order": [
+          "required input",
+          "decisive link",
+          "dependent output"
+        ],
+        "gate": "Resolve edge meanings and check port dimensions. Separate any supervision path."
+      },
+      "focus": "Trace directed dependencies between ports. Distinguish supervision if present.",
+      "perspective": "information_flow",
+      "fit": {
+        "relation": "transformation",
+        "role": "explain_mechanism",
+        "objects": [
+          "model_module",
+          "sample"
+        ],
+        "focal_inputs": [
+          "operation"
+        ],
+        "supported_by": [
+          "edge_types",
+          "operation",
+          "ports"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 2,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "operation",
+          "job": "Make the transformation visible at its interface.",
+          "binding": [
+            "model_module",
+            "sample"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Match dimensions and units at each port. Draw shared parameters once or key every reuse. Distinguish repeated calls from independent weights.",
+          "variants": [
+            "branch and merge",
+            "shared operator with multiple calls",
+            "direct input-output pair"
+          ],
+          "output": "Named operation with directed input and output ports"
+        },
+        {
+          "component": "edges",
+          "job": "Distinguish what flows from what constrains the computation.",
+          "binding": [
+            "model_module",
+            "sample"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Resolve each edge as transform, dependency, supervision, projection, correspondence or magnification. Separate any training-only loss path.",
+          "variants": [
+            "directed flow",
+            "open dependency",
+            "side loss branch",
+            "unheaded leader"
+          ],
+          "output": "Typed links between named ports"
+        },
+        {
+          "component": "term",
+          "job": "Which operand changes when depth is reflected?",
+          "binding": [
+            "operation"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Use the paper's symbol and sign. A term must identify a particular object, edge, state or region with the same units.",
+          "variants": [
+            "local expression",
+            "bracket on a segment",
+            "shared symbol on edge and term"
+          ],
+          "output": "Term-to-mark binding"
+        },
+        {
+          "component": "contrast",
+          "job": "Does the opposite signed error yield the same total?",
+          "binding": [
+            "model_module"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not include a loss route in inference.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/typed-flow.svg",
+        "components": {
+          "operation": "stylebook/primitives/operation.svg",
+          "edges": "stylebook/primitives/edges.svg",
+          "term": "stylebook/micro/term.svg",
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "term",
+          "contrast"
+        ],
+        "proposed_recipes": [
+          "dual-head-loss"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "version": "dual-head-loss@2",
+            "objects": [
+              "model_module"
+            ],
+            "inputs": [
+              "edge_types",
+              "ports",
+              "operation"
+            ],
+            "lesson": "Expand the last shared feature where its uses diverge. Align both operators with the same index and put each target beside the only loss that consumes it.",
+            "location": "Tile 2 at left becomes the boxed second count. The aligned coefficient column crosses the three class rows above and the auxiliary row below. The class and depth targets enter their losses at upper and lower right.",
+            "condition": "Expand a shared representation at a fork. Mark targets and losses only if the task supplies those ports and their deployment status.",
+            "references": [
+              "vit-1",
+              "nestor-1"
+            ],
+            "inspection": "studies/dual-head-loss/reference.md",
+            "recipe": "studies/dual-head-loss/recipe.json",
+            "figure": "studies/dual-head-loss/full/figure.svg",
+            "evidence_for_claim": false
+          }
+        ]
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "sample-correspondence",
+      "missing": [
+        "id_map",
+        "representation"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "state-sequence",
+      "missing": [
+        "ordered_states",
+        "shared_frame"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "scale-expansion",
+      "missing": [
+        "extent",
+        "id_map"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "patch-router",
+      "source": "examples/patch-router/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "patch-router@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "patch-router@1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spectral-filter",
+      "source": "examples/spectral-filter/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "theoretical_result",
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "spectral-filter@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "spectral-filter@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Where does the operation lose the sign and how do two distinct depth estimates map to the same output?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  },
+  "presentation": {
+    "entry": "Two marked depths on opposite sides of one target sit at the same height.",
+    "tension": "The scalar hides the direction of error.",
+    "basis": "One fixed synthetic mask, the original logits and a counterfactual reflected estimate.",
+    "compress": [],
+    "lettering": {
+      "module": "panel",
+      "formula": "dashed",
+      "explanation": "bracket",
+      "callout": "open"
+    },
+    "views": [
+      {
+        "view": "local-operation",
+        "via": "operator-map",
+        "expand": "Follow the operands through the named operation into the plot. Compare open labels with a local formula boundary.",
+        "loss": "An explanatory group has no computational input or output. Keep hypothetical conditions distinct from observations.",
+        "references": [
+          "policy-1",
+          "nestor-1"
+        ],
+        "layers": {
+          "L1": [
+            "scientific",
+            "evergreen"
+          ],
+          "L2": [
+            "operation",
+            "node",
+            "text-group"
+          ],
+          "L3": [
+            "term",
+            "embedded-formula",
+            "condition-bracket"
+          ],
+          "L4": [
+            "typed-flow",
+            "operator-map"
+          ],
+          "L5": [
+            "dual-head-loss"
+          ]
+        },
+        "version": "readout@1",
+        "example": "scenes/readout/grouped/figure.svg",
+        "checks": [
+          "When a fraction already sits in a module, compare the open interior at publication scale. Retain a second boundary only for a distinct local operation."
+        ]
+      }
+    ],
+    "scope": "Unranked precedents. Inspect sources and verify rights, values and object identities."
+  }
+}

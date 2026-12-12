@@ -1,0 +1,776 @@
+{
+  "recipe": "readout",
+  "profile": "architecture",
+  "layout": "equation_map",
+  "publication": "double",
+  "style": "auto",
+  "width_pt": 504,
+  "dpi": 300,
+  "typography": "scientific",
+  "palette": "evergreen",
+  "marks": "standard",
+  "text": "local",
+  "mathtext": "stix",
+  "roles": {
+    "panel_label": {
+      "size_pt": 10,
+      "weight": 700,
+      "family": "Arial",
+      "postscript": "Arial-BoldMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "panel_title": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "axis_label": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "tick": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "legend": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "module": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "annotation": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "formula": {
+      "size_pt": 10.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "symbol": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Libre Franklin",
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    }
+  },
+  "colors": {
+    "ink": "#2D3236",
+    "slate": "#68737D",
+    "anchor": "#024638",
+    "focal": "#BF5700",
+    "warm_sand": "#D8B08C",
+    "jade": "#5D9788",
+    "blue": "#4E78A7",
+    "violet": "#806FA3",
+    "grid": "#D9DDE0",
+    "paper": "#FAFAF8",
+    "white": "#FFFFFF"
+  },
+  "entities": {
+    "predicted": {
+      "color": "focal",
+      "shape": "circle",
+      "hex": "#BF5700"
+    },
+    "reflected": {
+      "color": "blue",
+      "shape": "diamond",
+      "hex": "#4E78A7"
+    }
+  },
+  "strokes": {
+    "primary": {
+      "width_pt": 1.25,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "reference": {
+      "width_pt": 1,
+      "dash_pt": [
+        4,
+        2
+      ],
+      "color": "slate"
+    },
+    "boundary": {
+      "width_pt": 1.1,
+      "dash_pt": [],
+      "color": "anchor"
+    },
+    "extension": {
+      "width_pt": 1.1,
+      "dash_pt": [
+        3,
+        2
+      ],
+      "color": "focal"
+    },
+    "axis": {
+      "width_pt": 0.75,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "leader": {
+      "width_pt": 0.65,
+      "dash_pt": [],
+      "color": "slate"
+    },
+    "inset": {
+      "width_pt": 0.7,
+      "dash_pt": [
+        2.5,
+        2
+      ],
+      "color": "slate"
+    },
+    "loss": {
+      "width_pt": 0.9,
+      "dash_pt": [
+        4,
+        1.5,
+        1,
+        1.5
+      ],
+      "color": "blue"
+    },
+    "grid": {
+      "width_pt": 0.45,
+      "dash_pt": [],
+      "color": "grid"
+    }
+  },
+  "fills": {
+    "base": {
+      "color": "jade",
+      "opacity": 0.13,
+      "stroke": "boundary"
+    },
+    "added_region": {
+      "color": "warm_sand",
+      "opacity": 0.38,
+      "stroke": "extension"
+    },
+    "context": {
+      "color": "paper",
+      "opacity": 1,
+      "stroke": "leader"
+    },
+    "observed_sample": {
+      "color": null,
+      "opacity": 1,
+      "stroke": null
+    }
+  },
+  "connectors": {
+    "axis": {
+      "stroke": "axis",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "positive coordinate direction"
+    },
+    "vector": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "geometric displacement"
+    },
+    "transform": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "input to output"
+    },
+    "dependency": {
+      "stroke": "reference",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "conditioning input to consumer"
+    },
+    "supervision": {
+      "stroke": "loss",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "target to loss"
+    },
+    "projection": {
+      "stroke": "leader",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 3,
+      "meaning": "map to labeled space or axis"
+    },
+    "correspondence": {
+      "stroke": "leader",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "same instance in linked views"
+    },
+    "magnification": {
+      "stroke": "inset",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "source extent to inset edge"
+    }
+  },
+  "states": {
+    "covered": {
+      "face": "entity",
+      "edge_pt": 0.45
+    },
+    "missed": {
+      "face": "white",
+      "edge_pt": 0.95
+    },
+    "active": {
+      "face": "entity",
+      "edge_pt": 0.8
+    },
+    "frozen": {
+      "face": "white",
+      "edge_pt": 0.8
+    },
+    "uncertain": {
+      "face": "white",
+      "edge_pt": 0.8,
+      "overlay": "x"
+    },
+    "model": {
+      "face": "entity",
+      "edge_pt": 0.8
+    },
+    "counterfactual": {
+      "face": "white",
+      "edge_pt": 0.8
+    }
+  },
+  "selected": {
+    "shape": "ring",
+    "size_pt": 8,
+    "edge": "ink",
+    "edge_pt": 0.8,
+    "face": null
+  },
+  "importance": {
+    "primary": "ink",
+    "secondary": "slate",
+    "guide": "grid"
+  },
+  "scales": {
+    "sequential": "viridis",
+    "diverging": "RdBu_r",
+    "normalized_intensity": "gray",
+    "natural_image": "preserve source channels"
+  },
+  "height_pt": 194.0,
+  "used": {
+    "roles": [
+      {
+        "role": "module",
+        "color": "ink"
+      },
+      {
+        "role": "object",
+        "color": "ink"
+      },
+      {
+        "role": "formula",
+        "color": "ink"
+      },
+      {
+        "role": "formula",
+        "color": "anchor"
+      },
+      {
+        "role": "panel_title",
+        "color": "ink"
+      },
+      {
+        "role": "object",
+        "color": "focal"
+      },
+      {
+        "role": "object",
+        "color": "blue"
+      },
+      {
+        "role": "axis_label",
+        "color": "ink"
+      },
+      {
+        "role": "tick",
+        "color": "ink"
+      },
+      {
+        "role": "module",
+        "color": "focal"
+      },
+      {
+        "role": "module",
+        "color": "blue"
+      }
+    ],
+    "connectors": [
+      {
+        "kind": "transform",
+        "color": "anchor",
+        "width_pt": 1.25
+      },
+      {
+        "kind": "transform",
+        "color": "ink",
+        "width_pt": 1.25
+      },
+      {
+        "kind": "correspondence",
+        "color": "slate",
+        "width_pt": 0.65
+      },
+      {
+        "kind": "correspondence",
+        "color": "focal",
+        "width_pt": 0.65
+      },
+      {
+        "kind": "correspondence",
+        "color": "blue",
+        "width_pt": 0.65
+      },
+      {
+        "kind": "correspondence",
+        "color": "anchor",
+        "width_pt": 0.65
+      }
+    ],
+    "markers": [
+      {
+        "entity": "predicted",
+        "state": "model",
+        "size_pt": 6.5,
+        "selected": false
+      },
+      {
+        "entity": "reflected",
+        "state": "counterfactual",
+        "size_pt": 6.5,
+        "selected": false
+      }
+    ],
+    "line_overrides": [
+      {
+        "color": "blue",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "ink",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "ink",
+        "width_pt": 0.75,
+        "linestyle": "-"
+      },
+      {
+        "color": "anchor",
+        "width_pt": 1.25,
+        "linestyle": "-"
+      },
+      {
+        "color": "slate",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "focal",
+        "width_pt": 0.55,
+        "linestyle": [
+          0,
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "color": "focal",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      },
+      {
+        "color": "blue",
+        "width_pt": 0.55,
+        "linestyle": [
+          0,
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "color": "anchor",
+        "width_pt": 0.65,
+        "linestyle": "-"
+      }
+    ],
+    "groups": [
+      {
+        "meaning": "module",
+        "align": "center",
+        "rows": [
+          [
+            "Training loss",
+            "panel_title"
+          ],
+          [
+            "$L(u) = C + \\left(\\frac{u-d}{1\\,\\mathrm{m}}\\right)^2$",
+            "formula"
+          ]
+        ],
+        "anchor_pt": null,
+        "appearance": "panel",
+        "color": "slate",
+        "spacing": {
+          "pad_x_pt": 4,
+          "pad_y_pt": 3,
+          "gap_pt": 2,
+          "clearance_pt": 4
+        },
+        "stroke_pt": 0.65,
+        "dash_pt": [],
+        "fill": [
+          0.9059607843137254,
+          0.9115686274509803,
+          0.909843137254902,
+          1
+        ],
+        "bounds_pt": [
+          108.901,
+          100.289,
+          199.099,
+          137.711
+        ],
+        "embedded": {
+          "meaning": "formula",
+          "rows": [
+            [
+              "$L(u) = C + \\left(\\frac{u-d}{1\\,\\mathrm{m}}\\right)^2$",
+              "formula"
+            ]
+          ],
+          "appearance": "dashed",
+          "color": "ink",
+          "spacing": {
+            "pad_x_pt": 3,
+            "pad_y_pt": 2,
+            "color": "ink"
+          },
+          "stroke_pt": 0.7,
+          "dash_pt": [
+            2.5,
+            2
+          ],
+          "fill": "none",
+          "bounds_pt": [
+            112.901,
+            114.289,
+            195.099,
+            134.711
+          ]
+        }
+      },
+      {
+        "meaning": "explanation",
+        "align": "left",
+        "rows": [
+          [
+            "Target  $d=2.25\\,\\mathrm{m}$",
+            "object"
+          ],
+          [
+            "A   $u=1.75\\,\\mathrm{m}$",
+            "object",
+            "focal"
+          ],
+          [
+            "B   $u=2.75\\,\\mathrm{m}$",
+            "object",
+            "blue"
+          ]
+        ],
+        "anchor_pt": null,
+        "appearance": "bracket",
+        "color": "blue",
+        "spacing": {
+          "pad_x_pt": 4,
+          "pad_y_pt": 3,
+          "gap_pt": 2,
+          "clearance_pt": 4
+        },
+        "stroke_pt": 0.65,
+        "dash_pt": [],
+        "fill": "none",
+        "bounds_pt": [
+          6.0,
+          100.5,
+          79.3,
+          137.5
+        ]
+      },
+      {
+        "meaning": "callout",
+        "align": "center",
+        "rows": [
+          [
+            "A   Predicted",
+            "module",
+            "focal"
+          ],
+          [
+            "$u-d=-0.5\\,\\mathrm{m}$",
+            "formula"
+          ]
+        ],
+        "anchor_pt": [
+          292.0,
+          90.178737291029
+        ],
+        "appearance": "open",
+        "color": "focal",
+        "spacing": {
+          "pad_x_pt": 4,
+          "pad_y_pt": 3,
+          "gap_pt": 2,
+          "clearance_pt": 4
+        },
+        "stroke_pt": 0,
+        "dash_pt": [],
+        "fill": "none",
+        "bounds_pt": [
+          281.668,
+          38.679,
+          354.332,
+          63.679
+        ]
+      },
+      {
+        "meaning": "callout",
+        "align": "center",
+        "rows": [
+          [
+            "B   Reflected",
+            "module",
+            "blue"
+          ],
+          [
+            "$u-d=+0.5\\,\\mathrm{m}$",
+            "formula"
+          ]
+        ],
+        "anchor_pt": [
+          448.0,
+          90.178737291029
+        ],
+        "appearance": "open",
+        "color": "blue",
+        "spacing": {
+          "pad_x_pt": 4,
+          "pad_y_pt": 3,
+          "gap_pt": 2,
+          "clearance_pt": 4
+        },
+        "stroke_pt": 0,
+        "dash_pt": [],
+        "fill": "none",
+        "bounds_pt": [
+          385.668,
+          38.522,
+          458.332,
+          63.835
+        ]
+      },
+      {
+        "meaning": "callout",
+        "align": "center",
+        "rows": [
+          [
+            "Target  $u=d$",
+            "object"
+          ]
+        ],
+        "anchor_pt": [
+          370.0,
+          146.1018142141059
+        ],
+        "appearance": "open",
+        "color": "anchor",
+        "spacing": {
+          "pad_x_pt": 4,
+          "pad_y_pt": 3,
+          "gap_pt": 2,
+          "clearance_pt": 4
+        },
+        "stroke_pt": 0,
+        "dash_pt": [],
+        "fill": "none",
+        "bounds_pt": [
+          342.353,
+          118.102,
+          397.647,
+          134.102
+        ]
+      }
+    ]
+  },
+  "export": {
+    "pdf_faces": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular",
+      "STIXSizeOneSym-Regular"
+    ],
+    "svg_outlines": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular",
+      "STIXSizeOneSym-Regular"
+    ]
+  }
+}

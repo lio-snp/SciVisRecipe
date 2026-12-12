@@ -33,6 +33,10 @@ Open all three proofs and the original PNG. The PDFs have a 504 pt width. At 144
 
 The initial SVG exports used live text. Independent rasterization in librsvg overlapped the math glyphs in all three examples. Switching to vector outlines restored the equations. Edit Python for live labels and use PDF for embedded text. Each source contains its own data construction and calls the page helper in [render.py](../scripts/render.py). The [design resolver](design.md) supplies the text roles, palette, states and connector semantics. Inspect the resulting `resolved.json` alongside the drawing source. Check that correspondence and magnification remain unheaded and operations point to their outputs.
 
+## Opening scenes and local text
+
+[Placement review](scenes.md) extends this procedure to the new image, surface, lettering and crossing proofs. Each scene keeps its initial drafts and export records. Use the independent gray and SVG checks above at the correct column width. File identities live in [the placement manifest](../knowledge/placements.json).
+
 ## Study proofs
 
 See [the paired proofs](../stylebook/studies/index.html) and their case-specific reviews. Run the [replay commands](../README.md#reproduce-and-inspect) in fresh destinations. For single-column proofs change the SVG raster width to 336 px. The corresponding PDF width is 252 pt and a 144 dpi proof measures 504 px. Keep the 672 px SVG comparison and the 1008 px PDF comparison for 504 pt figures. PNG height is quantized to whole pixels. PDF MediaBox and SVG viewBox specify the exact page.

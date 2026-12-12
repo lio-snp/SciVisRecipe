@@ -1,0 +1,57 @@
+{
+  "sample-first": {
+    "version": "rim@1", "image": "scenes/rim/photo/figure.svg",
+    "positions": ["introduction", "teaser", "problem_setup"], "placements": ["double"],
+    "materials": ["photo", "vector"], "requires": ["selection_rule", "id_map"],
+    "components": ["sample", "contrast"], "references": ["aapb-1"],
+    "expand": "Show the object at native color. Magnify one landmark and put both changes beside the common window.",
+    "avoid": "An isolated comparison cannot reveal other sensitive directions or population frequency.",
+    "links": {"L1": ["tide", "scientific"], "L2": ["sample", "bounding-box", "text-group"], "L3": ["paired-crop", "zoom", "window-center"], "L4": ["gallery-pairs"], "L5": ["boundary-crops"]}
+  },
+  "surface-first": {
+    "version": "rim@1", "image": "scenes/rim/relief/figure.svg",
+    "positions": ["introduction", "teaser", "problem_setup"], "placements": ["double"],
+    "materials": ["photo", "field", "surface", "vector"], "requires": ["locations", "id_map", "coordinates", "field_definition"],
+    "components": ["field", "sample"], "references": ["aapb-1", "policy-1"],
+    "expand": "Trace the sample into a scalar landscape. Label the scale and mark the same probes on its slopes.",
+    "avoid": "Occlusion and foreshortening impair distance judgments. Verify every visible height and include a section or numerical readout.",
+    "links": {"L1": ["tide", "scientific"], "L2": ["field", "mesh", "projection"], "L3": ["field-probe", "mapping", "texture-callout"], "L4": ["field-location"], "L5": ["drainage-ridge"]}
+  },
+  "ideal-landmark": {
+    "version": "rim@1", "image": "scenes/rim/ideal/figure.svg",
+    "positions": ["problem_setup", "introduction", "theory"], "placements": ["single"],
+    "materials": ["illustration", "vector"], "requires": ["selection_rule", "id_map"],
+    "components": ["sample", "contrast"], "references": ["aapb-1"],
+    "evidence": ["conceptual_illustration"],
+    "expand": "Draw a recognizable object, isolate its idealized boundary and compare two shifts on the same feature.",
+    "avoid": "An ideal symmetry says nothing about the measured size of a local difference.",
+    "links": {"L1": ["tide"], "L2": ["sample"], "L3": ["zoom", "paired-crop"], "L4": ["gallery-pairs"], "L5": ["boundary-crops"]}
+  },
+  "coordinate-check": {
+    "version": "rim@1", "image": "scenes/rim/analysis/figure.svg",
+    "positions": ["analysis", "theory", "appendix"], "placements": ["single", "double"],
+    "materials": ["field", "vector"], "requires": ["locations", "coordinates", "field_definition", "metric_units"],
+    "components": ["field", "contrast"], "references": ["policy-1"],
+    "expand": "Recover the exact coordinates and units on a plan view with common-scale sections.",
+    "avoid": "Abstract axes hide which physical detail generated the contrast.",
+    "links": {"L1": ["tide", "serif"], "L2": ["level-set", "field"], "L3": ["field-probe"], "L4": ["field-location"], "L5": ["tolerance-samples"]}
+  },
+  "local-operation": {
+    "version": "readout@1", "image": "scenes/readout/grouped/figure.svg",
+    "positions": ["method", "theory", "analysis"], "placements": ["double"],
+    "materials": ["vector"], "requires": ["equation", "ports", "operation"],
+    "components": ["operation", "term"], "references": ["policy-1", "nestor-1"],
+    "expand": "Follow the operands through the named operation into the plot. Compare open labels with a local formula boundary.",
+    "avoid": "An explanatory group has no computational input or output. Keep hypothetical conditions distinct from observations.",
+    "links": {"L1": ["scientific", "evergreen"], "L2": ["operation", "node", "text-group"], "L3": ["term", "embedded-formula", "condition-bracket"], "L4": ["typed-flow", "operator-map"], "L5": ["dual-head-loss"]}
+  },
+  "paired-order": {
+    "version": "seed-crossing@1", "image": "scenes/paired-runs/final/figure.svg",
+    "positions": ["introduction", "teaser"], "placements": ["single", "double"],
+    "materials": ["vector"], "requires": ["metric_values", "metric_units", "matched_conditions", "budgets"],
+    "components": ["contrast"], "references": ["nestor-2", "nestor-5"],
+    "expand": "Follow one pair across the same conditions. Give a rank exchange and the resource mismatch different visual weight.",
+    "avoid": "Two conditions cannot establish a distribution of outcomes. Do not interpolate categorical runs.",
+    "links": {"L1": ["manuscript", "evergreen"], "L2": ["rank", "resource-budget"], "L3": ["contrast", "paired-subjects"], "L4": ["metric-profile"], "L5": ["metric-reversal"]}
+  }
+}

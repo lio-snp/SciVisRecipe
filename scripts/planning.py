@@ -4,8 +4,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
+    from .presentation import choose
     from .lineage import NODES, feedback_for
 else:
+    from presentation import choose
     from lineage import NODES, feedback_for
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -208,5 +210,7 @@ def select(task, *, use_feedback=True, diversify=True):
                                             origin=INDEX["recipes"][name]["evidence"],
                                             state=proof["state"], evidence_for_claim=False,
                                             feedback=[f for f in lessons if f["inherit"]]))
+    if "presentation" in task:
+        result["presentation"] = choose(task, eligible, use_feedback)
     result["illustrations"].sort(key=lambda item: not item["accepted_here"])
     return result

@@ -1,0 +1,32 @@
+{
+  "placement": {
+    "single": {"pad_x_pt": 3, "pad_y_pt": 2.5, "gap_pt": 2, "clearance_pt": 3},
+    "double": {"pad_x_pt": 4, "pad_y_pt": 3, "gap_pt": 2, "clearance_pt": 4}
+  },
+  "embedded_formula": {"pad_x_pt": 3, "pad_y_pt": 2, "color": "ink"},
+  "meanings": {
+    "module": "Name an operation and its local formula. Attach actual inputs and outputs at its boundary.",
+    "formula": "Bind an equation or derivation to its operands. Split long relations at mathematical boundaries.",
+    "explanation": "Collect alternatives or conditions that the reader should compare together.",
+    "emphasis": "Give one assumption or finding priority without implying a new computation.",
+    "callout": "Identify a nearby object by proximity or one unheaded leader ending at the object."
+  },
+  "node": {"primitive": "node", "use": "Keep variables and states on the existing graph vertex with its incident ports."},
+  "roles": {
+    "module": "Use module for a name, or panel_title for the dominant operation.",
+    "formula": "Keep the resolved math font and size. Measure scripts and fractions before setting line gaps.",
+    "annotation": "Place a short explanation near its owner. Use symbol for a variable and axis_label for a quantity with units.",
+    "conclusion": "Reserve for a standalone statement that earns first attention."
+  },
+  "appearances": {
+    "open": {"stroke": null, "fill": null, "use": "Let whitespace and alignment separate an unambiguous label."},
+    "outline": {"stroke": "leader", "fill": null, "use": "Mark a precise extent on a quiet background."},
+    "tint": {"stroke": null, "fill": "context", "use": "Protect local text from a textured background. Check that it hides no evidence."},
+    "panel": {"stroke": "leader", "fill": "context", "use": "Separate an operation from the marks beneath it. Keep connectors outside the text."},
+    "dashed": {"stroke": "inset", "fill": null, "use": "Separate a local relation or alternatives. Distinguish nearby dashed paths by position and color."},
+    "side": {"stroke": "leader", "fill": null, "use": "Give a short note priority without enclosing it."},
+    "bracket": {"stroke": "leader", "fill": null, "use": "Bind related lines on a shared side while leaving the other side open."}
+  },
+  "tint_mix": "base",
+  "anchor": "correspondence"
+}

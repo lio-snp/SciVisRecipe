@@ -43,6 +43,7 @@ Copy a [brief](../evals/tasks/shadow-boundary.json) outside this repository. The
 | `evidence`, `inputs` | Declare one evidence class and the inputs actually available to this claim. For mixed evidence, separate the claims and link them in the inventory. An input token is a promise the author must verify. |
 | Optional `focal_inputs`, `known` | Identify the available inputs central to the question and details the reader already understands. Use consistent terms for known questions across the inventory. |
 | Optional `existing` | Give each figure an ID, an inspection note and a `covers` list with the exact gap wording. Verify that the existing view applies to these data and this setting. |
+| Optional `presentation` | Describe the first object, tension, basis, available material, density, background, text owners and placement. See the [worked brief](../scenes/rim/brief.json). |
 | Optional `lineage` | Give a versioned ID to surface inherited feedback on this specific adaptation. |
 | Optional `additions` | Each entry names a component, its distinct question and a binding to an object or required input in the primary view. Check identity and units manually. |
 
@@ -55,6 +56,10 @@ Copy a [brief](../evals/tasks/shadow-boundary.json) outside this repository. The
 5. **Reuse** a prior proposal within a paper when gap, source, relation and object set match. This exact comparison cannot detect paraphrases. Check that reuse preserves the second reader's needs. Source locators and task-specific binding notes in the [manifest](../portfolio/paper.json) come from the analyst.
 
 Illustrations are separate from proposals. Each retains its own evidence origin and cannot substantiate the new claim. When a use matches an explicit acceptance, that illustration moves ahead of other illustrations only. A rendered demonstration never earns a pattern a ranking bonus.
+
+## Match a reading order after ranking
+
+See [scene selection](scenes.md) and [view conditions](../knowledge/views.json). The optional presentation block binds a reading job to available material and lettering. Apply a view-specific check only to its stated view. The [new versioned applications](../stylebook/index.html#scenes) supplement the existing catalog and preserve the baseline inventory.
 
 ## Track knowledge and feedback
 

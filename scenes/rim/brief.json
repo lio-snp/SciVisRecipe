@@ -1,0 +1,19 @@
+{
+  "claim": "At one photographed rim, equal pixel shifts in two directions change a patch by very different amounts.",
+  "prior": "Equal displacement might make the two image matches equally costly.",
+  "gap": "Why does the same eight-pixel step leave one match close and the other far from the reference?",
+  "position": "introduction", "role": "compare_alternatives", "relation": "contrast",
+  "audience": "general", "purpose": "research", "objects": ["image", "patch", "metric", "field"],
+  "inputs": ["samples", "sample_ids", "selection_rule", "matched_conditions", "coordinates", "field_definition", "id_map", "locations", "metric_values", "metric_units"],
+  "evidence": "observed_data",
+  "known": ["A mean over absolute channel differences", "A translation changes the sampled window"],
+  "additions": [{"component": "field", "question": "Which other offsets change this patch by a similar amount?", "binding": "matched_conditions"}],
+  "presentation": {
+    "entry": "Find the front lip of one coffee cup and match the same small window again.",
+    "tension": "Sliding right follows the bright edge. Moving down almost replaces it.",
+    "basis": "Two constructed integer shifts of a selected real crop. Recompute all 625 costs from its RGB values.",
+    "materials": ["photo", "field", "surface", "vector"],
+    "background": "textured", "density": "sparse", "ownership": ["callout", "emphasis"],
+    "placement": "double"
+  }
+}

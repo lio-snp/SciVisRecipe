@@ -1,0 +1,23 @@
+{
+  "claim": "At fixed orientation logits, reflecting a depth estimate across its target preserves the training loss.",
+  "prior": "Knowing the loss might recover a depth error including its direction.",
+  "gap": "Where does the operation lose the sign and how do two distinct depth estimates map to the same output?",
+  "position": "method", "role": "explain_mechanism", "relation": "transformation",
+  "audience": "specialist", "purpose": "research",
+  "objects": ["model_module", "equation", "sample", "metric"],
+  "evidence": "synthetic",
+  "inputs": ["edge_types", "ports", "operation", "equation", "term_map", "sample_ids", "samples", "matched_conditions"],
+  "focal_inputs": ["operation", "equation"],
+  "additions": [
+    {"component": "term", "question": "Which operand changes when depth is reflected?", "binding": "operation"},
+    {"component": "contrast", "question": "Does the opposite signed error yield the same total?", "binding": "model_module"}
+  ],
+  "existing": [{"id":"dual-head-loss@2","covers":["Which heads are needed for inference?"],"inspection":"The full architecture evaluates only the original prediction."}],
+  "presentation": {
+    "entry": "Two marked depths on opposite sides of one target sit at the same height.",
+    "tension": "The scalar hides the direction of error.",
+    "basis": "One fixed synthetic mask, the original logits and a counterfactual reflected estimate.",
+    "materials": ["vector"], "background": "plain", "density": "dense",
+    "ownership": ["module","formula","explanation","callout"], "placement": "double"
+  }
+}

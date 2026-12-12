@@ -1,0 +1,27 @@
+{
+  "id": "rim", "version": 1, "state": "reviewed",
+  "parents": ["progressive-zoom@1", "drainage-ridge@2"],
+  "title": "When does an eight-pixel shift matter?",
+  "claim": "At this rim the 8 px right shift preserves the appearance of a 41 px square patch more closely than the 8 px down shift.",
+  "role": "compare_alternatives", "perspective": "semantic", "composition": "gallery-pairs",
+  "profile": "motivation", "layout": "sample_trace",
+  "references": ["aapb-1", "policy-1"], "evidence": "observed_data",
+  "source": "coffee.png", "source_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+  "rights": "CC0, Rachel Michetti. See reference.md for the versioned file and attribution.",
+  "inputs": ["600 by 400 RGB photograph", "center (290,198)", "integer offsets from -12 to 12 on both axes"],
+  "selection": "Choose a clear, approximately horizontal segment of the front lip to expose local directional sensitivity. Construct the two translations. This example was chosen for clarity.",
+  "primitives": ["sample", "bounding-box", "field", "mesh", "projection"],
+  "micro": ["zoom", "paired-crop", "mapping", "field-probe"],
+  "appearance": {"typography": "scientific", "palette": "tide", "text": "local"},
+  "invariant": "For the photographic measurements the origin is a black dot. A is a circle moving right, B a diamond moving down. Rows increase down. Each measurement averages all channels and all 1681 pixels before rounding.",
+  "views": {
+    "sample-first": {"entry": "Find the white lip and the marked window.", "order": ["cup", "center shifts", "shifted crops", "difference maps", "means"], "expand": "Use a circular magnifier around the square source and a common 0 to 255 scale for absolute RGB changes.", "compress": "Leave channel averaging in the caption.", "lettering": "Shade one size label on wood. A thin white halo leaves each endpoint visible. Side rules tie the means to rows.", "loss": "The example pair hides the rest of the response surface."},
+    "surface-first": {"layout": "field_links", "entry": "Follow the trough from the reference to each endpoint.", "order": ["surface", "photo key", "two sampled sections", "costs"], "expand": "Give the full field room. Use matched point shapes and unheaded tinted callouts on a varying ground.", "compress": "Keep the cup as a small spatial key.", "loss": "Foreshortening hides equal lengths. Check the photograph or the plan view."},
+    "ideal-landmark": {"brief": "ideal-brief.json", "evidence": "conceptual_illustration", "layout": "concept_inset", "placement": "single", "entry": "Straighten a small piece of the illustrated rim.", "order": ["cup", "ideal stripe", "three windows"], "lettering": "Keep the ideal profile above the inset and each cost beside its window.", "loss": "Removing curvature and texture gives exact invariance along the stripe. This is a separate claim with its own scale and no photographic measurements.", "caption": "See ideal.md"},
+    "coordinate-check": {"layout": "field_links", "profile": "diagnostic", "typography": "serif", "entry": "Locate both signed offsets on equal axes.", "order": ["plan view", "two sections", "values"], "expand": "Give ticks and positive sections space at 252 pt.", "compress": "Drop the repeated photograph when it already appears in the introduction.", "lettering": "Open labels on the sections. Use a glyph halo over contours.", "loss": "The physical origin of the contrast now depends on the opener."}
+  },
+  "caption": "Local matching cost on a selected coffee-cup rim. From the marked center we shift the entire 41 × 41 pixel window eight pixels right (A) or down (B). Each difference pixel averages the absolute changes in the three 8-bit RGB channels relative to the unshifted patch. Averaging over the window gives 6.65 and 60.44 channel units. Photograph by Rachel Michetti, CC0. These are constructed translations of one image.",
+  "surface_caption": "At every integer offset in the displayed square, D is the mean absolute channel difference from the same reference patch. A and B move eight pixels right and down respectively. Height and color encode D. White contours are spaced by 20 units. Paths sample one pixel at a time. Interpolation only fills the surface between samples. Photograph by Rachel Michetti, CC0.",
+  "analysis_caption": "Plan view and positive sections of the rim cost. Positive y points down. A varies x at y = 0 and B varies y at x = 0. The two labels report D at eight pixels. White contours mark 20, 40, 60 and 80 units.",
+  "limit": "Neither registration accuracy nor motion was observed. No population estimate or general invariance follows."
+}

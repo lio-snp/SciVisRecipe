@@ -1,0 +1,220 @@
+{
+  "task": {
+    "claim": "For an ideal horizontal stripe of constant profile, moving the observation window along the stripe cannot change its image.",
+    "prior": "Every change of position should be visible.",
+    "gap": "Which component of a displacement can the idealized edge reveal?",
+    "position": "problem_setup",
+    "role": "compare_alternatives",
+    "relation": "contrast",
+    "audience": "general",
+    "purpose": "teaching",
+    "objects": [
+      "image",
+      "patch"
+    ],
+    "inputs": [
+      "samples",
+      "sample_ids",
+      "selection_rule",
+      "matched_conditions",
+      "id_map"
+    ],
+    "evidence": "conceptual_illustration",
+    "presentation": {
+      "entry": "Locate one straightened piece of the cup rim.",
+      "tension": "A change in window position can produce exactly the same strip.",
+      "basis": "Assume a horizontal intensity profile that is constant along x. Use interior windows across a visible transition.",
+      "materials": [
+        "vector",
+        "illustration"
+      ],
+      "background": "plain",
+      "density": "sparse",
+      "ownership": [
+        "callout",
+        "formula"
+      ],
+      "placement": "single"
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "gallery-pairs",
+      "profile": "gallery",
+      "layout": "case_grid",
+      "reading": {
+        "order": [
+          "selection rule",
+          "aligned cases by condition",
+          "linked detail"
+        ],
+        "gate": "Use the same crop per case across methods. Disclose selection and retain natural sample colors."
+      },
+      "focus": "Compare equivalent crops of selected cases under the same conditions. Make selection and exclusions visible.",
+      "perspective": "semantic",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "image",
+          "patch"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "sample_ids",
+          "samples",
+          "selection_rule"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 0,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "sample",
+          "job": "Anchor an abstract claim in an identifiable case.",
+          "binding": [
+            "image",
+            "patch"
+          ],
+          "source": "user-ref-11",
+          "preserve": "Retain IDs, native colors, orientation and the same crop in every paired view. Disclose selection and any resampling.",
+          "variants": [
+            "full sample",
+            "matched crop with extent",
+            "aligned event excerpt"
+          ],
+          "output": "Identified sample view"
+        },
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "image",
+            "patch"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Show selection policy. Do not infer population performance from selected examples.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/gallery-pairs.svg",
+        "components": {
+          "sample": "stylebook/primitives/sample.svg",
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "paired-crop",
+          "pixel-neighborhood"
+        ],
+        "proposed_recipes": [
+          "boundary-crops"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "time-alignment",
+      "missing": [
+        "clock_alignment",
+        "ordered_states",
+        "shared_frame",
+        "time_index"
+      ],
+      "reasons": [
+        "unsupported evidence type",
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "metric-profile",
+      "missing": [
+        "metric_units",
+        "metric_values"
+      ],
+      "reasons": [
+        "unsupported evidence type",
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "operation",
+        "ports"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    }
+  ],
+  "illustrations": [],
+  "evidence": "conceptual_illustration",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which component of a displacement can the idealized edge reveal?",
+    "compress": [],
+    "context": "Every change of position should be visible."
+  },
+  "presentation": {
+    "entry": "Locate one straightened piece of the cup rim.",
+    "tension": "A change in window position can produce exactly the same strip.",
+    "basis": "Assume a horizontal intensity profile that is constant along x. Use interior windows across a visible transition.",
+    "compress": [],
+    "lettering": {
+      "callout": "open",
+      "formula": "open"
+    },
+    "views": [
+      {
+        "view": "ideal-landmark",
+        "via": "gallery-pairs",
+        "expand": "Draw a recognizable object, isolate its idealized boundary and compare two shifts on the same feature.",
+        "loss": "An ideal symmetry says nothing about the measured size of a local difference.",
+        "references": [
+          "aapb-1"
+        ],
+        "layers": {
+          "L1": [
+            "tide"
+          ],
+          "L2": [
+            "sample"
+          ],
+          "L3": [
+            "zoom",
+            "paired-crop"
+          ],
+          "L4": [
+            "gallery-pairs"
+          ],
+          "L5": [
+            "boundary-crops"
+          ]
+        },
+        "version": "rim@1",
+        "example": "scenes/rim/ideal/figure.svg",
+        "checks": []
+      }
+    ],
+    "scope": "Unranked precedents. Inspect sources and verify rights, values and object identities."
+  }
+}

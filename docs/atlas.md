@@ -13,6 +13,10 @@ Read each source observation alongside the interpretation, the loss from removin
 | [Neural ODE 1 and 8](../studies/drainage-ridge/reference.md) | Separate the time coordinate from the state plane. A common cursor exposes the scalar readout that merges two different states. |
 | [ViT 1 and NESTOR 1](../studies/dual-head-loss/reference.md) | One crop and the highlighted column anchor a shared vector. A bracket locates every input consumed by the classification loss. |
 
+### Policy representations and competing text scopes
+
+[Chi et al., Fig. 1, PDF p. 1](https://arxiv.org/pdf/2303.04137v5#page=1) · `policy-1`. Follow the dark inner boundary, pale operation and blue alternatives separately in [the visual reading](../scenes/rim/reference.md). Compare the [transferred function](../scenes/readout/review.md) and the [surface key](../scenes/rim/relief.md). The supplied crop was unavailable for comparison. The publication page was inspected directly.
+
 ## Choose by question
 
 | Reader question | Compare these approaches | What must stay fixed |
@@ -27,9 +31,9 @@ Read each source observation alongside the interpretation, the loss from removin
 
 ## How to read an entry
 
-The index covers **113 numbered figures in 25 publications** inspected on 12 December 2026. One numbered figure counts once across panels, crops, revisits and applications. The four earlier publication views count inside this total. The 14 records in [the audit register](../knowledge/references.json) remain a separate transcription. Neither a survey mention nor an audit description alone qualifies a figure for this index.
+The index covers **114 numbered figures in 26 publications** inspected on 12 December 2026. One numbered figure counts once across panels, crops, revisits and applications. The four earlier publication views count inside this total. The 14 records in [the audit register](../knowledge/references.json) remain a separate transcription. Neither a survey mention nor an audit description alone qualifies a figure for this index.
 
-All 25 linked PDFs were fetched again on the inspection date. Each file matched its recorded SHA-256. This check verifies document identity only. For a local spot check, run the following from the repository root, replacing `nerf-3` with the required ID. The command reads the public PDF in memory and prints its page link after checking the digest.
+The original 25 linked PDFs were fetched again on the inspection date. The added policy paper matched both the current and versioned PDF downloads. Each file matched its recorded SHA-256. This check verifies document identity only. For a local spot check, run the following from the repository root, replacing `nerf-3` with the required ID. The command reads the public PDF in memory and prints its page link after checking the digest.
 
 ```sh
 python3 - nerf-3 <<'PY'

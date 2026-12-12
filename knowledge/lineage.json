@@ -240,5 +240,48 @@
     ],
     "reason": "A shared count vector suffices for the class logits. Only the training objective needs the depth head and both labels.",
     "artifact": "studies/dual-head-loss/recipe.json"
+  },
+  {
+    "ref": "rim@1",
+    "kind": "scene",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "progressive-zoom@1",
+        "kind": "adapt"
+      },
+      {
+        "ref": "drainage-ridge@2",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Connect one real edge to the cost of moving an entire window.",
+    "artifact": "scenes/rim/recipe.json"
+  },
+  {
+    "ref": "readout@1",
+    "kind": "scene",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "dual-head-loss@2",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Recover the sign ambiguity hidden in a scalar loss.",
+    "artifact": "scenes/readout/recipe.json"
+  },
+  {
+    "ref": "seed-crossing@1",
+    "kind": "scene",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "controlled-contrast@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Expose the reversal between two published configurations before comparing all four.",
+    "artifact": "scenes/paired-runs/recipe.json"
   }
 ]

@@ -295,7 +295,9 @@
     "transfer": "Anchor unfamiliar latent locations to concrete examples. Use visually distinct connectors for labels and dynamics.",
     "limit": "The surface is conceptual. Without a measured density and defined coordinates, neither peak height nor path length is quantitative.",
     "audit_reference": "user-ref-11",
-    "match": "Consistent with audit description. Original raster unavailable for comparison."
+    "match": "Consistent with audit description. Original raster unavailable for comparison.",
+    "interpretation": "Small textured examples act as identities. Pale outer slopes leave room for the darker paths. Isolated peaks without the samples would lose their concrete referents.",
+    "adaptation": "Rim shifts keep the natural sample and links. One view replaces depth with visible difference tiles. The other replaces conceptual peaks with computed costs. See scenes/rim/reference.md."
   },
   "ode-1": {
     "paper": "Neural Ordinary Differential Equations",
@@ -2506,5 +2508,29 @@
     "inputs": "Model sizes, language direction, evaluation set, metric implementation and comparable scores",
     "transfer": "Assign one channel to each comparison dimension and order the legend in paired rows. Keep actual model sizes at their true scale.",
     "limit": "The line clusters are descriptive. Different language datasets and evaluation conditions prevent a simple causal reading."
+  },
+  "policy-1": {
+    "paper": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "source": "https://arxiv.org/pdf/2303.04137v5",
+    "locator": "arXiv:2303.04137v5, PDF p. 1, Fig. 1, Policy Representations",
+    "pdf_page": 1,
+    "figure": 1,
+    "pdf_sha256": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+    "viewed": "2026-12-12",
+    "evidence": "source-inspected",
+    "method": "Viewed the full rendered PDF page, including the adjacent keywords and caption. The supplied crop was unavailable for identity comparison.",
+    "artwork": "Link only. Reuse permission unverified.",
+    "font_family": "unmeasured",
+    "font_size_pt": "unmeasured",
+    "role": "Opening comparison",
+    "relationship": "How an action is obtained from three policy representations",
+    "composition": "Circular variables recur above and below pale rectangular operators. Vertical rules divide three alternatives. A blue scalar field and a blue arrow field flank the latter two operators.",
+    "local_detail": "The first operation points toward a blue dashed group of representation examples. Dark dashed boundaries isolate the energy and noise functions. An orthogonal return path carries the iteration count.",
+    "text": "Names stay inside operations. Individual field axes carry observation and action symbols. Keywords belong to the page above. The caption below carries the extended comparison.",
+    "inputs": "Explicit ports, named functions, conditions and enough evidence for the companion plot",
+    "transfer": "Keep local evaluation inside the operation. Use a separate open bracket for alternatives beside it. Check the same operands in an unboxed control.",
+    "limit": "The repeated path has computational meaning. A bracket cannot express that loop. A single compact function may need only one boundary.",
+    "interpretation": "Stable endpoints and pale interiors let the eye scan the change of operator. Saturated detail collects in the two plots. Without the local boundary a reader must infer which term is evaluated.",
+    "adaptation": "Readout, lower left and right plot. Rim, paired axes in the analysis view. See scenes/rim/reference.md and scenes/readout/review.md."
   }
 }

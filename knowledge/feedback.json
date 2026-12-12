@@ -389,6 +389,104 @@
       "inherit": false,
       "adjustment": 0,
       "later_evidence": null
+    },
+    {
+      "id": "window-center",
+      "targets": [
+        "rim@1"
+      ],
+      "author": "independent model reader and drawing agent",
+      "revision": "rim@1",
+      "dimension": "transferable grouping",
+      "decision": "conditional guidance",
+      "source": "scenes/rim/review.md",
+      "lesson": "Label the center of a moving window and its extent separately. Compare a shift on a landmark with one across it on a common difference scale.",
+      "applies": {
+        "objects": [
+          "image"
+        ],
+        "inputs": [
+          "samples",
+          "id_map",
+          "matched_conditions"
+        ],
+        "view": "sample-first"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "relief-distance",
+      "targets": [
+        "rim@1"
+      ],
+      "author": "independent model reader",
+      "revision": "rim@1",
+      "dimension": "conditional projection",
+      "decision": "conditional guidance",
+      "source": "scenes/rim/review.md",
+      "lesson": "Check equal distances in the source plane. Mark sampled offsets on the surface before interpreting a connecting path.",
+      "applies": {
+        "objects": [
+          "field"
+        ],
+        "inputs": [
+          "coordinates",
+          "field_definition"
+        ],
+        "view": "surface-first"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "fraction-clearance",
+      "targets": [
+        "readout@1"
+      ],
+      "author": "independent model reader and drawing agent",
+      "revision": "readout@1",
+      "dimension": "conditional formula boundary",
+      "decision": "conditional guidance",
+      "source": "scenes/readout/review.md",
+      "lesson": "When a fraction already sits in a module, compare the open interior at publication scale. Retain a second boundary only for a distinct local operation.",
+      "applies": {
+        "inputs": [
+          "operation",
+          "equation"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "ordinal-cost",
+      "targets": [
+        "seed-crossing@1"
+      ],
+      "author": "drawing agent",
+      "revision": "seed-crossing@1",
+      "dimension": "conditional comparison",
+      "decision": "conditional guidance",
+      "source": "scenes/paired-runs/review.md",
+      "lesson": "Label ordinal crossings explicitly. Use aligned rows for unequal costs and attach each gap to its own condition.",
+      "applies": {
+        "inputs": [
+          "matched_conditions",
+          "budgets",
+          "metric_values"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
     }
   ]
 }

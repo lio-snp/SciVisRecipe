@@ -58,8 +58,45 @@ def catalog(layer):
     return rows
 
 
+def placed_views(layer):
+    """Expose scene applications without renumbering the archived sketch inventory."""
+    rows = catalog(layer)
+    if layer == "studies":
+        return rows
+    if layer == "L1":
+        rows["group-spacing"] = dict(load("groups"), status="rendered",
+                                     purpose="Measure text, fractions and padding at placement size.",
+                                     image="scenes/readout/detail/figure.svg")
+    if layer == "L2":
+        rows["text-group"] = dict(load("groups"), status="rendered", source="scripts/groups.py",
+                                  purpose="Choose text ownership before its frame.",
+                                  image="scenes/readout/grouped/figure.svg")
+    if layer == "L3":
+        for key, purpose, specimen in (
+                ("embedded-formula", "Bind a local formula inside a named module.", "readout/grouped"),
+                ("condition-bracket", "Group alternatives without a new computing step.", "readout/light"),
+                ("texture-callout", "Anchor tinted lettering over a textured scene.", "rim/relief"),
+                ("window-center", "Connect a sample extent to its enlarged center.", "rim/photo")):
+            rows[key] = dict(purpose=purpose, image=f"scenes/{specimen}/figure.svg", status="rendered",
+                             source=f"scenes/{specimen.split('/')[0]}/review.md")
+    for name, view in load("views").items():
+        image = Path(view["image"])
+        folder = image.parent.parent
+        record = dict(lesson=view["expand"], location=view["image"],
+                      inspection=str(folder / "review.md"), image=view["image"])
+        if layer == "L5":
+            recipe = json.loads((ROOT / folder / "recipe.json").read_text())
+            rows.setdefault(view["version"], dict(recipe, image=str(image), status=recipe["state"],
+                                                  source=str(folder / "recipe.json")))
+            rows[view["version"]].setdefault("applications", {})[name] = record
+        keys = view["references"] if layer == "atlas" else view["links"][layer]
+        for key in keys:
+            rows[key].setdefault("applications", {})[name] = record
+    return rows
+
+
 def search(layer, query, role=None, perspective=None):
-    for key, row in catalog(layer).items():
+    for key, row in placed_views(layer).items():
         if query.casefold() not in (key + " " + json.dumps(row, ensure_ascii=False)).casefold():
             continue
         for dim, value in (("role", role), ("perspective", perspective)):

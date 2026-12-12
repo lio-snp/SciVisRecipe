@@ -6,6 +6,21 @@ Use [the skill](SKILL.md) to find a relationship missing from a paper, choose ho
 
 Download or clone the checkout and open the [offline Stylebook](stylebook/index.html) in a browser. Switch the four habitat proofs in place, inspect the [typography evidence](docs/typography.md), or browse [objects](stylebook/primitives/index.html), [local relationships](stylebook/micro/index.html), [whole compositions](stylebook/compositions/index.html) and [adaptive recipes](stylebook/recipes/index.html).
 
+### Choose the first thing a reader should see
+
+[Switch between the photograph, surface, coordinate check and ideal illustration](stylebook/index.html#scenes). Compare [open, nested and single-boundary equations](stylebook/index.html#groups) on the same synthetic loss. See [published paired runs](scenes/paired-runs/review.md) for a single-column opener with no filled modules. The [scene guide](docs/scenes.md) connects the choices to evidence and placement.
+
+![Two equal shifts on a photographed rim](scenes/rim/photo/figure.png)
+
+```sh
+python3 scripts/find.py --task scenes/rim/brief.json --json
+python3 scripts/find.py --layer L2 --query text-group
+python3 scripts/find.py --layer atlas --query policy-1
+python3 scenes/rim/draw.py --out proofs/rim
+python3 scenes/readout/draw.py --out proofs/readout
+python3 scenes/paired-runs/draw.py --out proofs/paired-runs
+```
+
 ### Follow a mark into a paper
 
 [Open the case studies](stylebook/studies/index.html) to see the base symbols, a 252 pt scientific use, the original sketch and a 504 pt application. Each case includes source code, the question, an alternative, a reference reading, placement evidence and downloads. Use the [60-entry review](stylebook/studies/audit.html) to see what still needs work.
@@ -19,7 +34,7 @@ Download or clone the checkout and open the [offline Stylebook](stylebook/index.
 
 The [optical registration exercise](research/spot-registration/README.md) tests reuse on a different question. Two complementary candidates yield one compact figure. Its review adds a coordinate check for image offsets.
 
-[Scope, maturity and gaps](docs/progress.md) · [113 figure readings](docs/atlas.md) · [Ten agent decisions](golden/README.md) · [Research use on published data](research/seed-sensitivity/README.md)
+[Scope, maturity and gaps](docs/progress.md) · [114 figure readings](docs/atlas.md) · [Ten agent decisions](golden/README.md) · [Research use on published data](research/seed-sensitivity/README.md)
 
 ![New habitat paper trial](stylebook/auto/habitat-links/figure.png)
 
@@ -94,4 +109,4 @@ python3 scripts/render.py all --style editorial --out "$proofs/editorial"
 
 Replace `all` with an example ID for a single bundle. Omitting `--out` writes to the ignored proofs directory. Use explicit `--style legacy` for archived exports. SVG text uses outlines and PDF embeds font subsets. Edit labels and equations in the source. Follow [the proof procedure](docs/review.md) before recording a review.
 
-The fourteen audit observations are inherited. The [new atlas crosswalk](docs/atlas.md) distinguishes observed publication figures from tentative or unavailable matches. Third-party artwork stays outside the repository. [Open work](ROADMAP.md) includes independent transfer, preference and placement checks.
+The fourteen audit observations are inherited. The [new atlas crosswalk](docs/atlas.md) distinguishes observed publication figures from tentative or unavailable matches. Reference artwork stays outside the repository. The [one licensed sample](scenes/rim/reference.md) is a CC0 photograph. [Open work](ROADMAP.md) includes independent transfer, preference and placement checks.

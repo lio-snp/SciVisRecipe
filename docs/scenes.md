@@ -1,0 +1,64 @@
+# Choose an opening and its text hierarchy
+
+[Compare the proofs](../stylebook/index.html#scenes) · [Machine-readable views](../knowledge/views.json) · [Group tokens](../knowledge/groups.json)
+
+## Decide whether the opening earns space
+
+Read the inventory first. A table can answer a lookup. A diagram that already reveals the missing relation can be cited. If the photograph or paired observation is absent, ask what can still be defended. Use a separate conceptual brief for a limiting case. Never turn an illustrative value into a result.
+
+For an eligible claim, make six decisions before drawing.
+
+| Decision | One worked choice | What could change it |
+| --- | --- | --- |
+| Entry | Locate the front edge of the cup. | Readers familiar with the image may need the trough first. |
+| Tension and basis | Equal pixel shifts produce unequal differences in a selected window. Both translations are constructed. | No paired pixels means no measured difference. |
+| Main scene | Enlarge the center shifts beside a dominant natural-color sample. | For a neighborhood question, give the surface most of the width. |
+| Materials | Use the original RGB crop, a vector magnifier, two residual maps and direct numbers. | A uniform ideal edge needs a diagram. A two-run reversal needs only vector marks. |
+| Expansion and compression | Show the pixel consequence. Keep the mean formula in the caption. | For analysis, show both sections with coordinates and units. |
+| Transfer | Preserve the connection between object and field, open space around the key and local ownership of readouts. | Record the loss of spatial depth or texture when substituting materials. |
+
+Run `python3 scripts/find.py --task scenes/rim/brief.json --json`. The [brief](../scenes/rim/brief.json) supplies no pattern, version or recipe. Its optional `presentation` describes entry, tension, evidence basis and available material. Specify the local text background (plain or textured), competing density (sparse or dense), semantic ownership and single or double placement. `known` carries familiar details to compress. These declarations come from reading the actual materials.
+
+The selector preserves keep, defer and eligible ranking. For proposals it intersects each precedent with section, width, materials, any evidence restriction, required inputs and the components of **one** eligible candidate. A link to a sketch only describes a device worth inspecting. The source of eligibility is `via`. Returned views are unranked. A matching example cannot authorize sample use. An empty list leaves the base proposal intact. Portfolio planning uses the same function and drops redundant proposals on reuse. Earlier briefs without this opt-in retain their behavior.
+
+The [rim entry point](../scenes/rim/draw.py) dispatches the compatible artists for this case. Compare `--section introduction` with `--section analysis`. The latter reuses the observation in one column with open labels and equal axes. `--section problem_setup` uses the separate [idealization](../scenes/rim/ideal-brief.json). A new paper requires its own data, renderer and review. No story or plate is inferred from a filename.
+
+## Match boundaries to the reading job
+
+| Owner | When to use a boundary | When to leave it open |
+| --- | --- | --- |
+| Module | Ports terminate at an operation. The name and local rule share a panel. | A short operation between well-separated arrows can stand alone. |
+| Formula | A local function needs separation from an enclosing procedure. | A single short fraction in its own module rarely needs a second stroke. |
+| Explanation | A bracket gathers several cases or conditions. Keep it off the computational path. | Repeated alignment can already group a list. |
+| Emphasis | A side rule signals which readout matters. | A lone finding in clear space may need only weight. |
+| Object callout | A tinted patch protects text over texture. A leader ends on one object. | Use proximity where the referent is unique. |
+| Variable or state | Use the [node](../stylebook/primitives/node.svg) and incident edges of the graph. | A variable already inside a formula needs no extra node. |
+
+Axis spines delimit coordinates. A crop boundary declares support. Arrowheads, loops and iteration counts belong to the scientific operation. Do not read a dashed stroke as a single universal role. Check [the policy reference](../scenes/rim/reference.md) and the [controlled comparison](../scenes/readout/review.md). Keep page keywords and manuscript captions outside the figure.
+
+## Use the five layers
+
+1. **L1.** Resolve the publication profile, type, math, palette and marks with [style.py](../scripts/style.py). [Spacing](../knowledge/groups.json) is in points. Reserve the external clearance before fixing ports. The full-width default here allows 4 pt on each side of a group. A single column allows 3 pt. Verify actual PDF subsets and SVG outlines in each resolved record.
+2. **L2.** [Window](../scripts/windows.py) transforms source pixel centers and extents. [Relief](../scripts/relief.py) projects each sample and checks triangle orientation. [Group](../scripts/groups.py) measures actual text artists with the page font, weight, baseline metrics and math. Choose open, outline, tint, panel, dashed, side or bracket separately from meaning. Its returned bounds locate ports. Group padding stays present in the open control.
+3. **L3.** Search `--layer L3 --query embedded-formula`, `condition-bracket`, `texture-callout` or `window-center`. Keep signs and units with the operand. Break a long expression after a named subexpression, e.g. the normalized residual in the [one-column detail](../scenes/readout/detail/figure.pdf). Supply one row per complete mathematical phrase. Measure fractions and scripts again after wrapping. Avoid shrinking to fit.
+4. **L4.** Open `--layer L4 --query gallery-pairs` or `field-location`. Follow the applications and check the unchanged object at every location. Color may encode quantity, while highlights in a drawing may simply describe form. Name which is which.
+5. **L5.** Search `--layer L5 --query rim@1`, `readout@1` or `seed-crossing@1`. Recipes record the claim, editorial role and limits. The search supplements the historical inventory. Treat old sketches, applications and the new placed proofs as distinct stages of work.
+
+For example, after resolving a page, pass rows with their own text roles. The [working call sites](../scenes/readout/draw.py) also place leaders and compare identical label coordinates.
+
+```python
+from scripts.groups import group
+from scripts.presentation import lettering
+
+styles = lettering(brief["presentation"])
+bounds = group(page, 154, 116, [("Training loss", "panel_title"),
+               (r"$L(u)=C+\left(\frac{u-d}{1\,\mathrm{m}}\right)^2$", "formula")],
+               meaning="module", appearance=styles["module"],
+               formula_appearance=styles["formula"], max_width=115)
+```
+
+## Inspect before promotion
+
+Read a placed image before its formula. Identify the object, conflict, dominant scene and secondary evidence. Check whether the material combination preserves the chosen reference's hierarchy. Then trace each value, sample, connector and text owner. Look for a note that resembles an operation, a frame that interrupts a fraction or an unnecessary second border. Compare with open text on the same data. Inspect actual faces and the final width in color and gray. Record whether the style fits the intended reader, what remains a preference and who saw the answer.
+
+The [photo](../scenes/rim/review.md), [objective](../scenes/readout/review.md) and [published pair](../scenes/paired-runs/review.md) have different evidence classes. Their reviews distinguish portable decisions, conditional guidance and local repairs. The [feedback records](../knowledge/feedback.json) add checks without changing scores. The original pilot, these local readings and deterministic replay cannot establish an improvement in reader performance.

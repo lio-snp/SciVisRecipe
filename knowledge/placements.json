@@ -91,6 +91,146 @@
         1050,
         812
       ]
+    },
+    "scenes/paired-runs/draft": {
+      "size_pt": [
+        252,
+        136
+      ],
+      "png_px": [
+        1050,
+        566
+      ]
+    },
+    "scenes/paired-runs/final": {
+      "size_pt": [
+        252,
+        150
+      ],
+      "png_px": [
+        1050,
+        625
+      ]
+    },
+    "scenes/readout/detail": {
+      "size_pt": [
+        252,
+        194
+      ],
+      "png_px": [
+        1050,
+        808
+      ]
+    },
+    "scenes/readout/draft": {
+      "size_pt": [
+        504,
+        194
+      ],
+      "png_px": [
+        2100,
+        808
+      ]
+    },
+    "scenes/readout/grouped": {
+      "size_pt": [
+        504,
+        194
+      ],
+      "png_px": [
+        2100,
+        808
+      ]
+    },
+    "scenes/readout/light": {
+      "size_pt": [
+        504,
+        194
+      ],
+      "png_px": [
+        2100,
+        808
+      ]
+    },
+    "scenes/readout/open": {
+      "size_pt": [
+        504,
+        194
+      ],
+      "png_px": [
+        2100,
+        808
+      ]
+    },
+    "scenes/rim/analysis": {
+      "size_pt": [
+        252,
+        162
+      ],
+      "png_px": [
+        1050,
+        675
+      ]
+    },
+    "scenes/rim/ideal": {
+      "size_pt": [
+        252,
+        169
+      ],
+      "png_px": [
+        1050,
+        704
+      ]
+    },
+    "scenes/rim/ideal-draft": {
+      "size_pt": [
+        252,
+        169
+      ],
+      "png_px": [
+        1050,
+        704
+      ]
+    },
+    "scenes/rim/photo": {
+      "size_pt": [
+        504,
+        204
+      ],
+      "png_px": [
+        2100,
+        850
+      ]
+    },
+    "scenes/rim/photo-draft": {
+      "size_pt": [
+        504,
+        204
+      ],
+      "png_px": [
+        2100,
+        850
+      ]
+    },
+    "scenes/rim/relief": {
+      "size_pt": [
+        504,
+        277
+      ],
+      "png_px": [
+        2100,
+        1154
+      ]
+    },
+    "scenes/rim/relief-draft": {
+      "size_pt": [
+        504,
+        277
+      ],
+      "png_px": [
+        2100,
+        1154
+      ]
     }
   },
   "sha256": {
@@ -158,6 +298,95 @@
     "stylebook/studies/original/compositions-typed-flow.svg": "4d2cbc13233cc16f1e4fdc5a4dfcf557ceef17ec367c17faa53ccf68fd65c250",
     "stylebook/studies/original/recipes-channel-sum.svg": "7dd068b5fbac98a6b310b53bbdf19e80aa6992b5afd026ddcf1fa9ab74ab3af4",
     "stylebook/studies/original/recipes-drainage-ridge.svg": "321e4255c3bc672d3e3f7e0527e07f44290a30d2d9d50c3163b547aac91c6332",
-    "stylebook/studies/original/recipes-dual-head-loss.svg": "ae8bfc87d10117f47426b16c56b95c087ec4466f802521ae42659a57cbcac0bb"
+    "stylebook/studies/original/recipes-dual-head-loss.svg": "ae8bfc87d10117f47426b16c56b95c087ec4466f802521ae42659a57cbcac0bb",
+    "scenes/paired-runs/brief.json": "920f1d095a54d7619d273a25a0333dd9f040b423cbd7f7057470b59743d56874",
+    "scenes/paired-runs/draft/figure.pdf": "8bd21c959822517c4274dd0eae220fb1919fbe8e035c3489d54c1f69b370a0f3",
+    "scenes/paired-runs/draft/figure.png": "79a51278908e48904f8b9e5d1e78e24ac7d065a4d2d14aee251381890fcebf8b",
+    "scenes/paired-runs/draft/figure.svg": "87c5b25bdc5b333a4e5042179f32cd7a7fb4d10656fe3690f13dc85f22803f6d",
+    "scenes/paired-runs/draft/resolved.json": "e098e8099d0803736122f311d8de66ca8f04f34c3af387dbd776e0ebd087e4ba",
+    "scenes/paired-runs/draw.py": "2b99f141fb4a089cee0d7b2e3247e651072174a215fa2534eefee5cb97e08a13",
+    "scenes/paired-runs/final/figure.pdf": "03787e05c884381ea3039cbc5dfeaa4f58e477397b65ab769d200dbdc25c3feb",
+    "scenes/paired-runs/final/figure.png": "1f7ddef2d198bf5b067e3a2e0eb07c3b1ddc055535764ccab1355976198ab7d3",
+    "scenes/paired-runs/final/figure.svg": "3e0d6e0b76a26ddb248407c9e2224e249b20016932ff6995a23de9303232882d",
+    "scenes/paired-runs/final/resolved.json": "3cd5a5cae46466b032393335332b448ae292c6af22470fb041e9f7fd7fd0a8a2",
+    "scenes/paired-runs/recipe.json": "de1e28be76acd7c787c435f1cde1cfe8a6afe8a21e42fa196ca2243d2ca6f985",
+    "scenes/paired-runs/review.md": "402db97581484e085f91c490185b181f55d363caed1c6cc93c4abc175716b3ad",
+    "scenes/paired-runs/selection.json": "f59bf71d6c1721759f7d111df7e64d1b6f8dbd2ccc811cdc9625a6898466ee6f",
+    "scenes/readout/brief.json": "6cc1bc3439c0fa8a1205e82f0847e604a363f811bbbc0bab1cc3bca012705dcb",
+    "scenes/readout/detail/figure.pdf": "5c6636688d058805adbb2469a7c760bb69d4b7f38ae4968e75791df3ab4a8d3f",
+    "scenes/readout/detail/figure.png": "12b4f836fbd5054332dbef2562afe95e36a24dc8036ade87b799f9b4ec4888b1",
+    "scenes/readout/detail/figure.svg": "b11084babba4a76cc979696c92a163c65bfa1b3c418d3f581b07d79a50543fb0",
+    "scenes/readout/detail/resolved.json": "d20d3def4910df0a38997f7681e87210abdd2c55d53a70fdf63ad8f8a6c4e16b",
+    "scenes/readout/draft/figure.pdf": "ae2276e4054dccf23d52eb0fc3e403f2245f9a6a7120858d71e222d63d62aa51",
+    "scenes/readout/draft/figure.png": "1d6607f694f4a0858c517ee436318e9f0b565a109b6d8efe8326171e2dddbb8a",
+    "scenes/readout/draft/figure.svg": "b5cf17e3e7f2f84eb4cfa2fe0e6a913e99a51a056d7833f6e529ad638f698ca1",
+    "scenes/readout/draft/resolved.json": "dbda2d8c6e9ede097108893ae8c44b6f7f5326443c24084ae99a95c30cebcdea",
+    "scenes/readout/draw.py": "24e739989ea3ec98afd350c08e231e570770a6ca114ae883c0b362562a913e54",
+    "scenes/readout/grouped/figure.pdf": "fec1f3e798f759c80472031ce014c7d2262fc617c0b9a7b81cf0af7d1820df51",
+    "scenes/readout/grouped/figure.png": "d5780841d71103c65a3aabb8f65749de49203598dec8014ce6deca31fa3ffd26",
+    "scenes/readout/grouped/figure.svg": "a0a48fd5e585843e4ffd1e1582664df1f45310d18ce4d87437b43562e8e8bea1",
+    "scenes/readout/grouped/resolved.json": "7838afbfff55c44838fc327ded22aa76b8d2f2d9fb9ea641529f3c937752f37b",
+    "scenes/readout/light/figure.pdf": "b862518da327e53736ba93c643650e47b3db25aaeb553ab640ecbed45b45fb88",
+    "scenes/readout/light/figure.png": "b666320eaa24336975c5dfd1ed13a0c6acc37fdbf5216944615278529bb18c30",
+    "scenes/readout/light/figure.svg": "a8e59c41d4c92107656bc5ac44f8fe9accdd3a49df51eef1eba188a8eea526f4",
+    "scenes/readout/light/resolved.json": "012e7cf935951a0b7e22a7e5f841c01a9b02ef94bc8a2a17730fb6881c23ccfc",
+    "scenes/readout/open/figure.pdf": "557dd63010bdfc1ecb6a14fe31affed133019f7cb60fedb344336f97d37ffb43",
+    "scenes/readout/open/figure.png": "04b1926a6d9ed76fbcfdb94d950dc3e3eb30e6b82eb762e24cbce76665186cf5",
+    "scenes/readout/open/figure.svg": "4ba9b868a89f23466f1dff5ee4b2f53a55578af9e1e92ec68475dc9abd48e1ce",
+    "scenes/readout/open/resolved.json": "ecebae4895d74eb6f33d08c70393c438003040466dc4d7acf4babc6d7b9ff6c6",
+    "scenes/readout/recipe.json": "496f49346744b232fb9f0de10be973ad8c626d95a5e2b9298966ae34ca610965",
+    "scenes/readout/review.md": "3747b3a37c5035e8916cb221880169a0899d0c0d50a6ac65a0dd7991e2dc8e9d",
+    "scenes/readout/selection.json": "2e7a624323cb69b08e3b2e164f3caf7a88bff0841a691ee4d5590830373637a4",
+    "scenes/rim/analysis/figure.pdf": "5dd86c5937f4e229b4cabb72fa24887bcab8ddf3cfd1e3ff06b685d9aa0da438",
+    "scenes/rim/analysis/figure.png": "2e3930d3dd796ec8b4884b285216e7b11347731921ffb0cd7407ce323351e0fc",
+    "scenes/rim/analysis/figure.svg": "9600bbe3a8c3cd624920bc7bb3f459a3f3759e47afc19c2fcb77fa20c9e3cbb7",
+    "scenes/rim/analysis/resolved.json": "aaf914f18a6a0fcf2d00cbcc7b67ff9d8ec90a9ecc139f59609c4db008fe788f",
+    "scenes/rim/analysis_view.py": "f6d7ce6b278274fd16e658e9baf9c96b76155559556d9b0225e5389b8a953017",
+    "scenes/rim/brief.json": "f4f9894eb0e29d5e7e65ff78564cfba278c06a415435b43ec616928ed7c9433a",
+    "scenes/rim/coffee.png": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "scenes/rim/draw.py": "de31d17025cc632043b89e38fca9cfb2d584fa0bd1b657a387b71751297f6aa4",
+    "scenes/rim/ideal/figure.pdf": "a0677aac99cd20995d09ec5a6aaf56ba971da3a68667f5801e8917ebac2f591a",
+    "scenes/rim/ideal/figure.png": "a1e32b3bd75fbf11be4db41e83b03f36c449d8d91f304b18b7c5d39111d8847d",
+    "scenes/rim/ideal/figure.svg": "ee96e997c6d5c84c9d19a2dfd09fb9bb062010a1eb9b64dc84935e940a95eb7f",
+    "scenes/rim/ideal/resolved.json": "9e9af1bdae0877315ff0f410b03598496826bb727d37dab9dd2a48915a190154",
+    "scenes/rim/ideal-brief.json": "8ae1eaedfac2e46e02f10ccbe355ba1990dc64346e13a23cefe7e077b58a0a16",
+    "scenes/rim/ideal-draft/figure.pdf": "11ec6a8a6d16fe5a51cecbe0a06e9d559e47cdc324039df1597f770cc993ad53",
+    "scenes/rim/ideal-draft/figure.png": "f9229cc606489b00df94814acb02c07722de6f1e4fd3990e0d331bd811425adf",
+    "scenes/rim/ideal-draft/figure.svg": "393e0cda82a16d9295a6ea6fdb867480359cae5c8cbc8c3e0c33194efa4cc1ea",
+    "scenes/rim/ideal-draft/resolved.json": "9e9af1bdae0877315ff0f410b03598496826bb727d37dab9dd2a48915a190154",
+    "scenes/rim/ideal-selection.json": "803a80d6844824bb6fa11195277d7d44a14fa33876ddc00ce2370f39363a9b24",
+    "scenes/rim/ideal.md": "5c6ad3582e068060b2f38685bf076222c691e6f2189773735ecf5ae03a001f19",
+    "scenes/rim/ideal_view.py": "1e4a270c23e9de17cd8b4db36d12bb87c01cdecf357ffc9577a62536a4194c10",
+    "scenes/rim/photo/figure.pdf": "f7df04f754625dcbf8bb63fa2bf9819dd39ef97f816df32e1e80561123290250",
+    "scenes/rim/photo/figure.png": "ad42d8dcbd80a72ff1b589bd52f6d86162df10ad277223df5b27089fd2a3391d",
+    "scenes/rim/photo/figure.svg": "80c506490cb6a27a3eae2ff5720ca90c1eb4727a0b9601645e54e33dc2bdd1ff",
+    "scenes/rim/photo/resolved.json": "c2275cbf56d775ad66ff13cf84afe805c866b96935345d08395dfc80dfb40f57",
+    "scenes/rim/photo-draft/figure.pdf": "3ace4b92056d12060637cf0f4d993b015becc1e220a1f94a58da43471ba7a5ca",
+    "scenes/rim/photo-draft/figure.png": "278305a3c81050cb096a3add248044b5b254a78b38276fb66c2962bc211241f7",
+    "scenes/rim/photo-draft/figure.svg": "5ef49537937898d436a0d1b380832ae25ad41638b274acb5450858262df54a15",
+    "scenes/rim/photo-draft/resolved.json": "00194e5f7cabd73c24b4b4d6dfbc9156b9b449957e670791e0cf8c028117d339",
+    "scenes/rim/photo_view.py": "52a2a1ae9af402d0e22b279ee1ba49062de0649ac4130d157f7fc3a9ed2c627e",
+    "scenes/rim/recipe.json": "6434fc30242e29620b14e00c7ce007fea272585e898efd0cc8efaaf747d3ad58",
+    "scenes/rim/reference.md": "b56615618f0fe5f27ee4ca6180193ae600cd1e25a10296dac776854edd115505",
+    "scenes/rim/relief/figure.pdf": "ce77e99647a6b25bea44a37783277f7003def4d2e5cfea5d9bd2764156f906c0",
+    "scenes/rim/relief/figure.png": "11898e1ddc02a5732397d5351477a3f553c090411fa861467d9bccf73d8d274b",
+    "scenes/rim/relief/figure.svg": "b9f7363c8b89dc19ade80cf6efe648a8bcba005ccb903195a268eae1ca1b5019",
+    "scenes/rim/relief/resolved.json": "97425ea94f69b461eeddbbdd98ef2dbb50a18c8e0b369be86caf6d05a5104e1c",
+    "scenes/rim/relief-draft/figure.pdf": "cccc34388a8f4b2d257999898e953a66aa25fd4ff615236ee3f0c73e94faa615",
+    "scenes/rim/relief-draft/figure.png": "5b11fc66463bb482c4436c5dbfc2ec0f24b6325a0da29894e56c105f0428ccaa",
+    "scenes/rim/relief-draft/figure.svg": "bcdf6c16641a58d3f7344f23a185858836df8b1d20e0bcdcce8e5e49ffd3698d",
+    "scenes/rim/relief-draft/resolved.json": "c5118a16e52ef02f121362343af2cee95151ac4f45fe7e1922f19b6a540b03fb",
+    "scenes/rim/relief.md": "d3683d5cb9bbf06fe0bc2cc34d9ce84a9e96e803b807b825813e5e7afb12cd58",
+    "scenes/rim/relief_view.py": "4a94cc0fdc6bdc06357ea11f27111bd1d53c22f8b243dffe5c959274e227df1b",
+    "scenes/rim/review.md": "41e422979947464c6f6c6dc892fdab356ad43b0047dbb53e2aa13a77d9fa77db",
+    "scenes/rim/sample.py": "fc4283b688bd70d4b90b720fcd602532e3b2d0f4e961cd55aeb1fb536a3f95d3",
+    "scenes/rim/selection.json": "0b966e95b146d50204eb7b28ef94d19da1707604b02d7107833840aa34e97105",
+    "scripts/groups.py": "c602988807bce88f200f8c9836c443b3759556687d5439b208b647c84b05aa99",
+    "scripts/presentation.py": "8fcdae793a5ce9e77b0416437a21ec06daf1fa83bb7c6be456453091211046bb",
+    "scripts/windows.py": "29e5d71f3e5041d29b59e385cf1bdda94263eecfe0c68ab0f935de42d9ac787b",
+    "scripts/relief.py": "d953ca2ddd552313c8dcb22d8a3d777b9808c9cce8957e6663fa04a710056192",
+    "knowledge/groups.json": "980b7ab12acfa61c9ec4157dd731067777d8b2293a0dc223e77e9022a9bdd427",
+    "knowledge/views.json": "ff38dac06f7ab63000d908c2f87329406a26484b07514077466bea4d22fb5d61",
+    "research/seed-sensitivity/data.csv": "0b75f25a66d6ec22255a38cc2a36d58d6f5f81760413a42aa33a8e096b9722d3"
   }
 }

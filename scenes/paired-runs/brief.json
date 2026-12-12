@@ -1,0 +1,32 @@
+{
+  "id": "seed-crossing",
+  "source": "nestor",
+  "locator": "Table 4, PDF p. 24, 200M active parameters and 10B tokens, rows 1 and 6",
+  "claim": "The lower held-out loss switches from the earlier schedule in run 42 to the MoE baseline in run 43, at the published precision.",
+  "prior": "A point estimate on one seed might settle which of two configurations has the lower loss.",
+  "gap": "Which configuration has lower loss on each seed and how wide is each lead?",
+  "position": "introduction",
+  "role": "compare_alternatives",
+  "relation": "tradeoff",
+  "audience": "general",
+  "purpose": "research",
+  "objects": ["metric", "resource"],
+  "inputs": ["metric_values", "metric_units", "matched_conditions", "budgets", "quality", "cost_units"],
+  "focal_inputs": ["metric_values", "metric_units"],
+  "evidence": "heldout_result",
+  "presentation": {
+    "entry": "Read who has the lower held-out loss on seed 42, then follow the same configuration to seed 43.",
+    "tension": "The earlier schedule leads by 0.001 nat on seed 42 but trails by 0.011 on seed 43.",
+    "basis": "Published paired losses at fixed active size and token count. Storage and forward cost differ. Two seeds cannot estimate reliability.",
+    "materials": ["vector"],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": ["callout"],
+    "placement": "single"
+  },
+  "existing": [{
+    "id": "Table 4",
+    "covers": ["What is the loss in a given row and seed?"],
+    "inspection": "The paired seeds share a cell. Reading the lead on each seed requires two cross-row subtractions."
+  }]
+}

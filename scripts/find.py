@@ -41,6 +41,17 @@ def print_task(result):
         print("  Context", result["hierarchy"]["context"])
         if result["hierarchy"]["compress"]:
             print("  Compress", ", ".join(result["hierarchy"]["compress"]))
+    if "presentation" in result:
+        proposal = result["presentation"]
+        print("  Entry", proposal["entry"])
+        print("  Tension", proposal["tension"], proposal["basis"])
+        print("  Lettering", proposal["lettering"])
+        for item in proposal["views"]:
+            print("  View", item["view"], "via", item["via"], item["expand"])
+            print("   ", item["example"], "from", *item["references"])
+            print("   ", " → ".join(k + " " + ", ".join(v) for k, v in item["layers"].items()))
+            print("   ", item["loss"], *item["checks"])
+        print(" ", proposal["scope"])
     for lesson in result.get("history", []):
         print("  History", lesson["lesson"])
     for key in result.get("existing", []):

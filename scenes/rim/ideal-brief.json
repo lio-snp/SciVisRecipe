@@ -1,0 +1,16 @@
+{
+  "claim": "For an ideal horizontal stripe of constant profile, moving the observation window along the stripe cannot change its image.",
+  "prior": "Every change of position should be visible.",
+  "gap": "Which component of a displacement can the idealized edge reveal?",
+  "position": "problem_setup", "role": "compare_alternatives", "relation": "contrast",
+  "audience": "general", "purpose": "teaching", "objects": ["image", "patch"],
+  "inputs": ["samples", "sample_ids", "selection_rule", "matched_conditions", "id_map"],
+  "evidence": "conceptual_illustration",
+  "presentation": {
+    "entry": "Locate one straightened piece of the cup rim.",
+    "tension": "A change in window position can produce exactly the same strip.",
+    "basis": "Assume a horizontal intensity profile that is constant along x. Use interior windows across a visible transition.",
+    "materials": ["vector", "illustration"], "background": "plain", "density": "sparse",
+    "ownership": ["callout", "formula"], "placement": "single"
+  }
+}

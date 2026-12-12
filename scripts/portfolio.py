@@ -25,6 +25,7 @@ def plan(paper):
         key = (task["gap"], task["source"], task["relation"], tuple(sorted(task["objects"])))
         if decision["action"] == "propose":
             if key in proposed:
+                decision.pop("presentation", None)
                 decision.update(action="reuse", existing=[proposed[key]], candidates=[],
                                 illustrations=[], reason="Same gap, evidence, relation and objects.")
             else:
@@ -53,6 +54,11 @@ def markdown(report):
             for blocked in row["blocked"]:
                 lines.append(f"- {blocked['id']} — " + ", ".join(blocked["reasons"] + blocked["missing"]))
         else:
+            if "presentation" in row:
+                proposal = row["presentation"]
+                lines.extend([proposal["entry"], proposal["tension"], proposal["basis"], ""])
+                lines.extend(f"- {v['view']} via {v['via']} — {v['expand']}" for v in proposal["views"])
+                lines.extend([proposal["scope"], ""])
             first, *others = row["candidates"]
             lines.append(f"**{first['id']}** — {first['focus']}")
             lines.extend(["", f"Read {first['profile']} / {first['layout']} in this order — "
