@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Discrete stencil</title>
 <desc>Illustrative synthetic example. Show which adjacent cells enter a local update.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<rect x="82" y="12" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="97" y="32" text-anchor="middle" fill="#2d3236" font-size="13">0</text>
-<rect x="114" y="12" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="129" y="32" text-anchor="middle" fill="#2d3236" font-size="13">1</text>
-<rect x="146" y="12" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="161" y="32" text-anchor="middle" fill="#2d3236" font-size="13">0</text>
-<rect x="82" y="44" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="97" y="64" text-anchor="middle" fill="#2d3236" font-size="13">1</text>
-<rect x="114" y="44" width="31" height="31" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="129" y="64" text-anchor="middle" fill="#2d3236" font-size="13">-4</text>
-<rect x="146" y="44" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="161" y="64" text-anchor="middle" fill="#2d3236" font-size="13">1</text>
-<rect x="82" y="76" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="97" y="96" text-anchor="middle" fill="#2d3236" font-size="13">0</text>
-<rect x="114" y="76" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="129" y="96" text-anchor="middle" fill="#2d3236" font-size="13">1</text>
-<rect x="146" y="76" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="161" y="96" text-anchor="middle" fill="#2d3236" font-size="13">0</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect x="82" y="12" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="97" y="32" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text>
+<rect x="114" y="12" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="129" y="32" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text>
+<rect x="146" y="12" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="161" y="32" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text>
+<rect x="82" y="44" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="97" y="64" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text>
+<rect x="114" y="44" width="31" height="31" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="129" y="64" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">−4</text>
+<rect x="146" y="44" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="161" y="64" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text>
+<rect x="82" y="76" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="97" y="96" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text>
+<rect x="114" y="76" width="31" height="31" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="129" y="96" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text>
+<rect x="146" y="76" width="31" height="31" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="161" y="96" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text>
 </g>
 </svg>

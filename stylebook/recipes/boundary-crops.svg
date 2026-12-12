@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="gallery" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>A narrow opening lost in a mask · Constructed illustration</title><desc>Display both toy masks. Filling one-pixel horizontal gaps closes the first opening. A two-pixel gap in the second remains.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow656970" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#656970"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="160" y="20" text-anchor="middle" font-size="13" fill="#24292F">Input</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="48" y="60" text-anchor="middle" font-size="13" fill="#24292F">1 px gap</text>
+<text data-role="condition" x="160" y="20" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">Input</text>
+<text data-role="condition" x="48" y="60" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">1 px gap</text>
 <rect x="118" y="31" width="12" height="12" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="118" y="43" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="118" y="55" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
@@ -32,7 +32,7 @@
 <rect x="190" y="43" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="190" y="55" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="190" y="67" width="12" height="12" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="0.7"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="48" y="124" text-anchor="middle" font-size="13" fill="#24292F">2 px gap</text>
+<text data-role="condition" x="48" y="124" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">2 px gap</text>
 <rect x="118" y="95" width="12" height="12" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="118" y="107" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="118" y="119" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
@@ -61,7 +61,7 @@
 <rect x="190" y="107" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="190" y="119" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="190" y="131" width="12" height="12" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="0.7"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="286" y="20" text-anchor="middle" font-size="13" fill="#24292F">Filled</text>
+<text data-role="condition" x="286" y="20" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">Filled</text>
 <rect x="244" y="31" width="12" height="12" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="244" y="43" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>
 <rect x="244" y="55" width="12" height="12" fill="#24292F" stroke="#BFC7CB" stroke-width="0.7"/>

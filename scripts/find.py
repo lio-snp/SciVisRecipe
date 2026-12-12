@@ -56,6 +56,10 @@ def print_task(result):
         print("  Inspect", guide["composition"], "· related devices", *guide["related_micro"])
         if guide["proposed_recipes"]:
             print("  Proposed L5 adaptations", *guide["proposed_recipes"])
+        for study in guide.get("studies", []):
+            print("  Placed example", study["version"], "via", *study["objects"], "using", *study["inputs"])
+            print("   ", study["lesson"], study["location"])
+            print("   ", study["condition"], study["inspection"], study["figure"])
         for part in c["components"]:
             print(f"  {part['component']} [{part['source']}]  {part['job']}  {part['preserve']}")
         for item in c["omit"]:
@@ -76,7 +80,7 @@ def print_task(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--layer", choices=["L1", *library.LAYERS, "atlas"])
+    mode.add_argument("--layer", choices=["L1", *library.LAYERS, "atlas", "studies"])
     parser.add_argument("--query", default="", help="Search a layer by ID, purpose or input")
     mode.add_argument("--list", action="store_true")
     mode.add_argument("--reference", metavar="TEXT")
@@ -91,19 +95,27 @@ def main():
             parser.error("Layer mode supports --query, --role and --perspective")
         if len(args.role) > 1 or len(args.perspective) > 1:
             parser.error("Choose one role and one perspective per layer query")
-        if (args.role or args.perspective) and args.layer not in ("L4", "L5"):
-            parser.error("Role and perspective coordinates apply to L4 and L5")
+        if (args.role or args.perspective) and args.layer not in ("L4", "L5", "studies"):
+            parser.error("Role and perspective coordinates apply to L4, L5 and studies")
         rows = list(library.search(args.layer, args.query,
                                   next(iter(args.role), None), next(iter(args.perspective), None)))
         if args.json:
             print(json.dumps(rows, indent=2, ensure_ascii=False))
         else:
             for row in rows:
-                print(row["id"], row.get("status", row.get("evidence")),
+                print(row["id"], row.get("status", row.get("state", row.get("evidence"))),
                       row.get("image", row.get("locator")))
-                print(" ", row.get("purpose") or row.get("use") or row.get("relationship"))
-                print(" ", row.get("combine") or row.get("transfer") or row.get("math", ""))
+                print(" ", row.get("purpose") or row.get("use") or row.get("relationship") or row.get("claim"))
+                print(" ", row.get("combine") or row.get("transfer") or row.get("lesson") or row.get("math", ""))
                 print(" ", row.get("avoid") or row.get("limit", ""))
+                if args.layer == "studies":
+                    print(" ", row["location"], row["inspection"], row["source"])
+                if "baseline_review" in row:
+                    print(" ", row["baseline_review"]["status"], row["baseline_review"]["gap"])
+                if "placed_variant" in row:
+                    print(" ", row["placed_variant"])
+                for study in row.get("applications", {}).values():
+                    print(" ", study["lesson"], study["location"], study["inspection"])
         return
     if args.query:
         parser.error("--query requires --layer")
@@ -122,7 +134,7 @@ def main():
             result = select(json.loads(args.task.read_text(encoding="utf-8")))
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
-        library.attach_examples(result["candidates"])
+        library.attach_examples(result["candidates"], result["task"])
         if not args.json:
             return print_task(result)
     elif args.reference is not None:

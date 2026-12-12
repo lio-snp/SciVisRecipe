@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Nondominated choices</title>
 <desc>Illustrative synthetic example. Find efficient candidates under competing objectives.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">cost</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13"></text><text x="63" y="21" text-anchor="middle" fill="#2d3236" font-size="13">error</text><circle cx="55" cy="39" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" data-role="axis_label" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.155" data-size-pt="8.5">cost</text><text x="63" y="21" text-anchor="middle" fill="#2d3236" data-role="axis_label" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.155" data-size-pt="8.5">error</text><circle cx="55" cy="39" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="77" cy="58" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="141" cy="73" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="205" cy="82" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><circle cx="84" cy="31" r="4" fill="#ffffff" stroke="#68737d" stroke-width="1.8"/>

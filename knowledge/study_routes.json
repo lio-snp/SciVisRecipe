@@ -1,0 +1,30 @@
+{
+  "error-geometry": {
+    "pattern": "error-geometry",
+    "relations": ["constraint", "aggregate_local"],
+    "objects": ["time_series", "trajectory", "uncertainty_region", "set"],
+    "inputs": ["paired_errors", "membership", "id_map"],
+    "transfer": "Use the case-to-coordinate binding with a defined error pair. The two examples cannot supply frequencies or decide which metric to use."
+  },
+  "channel-sum": {
+    "pattern": "operator-map",
+    "relations": ["transformation", "structure_effect"],
+    "objects": ["matrix", "tensor"],
+    "inputs": ["axis_indices", "values", "term_map", "shared_frame"],
+    "transfer": "Inspect the indexed contraction if the same operation applies at aligned sites. A neighborhood operator needs its entire support."
+  },
+  "drainage-ridge": {
+    "pattern": "field-location",
+    "relations": ["state_change", "constraint"],
+    "objects": ["field", "trajectory", "parameter_space", "manifold"],
+    "inputs": ["field_definition", "ordered_states", "locations"],
+    "transfer": "Link each path to a synchronized scalar only when the dynamics and time samples are known. Verify the separator for the actual system."
+  },
+  "dual-head-loss": {
+    "pattern": "typed-flow",
+    "relations": ["transformation", "dependence", "structure_effect"],
+    "objects": ["model_module"],
+    "inputs": ["edge_types", "ports", "operation"],
+    "transfer": "Expand a shared representation at a fork. Mark targets and losses only if the task supplies those ports and their deployment status."
+  }
+}

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>Compare corresponding crops</title>
 <desc>Illustrative example. Both toy masks are included. Removing isolated pixels erases a detached dot in A and leaves B intact. Here isolated means no occupied edge neighbor.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
 <rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
-<text x="126" y="19" fill="#183642" text-anchor="middle">source</text>
-<text x="253" y="19" fill="#183642" text-anchor="middle">filtered</text>
-<text x="48" y="63" fill="#183642" text-anchor="middle">A</text>
+<text x="126" y="19" fill="#183642" data-role="condition" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">source</text>
+<text x="253" y="19" fill="#183642" data-role="condition" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">filtered</text>
+<text x="48" y="63" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">A</text>
 <rect x="76" y="28" width="100" height="60" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
 <rect x="106" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
 <rect x="116" y="38" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
@@ -35,7 +35,7 @@
 <rect x="263" y="58" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
 <rect x="243" y="68" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
 <rect x="253" y="68" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
-<text x="48" y="137" fill="#183642" text-anchor="middle">B</text>
+<text x="48" y="137" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">B</text>
 <rect x="76" y="102" width="100" height="60" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
 <rect x="106" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
 <rect x="116" y="112" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
@@ -64,6 +64,6 @@
 <rect x="263" y="132" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
 <rect x="243" y="142" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
 <rect x="253" y="142" width="10" height="10" fill="#00655e" stroke="none" stroke-width="1.5"/>
-<text x="360" y="63" fill="#ac450d" text-anchor="middle">1 lost</text>
-<text x="360" y="137" fill="#183642" text-anchor="middle">intact</text>
+<text x="360" y="63" fill="#ac450d" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">1 lost</text>
+<text x="360" y="137" fill="#183642" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">intact</text>
 </svg>

@@ -2,6 +2,17 @@
 
 Start with a relationship the reader needs to see. Follow the figure link to the publication page. The corresponding ID in [the readings](../knowledge/inspections.json) gives the exact version, PDF page, figure number and SHA-256 of the file inspected. Check the version and caption again before adapting a figure. Some PDF viewers ignore page fragments.
 
+## From inspection to a visible decision
+
+Read each source observation alongside the interpretation, the loss from removing detail and the scope of transfer. The publication links remain the source of visual evidence. The [new studies](../stylebook/studies/index.html) contain only original artwork. Use `python3 scripts/find.py --layer atlas --query "signed bars"` to find the applications through what happens in the new drawing.
+
+| Publication figures | What the application borrows and changes |
+| --- | --- |
+| [Prompt blending 1 and Bi-Bridge 2](../studies/error-geometry/reference.md) | Keyed records replace example images. The expanded quantities become signed gaps that locate points on a common plane. |
+| [NESTOR 1 and NeRF 2](../studies/channel-sum/reference.md) | Two source rows meet in an indexed matrix. The computed strip returns to its exact position in the signed map. |
+| [Neural ODE 1 and 8](../studies/drainage-ridge/reference.md) | Separate the time coordinate from the state plane. A common cursor exposes the scalar readout that merges two different states. |
+| [ViT 1 and NESTOR 1](../studies/dual-head-loss/reference.md) | One crop and the highlighted column anchor a shared vector. A bracket locates every input consumed by the classification loss. |
+
 ## Choose by question
 
 | Reader question | Compare these approaches | What must stay fixed |

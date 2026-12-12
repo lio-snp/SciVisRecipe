@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>A case beyond the boundary</title>
 <desc>Illustrative example. Case P has residuals (3, 4). Its distance from zero is 5, outside the disk of radius 4.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
@@ -9,9 +9,9 @@
 <polyline points="119,97 167,33" stroke="#ac450d" stroke-width="2" fill="none"/>
 <polyline points="167,33 230,33 252,53" stroke="#ac450d" stroke-width="1" fill="none"/>
 <circle cx="167" cy="33" r="5" fill="#ffffff" stroke="#ac450d" stroke-width="1.8"/>
-<text x="270" y="58" fill="#ac450d" text-anchor="start">P = (3, 4)</text>
-<text x="110" y="115" fill="#183642" text-anchor="middle">0</text>
-<text x="94" y="135" fill="#00655e" text-anchor="middle">r = 4</text>
-<text x="311" y="102" fill="#183642" text-anchor="middle">√(3² + 4²) = 5</text>
-<text x="311" y="128" fill="#ac450d" text-anchor="middle">5 &gt; 4</text>
+<text x="270" y="58" fill="#ac450d" data-role="formula" text-anchor="start" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10"><tspan font-style="italic">P</tspan> = (3, 4)</text>
+<text x="110" y="115" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">0</text>
+<text x="94" y="135" fill="#00655e" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10"><tspan font-style="italic">r</tspan> = 4</text>
+<text x="311" y="102" fill="#183642" data-role="formula" text-anchor="middle" aria-label="√(3^2 + 4^2) = 5" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10">√(3<tspan baseline-shift="super" font-size="70%">2</tspan> + 4<tspan baseline-shift="super" font-size="70%">2</tspan>) = 5</text>
+<text x="311" y="128" fill="#ac450d" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10">5 &gt; 4</text>
 </svg>

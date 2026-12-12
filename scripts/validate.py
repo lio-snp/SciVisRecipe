@@ -11,6 +11,7 @@ import lineage
 import library
 import planning
 import references
+import studies
 from style import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,15 +47,12 @@ def source(row):
     check(url.scheme == "https" and url.netloc and row["locator"], f"Source: {row}")
 
 
-def artifacts(folder, proof, style):
+def dimensions(folder, width, height, dpi):
     # These formats are the local Matplotlib exports, not arbitrary PDF/SVG files.
-    width, height = proof["size_pt"]
-    check(width == style["width_pt"], folder)
     png = (folder / "figure.png").read_bytes()
     check(png.startswith(b"\x89PNG\r\n\x1a\n") and len(png) > 24, folder)
     px = struct.unpack(">II", png[16:24])
-    check(list(px) == proof["png_px"], folder)
-    check(px == tuple(round(n * style["dpi"]/72) for n in (width, height)), f"{folder}: PNG size")
+    check(all(abs(pixels - pt*dpi/72) < 1 for pixels, pt in zip(px, (width, height))), f"{folder}: PNG size")
     svg = ET.parse(folder / "figure.svg").getroot()
     check(svg.get("viewBox") == f"0 0 {width} {height}" and svg.find(".//{*}path") is not None,
           f"{folder}: SVG bounds or content")
@@ -62,6 +60,13 @@ def artifacts(folder, proof, style):
     check(pdf.startswith(b"%PDF") and f"/MediaBox [ 0 0 {width} {height} ]".encode() in pdf,
           f"{folder}: PDF size")
     check(pdf.count(b"/FontFile2") == pdf.count(b"/Type /FontDescriptor") > 0, f"{folder}: PDF fonts")
+    return list(px)
+
+
+def artifacts(folder, proof, style):
+    width, height = proof["size_pt"]
+    check(width == style["width_pt"], folder)
+    check(dimensions(folder, width, height, style["dpi"]) == proof["png_px"], folder)
     hashes = proof["sha256"]
     check(set(hashes) == {"figure.pdf", "figure.png", "figure.svg", "draw.py", "recipe.json", "resolved.json"}, folder)
     for name, digest in hashes.items():
@@ -74,6 +79,60 @@ def archived_face(names, weight):
     check(names == ["DejaVu Sans"] and weight in (400, 700), "Unexpected archive font")
     return dict(family=names[0], requested=names, unavailable=[],
                 postscript="DejaVuSans-Bold" if weight == 700 else "DejaVuSans")
+
+
+def check_studies(design):
+    rows = library.studies()
+    routes = library.load("study_routes")
+    coordinates = library.load("coordinates")
+    audit = library.load("maturity")
+    check(set(audit) == {"L4", "L5"}, "Review inventory")
+    for layer, entries in audit.items():
+        check(entries.keys() == library.catalog(layer).keys(), layer)
+        for key, row in entries.items():
+            require(row, "intended visible gap", key)
+            check(row["status"] in studies.NAMES, key)
+    assets = {field: library.load(name) for field, name in (
+        ("primitives", "primitives"), ("micro", "micro"), ("references", "inspections"))}
+    placements = {"research/spot-registration": "single"}
+    for key, row in rows.items():
+        require(row, "claim inputs evidence context reading invariant alternative limit caption "
+                "lesson location feedback primitives micro references", key)
+        check(row["id"] == key and f"{key}@{row['version']}" in lineage.NODES, key)
+        check(row["composition"] in library.load("compositions"), key)
+        check(all(row[dim] in vocab for dim, vocab in coordinates.items()), key)
+        for field, options in assets.items():
+            check(set(row[field]) <= options.keys(), f"{key}: invalid {field}")
+        route = routes[key]
+        pattern = planning.PATTERNS[route["pattern"]]
+        check(set(route["objects"]) <= set(pattern["object"]) and
+              set(route["relations"]) <= set(pattern["relations"]) and
+              set(route["inputs"]) <= set(planning.INPUTS), f"{key}: invalid lesson conditions")
+        placements[f"studies/{key}/context"] = "single"
+        placements[f"studies/{key}/full"] = "double"
+    manifest = library.load("placements")
+    check(placements.keys() == manifest["proofs"].keys(), "Placement inventory")
+    for name, publication in placements.items():
+        folder = ROOT / name
+        spec = json.loads((folder / "resolved.json").read_text())
+        width = design["publication_profiles"][publication]["width_pt"]
+        check(spec["publication"] == publication and spec["width_pt"] == width, name)
+        check(spec["mathtext"] == design["type_profiles"][spec["typography"]]["math"], name)
+        check([width, spec["height_pt"]] == manifest["proofs"][name]["size_pt"], name)
+        px = dimensions(folder, width, int(spec["height_pt"]), spec["dpi"])
+        check(px == manifest["proofs"][name]["png_px"], name)
+        check(spec["export"]["pdf_faces"] == spec["export"]["svg_outlines"] != [], name)
+        for file in ("figure.pdf", "figure.png", "figure.svg", "resolved.json"):
+            check(f"{name}/{file}" in manifest["sha256"], name)
+        source = folder if name.startswith("research/") else folder.parent
+        files = ["draw.py", "README.md"] if source == folder else [
+            "draw.py", "recipe.json", "reference.md", "review.md"]
+        check(all(str((source / f).relative_to(ROOT)) in manifest["sha256"] for f in files), name)
+    for path, digest in manifest["sha256"].items():
+        check(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest,
+              f"Changed reviewed material: {path}. Reopen the affected proofs before repinning.")
+    for page, content in studies.pages().items():
+        check((studies.BOOK / page).read_text() == content, f"Rebuild {page} with scripts/studies.py")
 
 
 def main():
@@ -168,9 +227,11 @@ def main():
             check(refs[ref]["publication_view"] and transfer, f"{key}: uninspected reference {ref}")
         check((folder / recipe["review"]).read_text(encoding="utf-8").strip(), key)
         artifacts(folder, proofs[key], design["render"])
+    check_studies(design)
     print("Visual library", {name: len(library.catalog(name)) for name in [*library.LAYERS, "atlas"]})
     print(f"Structure verified: {len(seeds)} seeds, {len(refs)} audit observations, "
-          f"{len(examples)} example bundles. No visual or efficacy score.")
+          f"{len(examples)} original bundles, {len(library.studies())} studies and one transfer exercise. "
+          "No visual or efficacy score.")
 
 
 if __name__ == "__main__":

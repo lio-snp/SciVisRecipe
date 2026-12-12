@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Rooted tree</title>
 <desc>Illustrative synthetic example. Expose ancestry and depth.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <polyline points="130.00,18.00 82.00,57.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
 <polyline points="130.00,18.00 178.00,57.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>
 <polyline points="82.00,57.00 48.00,96.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/>

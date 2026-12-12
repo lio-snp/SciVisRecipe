@@ -16,6 +16,21 @@ python3 scripts/lineage.py sensor-pooling@1
 
 Use `--layer L1` through `--layer L5` or `--layer atlas` with an optional `--query` substring. Use `--json` for full records. L4 and L5 accept one exact role and one exact perspective from [the visual coordinates](../knowledge/coordinates.json). The [scope ledger](progress.md) includes a worked path. Only the 17 operational patterns have evidence gates. Their task results link to L4 examples, component specimens and related devices after ranking. The other L4 designs and new L5 plans need manual input checks. The legacy exact browser and `--coverage` describe operational availability. Use the layer browser to explore the wider design space.
 
+## Retrieve a placed example
+
+```sh
+python3 scripts/find.py --layer studies --perspective matrix_tensor
+python3 scripts/find.py --layer atlas --query "coefficients cancel"
+python3 scripts/find.py --task research/spot-registration/brief.json
+python3 scripts/lineage.py channel-sum@2
+```
+
+The study browser searches the versioned recipes including their scientific descriptions, limitations and feedback. Atlas queries also search the transferred lesson and the named location in the new figure. L4 and L5 expose the original review and link to a placed variant where one exists. The original sketch and the v2 proof have separate histories.
+
+For a task, [study routes](../knowledge/study_routes.json) add a reading to an eligible candidate only when its relation matches, a relevant object overlaps and all additional inputs are declared. A signed reduction is an example of the operational operator map. Its detailed reading uses the illustrated tensor slice. A matrix alone cannot establish spatial registration. The two-head model requires a module and typed ports. The flow example needs ordered states. Subject identity and both signed errors are needed for a mapped decision.
+
+These links have no score and never relax an evidence gate. The [optical example](../research/spot-registration/README.md) keeps the initial selector output before feedback. A replay now adds one image-specific warning. The two eligible views retain their scores and order. The older Golden decisions are unchanged.
+
 ## Encode the task
 
 Copy a [brief](../evals/tasks/shadow-boundary.json) outside this repository. The agent is responsible for translating the paper into these fields and checking the declared evidence.

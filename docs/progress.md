@@ -20,15 +20,23 @@ At 7a0907d the repository held one base palette and an alternate preset, no inde
 | Typography profiles | 4 | 4 rendered with text and math | 0 | [Font proofs](typography.md). Repeat in a second venue and font environment. Historical controls excluded. |
 | Paper roles | 15 | 15 defined and used by L4 | 0 | [Coordinates](../knowledge/coordinates.json). Test the five additional roles against new briefs before enabling automatic selection. |
 | Visual perspectives | 20 | 20 defined and used by L4 | 0 | [Compositions](../knowledge/compositions.json). Check whether agents distinguish local change from a full state sequence. |
-| Visual primitives | 80 | 80 rendered miniature specimens | 0 | [L2](../stylebook/primitives/index.html). Verify deployment of live-text SVGs at a paper width. |
+| Visual primitives | 80 | 80 rendered miniature specimens | 0 | [L2](../stylebook/primitives/index.html). Check [browser fallback](preview-type.md) in the target environment. |
 | Micro-patterns | 50 | 50 rendered local relationships | 0 | [L3](../stylebook/micro/index.html). Check identity under permutation on unseen material. |
 | Composition patterns | 30 | 30 illustrated, 17 with operational input gates | 0 | [L4](../stylebook/compositions/index.html). The remaining 13 need positive and missing-input cases before ranking. |
-| Figure recipes | 30 | 4 reviewed worked bundles and 26 proposed plans with editable sketches | 0 plans | [Plans](../stylebook/recipes/index.html) and [worked bundles](../README.md#worked-constructions). 26 still need full placement review. Seven short seeds excluded. |
+| Figure recipes | 30 | 4 reviewed worked bundles and 26 proposed plans with editable sketches | 0 plans | [Plans](../stylebook/recipes/index.html) and [worked bundles](../README.md#worked-constructions). Three sketch families now have a separate placed variant. Seven short seeds excluded. |
 | Deeply read reference figures | 100 | 113 source-inspected across 25 PDFs | 0 | [Readings](atlas.md). Verify eight audit-only sources and one tentative match if originals become available. |
 | Agent Golden cases | 10 | 10 executed and locally reviewed | 0 | [Five synthetic drawings, four omissions and one public-data figure](../golden/README.md). Recheck omission decisions independently and run a matched comparison. |
 | Complete visual Stylebook | 1 | 1 browsable working edition | 0 editions | [Offline HTML](../stylebook/index.html). Check narrow layouts and print with an external reader. Acceptance open. |
 
 **Counts measure coverage.** A diagram can qualify as a documented design decision while its use in a research paper remains untested. Each ID counts once in its layer. Alias tags, alternate colors, lettered subpanels, named variants, cross-links, audits without a viewed source and repeated exports add zero. A projection glyph and a composition using a projection have different scientific jobs. A drawing in the Golden set contributes no extra recipe count. Full designs accepted by the owner remain at zero. The owner liked the habitat colors and graphical elements. The new lettering, individual figures and package await judgment.
+
+## Visual scope after d1453d1
+
+The [baseline audit](../knowledge/maturity.json) compares each intended reading with the visible marks. Of 30 L4 entries, 13 show a local relation and 17 carry a narrow candidate argument. Of the 30 L5 entries, five were local, 21 were candidate sketches and four had placed proofs. Use the [illustrated audit](../stylebook/studies/audit.html) for the specific gaps. Those labels stay attached to the baseline.
+
+[Four new studies](../stylebook/studies/index.html) add separately reviewed applications to error geometry, tensor slicing, field location and typed flow. Three develop existing L5 sketches and one adapts the earlier residual example to the error-geometry sketch. This leaves 23 of the 26 proposed plans without a full variant. Their simple uses remain available. For example, the confusion example still needs the actual ambiguous crops and the stability example needs a visible alternating sample. A narrow comparison can remain concise.
+
+The [new task](../research/spot-registration/README.md) is an authored transfer exercise. It adds no independent Golden run. Version edges, local feedback and [reviewed checksums](../knowledge/placements.json) preserve the evidence boundary.
 
 ## Five layers in use
 

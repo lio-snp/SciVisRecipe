@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Vector field</title>
 <desc>Illustrative synthetic example. Expose local direction and magnitude at many sites.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <polyline points="50.00,29.00 39.46,47.40" fill="none" stroke="#024638" stroke-width="1.5" stroke-dasharray="none"/><polyline points="45.54,42.82 39.46,47.40 40.34,39.83" fill="none" stroke="#024638" stroke-width="1.5" stroke-dasharray="none"/>
 <polyline points="50.00,50.00 46.60,68.40" fill="none" stroke="#024638" stroke-width="1.5" stroke-dasharray="none"/><polyline points="50.82,62.06 46.60,68.40 44.92,60.97" fill="none" stroke="#024638" stroke-width="1.5" stroke-dasharray="none"/>
 <polyline points="50.00,71.00 53.74,89.40" fill="none" stroke="#024638" stroke-width="1.5" stroke-dasharray="none"/><polyline points="55.29,81.94 53.74,89.40 49.41,83.14" fill="none" stroke="#024638" stroke-width="1.5" stroke-dasharray="none"/>

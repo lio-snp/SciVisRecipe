@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Spectral peaks</title>
 <desc>Illustrative synthetic example. Locate energy by frequency.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">10 Hz</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13">1</text><polyline points="50.00,92.00 50.00,87.00" fill="none" stroke="#024638" stroke-width="5" stroke-dasharray="none"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">10 Hz</text><text x="23" y="21" text-anchor="end" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text><polyline points="50.00,92.00 50.00,87.00" fill="none" stroke="#024638" stroke-width="5" stroke-dasharray="none"/>
 <polyline points="70.00,92.00 70.00,80.00" fill="none" stroke="#024638" stroke-width="5" stroke-dasharray="none"/>
 <polyline points="90.00,92.00 90.00,22.00" fill="none" stroke="#024638" stroke-width="5" stroke-dasharray="none"/>
 <polyline points="110.00,92.00 110.00,74.00" fill="none" stroke="#024638" stroke-width="5" stroke-dasharray="none"/>

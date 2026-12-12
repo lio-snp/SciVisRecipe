@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Prediction region</title>
 <desc>Illustrative synthetic example. Show which candidate outcomes satisfy a rule.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <circle cx="115" cy="60" r="49" fill="#d5e6e2" stroke="#024638" stroke-width="1.8"/><circle cx="85" cy="55" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="120" cy="36" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
-<circle cx="129" cy="77" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><circle cx="176" cy="80" r="4" fill="#ffffff" stroke="#bf5700" stroke-width="1.8"/><text x="203" y="85" text-anchor="middle" fill="#2d3236" font-size="13">out</text><text x="109" y="66" text-anchor="middle" fill="#2d3236" font-size="13">in</text>
+<circle cx="129" cy="77" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><circle cx="176" cy="80" r="4" fill="#ffffff" stroke="#bf5700" stroke-width="1.8"/><text x="203" y="85" text-anchor="middle" fill="#2d3236" data-role="condition" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.929" data-size-pt="9">out</text><text x="109" y="66" text-anchor="middle" fill="#2d3236" data-role="condition" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.929" data-size-pt="9">in</text>
 </g>
 </svg>

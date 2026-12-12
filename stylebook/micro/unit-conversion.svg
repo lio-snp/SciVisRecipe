@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Align equivalent scales</title>
 <desc id="note">Check whether different units encode the same length. Align paired ticks and label both units. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <path d="M64 48 L264 48" stroke="#024638" stroke-width="1.5" fill="none"/>
 <path d="M64 72 L264 72" stroke="#BF5700" stroke-width="1.5" fill="none"/>
-<text x="33" y="51" fill="#024638" font-size="14">m</text>
-<text x="33" y="77" fill="#BF5700" font-size="14">cm</text>
+<text x="33" y="51" fill="#024638" data-role="axis_label" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.492" data-size-pt="8.5">m</text>
+<text x="33" y="77" fill="#BF5700" data-role="axis_label" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.492" data-size-pt="8.5">cm</text>
 <path d="M64 43 L64 77" stroke="#68737D" stroke-width="1" fill="none"/>
-<text x="64" y="35" fill="#024638" font-size="14">0</text>
-<text x="64" y="96" fill="#BF5700" font-size="14">0</text>
+<text x="64" y="35" fill="#024638" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">0</text>
+<text x="64" y="96" fill="#BF5700" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">0</text>
 <path d="M164 43 L164 77" stroke="#68737D" stroke-width="1" fill="none"/>
-<text x="164" y="35" fill="#024638" font-size="14">1</text>
-<text x="164" y="96" fill="#BF5700" font-size="14">100</text>
+<text x="164" y="35" fill="#024638" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">1</text>
+<text x="164" y="96" fill="#BF5700" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">100</text>
 <path d="M264 43 L264 77" stroke="#68737D" stroke-width="1" fill="none"/>
-<text x="264" y="35" fill="#024638" font-size="14">2</text>
-<text x="264" y="96" fill="#BF5700" font-size="14">200</text>
+<text x="264" y="35" fill="#024638" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">2</text>
+<text x="264" y="96" fill="#BF5700" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">200</text>
 </g>
 </svg>

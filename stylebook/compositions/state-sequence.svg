@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>Propagating states</title>
 <desc>Illustrative example. A front advances one site per step in both directions from the central seed. Solid sites form the front. Pale sites have already been visited.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
 <rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
-<text x="53" y="36" fill="#183642" text-anchor="middle">t = 0</text>
+<text x="53" y="36" fill="#183642" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10"><tspan font-style="italic">t</tspan> = 0</text>
 <circle cx="100" cy="31" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="134" cy="31" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="168" cy="31" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
@@ -13,7 +13,7 @@
 <circle cx="304" cy="31" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="338" cy="31" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="372" cy="31" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
-<text x="53" y="75" fill="#183642" text-anchor="middle">t = 1</text>
+<text x="53" y="75" fill="#183642" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10"><tspan font-style="italic">t</tspan> = 1</text>
 <circle cx="100" cy="70" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="134" cy="70" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="168" cy="70" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
@@ -23,7 +23,7 @@
 <circle cx="304" cy="70" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="338" cy="70" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="372" cy="70" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
-<text x="53" y="114" fill="#183642" text-anchor="middle">t = 2</text>
+<text x="53" y="114" fill="#183642" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10"><tspan font-style="italic">t</tspan> = 2</text>
 <circle cx="100" cy="109" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="134" cy="109" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="168" cy="109" r="10" fill="#ac450d" stroke="#ac450d" stroke-width="1.8"/>
@@ -33,7 +33,7 @@
 <circle cx="304" cy="109" r="10" fill="#ac450d" stroke="#ac450d" stroke-width="1.8"/>
 <circle cx="338" cy="109" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="372" cy="109" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
-<text x="53" y="153" fill="#183642" text-anchor="middle">t = 3</text>
+<text x="53" y="153" fill="#183642" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10"><tspan font-style="italic">t</tspan> = 3</text>
 <circle cx="100" cy="148" r="10" fill="#ffffff" stroke="#a6b9be" stroke-width="1.8"/>
 <circle cx="134" cy="148" r="10" fill="#ac450d" stroke="#ac450d" stroke-width="1.8"/>
 <circle cx="168" cy="148" r="10" fill="#d5ebe4" stroke="#00655e" stroke-width="1.8"/>

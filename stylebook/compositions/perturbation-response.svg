@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>A tolerance test</title>
 <desc>Illustrative example. A change of −2 or +2 crosses the band. Intermediate sampled changes remain inside.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
 <rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
 <rect x="53" y="60" width="310" height="60" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
 <polyline points="53,90 363,90" stroke="#4e6671" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<text x="34" y="125" fill="#183642" text-anchor="middle">-1</text>
-<text x="34" y="95" fill="#183642" text-anchor="middle">0</text>
-<text x="34" y="65" fill="#183642" text-anchor="middle">1</text>
+<text x="34" y="125" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">−1</text>
+<text x="34" y="95" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">0</text>
+<text x="34" y="65" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">1</text>
 <polyline points="68,90 68,150" stroke="#4e6671" stroke-width="1.2" fill="none"/>
 <rect x="63" y="145" width="10" height="10" fill="#ac450d" stroke="none" stroke-width="1.5"/>
-<text x="68" y="171" fill="#183642" text-anchor="middle">-2</text>
+<text x="68" y="171" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">−2</text>
 <polyline points="138,90 138,105" stroke="#4e6671" stroke-width="1.2" fill="none"/>
 <circle cx="138" cy="105.0" r="5.5" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="138" y="171" fill="#183642" text-anchor="middle">-1</text>
+<text x="138" y="171" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">−1</text>
 <polyline points="208,90 208,90" stroke="#4e6671" stroke-width="1.2" fill="none"/>
 <circle cx="208" cy="90" r="5.5" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="208" y="171" fill="#183642" text-anchor="middle">0</text>
+<text x="208" y="171" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">0</text>
 <polyline points="278,90 278,66" stroke="#4e6671" stroke-width="1.2" fill="none"/>
 <circle cx="278" cy="66.0" r="5.5" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="278" y="171" fill="#183642" text-anchor="middle">+1</text>
+<text x="278" y="171" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">+1</text>
 <polyline points="348,90 348,30" stroke="#4e6671" stroke-width="1.2" fill="none"/>
 <rect x="343" y="25" width="10" height="10" fill="#ac450d" stroke="none" stroke-width="1.5"/>
-<text x="348" y="171" fill="#183642" text-anchor="middle">+2</text>
-<text x="386" y="171" fill="#183642" text-anchor="middle">Δx</text>
-<text x="32" y="28" fill="#183642" text-anchor="middle">Δy</text>
+<text x="348" y="171" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">+2</text>
+<text x="386" y="171" fill="#183642" data-role="symbol" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="13.333" data-size-pt="8">Δ<tspan font-style="italic">x</tspan></text>
+<text x="32" y="28" fill="#183642" data-role="symbol" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="13.333" data-size-pt="8">Δ<tspan font-style="italic">y</tspan></text>
 </svg>

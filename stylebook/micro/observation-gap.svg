@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Break a trace at missing times</title>
 <desc id="note">Show where observation stopped. End segments at valid samples and leave missing time blank. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <path d="M21 77 L48 45 L88 64 M195 36 L242 52 L274 25" stroke="#024638" stroke-width="2" fill="none"/>
 <circle cx="21" cy="77" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
 <circle cx="48" cy="45" r="4" stroke="#024638" stroke-width="1.6" fill="#024638"/>
@@ -13,6 +13,6 @@
 <path d="M88 95 L195 95" stroke="#BF5700" stroke-width="1.5" fill="none"/>
 <path d="M88 90 L88 100" stroke="#BF5700" stroke-width="1.5" fill="none"/>
 <path d="M195 90 L195 100" stroke="#BF5700" stroke-width="1.5" fill="none"/>
-<text x="141.5" y="86" fill="#BF5700" font-size="14">Unobserved</text>
+<text x="141.5" y="86" fill="#BF5700" data-role="annotation" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">Unobserved</text>
 </g>
 </svg>

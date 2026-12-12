@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Triangular mesh</title>
 <desc>Illustrative synthetic example. Expose which vertices share faces.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <polyline points="36.00,59.00 76.00,29.00 112.00,38.00 168.00,13.00 220.00,41.00 183.00,67.00 166.00,96.00 120.00,80.00 79.00,102.00 36.00,59.00" fill="#d5e6e2" stroke="#024638" stroke-width="1.4" stroke-dasharray="none"/><circle cx="36" cy="59" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="76" cy="29" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="112" cy="38" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Time-frequency tiles</title>
 <desc>Illustrative synthetic example. Localize changing energy in frequency and time.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">2 s</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13">Hz</text><rect x="31" y="21" width="9" height="9" fill="#f2f5f4" stroke="none" stroke-width="1.5"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">2 s</text><text x="23" y="21" text-anchor="end" fill="#2d3236" data-role="axis_label" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.155" data-size-pt="8.5">Hz</text><rect x="31" y="21" width="9" height="9" fill="#f2f5f4" stroke="none" stroke-width="1.5"/>
 <rect x="41" y="21" width="9" height="9" fill="#f2f5f4" stroke="none" stroke-width="1.5"/>
 <rect x="51" y="21" width="9" height="9" fill="#f2f5f4" stroke="none" stroke-width="1.5"/>
 <rect x="61" y="21" width="9" height="9" fill="#f2f5f4" stroke="none" stroke-width="1.5"/>

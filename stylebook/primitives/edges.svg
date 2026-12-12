@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Typed edge</title>
 <desc>Illustrative synthetic example. Separate directed computation from an auxiliary dependency.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<polyline points="46.00,40.00 124.00,40.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="117.00,37.00 124.00,40.00 117.00,43.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="138" y="45" text-anchor="start" fill="#2d3236" font-size="13">data</text><polyline points="46.00,78.00 124.00,78.00" fill="none" stroke="#68737d" stroke-width="2" stroke-dasharray="5 4"/><text x="138" y="83" text-anchor="start" fill="#2d3236" font-size="13">constraint</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+<polyline points="46.00,40.00 124.00,40.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><polyline points="117.00,37.00 124.00,40.00 117.00,43.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><text x="138" y="45" text-anchor="start" fill="#2d3236" data-role="legend" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">data</text><polyline points="46.00,78.00 124.00,78.00" fill="none" stroke="#68737d" stroke-width="2" stroke-dasharray="5 4"/><text x="138" y="83" text-anchor="start" fill="#2d3236" data-role="legend" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">constraint</text>
 </g>
 </svg>

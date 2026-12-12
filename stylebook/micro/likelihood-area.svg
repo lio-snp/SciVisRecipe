@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="theory" data-typography="serif" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Separate density from probability</title>
 <desc id="note">Connect probability to integrated area. Shade only the region under the curve over the interval. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <path d="M90 92 V57 L150 22 L210 57 V92 Z" stroke="none" stroke-width="0" fill="#DDECE7"/>
 <path d="M30 92 L150 22 L270 92" stroke="#024638" stroke-width="2" fill="none"/>
 <path d="M25 92 L275 92" stroke="#68737D" stroke-width="1.5" fill="none"/>
 <path d="M90 57 L90 92" stroke="#BF5700" stroke-width="1.5" fill="none"/>
 <path d="M210 57 L210 92" stroke="#BF5700" stroke-width="1.5" fill="none"/>
-<text x="150" y="76" fill="#024638" font-size="14">P(a ≤ X ≤ b)</text>
-<text x="90" y="110" fill="#2D3236" font-size="14">a</text>
-<text x="210" y="110" fill="#2D3236" font-size="14">b</text>
+<text x="150" y="76" fill="#024638" data-role="formula" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="18.254" data-size-pt="11.5"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">a</tspan> ≤ <tspan font-style="italic">X</tspan> ≤ <tspan font-style="italic">b</tspan>)</text>
+<text x="90" y="110" fill="#2D3236" data-role="symbol" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="13.492" data-size-pt="8.5"><tspan font-style="italic">a</tspan></text>
+<text x="210" y="110" fill="#2D3236" data-role="symbol" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="13.492" data-size-pt="8.5"><tspan font-style="italic">b</tspan></text>
 </g>
 </svg>

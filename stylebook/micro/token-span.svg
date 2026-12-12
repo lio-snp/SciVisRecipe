@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Resolve offsets in text</title>
 <desc id="note">Identify exactly which tokens a phrase covers. Align token boundaries with a half-open range. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <rect x="30" y="52" width="60" height="29" fill="#FFFFFF" stroke="#68737D" stroke-width="1.2"/>
-<text x="60" y="72" fill="#2D3236" font-size="14">the</text>
+<text x="60" y="72" fill="#2D3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">the</text>
 <rect x="90" y="52" width="60" height="29" fill="#DDECE7" stroke="#68737D" stroke-width="1.2"/>
-<text x="120" y="72" fill="#2D3236" font-size="14">red</text>
+<text x="120" y="72" fill="#2D3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">red</text>
 <rect x="150" y="52" width="60" height="29" fill="#DDECE7" stroke="#68737D" stroke-width="1.2"/>
-<text x="180" y="72" fill="#2D3236" font-size="14">fox</text>
+<text x="180" y="72" fill="#2D3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">fox</text>
 <rect x="210" y="52" width="60" height="29" fill="#FFFFFF" stroke="#68737D" stroke-width="1.2"/>
-<text x="240" y="72" fill="#2D3236" font-size="14">ran</text>
+<text x="240" y="72" fill="#2D3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">ran</text>
 <path d="M90 39 L210 39" stroke="#024638" stroke-width="1.5" fill="none"/>
 <path d="M90 34 L90 44" stroke="#024638" stroke-width="1.5" fill="none"/>
 <path d="M210 34 L210 44" stroke="#024638" stroke-width="1.5" fill="none"/>
-<text x="150.0" y="30" fill="#024638" font-size="14">[1, 3)</text>
-<text x="30" y="99" fill="#68737D" font-size="13">0</text>
-<text x="90" y="99" fill="#68737D" font-size="13">1</text>
-<text x="150" y="99" fill="#68737D" font-size="13">2</text>
-<text x="210" y="99" fill="#68737D" font-size="13">3</text>
-<text x="270" y="99" fill="#68737D" font-size="13">4</text>
+<text x="150.0" y="30" fill="#024638" data-role="formula" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="15.873" data-size-pt="10">[1, 3)</text>
+<text x="30" y="99" fill="#68737D" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">0</text>
+<text x="90" y="99" fill="#68737D" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">1</text>
+<text x="150" y="99" fill="#68737D" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">2</text>
+<text x="210" y="99" fill="#68737D" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">3</text>
+<text x="270" y="99" fill="#68737D" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">4</text>
 </g>
 </svg>

@@ -27,8 +27,15 @@ def catalog(layer):
                 for group in ("palettes", "type_profiles") for key, row in design[group].items()
                 for path in ["palettes" if group == "palettes" else f"type/{key}"]
                 if (ROOT / "stylebook" / path / "figure.svg").is_file()}
+    if layer == "studies":
+        return studies()
     if layer == "atlas":
-        return load("inspections")
+        atlas = load("inspections")
+        for key, study in studies().items():
+            for ref in study["references"]:
+                atlas[ref].setdefault("applications", {})[key] = {
+                    k: study[k] for k in ("lesson", "location", "inspection", "image")}
+        return atlas
     rows = load(LAYERS[layer])
     if layer == "L5":
         for key, proof in load("reviews")["examples"].items():
@@ -38,6 +45,16 @@ def catalog(layer):
             recipe = json.loads((folder / "recipe.json").read_text())
             rows[key] = {**recipe, "purpose": recipe["claim"], "status": proof["state"],
                          "image": f"examples/{key}/figure.svg", **load("index")["recipes"][key]}
+    if layer in ("L4", "L5"):
+        for key, audit in load("maturity")[layer].items():
+            rows[key]["baseline_review"] = audit
+            if layer == "L5" and audit["status"] == "placed":
+                rows[key]["archive"] = rows[key]["image"]
+                rows[key]["image"] = f"stylebook/auto/{key}/figure.svg"
+        for name, study in studies().items():
+            key = study["composition"] if layer == "L4" else name
+            if key in rows:
+                rows[key]["placed_variant"] = study["source"]
     return rows
 
 
@@ -100,7 +117,7 @@ def check_library():
         seen_figures.add(locator)
 
 
-def attach_examples(candidates):
+def attach_examples(candidates, task):
     """Offer visual reading aids only after eligibility and ranking are settled."""
     if not candidates:
         return
@@ -117,3 +134,32 @@ def attach_examples(candidates):
             "proposed_recipes": [key for key, row in recipes.items() if row["composition"] == option["id"]],
             "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
         }
+        relevant = list(lessons(option, task))
+        if relevant:
+            option["visual_guidance"]["studies"] = relevant
+
+
+def study_record(key):
+    folder = ROOT / "studies" / key
+    recipe = json.loads((folder / "recipe.json").read_text(encoding="utf-8"), object_pairs_hook=unique)
+    return dict(recipe, image=f"studies/{key}/full/figure.svg",
+                source=f"studies/{key}/recipe.json", inspection=f"studies/{key}/reference.md")
+
+
+def studies():
+    """The searchable lesson lives alongside the drawing it explains."""
+    return {key: study_record(key) for key in load("study_routes")}
+
+
+def lessons(option, task):
+    """Intersect a previously eligible view with the additional needs of a local example."""
+    for key, route in load("study_routes").items():
+        overlap = sorted(set(option["fit"]["objects"]) & set(route["objects"]))
+        if (option["id"] != route["pattern"] or task["relation"] not in route["relations"]
+                or not overlap or set(route["inputs"]) - set(task["inputs"])):
+            continue
+        row = study_record(key)
+        yield dict(version=f"{key}@{row['version']}", objects=overlap, inputs=route["inputs"],
+                   lesson=row["lesson"], location=row["location"], condition=route["transfer"],
+                   references=row["references"], inspection=row["inspection"], recipe=row["source"],
+                   figure=row["image"], evidence_for_claim=False)

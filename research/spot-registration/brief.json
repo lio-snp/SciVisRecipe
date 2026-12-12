@@ -1,0 +1,11 @@
+{
+  "claim": "Two bright spots offset by the same pixel distance can have different registration decisions on a sensor with unequal horizontal and vertical tolerance.",
+  "prior": "Two equally distant spots should be interchangeable.",
+  "gap": "Which displacement puts the measured center beyond its allowed offset?",
+  "position": "analysis", "role": "explain_intuition", "relation": "constraint",
+  "audience": "general", "purpose": "research", "objects": ["image", "field", "set"],
+  "evidence": "synthetic",
+  "inputs": ["samples", "sample_ids", "coordinates", "id_map", "locations", "field_definition", "paired_errors", "membership"],
+  "focal_inputs": ["locations", "field_definition"],
+  "additions": [{"component":"sample","question":"Where is the observed light relative to its target?","binding":"id_map"}]
+}

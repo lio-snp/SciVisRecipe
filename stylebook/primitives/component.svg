@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Connected component</title>
 <desc>Illustrative synthetic example. Identify mutually reachable groups in an undirected graph.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <polyline points="38.00,65.00 61.00,28.00 95.00,67.00 38.00,65.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="38" cy="65" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="61" cy="28" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="95" cy="67" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
-<circle cx="38" cy="65" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><text x="64" y="102" text-anchor="middle" fill="#2d3236" font-size="13">A</text>
+<circle cx="38" cy="65" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><text x="64" y="102" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">A</text>
 <polyline points="154.00,32.00 175.00,68.00 216.00,48.00" fill="none" stroke="#024638" stroke-width="2" stroke-dasharray="none"/><circle cx="154" cy="32" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="175" cy="68" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
-<circle cx="216" cy="48" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><text x="178" y="102" text-anchor="middle" fill="#2d3236" font-size="13">B</text>
+<circle cx="216" cy="48" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><text x="178" y="102" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">B</text>
 </g>
 </svg>

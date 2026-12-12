@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Match an event across channels</title>
 <desc id="note">Locate a synchronized event in two sensor streams. Extend a time cursor through aligned tracks. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <path d="M49 40 L93 33 L130 43 L170 18 L210 41 L271 38 M49 90 L88 77 L135 82 L170 96 L213 76 L271 81" stroke="#024638" stroke-width="2" fill="none"/>
 <path d="M170 10 L170 106" stroke="#BF5700" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
 <circle cx="170" cy="18" r="4" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
 <circle cx="170" cy="96" r="4" stroke="#BF5700" stroke-width="1.6" fill="#BF5700"/>
-<text x="26" y="42" fill="#2D3236" font-size="14">A</text>
-<text x="26" y="89" fill="#2D3236" font-size="14">B</text>
-<text x="212" y="20" fill="#BF5700" font-size="14">8 s</text>
+<text x="26" y="42" fill="#2D3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">A</text>
+<text x="26" y="89" fill="#2D3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">B</text>
+<text x="212" y="20" fill="#BF5700" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">8 s</text>
 </g>
 </svg>

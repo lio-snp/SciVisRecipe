@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Isolate added support</title>
 <desc id="note">Distinguish added area from the full expanded region. Fill the outer shape, then mask the original interior. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <circle cx="89" cy="60" r="49" stroke="#BF5700" stroke-width="1.6" fill="#F6E3D3"/>
 <circle cx="89" cy="60" r="32" stroke="#024638" stroke-width="1.6" fill="#DDECE7"/>
 <path d="M128 44 L158 27 H180" stroke="#BF5700" stroke-width="1.3" fill="none"/>
-<text x="222" y="32" fill="#BF5700" font-size="14">Added</text>
+<text x="222" y="32" fill="#BF5700" data-role="legend" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">Added</text>
 <path d="M102 69 L155 88 H181" stroke="#024638" stroke-width="1.3" fill="none"/>
-<text x="222" y="93" fill="#024638" font-size="14">Original</text>
+<text x="222" y="93" fill="#024638" data-role="legend" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">Original</text>
 </g>
 </svg>

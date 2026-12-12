@@ -152,5 +152,93 @@
       }
     ],
     "reason": "Enlarge the last two events and make the threshold convention explicit. Preserve the original spatial configuration."
+  },
+  {
+    "ref": "error-geometry@1",
+    "kind": "sketch",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Preserve the local construction from d1453d1.",
+    "artifact": "stylebook/studies/original/compositions-error-geometry.svg"
+  },
+  {
+    "ref": "error-geometry@2",
+    "kind": "study",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "error-geometry@1",
+        "kind": "revise"
+      },
+      {
+        "ref": "residual-shell@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "A directional tolerance can separate sensor traces that tie under a Euclidean distance rule.",
+    "artifact": "studies/error-geometry/recipe.json"
+  },
+  {
+    "ref": "channel-sum@1",
+    "kind": "sketch",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Preserve the local construction from d1453d1.",
+    "artifact": "stylebook/studies/original/recipes-channel-sum.svg"
+  },
+  {
+    "ref": "channel-sum@2",
+    "kind": "study",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "channel-sum@1",
+        "kind": "revise"
+      }
+    ],
+    "reason": "A shared signed channel reduction cancels a stationary stripe while retaining the locations of a decrease and an increase.",
+    "artifact": "studies/channel-sum/recipe.json"
+  },
+  {
+    "ref": "drainage-ridge@1",
+    "kind": "sketch",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Preserve the local construction from d1453d1.",
+    "artifact": "stylebook/studies/original/recipes-drainage-ridge.svg"
+  },
+  {
+    "ref": "drainage-ridge@2",
+    "kind": "study",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "drainage-ridge@1",
+        "kind": "revise"
+      }
+    ],
+    "reason": "Two releases can share the entire potential history and still approach opposite minima. The signed state retains the basin identity.",
+    "artifact": "studies/drainage-ridge/recipe.json"
+  },
+  {
+    "ref": "dual-head-loss@1",
+    "kind": "sketch",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Preserve the local construction from d1453d1.",
+    "artifact": "stylebook/studies/original/recipes-dual-head-loss.svg"
+  },
+  {
+    "ref": "dual-head-loss@2",
+    "kind": "study",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "dual-head-loss@1",
+        "kind": "revise"
+      }
+    ],
+    "reason": "A shared count vector suffices for the class logits. Only the training objective needs the depth head and both labels.",
+    "artifact": "studies/dual-head-loss/recipe.json"
   }
 ]

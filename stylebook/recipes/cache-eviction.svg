@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="architecture" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>Why the cache misses again · Constructed illustration</title><desc>A two-slot cache starts [A,B]. Access B hits and gives [B,A]. C evicts A, so a later A misses and displaces B.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow314B85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#314B85"/></marker><marker id="arrowA53B2D" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A53B2D"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="42" y="19" text-anchor="middle" font-size="13" fill="#24292F">Read</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="138" y="19" text-anchor="middle" font-size="13" fill="#24292F">Recent → old</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="238" y="19" text-anchor="middle" font-size="13" fill="#24292F">Result</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="311" y="19" text-anchor="middle" font-size="13" fill="#24292F">Out</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="42" y="47" text-anchor="middle" font-size="13" fill="#24292F">—</text>
+<text data-role="condition" x="42" y="19" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">Read</text>
+<text data-role="condition" x="138" y="19" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">Recent → old</text>
+<text data-role="condition" x="238" y="19" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">Result</text>
+<text data-role="condition" x="311" y="19" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">Out</text>
+<text data-role="object" x="42" y="47" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">—</text>
 <rect x="87" y="31" width="48" height="24" fill="#FFFFFF" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="111" y="47" text-anchor="middle" font-size="13" fill="#24292F">A</text>
+<text data-role="object" x="111" y="47" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">A</text>
 <rect x="139" y="31" width="48" height="24" fill="#FFFFFF" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="163" y="47" text-anchor="middle" font-size="13" fill="#24292F">B</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="238" y="47" text-anchor="middle" font-size="13" fill="#24292F">start</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="311" y="47" text-anchor="middle" font-size="13" fill="#A53B2D">—</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="42" y="78" text-anchor="middle" font-size="13" fill="#24292F">B</text>
+<text data-role="object" x="163" y="47" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">B</text>
+<text data-role="annotation" x="238" y="47" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">start</text>
+<text data-role="object" x="311" y="47" text-anchor="middle" fill="#A53B2D" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">—</text>
+<text data-role="object" x="42" y="78" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">B</text>
 <rect x="87" y="62" width="48" height="24" fill="#314B85" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="111" y="78" text-anchor="middle" font-size="13" fill="#FFFFFF">B</text>
+<text data-role="object" x="111" y="78" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">B</text>
 <rect x="139" y="62" width="48" height="24" fill="#FFFFFF" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="163" y="78" text-anchor="middle" font-size="13" fill="#24292F">A</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="238" y="78" text-anchor="middle" font-size="13" fill="#24292F">hit</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="311" y="78" text-anchor="middle" font-size="13" fill="#A53B2D">—</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="42" y="109" text-anchor="middle" font-size="13" fill="#24292F">C</text>
+<text data-role="object" x="163" y="78" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">A</text>
+<text data-role="annotation" x="238" y="78" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">hit</text>
+<text data-role="object" x="311" y="78" text-anchor="middle" fill="#A53B2D" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">—</text>
+<text data-role="object" x="42" y="109" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">C</text>
 <rect x="87" y="93" width="48" height="24" fill="#314B85" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="111" y="109" text-anchor="middle" font-size="13" fill="#FFFFFF">C</text>
+<text data-role="object" x="111" y="109" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">C</text>
 <rect x="139" y="93" width="48" height="24" fill="#FFFFFF" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="163" y="109" text-anchor="middle" font-size="13" fill="#24292F">B</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="238" y="109" text-anchor="middle" font-size="13" fill="#A53B2D">miss</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="311" y="109" text-anchor="middle" font-size="13" fill="#A53B2D">A</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="42" y="140" text-anchor="middle" font-size="13" fill="#24292F">A</text>
+<text data-role="object" x="163" y="109" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">B</text>
+<text data-role="annotation" x="238" y="109" text-anchor="middle" fill="#A53B2D" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">miss</text>
+<text data-role="object" x="311" y="109" text-anchor="middle" fill="#A53B2D" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">A</text>
+<text data-role="object" x="42" y="140" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">A</text>
 <rect x="87" y="124" width="48" height="24" fill="#314B85" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="111" y="140" text-anchor="middle" font-size="13" fill="#FFFFFF">A</text>
+<text data-role="object" x="111" y="140" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">A</text>
 <rect x="139" y="124" width="48" height="24" fill="#FFFFFF" stroke="#314B85" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="163" y="140" text-anchor="middle" font-size="13" fill="#24292F">C</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="238" y="140" text-anchor="middle" font-size="13" fill="#A53B2D">miss</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="311" y="140" text-anchor="middle" font-size="13" fill="#A53B2D">B</text>
+<text data-role="object" x="163" y="140" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">C</text>
+<text data-role="annotation" x="238" y="140" text-anchor="middle" fill="#A53B2D" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">miss</text>
+<text data-role="object" x="311" y="140" text-anchor="middle" fill="#A53B2D" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">B</text>
 </svg>

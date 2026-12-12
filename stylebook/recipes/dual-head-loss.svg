@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="architecture" data-typography="scientific" data-placement="double" data-slot-pt="252" data-math="stix">
 <title>Training targets and inference ports · Constructed illustration</title><desc>An 8-vector feeds a 3-logit classifier and a scalar depth head. Only the class logits are returned at inference.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow024638" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#024638"/></marker><marker id="arrowBF5700" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#BF5700"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
 <rect x="16" y="59" width="65" height="40" fill="#FFFFFF" stroke="#024638" stroke-width="2"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="48" y="84" text-anchor="middle" font-size="13" fill="#24292F">z ∈ R⁸</text>
+<text data-role="formula" x="48" y="84" text-anchor="middle" fill="#24292F" aria-label="z ∈ ℝ^8" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="15.000" data-size-pt="10.5"><tspan font-style="italic">z</tspan> ∈ ℝ<tspan baseline-shift="super" font-size="70%">8</tspan></text>
 <polyline points="82,79 103,79" fill="none" stroke="#024638" stroke-width="2"/>
 <polyline points="103,79 103,41 131,41" fill="none" stroke="#024638" stroke-width="2" marker-end="url(#arrow024638)"/>
 <rect x="134" y="25" width="76" height="32" fill="#FFFFFF" stroke="#024638" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="172" y="45" text-anchor="middle" font-size="13" fill="#024638">3 logits</text>
+<text data-role="module" x="172" y="45" text-anchor="middle" fill="#024638" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.143" data-size-pt="8.5">3 logits</text>
 <polyline points="210,41 252,41" fill="none" stroke="#BF5700" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBF5700)"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="274" y="45" text-anchor="middle" font-size="13" fill="#BF5700">loss</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="308" y="20" text-anchor="middle" font-size="13" fill="#BF5700">class truth</text>
+<text data-role="module" x="274" y="45" text-anchor="middle" fill="#BF5700" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.143" data-size-pt="8.5">loss</text>
+<text data-role="condition" x="308" y="20" text-anchor="middle" fill="#BF5700" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.571" data-size-pt="9.5">class truth</text>
 <polyline points="315,26 315,41 293,41" fill="none" stroke="#BF5700" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBF5700)"/>
 <polyline points="103,79 103,119 131,119" fill="none" stroke="#BF5700" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBF5700)"/>
 <rect x="134" y="103" width="76" height="32" fill="#FFFFFF" stroke="#BF5700" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="172" y="123" text-anchor="middle" font-size="13" fill="#BF5700">depth</text>
+<text data-role="module" x="172" y="123" text-anchor="middle" fill="#BF5700" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.143" data-size-pt="8.5">depth</text>
 <polyline points="210,119 252,119" fill="none" stroke="#BF5700" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBF5700)"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="274" y="123" text-anchor="middle" font-size="13" fill="#BF5700">loss</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="308" y="98" text-anchor="middle" font-size="13" fill="#BF5700">depth truth</text>
+<text data-role="module" x="274" y="123" text-anchor="middle" fill="#BF5700" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.143" data-size-pt="8.5">loss</text>
+<text data-role="condition" x="308" y="98" text-anchor="middle" fill="#BF5700" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.571" data-size-pt="9.5">depth truth</text>
 <polyline points="315,104 315,119 293,119" fill="none" stroke="#BF5700" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBF5700)"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="221" y="85" text-anchor="middle" font-size="13" fill="#BF5700">dashed · training only</text>
+<text data-role="legend" x="221" y="85" text-anchor="middle" fill="#BF5700" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="10.714" data-size-pt="7.5">dashed · training only</text>
 </svg>

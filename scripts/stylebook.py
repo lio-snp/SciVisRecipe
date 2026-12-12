@@ -4,28 +4,33 @@ from pathlib import Path
 import argparse
 import json
 import runpy
+from typing import TYPE_CHECKING
 
-from render import DESIGN, EXAMPLES, ROOT, Page, configure
-from style import resolve
+if TYPE_CHECKING or __package__:
+    from .render import DESIGN, EXAMPLES, ROOT, Page, configure
+    from .style import resolve
+else:
+    from render import DESIGN, EXAMPLES, ROOT, Page, configure
+    from style import resolve
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
 
-def specimen(typography, palette):
-    """Keep the same calculation beside each type specimen."""
+def specimen(typography):
+    """Vary only the type profile. The palette plate handles color comparisons."""
     recipe = dict(id="glyph-proof", profile="theory", layout="equation_map")
-    page = Page(98, resolve(DESIGN, recipe, typography=typography, palette=palette))
+    page = Page(98, resolve(DESIGN, recipe, typography=typography, palette="evergreen"))
     page.text(8, 13, "a", "panel_label")
-    page.text(24, 13, "A shorter step preserves direction", "conclusion")
+    page.text(24, 13, "Half the speed, same direction", "conclusion")
     page.text(8, 36, r"Step $i$    ·    $\alpha = 0.5$", "condition")
     page.connector((14, 59), (160, 59), "vector", "anchor")
     page.connector((14, 79), (87, 79), "vector", "focal")
     page.text(168, 59, r"$v_i$", "formula", "anchor")
-    page.text(95, 79, r"$\alpha v_i$", "formula", "focal")
-    page.text(206, 18, "Velocity update", "module")
-    page.text(206, 43, r"$v_{i+1}=\frac{1}{2}v_i,\quad \|v_i\|^2=16$", "formula")
+    page.text(95, 79, r"$v_{i+1}=\alpha v_i$", "formula", "focal")
+    page.text(206, 13, "Velocity update", "module")
+    page.text(206, 41, r"$v_{i+1}=\dfrac{1}{2}v_i,\quad \|v_i\|^2=16\,\mathrm{m^2\,s^{-2}}$", "formula")
     page.text(206, 68, r"Speed falls from 4 to 2 m s$^{-1}$", "object")
     page.text(206, 85, "Constructed example", "source")
-    page.text(387, 15, "Speed (m/s)", "axis_label")
+    page.text(387, 13, "Speed (m/s)", "axis_label")
     for v in [0, 2, 4]:
         y = 76-12*v
         page.line([(395, y), (486, y)], "grid", .5)
@@ -93,9 +98,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     out = parser.parse_args().out
     configure()
-    for key, palette in zip(("scientific", "manuscript", "serif", "mixed"),
-                            ("evergreen", "mineral", "tide", "orchard")):
-        save(specimen(key, palette), out / "type" / key)
+    for key in ("scientific", "manuscript", "serif", "mixed"):
+        save(specimen(key), out / "type" / key)
     save(swatches(), out / "palettes")
     save(routes(), out / "routes")
     for name in EXAMPLES:

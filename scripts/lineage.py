@@ -78,6 +78,17 @@ def validate():
         if node["kind"] == "proposal":
             if node["state"] != "candidate" or not node["parents"]:
                 raise ValueError(f"Proposals need a parent and cannot certify use: {key}")
+        elif node["kind"] in {"study", "sketch"}:
+            name, ver = key.split("@")
+            if name not in load("study_routes.json") or not (ROOT / node["artifact"]).is_file():
+                raise ValueError(f"Missing study or sketch: {key}")
+            if node["kind"] == "study":
+                row = json.loads((ROOT / node["artifact"]).read_text())
+                if (row["id"] != name or row["version"] != int(ver) or row["state"] != node["state"]
+                        or row["parents"] != [edge["ref"] for edge in node["parents"]]):
+                    raise ValueError(f"Study and lineage disagree: {key}")
+            elif node["state"] != "candidate" or node["parents"]:
+                raise ValueError(f"Unexpected baseline sketch: {key}")
         elif node["kind"] == "example":
             name, version = key.split("@")
             if name not in proofs:

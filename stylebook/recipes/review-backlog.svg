@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="motivation" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>The shift behind a pooled rate · Constructed illustration</title><desc>Easy completion rises from 8/9 to 1/1 and hard from 0/1 to 3/9. The mix shifts and pooled completion falls from 8/10 to 4/10.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow224A79" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#224A79"/></marker><marker id="arrow953F67" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#953F67"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="253" y="20" text-anchor="middle" font-size="13" fill="#224A79">○ Before</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="320" y="20" text-anchor="middle" font-size="13" fill="#953F67">● After</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="77" y="20" text-anchor="middle" font-size="13" fill="#24292F">0%</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="202" y="20" text-anchor="middle" font-size="13" fill="#24292F">100%</text>
+<text data-role="legend" x="253" y="20" text-anchor="middle" fill="#224A79" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">○ Before</text>
+<text data-role="legend" x="320" y="20" text-anchor="middle" fill="#953F67" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">● After</text>
+<text data-role="legend" x="77" y="20" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">0%</text>
+<text data-role="legend" x="202" y="20" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">100%</text>
 <polyline points="10,104 349,104" fill="none" stroke="#BFC7CB" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="10" y="49" text-anchor="start" font-size="13" fill="#24292F">Easy</text>
+<text data-role="object" x="10" y="49" text-anchor="start" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.571" data-size-pt="9.5">Easy</text>
 <polyline points="77,45 207,45" fill="none" stroke="#BFC7CB" stroke-width="1"/>
 <circle cx="192.55555555555554" cy="45" r="4" stroke="#224A79" stroke-width="2" fill="#FFFFFF"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="255" y="49" text-anchor="middle" font-size="13" fill="#224A79">8/9</text>
+<text data-role="annotation" x="255" y="49" text-anchor="middle" fill="#224A79" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">8/9</text>
 <circle cx="207.0" cy="45" r="4" stroke="#953F67" stroke-width="2" fill="#953F67"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="320" y="49" text-anchor="middle" font-size="13" fill="#953F67">1/1</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="10" y="85" text-anchor="start" font-size="13" fill="#24292F">Hard</text>
+<text data-role="annotation" x="320" y="49" text-anchor="middle" fill="#953F67" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">1/1</text>
+<text data-role="object" x="10" y="85" text-anchor="start" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.571" data-size-pt="9.5">Hard</text>
 <polyline points="77,81 207,81" fill="none" stroke="#BFC7CB" stroke-width="1"/>
 <circle cx="77.0" cy="81" r="4" stroke="#224A79" stroke-width="2" fill="#FFFFFF"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="255" y="85" text-anchor="middle" font-size="13" fill="#224A79">0/1</text>
+<text data-role="annotation" x="255" y="85" text-anchor="middle" fill="#224A79" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">0/1</text>
 <circle cx="120.33333333333334" cy="81" r="4" stroke="#953F67" stroke-width="2" fill="#953F67"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="320" y="85" text-anchor="middle" font-size="13" fill="#953F67">3/9</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="10" y="133" text-anchor="start" font-size="13" fill="#24292F">All</text>
+<text data-role="annotation" x="320" y="85" text-anchor="middle" fill="#953F67" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">3/9</text>
+<text data-role="object" x="10" y="133" text-anchor="start" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.571" data-size-pt="9.5">All</text>
 <polyline points="77,129 207,129" fill="none" stroke="#BFC7CB" stroke-width="1"/>
 <circle cx="181.0" cy="129" r="4" stroke="#224A79" stroke-width="2" fill="#FFFFFF"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="255" y="133" text-anchor="middle" font-size="13" fill="#224A79">8/10</text>
+<text data-role="annotation" x="255" y="133" text-anchor="middle" fill="#224A79" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">8/10</text>
 <circle cx="129.0" cy="129" r="4" stroke="#953F67" stroke-width="2" fill="#953F67"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="320" y="133" text-anchor="middle" font-size="13" fill="#953F67">4/10</text>
+<text data-role="annotation" x="320" y="133" text-anchor="middle" fill="#953F67" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.857" data-size-pt="9">4/10</text>
 </svg>

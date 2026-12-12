@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="teaser" data-typography="mixed" data-placement="single" data-slot-pt="252" data-math="dejavusans">
 <title>Where the delays accumulate · Constructed illustration</title><desc>Of 40 requests, queue A has 2 delays in 32 and B has 6 in 8. B contributes 6/8 of all delays.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow024638" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#024638"/></marker><marker id="arrowBF5700" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#BF5700"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
-<text font-family="STIX Two Text,Georgia,DejaVu Serif" x="180" y="20" text-anchor="middle" font-size="15" fill="#024638">Queue B has 75% of delays · synthetic</text>
+<text data-role="conclusion" x="180" y="20" text-anchor="middle" fill="#024638" font-family="STIX Two Text, Georgia, DejaVu Serif, serif" font-weight="400" font-size="16.429" data-size-pt="11.5">Queue B has 75% of delays · synthetic</text>
 <rect x="24" y="34" width="23" height="16" fill="#BF5700" stroke="#BF5700" stroke-width="1"/>
 <rect x="24" y="54" width="23" height="16" fill="#BF5700" stroke="#BF5700" stroke-width="1"/>
 <rect x="24" y="74" width="23" height="16" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
@@ -43,8 +43,8 @@
 <rect x="297" y="54" width="23" height="16" fill="#BF5700" stroke="#BF5700" stroke-width="1"/>
 <rect x="297" y="74" width="23" height="16" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
 <rect x="297" y="94" width="23" height="16" fill="#FFFFFF" stroke="#BFC7CB" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="134" y="130" text-anchor="middle" font-size="13" fill="#24292F">A · 32 requests</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="292" y="130" text-anchor="middle" font-size="13" fill="#24292F">B · 8</text>
+<text data-role="object" x="134" y="130" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.571" data-size-pt="9.5">A · 32 requests</text>
+<text data-role="object" x="292" y="130" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.571" data-size-pt="9.5">B · 8</text>
 <rect x="91" y="141" width="12" height="11" fill="#BF5700" stroke="none" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="110" y="151" text-anchor="start" font-size="13" fill="#24292F">delayed request</text>
+<text data-role="legend" x="110" y="151" text-anchor="start" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">delayed request</text>
 </svg>

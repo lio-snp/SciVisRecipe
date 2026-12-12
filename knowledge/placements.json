@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-12",
+  "scope": "Local screen inspections only. Consult the review beside each editable source.",
+  "proofs": {
+    "studies/channel-sum/context": {
+      "size_pt": [
+        252,
+        114
+      ],
+      "png_px": [
+        1050,
+        475
+      ]
+    },
+    "studies/channel-sum/full": {
+      "size_pt": [
+        504,
+        236
+      ],
+      "png_px": [
+        2100,
+        983
+      ]
+    },
+    "studies/drainage-ridge/context": {
+      "size_pt": [
+        252,
+        183
+      ],
+      "png_px": [
+        1050,
+        762
+      ]
+    },
+    "studies/drainage-ridge/full": {
+      "size_pt": [
+        504,
+        235
+      ],
+      "png_px": [
+        2100,
+        979
+      ]
+    },
+    "studies/dual-head-loss/context": {
+      "size_pt": [
+        252,
+        161
+      ],
+      "png_px": [
+        1050,
+        670
+      ]
+    },
+    "studies/dual-head-loss/full": {
+      "size_pt": [
+        504,
+        200
+      ],
+      "png_px": [
+        2100,
+        833
+      ]
+    },
+    "studies/error-geometry/context": {
+      "size_pt": [
+        252,
+        156
+      ],
+      "png_px": [
+        1050,
+        650
+      ]
+    },
+    "studies/error-geometry/full": {
+      "size_pt": [
+        504,
+        267
+      ],
+      "png_px": [
+        2100,
+        1112
+      ]
+    },
+    "research/spot-registration": {
+      "size_pt": [
+        252,
+        195
+      ],
+      "png_px": [
+        1050,
+        812
+      ]
+    }
+  },
+  "sha256": {
+    "research/spot-registration/README.md": "7cf813d9c00e57a4f6d408bca6bdd0341a26fd8020dad22bd9f2572053aff75d",
+    "research/spot-registration/brief.json": "e9c672d203a0f2f70b2d54d42e247f49dbb986162a7574d920a4cc0fcb846283",
+    "research/spot-registration/draw.py": "deec151b3ba27978f58e9635842e78f928540189667eed419f8609edca7bef85",
+    "research/spot-registration/figure.pdf": "c509ec8614fd31f4182297e7a5e6377a1bd202c81a64fa5a7eae8182275edc9c",
+    "research/spot-registration/figure.png": "ab509500834e1e44d3855afd6785e11bb33bfc104b175086ae2fbc84264ebe70",
+    "research/spot-registration/figure.svg": "8a0579733a18da036b262041527dca960368ae96525ad60d59ce07a98bd9b061",
+    "research/spot-registration/resolved.json": "f75e12edfcaf64fd434182eccda069f3339758d2a6fdf53fa82527cc89747520",
+    "research/spot-registration/selection.json": "e985cc10d4f5faed8675eb6c273892502da521fecabc0098c72a7272e46d4703",
+    "studies/channel-sum/context/figure.pdf": "2c5e572e4e275fb39f4608dd08d385e52d0c80ddbd2f61069c69d71a8a2ee7fa",
+    "studies/channel-sum/context/figure.png": "267c4cf7f2efce75bf5d356d21b729de3f57dd1a0e5301de0b88a11bd31612e9",
+    "studies/channel-sum/context/figure.svg": "e5a4a4e224c5ac171b1349f37c2047674677dde528d75c34bc67fc23e8b01b3a",
+    "studies/channel-sum/context/resolved.json": "8e904b1f5e09a849cf9f92cd15ea98132f2eea1be98cdfaf46f8526ee0687aaf",
+    "studies/channel-sum/draw.py": "9c7267b545b36f61fbf86af680920643db1aeca6b2c85cc2f4a5f5f50b6c9d3b",
+    "studies/channel-sum/full/figure.pdf": "4f3444480a12453badc4ea9b60f811bf1047c5ee18d7df3bf89b0e3fc9a4ae96",
+    "studies/channel-sum/full/figure.png": "1ba3c11c3754dcc867f3e11243ab686a98db3e2a9bca38ad1ca00c932bf70baf",
+    "studies/channel-sum/full/figure.svg": "9d441513d088b890ae425b35027fa45e8d9eb02fa80baf2dfeeb630356b9ec91",
+    "studies/channel-sum/full/resolved.json": "4cc52c06bfaf93557e4192aab211ef922d6e429a503c1eb1da86e3dd61f0367e",
+    "studies/channel-sum/recipe.json": "38cfbc4ce832963af63bfd8347b2e9b7a62f4e7ccec4563b5a7cbc1caa491db3",
+    "studies/channel-sum/reference.md": "67b3074ce817d24d0e9c6f02b9ed324760ddc9b6a1bbd588b17d634ffedfd9e7",
+    "studies/channel-sum/review.md": "d90720f1c69c5ed56054f03e41533996c753cf8c9c75f1fe994c77afabaa0a55",
+    "studies/drainage-ridge/context/figure.pdf": "475371538c3fe4b5ee98da7d8c4186cc046e1663bd65b64812fd23e700a29598",
+    "studies/drainage-ridge/context/figure.png": "0f93b0005f16503648cba79ec476f862c0779fbf458f3980bcac1aa8b4fb9d6c",
+    "studies/drainage-ridge/context/figure.svg": "fd256c3b6478b18b23b04d464623d67b09fdca5e6f14bec8a31b8e13fb3a37bb",
+    "studies/drainage-ridge/context/resolved.json": "ba08a91186b66f4f72e56512e252a8541c6530e450b861adbf307bd5cef2d588",
+    "studies/drainage-ridge/draw.py": "329dffeb4ea7a7e60f66f1a709ccad44f35a5dac58fc213f990d83fba109a8ac",
+    "studies/drainage-ridge/full/figure.pdf": "818f80d666c2c05e6add0c7bae454ffb1f30eed3885fdea0a0db823826c96113",
+    "studies/drainage-ridge/full/figure.png": "b16a19a05de4dd285a1f95cc767f7a7e113603c3d5418d439d7c39d8b5897e36",
+    "studies/drainage-ridge/full/figure.svg": "c6d3bc2525866dd8c0422c8ca9d588dee633c040f69379f8aee85eefc4a11276",
+    "studies/drainage-ridge/full/resolved.json": "52f9bf8cb624b3f36187c152dc7c0c2394bd32d9c035939413cbb3e9beaff7d1",
+    "studies/drainage-ridge/recipe.json": "6d9446e231cc3ec269d8b52a37a7c0e0654d312a22b637344c238b3dc2c8c380",
+    "studies/drainage-ridge/reference.md": "a6ccbb43b0062f6407dbae1995cc650223dc48b19903cb5c3d9a044cace9cce0",
+    "studies/drainage-ridge/review.md": "781a7021c33f4dd9bad447c6bd1a876759f8d924d170455a6eb6baf88851f765",
+    "studies/dual-head-loss/context/figure.pdf": "7ccc5fc650acb45655472bdc717f05bbf1ba3181f1da15ca655ae4c056ac0956",
+    "studies/dual-head-loss/context/figure.png": "7c9385229efab5147dd0104395a8f30f7922fecea555abe92dcc69d6c074f292",
+    "studies/dual-head-loss/context/figure.svg": "2fb1725569314cc1da62591b6b335b1fb57db59ce8a75a2dc8937faf939ffe73",
+    "studies/dual-head-loss/context/resolved.json": "9cb7513bef05fbf8ce8c52d10080216baf1f8311fceebcdffd98f54f0d8ed7bb",
+    "studies/dual-head-loss/draw.py": "dd1ff1f5ebbfba8002a2e49562582ee7fd74e93a2de31d8f576dc0abf120c95b",
+    "studies/dual-head-loss/full/figure.pdf": "b08291f3e5671e53e647bc878d4a380434f06861e58b99bb457fdfdab9fc421c",
+    "studies/dual-head-loss/full/figure.png": "c3c7a2d9638d9670fa1afbf66327cbffffe3b1322081d4671f8ed8b5b164b897",
+    "studies/dual-head-loss/full/figure.svg": "3fc8530af6e608839b07ad51effdaea53bc92017e8683811e490ce1cc5f6f948",
+    "studies/dual-head-loss/full/resolved.json": "3b850948c438185e4ae0151de16f0ad0dd100e460fccd552d19839deeef47696",
+    "studies/dual-head-loss/recipe.json": "873653a63010a761fe50b52346698994bc9eeafb3e3255ec27155762ba0a52f6",
+    "studies/dual-head-loss/reference.md": "8162cac90432c11fa6636d92d9adf42c24ce88afe8357a4fb12f49d3494edc80",
+    "studies/dual-head-loss/review.md": "fc51401efa193139dd091c4b4bccc615746be06b653d614e667e41e4f051b30f",
+    "studies/error-geometry/brief.json": "8eed719890d6197d92007980f61709b7191480e23fb0dab0ad73792b32096f0d",
+    "studies/error-geometry/context/figure.pdf": "9ab3efb96a9cef6b4e7f45c6293ff58758d6fddebb1de9c4fef83e2f13755bd4",
+    "studies/error-geometry/context/figure.png": "376047a8455a3e1dbe47eb79ceb9a221120b49176d3fb347195d0ae272a79a30",
+    "studies/error-geometry/context/figure.svg": "3345ce90bd20a08b665b2d66e70ed2fd768f43e126586199798c0a4e1280f8df",
+    "studies/error-geometry/context/resolved.json": "b15c41c2eb862de7cc0861fea454020698a9afeb4883bf9972d8f9e7695386dd",
+    "studies/error-geometry/draw.py": "a0179692630870c96aa14b19e77a4fc0a1a4f5199f235245baca98e755147862",
+    "studies/error-geometry/full/figure.pdf": "6d2f887a7ce5ac0488ddec9e827eee08f1339aa973569bece94a51defb4fa5d1",
+    "studies/error-geometry/full/figure.png": "f02b7f6d509360d02527bc0a4bd59711cf4a97378198552d0449f6b81e55ecdd",
+    "studies/error-geometry/full/figure.svg": "a6a3cc3f7593d33fa10aaeddb85759255278efefae3dee2a1548e8ff3d87b0eb",
+    "studies/error-geometry/full/resolved.json": "404cac1995b64beda62b645d90c3aaa450163b02135095c71c208edb3fc51156",
+    "studies/error-geometry/recipe.json": "199d24eea81a02eb6a1122390a7b0688fd79e5a7e95fcaa937cad9991d018c97",
+    "studies/error-geometry/reference.md": "71bfda4ca89a2027acd040660782bb9a2488880b76f5a451d58bcbc481cdc77f",
+    "studies/error-geometry/review.md": "2a231b2e77b8b1726304e8031bac98206b5994ac391055908642c0dd844d24c3",
+    "studies/error-geometry/selection.json": "b328259a8929cc127af90f887de008daf805024167b8b58cc4ce2433d86d7f9c",
+    "stylebook/studies/original/compositions-error-geometry.svg": "9de3b5010505f204129685e2f5324552718b8d76aa4f06f75c8db7160a2b7c90",
+    "stylebook/studies/original/compositions-field-location.svg": "43b6977f2ce734ac0502c1768accdb4fe387e3418fcd5c2f93bdf36195989e22",
+    "stylebook/studies/original/compositions-tensor-slice.svg": "6a57fb107941fca7cd0c77fdab93b8ae01c1c89594412de24265b9b72237120b",
+    "stylebook/studies/original/compositions-typed-flow.svg": "4d2cbc13233cc16f1e4fdc5a4dfcf557ceef17ec367c17faa53ccf68fd65c250",
+    "stylebook/studies/original/recipes-channel-sum.svg": "7dd068b5fbac98a6b310b53bbdf19e80aa6992b5afd026ddcf1fa9ab74ab3af4",
+    "stylebook/studies/original/recipes-drainage-ridge.svg": "321e4255c3bc672d3e3f7e0527e07f44290a30d2d9d50c3163b547aac91c6332",
+    "stylebook/studies/original/recipes-dual-head-loss.svg": "ae8bfc87d10117f47426b16c56b95c087ec4466f802521ae42659a57cbcac0bb"
+  }
+}

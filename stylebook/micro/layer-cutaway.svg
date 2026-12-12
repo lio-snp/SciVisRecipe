@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Reveal a hidden plane</title>
 <desc id="note">Show where an interior layer sits in depth. Offset the selected plane while preserving the stacking order. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <path d="M42 92 l67 -16 54 16 -67 16 Z" stroke="#024638" stroke-width="1.5" fill="#DDECE7"/>
-<text x="198" y="97" fill="#024638" font-size="14">z = 2</text>
+<text x="198" y="97" fill="#024638" data-role="formula" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="15.873" data-size-pt="10"><tspan font-style="italic">z</tspan> = 2</text>
 <path d="M84 60 l67 -16 54 16 -67 16 Z" stroke="#BF5700" stroke-width="1.5" fill="#F6E3D3"/>
-<text x="240" y="65" fill="#BF5700" font-size="14">z = 1</text>
+<text x="240" y="65" fill="#BF5700" data-role="formula" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="15.873" data-size-pt="10"><tspan font-style="italic">z</tspan> = 1</text>
 <path d="M42 28 l67 -16 54 16 -67 16 Z" stroke="#024638" stroke-width="1.5" fill="#DDECE7"/>
-<text x="198" y="33" fill="#024638" font-size="14">z = 0</text>
+<text x="198" y="33" fill="#024638" data-role="formula" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="15.873" data-size-pt="10"><tspan font-style="italic">z</tspan> = 0</text>
 </g>
 </svg>

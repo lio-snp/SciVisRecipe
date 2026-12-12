@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Token sequence</title>
 <desc>Illustrative synthetic example. Show the units exposed to a language model.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<rect x="21" y="41" width="67" height="38" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="54.5" y="65" text-anchor="middle" fill="#2d3236" font-size="13">re</text><text x="54.5" y="31" text-anchor="middle" fill="#2d3236" font-size="13">0</text>
-<rect x="91" y="41" width="71" height="38" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="126.5" y="65" text-anchor="middle" fill="#2d3236" font-size="13">##use</text><text x="126.5" y="31" text-anchor="middle" fill="#2d3236" font-size="13">1</text>
-<rect x="165" y="41" width="74" height="38" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="202.0" y="65" text-anchor="middle" fill="#2d3236" font-size="13">re</text><text x="202.0" y="31" text-anchor="middle" fill="#2d3236" font-size="13">2</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect x="21" y="41" width="67" height="38" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="54.5" y="65" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">re</text><text x="54.5" y="31" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text>
+<rect x="91" y="41" width="71" height="38" fill="#fae4d1" stroke="none" stroke-width="1.5"/><text x="126.5" y="65" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">##use</text><text x="126.5" y="31" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text>
+<rect x="165" y="41" width="74" height="38" fill="#d5e6e2" stroke="none" stroke-width="1.5"/><text x="202.0" y="65" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">re</text><text x="202.0" y="31" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">2</text>
 </g>
 </svg>

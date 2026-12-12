@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Isoline</title>
 <desc>Illustrative synthetic example. Identify positions sharing one scalar value.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="111" cy="60" r="49" fill="none" stroke="#024638" stroke-width="1.8"/><circle cx="111" cy="60" r="2" fill="#024638" stroke="none" stroke-width="1.8"/><polyline points="160.00,60.00 172.00,60.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="177" y="64" text-anchor="start" fill="#2d3236" font-size="13">r = 49</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+<circle cx="111" cy="60" r="49" fill="none" stroke="#024638" stroke-width="1.8"/><circle cx="111" cy="60" r="2" fill="#024638" stroke="none" stroke-width="1.8"/><polyline points="160.00,60.00 172.00,60.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="177" y="64" text-anchor="start" fill="#2d3236" data-role="formula" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="15.476" data-size-pt="10"><tspan font-style="italic">r</tspan> = 49</text>
 </g>
 </svg>

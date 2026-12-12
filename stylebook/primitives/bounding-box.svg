@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Detection box</title>
 <desc>Illustrative synthetic example. Expose the spatial extent of a detection.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <rect x="64" y="12" width="12" height="12" fill="#f1f1ef" stroke="none" stroke-width="1.5"/>
 <rect x="76" y="12" width="12" height="12" fill="#f1f1ef" stroke="none" stroke-width="1.5"/>
 <rect x="88" y="12" width="12" height="12" fill="#f1f1ef" stroke="none" stroke-width="1.5"/>
@@ -89,6 +89,6 @@
 <rect x="148" y="96" width="12" height="12" fill="#88928e" stroke="none" stroke-width="1.5"/>
 <rect x="160" y="96" width="12" height="12" fill="#c5cac8" stroke="none" stroke-width="1.5"/>
 <rect x="172" y="96" width="12" height="12" fill="#c5cac8" stroke="none" stroke-width="1.5"/>
-<rect x="184" y="96" width="12" height="12" fill="#c5cac8" stroke="none" stroke-width="1.5"/><rect x="123" y="47" width="62" height="38" fill="none" stroke="#bf5700" stroke-width="2.5"/><text x="213" y="69" text-anchor="middle" fill="#2d3236" font-size="13">A</text><polyline points="186.00,65.00 203.00,65.00" fill="none" stroke="#bf5700" stroke-width="1" stroke-dasharray="none"/>
+<rect x="184" y="96" width="12" height="12" fill="#c5cac8" stroke="none" stroke-width="1.5"/><rect x="123" y="47" width="62" height="38" fill="none" stroke="#bf5700" stroke-width="2.5"/><text x="213" y="69" text-anchor="middle" fill="#2d3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">A</text><polyline points="186.00,65.00 203.00,65.00" fill="none" stroke="#bf5700" stroke-width="1" stroke-dasharray="none"/>
 </g>
 </svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Record a split</title>
 <desc id="note">Trace two descendants to one source. Fork a leader and show the retained parent prefix. Original synthetic diagram. No measured data or external artwork.</desc>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <path d="M86 60 H136 V30 H193 M136 60 V90 H193" stroke="#68737D" stroke-width="1.6" fill="none"/>
-<text x="50" y="65" fill="#2D3236" font-size="14">P (12)</text>
-<text x="234" y="35" fill="#024638" font-size="14">P1 (8)</text>
-<text x="234" y="95" fill="#BF5700" font-size="14">P2 (4)</text>
+<text x="50" y="65" fill="#2D3236" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">P (12)</text>
+<text x="234" y="35" fill="#024638" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">P1 (8)</text>
+<text x="234" y="95" fill="#BF5700" data-role="object" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.698" data-size-pt="8">P2 (4)</text>
 </g>
 </svg>

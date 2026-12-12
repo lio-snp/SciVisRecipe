@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>Sampled regimes</title>
 <desc>Illustrative example. For x(t+1) = a x(t), the sign alternates when a is negative and the magnitude grows when |a| &gt; 1. The traces start at 1 and use separate vertical scales.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
 <rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
-<text x="106" y="24" fill="#183642" text-anchor="middle">|a|</text>
-<text x="78" y="47" fill="#183642" text-anchor="middle">0.5</text>
-<text x="136" y="47" fill="#183642" text-anchor="middle">1.5</text>
-<text x="29" y="86" fill="#183642" text-anchor="middle">+</text>
+<text x="106" y="24" fill="#183642" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10">|<tspan font-style="italic">a</tspan>|</text>
+<text x="78" y="47" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">0.5</text>
+<text x="136" y="47" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">1.5</text>
+<text x="29" y="86" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">+</text>
 <rect x="51" y="57" width="54" height="48" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
-<text x="78" y="86" fill="#183642" text-anchor="middle">D</text>
+<text x="78" y="86" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">D</text>
 <rect x="109" y="57" width="54" height="48" fill="#ffdfbc" stroke="none" stroke-width="1.5"/>
-<text x="136" y="86" fill="#183642" text-anchor="middle">G</text>
-<text x="29" y="138" fill="#183642" text-anchor="middle">−</text>
+<text x="136" y="86" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">G</text>
+<text x="29" y="138" fill="#183642" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">−</text>
 <rect x="51" y="109" width="54" height="48" fill="#d5ebe4" stroke="none" stroke-width="1.5"/>
-<text x="78" y="138" fill="#183642" text-anchor="middle">D</text>
+<text x="78" y="138" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">D</text>
 <rect x="109" y="109" width="54" height="48" fill="#ffdfbc" stroke="none" stroke-width="1.5"/>
-<text x="136" y="138" fill="#183642" text-anchor="middle">G</text>
+<text x="136" y="138" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">G</text>
 <polyline points="223,76 386,76" stroke="#a6b9be" stroke-width="1" fill="none"/>
 <polyline points="230,44 267,60 304,68 341,72 378,74" stroke="#00655e" stroke-width="2" fill="none"/>
 <circle cx="230" cy="44.0" r="3" fill="#00655e" stroke="none" stroke-width="1.8"/>
@@ -23,7 +23,7 @@
 <circle cx="304" cy="68.0" r="3" fill="#00655e" stroke="none" stroke-width="1.8"/>
 <circle cx="341" cy="72.0" r="3" fill="#00655e" stroke="none" stroke-width="1.8"/>
 <circle cx="378" cy="74.0" r="3" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="305" y="40" fill="#183642" text-anchor="middle">D · decay</text>
+<text x="305" y="40" fill="#183642" data-role="legend" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">D · decay</text>
 <polyline points="223,132 386,132" stroke="#a6b9be" stroke-width="1" fill="none"/>
 <polyline points="230,126 267,141 304,118.5 341,152.25 378,101.625" stroke="#ac450d" stroke-width="2" fill="none"/>
 <circle cx="230" cy="126.0" r="3" fill="#ac450d" stroke="none" stroke-width="1.8"/>
@@ -31,7 +31,7 @@
 <circle cx="304" cy="118.5" r="3" fill="#ac450d" stroke="none" stroke-width="1.8"/>
 <circle cx="341" cy="152.25" r="3" fill="#ac450d" stroke="none" stroke-width="1.8"/>
 <circle cx="378" cy="101.625" r="3" fill="#ac450d" stroke="none" stroke-width="1.8"/>
-<text x="305" y="96" fill="#183642" text-anchor="middle">G · growth</text>
+<text x="305" y="96" fill="#183642" data-role="legend" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">G · growth</text>
 <polyline points="78,57 78,53 201,53 219,44" stroke="#00655e" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
 <polyline points="163,133 215,133" stroke="#ac450d" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
 </svg>

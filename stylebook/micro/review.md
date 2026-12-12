@@ -10,7 +10,7 @@ For an arithmetic check, the pooled-rate example has six filled circles in eight
 
 **Limits.** A local screen inspection does not establish a print result, independent review, owner acceptance or efficacy. The thumbnails use editable live text with a CSS font fallback. Recompose labels using the chosen publication typography when adapting a diagram. Carry the synthetic disclosure into the caption if a sketch is shown as an illustration.
 
-To edit a pattern, change its SVG and update the matching record, including accessibility text where relevant. Run the following from the repository root. The index builder leaves the SVGs intact.
+To edit a pattern, change its SVG and update the matching record, including accessibility text where relevant. Run the following from the repository root. The index builder now refreshes typography from each text role. Keep authored spans and accessible labels synchronized. See the [live type review](../../docs/preview-type.md) for the latest placed checks.
 
 ```sh
 python3 scripts/micro.py

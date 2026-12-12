@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="theory" data-typography="serif" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>A sheared cell keeps its area · Constructed illustration</title><desc>The shear (x,y) → (x + y/2,y) has determinant 1. Each unit square becomes a parallelogram with base and height 1.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow314B85" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#314B85"/></marker><marker id="arrowA53B2D" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A53B2D"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="180" y="21" text-anchor="middle" font-size="16" fill="#24292F">(x, y) → (x + y/2, y)</text>
+<text data-role="formula" x="180" y="21" text-anchor="middle" fill="#24292F" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.429" data-size-pt="11.5">(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>) → (<tspan font-style="italic">x</tspan> + <tspan font-style="italic">y</tspan>/2, <tspan font-style="italic">y</tspan>)</text>
 <polyline points="34,116 34,36" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="34,116 114,116" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="74,116 74,36" fill="none" stroke="#314B85" stroke-width="2"/>
@@ -10,7 +10,7 @@
 <polyline points="114,116 114,36" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="34,36 114,36" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="34,116 74,116 74,76 34,76 34,116" fill="none" stroke="#A53B2D" stroke-width="3"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="54.0" y="100.0" text-anchor="middle" font-size="13" fill="#A53B2D">1</text>
+<text data-role="object" x="54.0" y="100.0" text-anchor="middle" fill="#A53B2D" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="12.857" data-size-pt="9">1</text>
 <polyline points="205,116 245,36" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="205,116 285,116" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="245,116 285,36" fill="none" stroke="#314B85" stroke-width="2"/>
@@ -18,8 +18,8 @@
 <polyline points="285,116 325,36" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="245,36 325,36" fill="none" stroke="#314B85" stroke-width="2"/>
 <polyline points="205,116 245,116 265,76 225,76 205,116" fill="none" stroke="#A53B2D" stroke-width="3"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="233.0" y="100.0" text-anchor="middle" font-size="13" fill="#A53B2D">1</text>
+<text data-role="object" x="233.0" y="100.0" text-anchor="middle" fill="#A53B2D" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="12.857" data-size-pt="9">1</text>
 <polyline points="139,77 187,77" fill="none" stroke="#24292F" stroke-width="2" marker-end="url(#arrow24292F)"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="73" y="143" text-anchor="middle" font-size="13" fill="#A53B2D">unit area</text>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="265" y="143" text-anchor="middle" font-size="13" fill="#A53B2D">det J = 1</text>
+<text data-role="annotation" x="73" y="143" text-anchor="middle" fill="#A53B2D" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="11.429" data-size-pt="8">unit area</text>
+<text data-role="formula" x="265" y="143" text-anchor="middle" fill="#A53B2D" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.429" data-size-pt="11.5"><tspan>det</tspan> <tspan font-style="italic">J</tspan> = 1</text>
 </svg>

@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="theory" data-typography="serif" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>A valley disappears into a larger basin · Constructed illustration</title><desc>At x = 0,1,2,3,4 the heights are 4,0,2,0,4. The set f ≤ 1 has two intervals. At height 2 they meet at x = 2.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow024638" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#024638"/></marker><marker id="arrowBF5700" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#BF5700"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
 <polyline points="25,16 89,88 153,52 217,88 281,16" fill="none" stroke="#24292F" stroke-width="2.5"/>
 <polyline points="25,70 281,70" fill="none" stroke="#024638" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="310" y="74" text-anchor="middle" font-size="13" fill="#024638">h = 1</text>
+<text data-role="formula" x="310" y="74" text-anchor="middle" fill="#024638" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.429" data-size-pt="11.5"><tspan font-style="italic">h</tspan> = 1</text>
 <polyline points="73,112 121,112" fill="none" stroke="#024638" stroke-width="7"/>
 <polyline points="185,112 233,112" fill="none" stroke="#024638" stroke-width="7"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="310" y="116" text-anchor="middle" font-size="13" fill="#024638">f ≤ 1</text>
+<text data-role="formula" x="310" y="116" text-anchor="middle" fill="#024638" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.429" data-size-pt="11.5"><tspan font-style="italic">f</tspan> ≤ 1</text>
 <polyline points="25,52 281,52" fill="none" stroke="#BF5700" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="310" y="56" text-anchor="middle" font-size="13" fill="#BF5700">h = 2</text>
+<text data-role="formula" x="310" y="56" text-anchor="middle" fill="#BF5700" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.429" data-size-pt="11.5"><tspan font-style="italic">h</tspan> = 2</text>
 <polyline points="57,140 249,140" fill="none" stroke="#BF5700" stroke-width="7"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="310" y="144" text-anchor="middle" font-size="13" fill="#BF5700">f ≤ 2</text>
+<text data-role="formula" x="310" y="144" text-anchor="middle" fill="#BF5700" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.429" data-size-pt="11.5"><tspan font-style="italic">f</tspan> ≤ 2</text>
 <circle cx="153" cy="52" r="4" stroke="#BF5700" stroke-width="2" fill="#BF5700"/>
-<text font-family="STIXGeneral,Times New Roman,DejaVu Serif,serif" x="153" y="32" text-anchor="middle" font-size="13" fill="#BF5700">merge</text>
+<text data-role="annotation" x="153" y="32" text-anchor="middle" fill="#BF5700" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="11.429" data-size-pt="8">merge</text>
 </svg>

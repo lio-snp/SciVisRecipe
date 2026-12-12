@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" role="img" aria-labelledby="name note" data-profile="theory" data-typography="serif" data-placement="single" data-slot-pt="189" data-math="stix">
 <title id="name">Bind a norm to projections</title>
 <desc id="note">Explain the source of a vector magnitude. Place the components on perpendicular legs and the norm on the diagonal. Original synthetic diagram. No measured data or external artwork.</desc>
 <defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#2D3236"/>
 </marker></defs>
 <rect width="300" height="120" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<g text-anchor="middle" stroke-linejoin="round">
 <path d="M36 94 H136 V19" stroke="#68737D" stroke-width="1.5" fill="none"/>
 <path d="M126 94 V84 H136" stroke="#68737D" stroke-width="1.2" fill="none"/>
 <path d="M36 94 L136 19" stroke="#2D3236" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
-<text x="85" y="110" fill="#2D3236" font-size="14">4</text>
-<text x="149" y="61" fill="#2D3236" font-size="14">3</text>
-<text x="70" y="49" fill="#BF5700" font-size="17">5</text>
-<text x="225" y="61" fill="#024638" font-size="16">4² + 3² = 5²</text>
+<text x="85" y="110" fill="#2D3236" data-role="object" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="14.286" data-size-pt="9">4</text>
+<text x="149" y="61" fill="#2D3236" data-role="object" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="14.286" data-size-pt="9">3</text>
+<text x="70" y="49" fill="#BF5700" data-role="object" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="14.286" data-size-pt="9">5</text>
+<text x="225" y="61" fill="#024638" data-role="formula" aria-label="4^2 + 3^2 = 5^2" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="18.254" data-size-pt="11.5">4<tspan baseline-shift="super" font-size="70%">2</tspan> + 3<tspan baseline-shift="super" font-size="70%">2</tspan> = 5<tspan baseline-shift="super" font-size="70%">2</tspan></text>
 </g>
 </svg>

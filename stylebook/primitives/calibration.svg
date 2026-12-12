@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Reliability points</title>
 <desc>Illustrative synthetic example. Compare predicted probabilities with observed frequencies.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" font-size="13">1</text><text x="23" y="21" text-anchor="end" fill="#2d3236" font-size="13">1</text><polyline points="30.00,92.00 230.00,16.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="5 3"/><circle cx="46" cy="84" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<polyline points="30.00,16.00 30.00,92.00 230.00,92.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="none"/><text x="30" y="109" text-anchor="middle" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text><text x="230" y="109" text-anchor="end" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text><text x="23" y="21" text-anchor="end" fill="#2d3236" data-role="tick" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text><polyline points="30.00,92.00 230.00,16.00" fill="none" stroke="#68737d" stroke-width="1" stroke-dasharray="5 3"/><circle cx="46" cy="84" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="85" cy="78" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="120" cy="65" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="163" cy="54" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
-<circle cx="210" cy="27" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><text x="104" y="109" text-anchor="middle" fill="#2d3236" font-size="13">predicted</text><text x="76" y="24" text-anchor="middle" fill="#2d3236" font-size="13">observed</text>
+<circle cx="210" cy="27" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/><text x="104" y="109" text-anchor="middle" fill="#2d3236" data-role="axis_label" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.155" data-size-pt="8.5">predicted</text><text x="76" y="24" text-anchor="middle" fill="#2d3236" data-role="axis_label" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.155" data-size-pt="8.5">observed</text>
 </g>
 </svg>

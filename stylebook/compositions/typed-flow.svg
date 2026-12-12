@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="architecture" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>Prediction and supervision</title>
 <desc>Illustrative example. Doubling 3 predicts 6. A training target of 5 gives squared error 1.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
 <rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
 <circle cx="59" cy="48" r="21" fill="#d5ebe4" stroke="none" stroke-width="1.8"/>
-<text x="59" y="53" fill="#183642" text-anchor="middle">3</text>
+<text x="59" y="53" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">3</text>
 <polyline points="84,48 190,48" stroke="#183642" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
-<text x="137" y="35" fill="#183642" text-anchor="middle">× 2</text>
+<text x="137" y="35" fill="#183642" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10">× 2</text>
 <circle cx="218" cy="48" r="21" fill="#d5ebe4" stroke="none" stroke-width="1.8"/>
-<text x="218" y="53" fill="#183642" text-anchor="middle">6</text>
-<text x="218" y="91" fill="#00655e" text-anchor="middle">prediction</text>
+<text x="218" y="53" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">6</text>
+<text x="218" y="91" fill="#00655e" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">prediction</text>
 <polyline points="243,48 350,48 350,80" stroke="#183642" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#tip)"/>
-<text x="350" y="100" fill="#183642" text-anchor="middle">(6 − 5)² = 1</text>
+<text x="350" y="100" fill="#183642" data-role="formula" text-anchor="middle" aria-label="(6 − 5)^2 = 1" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="16.667" data-size-pt="10">(6 − 5)<tspan baseline-shift="super" font-size="70%">2</tspan> = 1</text>
 <polyline points="243,136 350,136 350,111" stroke="#183642" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#tip)"/>
 <circle cx="218" cy="136" r="21" fill="#ffdfbc" stroke="none" stroke-width="1.8"/>
-<text x="218" y="141" fill="#183642" text-anchor="middle">5</text>
-<text x="176" y="141" fill="#ac450d" text-anchor="end">target</text>
-<text x="82" y="112" fill="#4e6671" text-anchor="middle">training only</text>
+<text x="218" y="141" fill="#183642" data-role="object" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">5</text>
+<text x="176" y="141" fill="#ac450d" data-role="object" text-anchor="end" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">target</text>
+<text x="82" y="112" fill="#4e6671" data-role="condition" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="15.000" data-size-pt="9">training only</text>
 <polyline points="42,125 125,125" stroke="#183642" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
 </svg>

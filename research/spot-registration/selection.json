@@ -1,0 +1,369 @@
+{
+  "task": {
+    "claim": "Two bright spots offset by the same pixel distance can have different registration decisions on a sensor with unequal horizontal and vertical tolerance.",
+    "prior": "Two equally distant spots should be interchangeable.",
+    "gap": "Which displacement puts the measured center beyond its allowed offset?",
+    "position": "analysis",
+    "role": "explain_intuition",
+    "relation": "constraint",
+    "audience": "general",
+    "purpose": "research",
+    "objects": [
+      "image",
+      "field",
+      "set"
+    ],
+    "evidence": "synthetic",
+    "inputs": [
+      "samples",
+      "sample_ids",
+      "coordinates",
+      "id_map",
+      "locations",
+      "field_definition",
+      "paired_errors",
+      "membership"
+    ],
+    "focal_inputs": [
+      "locations",
+      "field_definition"
+    ],
+    "additions": [
+      {
+        "component": "sample",
+        "question": "Where is the observed light relative to its target?",
+        "binding": "id_map"
+      }
+    ]
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "field-location",
+      "profile": "diagnostic",
+      "layout": "field_links",
+      "reading": {
+        "order": [
+          "defined field",
+          "specific positions",
+          "linked evidence"
+        ],
+        "gate": "Verify coordinates, contours and case identity. Separate hypotheses from measurements."
+      },
+      "focus": "Locate samples or states on a defined field and identify which contour separates their outcomes.",
+      "perspective": "landscape",
+      "fit": {
+        "relation": "constraint",
+        "role": "explain_intuition",
+        "objects": [
+          "field",
+          "set"
+        ],
+        "focal_inputs": [
+          "field_definition",
+          "locations"
+        ],
+        "supported_by": [
+          "coordinates",
+          "field_definition",
+          "id_map",
+          "locations"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 4,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "field",
+          "job": "Relate local behavior to a global constraint or field.",
+          "binding": [
+            "field",
+            "set"
+          ],
+          "source": "user-ref-11",
+          "preserve": "Specify axes, normalization and meaning of level sets. Label conceptual heights. Use equal units when distance matters.",
+          "variants": [
+            "level sets",
+            "nested feasible regions",
+            "surface with sampled positions"
+          ],
+          "output": "Region or field in a specified metric"
+        },
+        {
+          "component": "mapping",
+          "job": "Recover a source object after a change of representation.",
+          "binding": [
+            "field",
+            "set"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+          "variants": [
+            "matching keyed marks",
+            "paired guides",
+            "lookup strip"
+          ],
+          "output": "Cross-view correspondence"
+        },
+        {
+          "component": "sample",
+          "job": "Where is the observed light relative to its target?",
+          "binding": [
+            "id_map"
+          ],
+          "source": "user-ref-11",
+          "preserve": "Retain IDs, native colors, orientation and the same crop in every paired view. Disclose selection and any resampling.",
+          "variants": [
+            "full sample",
+            "matched crop with extent",
+            "aligned event excerpt"
+          ],
+          "output": "Identified sample view"
+        }
+      ],
+      "omit": [],
+      "avoid": "A plausible height profile supplies no measurement.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/field-location.svg",
+        "components": {
+          "field": "stylebook/primitives/field.svg",
+          "mapping": "stylebook/micro/mapping.svg",
+          "sample": "stylebook/primitives/sample.svg"
+        },
+        "related_micro": [
+          "field-probe"
+        ],
+        "proposed_recipes": [
+          "drainage-ridge"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "error-geometry",
+      "profile": "diagnostic",
+      "layout": "field_links",
+      "reading": {
+        "order": [
+          "defined field",
+          "specific positions",
+          "linked evidence"
+        ],
+        "gate": "Verify coordinates, contours and case identity. Separate hypotheses from measurements."
+      },
+      "focus": "Test a membership rule against paired errors in a common metric. Link exceptions to the contributing cases.",
+      "perspective": "geometric",
+      "fit": {
+        "relation": "constraint",
+        "role": "explain_intuition",
+        "objects": [
+          "set"
+        ],
+        "focal_inputs": [
+          "field_definition"
+        ],
+        "supported_by": [
+          "coordinates",
+          "field_definition",
+          "id_map",
+          "membership",
+          "paired_errors"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 2,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "field",
+          "job": "Relate local behavior to a global constraint or field.",
+          "binding": [
+            "set"
+          ],
+          "source": "user-ref-11",
+          "preserve": "Specify axes, normalization and meaning of level sets. Label conceptual heights. Use equal units when distance matters.",
+          "variants": [
+            "level sets",
+            "nested feasible regions",
+            "surface with sampled positions"
+          ],
+          "output": "Region or field in a specified metric"
+        },
+        {
+          "component": "mapping",
+          "job": "Recover a source object after a change of representation.",
+          "binding": [
+            "set"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+          "variants": [
+            "matching keyed marks",
+            "paired guides",
+            "lookup strip"
+          ],
+          "output": "Cross-view correspondence"
+        },
+        {
+          "component": "sample",
+          "job": "Where is the observed light relative to its target?",
+          "binding": [
+            "id_map"
+          ],
+          "source": "user-ref-11",
+          "preserve": "Retain IDs, native colors, orientation and the same crop in every paired view. Disclose selection and any resampling.",
+          "variants": [
+            "full sample",
+            "matched crop with extent",
+            "aligned event excerpt"
+          ],
+          "output": "Identified sample view"
+        }
+      ],
+      "omit": [],
+      "avoid": "Membership in a projection need not imply membership in a higher-dimensional set.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/error-geometry.svg",
+        "components": {
+          "field": "stylebook/primitives/field.svg",
+          "mapping": "stylebook/micro/mapping.svg",
+          "sample": "stylebook/primitives/sample.svg"
+        },
+        "related_micro": [
+          "signed-residual",
+          "norm-components"
+        ],
+        "proposed_recipes": [],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "version": "error-geometry@2",
+            "objects": [
+              "set"
+            ],
+            "inputs": [
+              "paired_errors",
+              "membership",
+              "id_map"
+            ],
+            "lesson": "Attach each source to its own location and expand only the two contributions that determine the coordinates. Use one common metric plane to compare cases.",
+            "location": "Unheaded guides run from the circle P and open diamond Q to the matching trace keys. Signed bars at seconds 6 and 12 supply each ordered pair. The lower-left expression names the two directions that change the score.",
+            "condition": "Use the case-to-coordinate binding with a defined error pair. The two examples cannot supply frequencies or decide which metric to use.",
+            "references": [
+              "aapb-1",
+              "bi-bridge-2"
+            ],
+            "inspection": "studies/error-geometry/reference.md",
+            "recipe": "studies/error-geometry/recipe.json",
+            "figure": "studies/error-geometry/full/figure.svg",
+            "evidence_for_claim": false
+          }
+        ]
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "operator-map",
+      "missing": [
+        "equation",
+        "operation",
+        "ports",
+        "term_map"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "filtration",
+      "missing": [
+        "connectivity",
+        "filtration",
+        "ordered_states",
+        "shared_frame"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "residual-shell",
+      "source": "examples/residual-shell/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "residual-shell@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "residual-shell@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which displacement puts the measured center beyond its allowed offset?",
+    "compress": [],
+    "context": "Two equally distant spots should be interchangeable."
+  }
+}

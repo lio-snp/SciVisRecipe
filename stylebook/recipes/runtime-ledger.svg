@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160" role="img" data-profile="supplement" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>What dominates a serial runtime? · Constructed illustration</title><desc>A serial 100 ms run spends 20 ms reading, 60 ms computing and 20 ms writing. Compute divides into a 45 ms solve and 15 ms update.</desc>
 <defs><marker id="arrow24292F" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#24292F"/></marker><marker id="arrow006980" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#006980"/></marker><marker id="arrow9A4D00" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9A4D00"/></marker></defs>
 <rect width="360" height="160" fill="white"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="180" y="20" text-anchor="middle" font-size="13" fill="#24292F">Serial elapsed time (ms)</text>
+<text data-role="axis_label" x="180" y="20" text-anchor="middle" fill="#24292F" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.143" data-size-pt="8.5">Serial elapsed time (ms)</text>
 <rect x="20.0" y="31" width="64.0" height="47" fill="#006980" stroke="#FFFFFF" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="52.0" y="50" text-anchor="middle" font-size="13" fill="#FFFFFF">Read</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="52.0" y="68" text-anchor="middle" font-size="13" fill="#FFFFFF">20</text>
+<text data-role="object" x="52.0" y="50" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">Read</text>
+<text data-role="object" x="52.0" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">20</text>
 <rect x="84.0" y="31" width="192.0" height="47" fill="#006980" stroke="#FFFFFF" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="180.0" y="50" text-anchor="middle" font-size="13" fill="#FFFFFF">Compute</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="180.0" y="68" text-anchor="middle" font-size="13" fill="#FFFFFF">60</text>
+<text data-role="object" x="180.0" y="50" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">Compute</text>
+<text data-role="object" x="180.0" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">60</text>
 <rect x="276.0" y="31" width="64.0" height="47" fill="#006980" stroke="#FFFFFF" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="308.0" y="50" text-anchor="middle" font-size="13" fill="#FFFFFF">Write</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="308.0" y="68" text-anchor="middle" font-size="13" fill="#FFFFFF">20</text>
+<text data-role="object" x="308.0" y="50" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">Write</text>
+<text data-role="object" x="308.0" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">20</text>
 <rect x="84.0" y="101" width="144.0" height="47" fill="#9A4D00" stroke="#FFFFFF" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="156.0" y="120" text-anchor="middle" font-size="13" fill="#FFFFFF">Solve</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="156.0" y="138" text-anchor="middle" font-size="13" fill="#FFFFFF">45</text>
+<text data-role="object" x="156.0" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">Solve</text>
+<text data-role="object" x="156.0" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">45</text>
 <rect x="228.0" y="101" width="48.0" height="47" fill="#9A4D00" stroke="#FFFFFF" stroke-width="1"/>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="252.0" y="120" text-anchor="middle" font-size="13" fill="#FFFFFF">Upd.</text>
-<text font-family="Arial,Helvetica,Libre Franklin,DejaVu Sans,sans-serif" x="252.0" y="138" text-anchor="middle" font-size="13" fill="#FFFFFF">15</text>
+<text data-role="object" x="252.0" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">Upd.</text>
+<text data-role="object" x="252.0" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="11.429" data-size-pt="8">15</text>
 <polyline points="84,78 84,101" fill="none" stroke="#24292F" stroke-width="1"/>
 <polyline points="276,78 276,101" fill="none" stroke="#24292F" stroke-width="1"/>
 </svg>

@@ -1,0 +1,10 @@
+{
+  "claim": "Two sensor forecasts with equal total error can receive opposite decisions under a directional tolerance.",
+  "prior": "Equal Euclidean errors should be interchangeable.",
+  "gap": "Which pair of signed observations changes the decision and why?",
+  "position": "introduction", "role": "expose_failure", "relation": "constraint",
+  "audience": "specialist", "purpose": "research", "objects": ["time_series", "uncertainty_region", "set"],
+  "evidence": "synthetic",
+  "inputs": ["time_index", "ordered_states", "membership", "paired_errors", "coordinates", "field_definition", "id_map", "sample_ids", "values"],
+  "focal_inputs": ["paired_errors", "membership"]
+}

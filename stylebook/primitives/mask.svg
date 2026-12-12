@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Binary mask</title>
 <desc>Illustrative synthetic example. Separate included pixels from background.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <rect x="64" y="12" width="11" height="11" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
 <rect x="76" y="12" width="11" height="11" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
 <rect x="88" y="12" width="11" height="11" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
@@ -89,6 +89,6 @@
 <rect x="148" y="96" width="11" height="11" fill="#024638" stroke="none" stroke-width="1.5"/>
 <rect x="160" y="96" width="11" height="11" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
 <rect x="172" y="96" width="11" height="11" fill="#d9dde0" stroke="none" stroke-width="1.5"/>
-<rect x="184" y="96" width="11" height="11" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="211" y="29" text-anchor="middle" fill="#2d3236" font-size="13">0</text><text x="211" y="63" text-anchor="middle" fill="#2d3236" font-size="13">1</text>
+<rect x="184" y="96" width="11" height="11" fill="#d9dde0" stroke="none" stroke-width="1.5"/><text x="211" y="29" text-anchor="middle" fill="#2d3236" data-role="legend" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">0</text><text x="211" y="63" text-anchor="middle" fill="#2d3236" data-role="legend" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="12.381" data-size-pt="8">1</text>
 </g>
 </svg>

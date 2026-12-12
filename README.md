@@ -6,6 +6,19 @@ Use [the skill](SKILL.md) to find a relationship missing from a paper, choose ho
 
 Download or clone the checkout and open the [offline Stylebook](stylebook/index.html) in a browser. Switch the four habitat proofs in place, inspect the [typography evidence](docs/typography.md), or browse [objects](stylebook/primitives/index.html), [local relationships](stylebook/micro/index.html), [whole compositions](stylebook/compositions/index.html) and [adaptive recipes](stylebook/recipes/index.html).
 
+### Follow a mark into a paper
+
+[Open the case studies](stylebook/studies/index.html) to see the base symbols, a 252 pt scientific use, the original sketch and a 504 pt application. Each case includes source code, the question, an alternative, a reference reading, placement evidence and downloads. Use the [60-entry review](stylebook/studies/audit.html) to see what still needs work.
+
+| Reader question | What to trace |
+| --- | --- |
+| [Why do two errors of length 5 mm receive different decisions?](studies/error-geometry/recipe.json) | Signed gaps in two sensor records, their points and two directions of a tolerance ellipse. |
+| [What disappears when two frames are subtracted?](studies/channel-sum/recipe.json) | A stationary stripe and a moving peak through the same tensor slice and weight vector. |
+| [Can two paths have the same energy at every time?](studies/drainage-ridge/recipe.json) | A shared time across the field, the signed coordinate and the energy curve. |
+| [Which features survive removal of an auxiliary head?](studies/dual-head-loss/recipe.json) | A patch count, two aligned weight columns and the operands of each training loss. |
+
+The [optical registration exercise](research/spot-registration/README.md) tests reuse on a different question. Two complementary candidates yield one compact figure. Its review adds a coordinate check for image offsets.
+
 [Scope, maturity and gaps](docs/progress.md) · [113 figure readings](docs/atlas.md) · [Ten agent decisions](golden/README.md) · [Research use on published data](research/seed-sensitivity/README.md)
 
 ![New habitat paper trial](stylebook/auto/habitat-links/figure.png)
@@ -24,6 +37,10 @@ Read the [short draft](portfolio/draft.md), compare the [claim inventory](portfo
 python3 scripts/portfolio.py portfolio/paper.json
 python3 scripts/find.py --task evals/tasks/shadow-boundary.json
 python3 scripts/find.py --task evals/tasks/sensor-lag.json --json
+python3 scripts/find.py --task research/spot-registration/brief.json
+python3 scripts/find.py --layer studies --query "principal directions"
+python3 scripts/lineage.py error-geometry@2
+
 python3 scripts/find.py --coverage
 python3 scripts/find.py --layer L4 --perspective matrix_tensor
 python3 scripts/find.py --layer atlas --query "attention map"
@@ -65,6 +82,12 @@ proofs=$(mktemp -d)
 python3 scripts/render.py all --out "$proofs/auto"
 python3 scripts/render.py all --style legacy --out "$proofs/legacy"
 python3 scripts/stylebook.py --out "$proofs/book"
+for case in error-geometry channel-sum drainage-ridge dual-head-loss
+do
+  python3 "studies/$case/draw.py" --out "$proofs/$case"
+done
+python3 research/spot-registration/draw.py --out "$proofs/spots"
+
 python3 scripts/golden.py all --out "$proofs/golden"
 python3 scripts/render.py all --style editorial --out "$proofs/editorial"
 ```

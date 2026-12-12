@@ -1,0 +1,366 @@
+{
+  "L4": {
+    "group-comparison": {
+      "status": "candidate",
+      "intended": "Explain why the pool hides a weak group.",
+      "visible": "The 17/20 guide passes between 16/16 and 1/4 on a common percentage scale. The denominators expose the imbalance.",
+      "gap": "Define success and group membership in the caption. Four cases give a fragile estimate for B."
+    },
+    "nested-exceptions": {
+      "status": "candidate",
+      "intended": "Separate a group's share of the population from its share of misses.",
+      "visible": "Eight of 32 cells belong to B. Three of the four crosses fall inside its narrow strip.",
+      "gap": "For larger grids, print both shares beside B so the reader need not count tiny crosses."
+    },
+    "error-geometry": {
+      "status": "local",
+      "intended": "Trace a paired observation into a set membership decision.",
+      "visible": "The open point P at (3, 4) ends a radius of length 5 outside the radius-4 disk. The arithmetic starts with the residuals.",
+      "gap": "The observation and its prediction are absent. Show both under one case key and derive the two signed coordinates before applying the metric."
+    },
+    "time-alignment": {
+      "status": "local",
+      "intended": "Locate the onset, delay and recovery of an event response.",
+      "visible": "A peaks on the event line, B one tick later. Both traces meet the baseline by lag 3.",
+      "gap": "Name the response, vertical scale and lag unit. Distinguish sampled lags from interpolated spans before comparing recovery speeds."
+    },
+    "operator-map": {
+      "status": "local",
+      "intended": "Locate the component changed by a linear operation.",
+      "visible": "A dashed vertical joins (3, 2) to (3, 1) at fixed x. The y multiplier sits to the right.",
+      "gap": "The multiplier floats away from the change. Bind it to that segment and name the basis if this is a view of a larger transformation."
+    },
+    "indexed-coupling": {
+      "status": "candidate",
+      "intended": "Explain why two matrix entries mean one edge.",
+      "visible": "The B,C and C,B cells share the accent of the undirected B–C edge. The same three letters label both views.",
+      "gap": "State symmetry and node order. A directed variant needs separate endpoints and values for the two directions."
+    },
+    "sample-correspondence": {
+      "status": "local",
+      "intended": "Follow one waveform into a binary code.",
+      "visible": "Six aligned guides pair samples of S with 011001 across a dashed zero threshold.",
+      "gap": "No sample lands on zero, so the strict comparison is ambiguous. Put the tie rule beside the threshold or add an equality case."
+    },
+    "state-sequence": {
+      "status": "local",
+      "intended": "Show simultaneous frontier propagation on a fixed lattice.",
+      "visible": "The time rows preserve nine sites. A central seed gives way to two moving fronts and a pale visited interior.",
+      "gap": "Key all three site states and specify the synchronous neighbor update. The four rows end before either front reaches the boundary."
+    },
+    "scale-expansion": {
+      "status": "candidate",
+      "intended": "Connect a local reduction to its output address.",
+      "visible": "Leaders enlarge the upper-left four entries. Their sum divided by four gives the highlighted 3 in the output.",
+      "gap": "Specify stride two and the boundary convention. The first window alone cannot distinguish alternative sampling grids."
+    },
+    "typed-flow": {
+      "status": "local",
+      "intended": "Separate the prediction path from target-dependent training.",
+      "visible": "The solid path doubles 3 into 6. Dashed lines take 6 and target 5 to a squared error of 1.",
+      "gap": "This explains scalar supervision. To teach a model architecture, expose the actual head, tensor dimensions and prediction returned at deployment."
+    },
+    "matched-intervention": {
+      "status": "candidate",
+      "intended": "Show what changes under a forced assignment.",
+      "visible": "The two rows retain U = 2. A cross cuts its edge to X, which becomes 0 as Y falls from 3 to 1.",
+      "gap": "Give the equations for X and Y next to the comparison. Two sets of values alone leave the response rule underdetermined."
+    },
+    "field-location": {
+      "status": "local",
+      "intended": "Read a state on a contour and a matching section.",
+      "visible": "P marks the middle circle and the point at x = 2, height 4 on the y = 0 parabola.",
+      "gap": "The shaded annulus has no stated decision rule. Label the field, level values and accepted side before inferring outcomes."
+    },
+    "resource-frontier": {
+      "status": "local",
+      "intended": "Compare feasible alternatives and their uncertainty at fixed budgets.",
+      "visible": "Each of four latencies has a filled high point and an open lower point. Only the filled series has whiskers.",
+      "gap": "Define the score and whiskers. Explain the missing ranges for the lower series before making an uncertainty-aware dominance claim."
+    },
+    "gallery-pairs": {
+      "status": "candidate",
+      "intended": "Make one filtering failure visible alongside an unchanged control.",
+      "visible": "Two registered source and filtered rows show A losing a detached pixel while B stays intact.",
+      "gap": "State that these are both toy masks and define isolation by edge neighbors. The crops alone cannot establish a failure rate."
+    },
+    "metric-profile": {
+      "status": "candidate",
+      "intended": "Show which comparison reverses when the metric changes.",
+      "visible": "The circular A marker wins precision and time. The square B marker wins recall. Each row gives raw values and a preferred direction.",
+      "gap": "Preserve the 60–100 and 0–30 endpoints. Comparable horizontal distances across rows carry different units."
+    },
+    "filtration": {
+      "status": "candidate",
+      "intended": "Link the edge admitted at a threshold to a drop in component count.",
+      "visible": "Three graphs sit above a 4 to 2 to 1 staircase. The accent edge aligns with the filled step at r = 3.",
+      "gap": "Supply site positions and the inclusive distance rule so readers can verify why the two short edges enter together."
+    },
+    "structural-contrast": {
+      "status": "local",
+      "intended": "Identify the effect of adding one shortcut.",
+      "visible": "The two paths double the same 2. An extra route feeds the lower sum, changing 4 to 6.",
+      "gap": "The merge circle carries a value above and an operator below. Separate ports from operations and show compatible shapes before generalizing to residual blocks."
+    },
+    "phase-sweep": {
+      "status": "local",
+      "intended": "Relate a parameter choice to the behavior of its trajectory.",
+      "visible": "A sign-by-magnitude grid links positive 0.5 to decay and negative 1.5 to alternating growth.",
+      "gap": "The recurrence and separate vertical scales are implicit. Label both scales and include unit magnitude if the boundary itself matters."
+    },
+    "ablation-ladder": {
+      "status": "candidate",
+      "intended": "Read gains conditional on the order of additions.",
+      "visible": "Filled switches align with scores 71, 75 and 76. The margin gives the successive gains of 4 and 1.",
+      "gap": "Define the score and keep the addition order explicit. An isolated effect of B needs a B-only comparison against the base."
+    },
+    "calibration-check": {
+      "status": "candidate",
+      "intended": "Read a reliability gap together with the support behind it.",
+      "visible": "The 3/5 dot falls below the diagonal at 0.8. The middle support bar corresponds to 20 cases versus five at either end.",
+      "gap": "Give bin boundaries and interval estimates for inference. The visible gap at the right has only five observations."
+    },
+    "solver-trace": {
+      "status": "local",
+      "intended": "Explain the first accepted iterate of a solver.",
+      "visible": "States halve from 8 to 1. The last magnitude bar meets the dashed line at step 3 and carries the stop accent.",
+      "gap": "The inclusive test and the reason magnitude measures residual are implicit. Show the tested equation before treating this as a solver diagnostic."
+    },
+    "tensor-slice": {
+      "status": "local",
+      "intended": "Explain which tensor entries feed an output location.",
+      "visible": "Two complete 2 × 2 channels give a sum plane. The selected upper-right entries repeat in 2 + 5 = 7.",
+      "gap": "The viewer starts with separated planes. Expose their axis in the parent tensor and specify how one operator acts at every spatial address."
+    },
+    "local-warp": {
+      "status": "local",
+      "intended": "Distinguish shape distortion from uniform scaling.",
+      "visible": "An orange landmark moves from (1, 2) to (3, 2) while a square grid becomes oblique.",
+      "gap": "The landmark verifies position alone. Track a whole cell and compare its base and height to make area preservation inspectable."
+    },
+    "paired-effects": {
+      "status": "candidate",
+      "intended": "Distinguish a positive mean from unanimous improvement.",
+      "visible": "Open and solid points share each unit row. B moves back by one while the mean over the three rows is +1.",
+      "gap": "Name the outcome, units and favorable direction. The layout assumes three complete pairs with equal weight."
+    },
+    "evidence-forest": {
+      "status": "candidate",
+      "intended": "Compare interval width and position relative to zero.",
+      "visible": "A alone clears the dashed zero line. The adjacent column gives all three estimates and bounds.",
+      "gap": "Specify the signed contrast, units and interval construction. A direct comparison of cohorts requires its own contrast."
+    },
+    "split-timeline": {
+      "status": "candidate",
+      "intended": "Locate the embargo and the expanding training set at each origin.",
+      "visible": "Across three folds a one-cell gap separates the growing prefix from two striped test periods.",
+      "gap": "Identify the time unit and when outcomes become observable. A calendar diagram cannot audit preprocessing fitted on future records."
+    },
+    "failure-atlas": {
+      "status": "candidate",
+      "intended": "Return from one off-diagonal count to the responsible examples.",
+      "visible": "The ring-to-arc count of two branches to two incomplete rings. Their gaps occur at different positions.",
+      "gap": "Add correctly classified controls under the same display conditions to investigate whether gaps distinguish mistakes."
+    },
+    "proof-bound": {
+      "status": "candidate",
+      "intended": "Make equality and slack in a tangent inequality visible.",
+      "visible": "A dot marks contact at 1. A vertical stroke at 2 connects the curves beside the squared-gap identity and value 1.",
+      "gap": "Include the subtraction yielding the square in the argument. The finite drawing alone cannot certify a global bound."
+    },
+    "perturbation-response": {
+      "status": "candidate",
+      "intended": "Find the nearest tested violations on either side of a baseline.",
+      "visible": "Three circles stay in the shaded band. Squares at offsets −2 and +2 lie outside on opposite sides.",
+      "gap": "Label both physical units and the equality rule. Unsampled offsets between magnitudes 1 and 2 remain unresolved."
+    },
+    "scale-breakdown": {
+      "status": "candidate",
+      "intended": "Show the largest child within the dominant expense.",
+      "visible": "Search takes 60 of 100 ms. Its enlarged bar divides into ranking at 45 and fetch at 15, with both denominators printed.",
+      "gap": "Retain the denominator labels when resizing. A reader comparing lengths across the two scales would overstate ranking time."
+    }
+  },
+  "L5": {
+    "queue-burden": {
+      "status": "candidate",
+      "intended": "Show why a small queue can account for most late requests.",
+      "visible": "Six of B's eight tiles carry the delay fill, against two of A's 32. The heading identifies B's 75% share of all delays.",
+      "gap": "Here B's delay rate also equals 75%. Label both denominators or vary the counts when teaching the distinction between those fractions."
+    },
+    "review-backlog": {
+      "status": "candidate",
+      "intended": "Explain a pooled decline despite better completion in both strata.",
+      "visible": "The after marker moves right in both difficulty rows and left in the pooled row. The fractions reveal the reversal in case mix.",
+      "gap": "The shift from one to nine hard cases is carried by small denominators. Keep them legible and spell out the weighting in the caption."
+    },
+    "restart-gap": {
+      "status": "candidate",
+      "intended": "Separate the first observed recovery from the unknown recovery time.",
+      "visible": "B stops at restart and resumes at 80 jobs/min at minute 3. The reference reaches 80 at minute 2 beside the offline gap.",
+      "gap": "Label the scheduled missing readings if cadence varies. Recovery during the gap remains possible."
+    },
+    "drainage-ridge": {
+      "status": "local",
+      "intended": "Explain which basin receives each release and what happens on the divider.",
+      "visible": "The two markers sit on opposite flanks of the quartic. Arrows point down toward the two wells around a dashed zero line.",
+      "gap": "The arrows only follow a profile. Label the initial states and flow law, then distinguish trajectories over time from descent on a potential curve."
+    },
+    "cache-eviction": {
+      "status": "candidate",
+      "intended": "Trace a later miss to the request that displaced its key.",
+      "visible": "The B hit moves B to the front. The next row puts C first and lists A under Out, followed by an A miss.",
+      "gap": "State the two-slot recency rule. A deployment trace would also need an order for concurrent reads."
+    },
+    "port-direction": {
+      "status": "candidate",
+      "intended": "Resolve which matrix axis supplies the source of a transfer.",
+      "visible": "The 7 in row A maps to the arrow toward B. The reverse arrow repeats the 2 in row B.",
+      "gap": "Provide the counting interval and explain diagonal zeros before using this for traffic records with unavailable routes."
+    },
+    "dual-head-loss": {
+      "status": "local",
+      "intended": "Distinguish a deployed classifier from an auxiliary training head.",
+      "visible": "One eight-dimensional latent forks into a solid three-logit path and a dashed depth path. Both losses receive separate targets.",
+      "gap": "Depth has no visible output size and the projections are opaque. Show the two weight shapes and the returned tensor when the architecture is the claim."
+    },
+    "bypass-reach": {
+      "status": "candidate",
+      "intended": "Count how a bypass changes the shortest dependency path.",
+      "visible": "The lower row retains F and G while an extra arrow joins x directly to y. The printed counts fall from three edges to one.",
+      "gap": "This settles the graph distance. An executable block also needs a defined merge and shape agreement at y."
+    },
+    "forced-valve": {
+      "status": "candidate",
+      "intended": "Compare enforcing a valve value with leaving its assignment intact.",
+      "visible": "The cut removes U's input to V while preserving the direct route to Y. With U fixed at 1, the displayed equation gives 3 and 1.",
+      "gap": "State that the equations are stipulated. Outcomes grouped by observed valve values would require separate identification assumptions."
+    },
+    "level-set-merge": {
+      "status": "candidate",
+      "intended": "Locate the level at which two sublevel intervals meet.",
+      "visible": "Two strips at level 1 become a single span at level 2 under the marked central peak.",
+      "gap": "The x locations are unlabeled. Mark x = 2 and give the linear interpolation rule if readers must reconstruct the meeting point."
+    },
+    "quadratic-slack": {
+      "status": "candidate",
+      "intended": "Compare the equality point with the vertical error at a second input.",
+      "visible": "The curve and dashed tangent meet at 1. The vertical segment at 2 is labeled with a gap of 1.",
+      "gap": "Bind the gap to the difference of the two functions in the caption so the unit gap can be derived without reading heights off the page."
+    },
+    "channel-sum": {
+      "status": "local",
+      "intended": "Explain a spatially aligned reduction with a bias term.",
+      "visible": "The highlighted cell stays at row 1, column 2 across C1, C2 and the output. The calculation includes a final zero.",
+      "gap": "The zero has no bias label and the unit coefficients are implicit. Show the shared weight vector and its contraction along the channel axis."
+    },
+    "shear-cell": {
+      "status": "candidate",
+      "intended": "Demonstrate that a shear can preserve area while changing angles.",
+      "visible": "The lower-left square becomes a highlighted parallelogram labeled 1. The map and determinant flank the grids.",
+      "gap": "Show the common base and perpendicular height if the geometric argument must stand independently of the determinant."
+    },
+    "budget-choice": {
+      "status": "candidate",
+      "intended": "Select the highest feasible accuracy while keeping rejected alternatives visible.",
+      "visible": "B is the highest mark left of 6 ms. C is slower and lower, while D exceeds the limit.",
+      "gap": "Define the open symbol on C. For measured latency include variation near the limit before recommending a deployment."
+    },
+    "metric-reversal": {
+      "status": "candidate",
+      "intended": "Expose the trade between delay, error and size.",
+      "visible": "A lies left of B for error and size but right for delay. The shared preference label and row units make the reversal legible.",
+      "gap": "Keep the separate units and identify the latency protocol. The three rulers supply no weighting for an overall model score."
+    },
+    "boundary-crops": {
+      "status": "candidate",
+      "intended": "Show which gap disappears under a one-pixel fill rule.",
+      "visible": "A one-column gap closes in the upper mask. The two-column gap survives in the control below on the same grid.",
+      "gap": "State the horizontal fill rule and foreground convention. These two constructed widths support a mechanism example only."
+    },
+    "confused-glyphs": {
+      "status": "local",
+      "intended": "Inspect the records contributing to an O-to-zero error cell.",
+      "visible": "The highlighted 2 branches to IDs 04 and 08 with identical O-to-zero labels.",
+      "gap": "The rows repeat text rendered in one font. Show the two original glyph crops at matched scale to inspect any shared visual feature."
+    },
+    "step-stability": {
+      "status": "local",
+      "intended": "Distinguish monotone decay, alternating decay and loss of contraction.",
+      "visible": "The grid contains positive decay, one-step, neutral and divergent symbols. The alternating-decay sign appears only in the key.",
+      "gap": "No sampled product of step and curvature lies between 1 and 2. Add such a setting and show its signed iterates against the neutral case."
+    },
+    "cache-ablation": {
+      "status": "candidate",
+      "intended": "Read the saving from prefetch after caching is active.",
+      "visible": "The switch matrix aligns with bars of 20, 14 and 12 ms. The second change is −2 ms.",
+      "gap": "Identify the timing scope. A prefetch-only row is needed to estimate its effect without caching or test an interaction."
+    },
+    "bin-support": {
+      "status": "candidate",
+      "intended": "Check whether a large reliability gap has much support.",
+      "visible": "The open point sits farthest below the diagonal. Its 1/2 label contrasts with the two denominators of 40.",
+      "gap": "Mark the prediction at 0.8 for an exact gap calculation. Two trials leave substantial uncertainty about the underlying rate."
+    },
+    "paired-runs": {
+      "status": "candidate",
+      "intended": "Show how a positive mean can coexist with a losing run.",
+      "visible": "The first stem extends left by two points. Three extend right, and the separate open mean marker sits at +1.",
+      "gap": "Keep the paired run identifiers and disclose exclusions. Raw scores are needed if baseline difficulty could explain the pattern."
+    },
+    "interval-by-site": {
+      "status": "candidate",
+      "intended": "Compare the precision of equal estimates against a common null.",
+      "visible": "A and B both center at 2 seconds. B spans zero and has three times A's interval width.",
+      "gap": "Define the subtraction order and how the 95% intervals were obtained. Site differences need their own uncertainty analysis."
+    },
+    "tolerance-samples": {
+      "status": "candidate",
+      "intended": "Identify the first sampled shift that violates an inclusive tolerance.",
+      "visible": "At 3 px a filled dot lies on the 4% limit. At 4 px an open point reaches 7%, with no interpolating line.",
+      "gap": "Specify the shift direction. Resolving a transition inside the remaining one-pixel interval needs more measurements."
+    },
+    "fixed-point-stop": {
+      "status": "candidate",
+      "intended": "Audit the first stop against the state that triggered it.",
+      "visible": "At k = 3 the state is 0.875 and its residual marker meets the 0.125 line. The row ends there.",
+      "gap": "Print the inclusive comparator, update equation and iteration cap alongside the plot for a reproducible algorithm trace."
+    },
+    "rolling-embargo": {
+      "status": "candidate",
+      "intended": "Check which months can enter the next training window.",
+      "visible": "Month 5 changes from evaluation in A to training in B. An outlined gap shifts from month 4 to month 6.",
+      "gap": "Document label release dates and the fitting window for preprocessing. A fixed one-month gap is an assumption about availability."
+    },
+    "runtime-ledger": {
+      "status": "candidate",
+      "intended": "Break down a serial stage without adding its duration twice.",
+      "visible": "The 45 ms solve and 15 ms update occupy exactly the width of the 60 ms compute stage. Read and write remain outside the guides.",
+      "gap": "Confirm that the children are disjoint and exhaustive. Concurrent operations require a timeline with actual start and end times."
+    },
+    "habitat-links": {
+      "status": "placed",
+      "intended": "Separate the last isolated patch gaining a neighbor from global connectivity.",
+      "visible": "The 24-patch scene pairs A–B at 140 m and the missing L–M link at 240 m with the two count changes. Open and filled endpoints delimit the interval.",
+      "gap": "Retain the caption's endpoint convention and synthetic distance rule. The plateau allows internal edge changes and gives no evidence of animal movement."
+    },
+    "patch-router": {
+      "status": "placed",
+      "intended": "Show how content selects one operation and the transformed patch returns to its original address.",
+      "visible": "Patch (2, 3) recurs in the input, gate, H branch and reconstruction. The lower calculation gives the 0.5625 mean and all sixteen transformed values.",
+      "gap": "Keep the caption explicit that branch thumbnails are inputs. The deterministic gate illustrates dispatch and cannot establish learned routing quality or speed."
+    },
+    "residual-shell": {
+      "status": "placed",
+      "intended": "Motivate a subgroup coverage problem with two distinct failure shapes and the cost of expansion.",
+      "visible": "Spike and drift traces lead to separate open diamonds. The 90-to-10 grid exposes five misses in each group, and the shaded annulus extends around the entire disk.",
+      "gap": "Keep the two-horizon synthetic scope and planted group labels visible. The 32.25% increase describes area, with no estimated population guarantee."
+    },
+    "spectral-filter": {
+      "status": "placed",
+      "intended": "Explain how a symmetric operator preserves one component and contracts the other.",
+      "visible": "The ellipse and paired vectors share labeled basis directions. The diagonal matrix and aligned bars preserve 0.8 and reduce 0.6 to 0.15.",
+      "gap": "State orthonormality and the common input and output basis. A general nonsymmetric operator can require separate bases and a different diagram."
+    }
+  }
+}

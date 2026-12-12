@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>Reversals across measures</title>
 <desc>Illustrative example. B has higher recall and lower precision than A. A also takes less time.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
 <rect x="0" y="0" width="420" height="180" fill="#ffffff" stroke="none" stroke-width="1.5"/>
 <circle cx="146" cy="20" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="164" y="25" fill="#183642" text-anchor="middle">A</text>
+<text x="164" y="25" fill="#183642" data-role="legend" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">A</text>
 <rect x="228" y="15" width="10" height="10" fill="#ac450d" stroke="none" stroke-width="1.5"/>
-<text x="252" y="25" fill="#183642" text-anchor="middle">B</text>
-<text x="103" y="65" fill="#183642" text-anchor="end">Recall % ↑</text>
+<text x="252" y="25" fill="#183642" data-role="legend" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">B</text>
+<text x="103" y="65" fill="#183642" data-role="axis_label" text-anchor="end" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="14.167" data-size-pt="8.5">Recall % ↑</text>
 <polyline points="150,60 350,60" stroke="#a6b9be" stroke-width="1.3" fill="none"/>
-<text x="127" y="65" fill="#4e6671" text-anchor="middle">60</text>
-<text x="376" y="65" fill="#4e6671" text-anchor="middle">100</text>
+<text x="127" y="65" fill="#4e6671" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">60</text>
+<text x="376" y="65" fill="#4e6671" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">100</text>
 <circle cx="220.0" cy="60" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="220.0" y="50" fill="#00655e" text-anchor="middle">74</text>
+<text x="220.0" y="50" fill="#00655e" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">74</text>
 <rect x="285.0" y="55" width="10" height="10" fill="#ac450d" stroke="none" stroke-width="1.5"/>
-<text x="290.0" y="50" fill="#ac450d" text-anchor="middle">88</text>
-<text x="103" y="112" fill="#183642" text-anchor="end">Precision % ↑</text>
+<text x="290.0" y="50" fill="#ac450d" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">88</text>
+<text x="103" y="112" fill="#183642" data-role="axis_label" text-anchor="end" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="14.167" data-size-pt="8.5">Precision % ↑</text>
 <polyline points="150,107 350,107" stroke="#a6b9be" stroke-width="1.3" fill="none"/>
-<text x="127" y="112" fill="#4e6671" text-anchor="middle">60</text>
-<text x="376" y="112" fill="#4e6671" text-anchor="middle">100</text>
+<text x="127" y="112" fill="#4e6671" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">60</text>
+<text x="376" y="112" fill="#4e6671" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">100</text>
 <circle cx="325.0" cy="107" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="325.0" y="97" fill="#00655e" text-anchor="middle">95</text>
+<text x="325.0" y="97" fill="#00655e" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">95</text>
 <rect x="250.0" y="102" width="10" height="10" fill="#ac450d" stroke="none" stroke-width="1.5"/>
-<text x="255.0" y="97" fill="#ac450d" text-anchor="middle">81</text>
-<text x="103" y="159" fill="#183642" text-anchor="end">Time (ms) ↓</text>
+<text x="255.0" y="97" fill="#ac450d" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">81</text>
+<text x="103" y="159" fill="#183642" data-role="axis_label" text-anchor="end" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="14.167" data-size-pt="8.5">Time (ms) ↓</text>
 <polyline points="150,154 350,154" stroke="#a6b9be" stroke-width="1.3" fill="none"/>
-<text x="127" y="159" fill="#4e6671" text-anchor="middle">0</text>
-<text x="376" y="159" fill="#4e6671" text-anchor="middle">30</text>
+<text x="127" y="159" fill="#4e6671" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">0</text>
+<text x="376" y="159" fill="#4e6671" data-role="tick" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">30</text>
 <circle cx="243.33333333333331" cy="154" r="5" fill="#00655e" stroke="none" stroke-width="1.8"/>
-<text x="243.33333333333331" y="144" fill="#00655e" text-anchor="middle">14</text>
+<text x="243.33333333333331" y="144" fill="#00655e" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">14</text>
 <rect x="285.0" y="149" width="10" height="10" fill="#ac450d" stroke="none" stroke-width="1.5"/>
-<text x="290.0" y="144" fill="#ac450d" text-anchor="middle">21</text>
+<text x="290.0" y="144" fill="#ac450d" data-role="annotation" text-anchor="middle" font-family="Arial, Helvetica, Libre Franklin, DejaVu Sans, sans-serif" font-weight="400" font-size="13.333" data-size-pt="8">21</text>
 </svg>

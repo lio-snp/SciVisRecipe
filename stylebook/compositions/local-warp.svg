@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" font-family="Arial, Helvetica, sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" stroke-linecap="round" stroke-linejoin="round" data-profile="theory" data-typography="serif" data-placement="single" data-slot-pt="252" data-math="stix">
 <title>A deformed neighborhood</title>
 <desc>Illustrative example. A unit shear sends (1, 2) to (3, 2). Area is unchanged.</desc>
 <defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#183642"/></marker></defs>
@@ -12,7 +12,7 @@
 <polyline points="125,130 125,40" stroke="#00655e" stroke-width="1.5" fill="none"/>
 <polyline points="35,40 125,40" stroke="#00655e" stroke-width="1.5" fill="none"/>
 <circle cx="65" cy="70" r="6" fill="#ac450d" stroke="none" stroke-width="1.8"/>
-<text x="65" y="155" fill="#ac450d" text-anchor="middle">(1, 2)</text>
+<text x="65" y="155" fill="#ac450d" data-role="object" text-anchor="middle" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="15.000" data-size-pt="9">(1, 2)</text>
 <polyline points="207,130 297,40" stroke="#00655e" stroke-width="1.5" fill="none"/>
 <polyline points="207,130 297,130" stroke="#00655e" stroke-width="1.5" fill="none"/>
 <polyline points="237,130 327,40" stroke="#00655e" stroke-width="1.5" fill="none"/>
@@ -22,7 +22,7 @@
 <polyline points="297,130 387,40" stroke="#00655e" stroke-width="1.5" fill="none"/>
 <polyline points="297,40 387,40" stroke="#00655e" stroke-width="1.5" fill="none"/>
 <circle cx="297" cy="70" r="6" fill="#ac450d" stroke="none" stroke-width="1.8"/>
-<text x="297" y="155" fill="#ac450d" text-anchor="middle">(3, 2)</text>
-<text x="213" y="24" fill="#183642" text-anchor="middle">(x + y, y)</text>
+<text x="297" y="155" fill="#ac450d" data-role="object" text-anchor="middle" font-family="STIXGeneral, Times New Roman, DejaVu Serif, serif" font-weight="400" font-size="15.000" data-size-pt="9">(3, 2)</text>
+<text x="213" y="24" fill="#183642" data-role="formula" text-anchor="middle" font-family="STIX Two Math, STIXGeneral, serif" font-weight="400" font-size="19.167" data-size-pt="11.5">(<tspan font-style="italic">x</tspan> + <tspan font-style="italic">y</tspan>, <tspan font-style="italic">y</tspan>)</text>
 <polyline points="143,85 210,85" stroke="#183642" stroke-width="1.6" fill="none" marker-end="url(#tip)"/>
 </svg>

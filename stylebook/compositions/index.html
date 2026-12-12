@@ -21,6 +21,8 @@ follow one datum through the actual operation.</p>
 <p>These editable sketches use original synthetic or mathematical examples.
 The captions explain the constructions outside the artwork. Live SVG labels use the local
 browser’s font fallback. Resolve manuscript fonts and review at publication width separately.</p>
+<p><a href="../studies/index.html">From symbol to complete figure</a> ·
+<a href="../../docs/preview-type.md">How live preview type works</a></p>
 <p><a href="../../knowledge/compositions.json">Pattern records</a> ·
 <a href="../../knowledge/coordinates.json">Role and perspective definitions</a> ·
 <a href="../../scripts/compositions.py">Drawing source</a></p>
@@ -31,35 +33,35 @@ browser’s font fallback. Resolve manuscript fonts and review at publication wi
 <figcaption>A and B together give 17/20. The smaller group has only one success in four. <a href="group-comparison.svg">SVG</a></figcaption>
 <small>expose failure · summarize evidence · validate claim · compare alternatives · motivate problem<br>statistical</small></figure>
 <div><h3>Rates against the pool</h3><p>Align subgroup rates with one pooled reference and show how group sizes enter the total.</p><dl><dt>Inputs</dt><dd>group sizes, success counts, pooling rule</dd><dt>Assembly</dt><dd>Align group estimates on a common rate axis. Extend the pooled rate through every row and print the fractions beside it.</dd><dt>Preserve</dt><dd>Recompute the pool from counts, weighting each case once.</dd><dt>Limit</dt><dd>Do not infer a subgroup cause from arithmetic.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#weighted-pool">weighted-pool</a></small>
+<small>Related local devices · <a href="../micro/index.html#weighted-pool">weighted-pool</a></small><p><a href="../studies/audit.html#L4-group-comparison">Scope and gaps</a></p>
 <small><a href="#group-comparison">group-comparison</a> · <a href="#top">Contents</a></small></div></article>
 <article id="nested-exceptions"><figure>
 <a href="nested-exceptions.svg"><img width="420" height="180" src="nested-exceptions.svg" alt="Where the misses collect"></a>
 <figcaption>Three of four misses fall in B, which occupies just one quarter of the grid. <a href="nested-exceptions.svg">SVG</a></figcaption>
 <small>expose failure · change belief · delimit regime · motivate problem<br>geometric</small></figure>
 <div><h3>Where the misses collect</h3><p>Locate exceptions inside a population partition by proportional area. Check where the numerator accumulates.</p><dl><dt>Inputs</dt><dd>exhaustive partition, case weights, exception flag</dd><dt>Assembly</dt><dd>Divide a unit grid into groups. Mark each exception inside its group and total them at the margin.</dd><dt>Preserve</dt><dd>One cell has the same mass everywhere. Each exception belongs to one group.</dd><dt>Limit</dt><dd>Avoid area judgments for small differences. Require a disjoint partition.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#tail-detail">tail-detail</a> · <a href="../micro/index.html#weighted-pool">weighted-pool</a></small>
+<small>Related local devices · <a href="../micro/index.html#tail-detail">tail-detail</a> · <a href="../micro/index.html#weighted-pool">weighted-pool</a></small><p><a href="../studies/audit.html#L4-nested-exceptions">Scope and gaps</a></p>
 <small><a href="#nested-exceptions">nested-exceptions</a> · <a href="#top">Contents</a></small></div></article>
 <article id="error-geometry"><figure>
 <a href="error-geometry.svg"><img width="420" height="180" src="error-geometry.svg" alt="A case beyond the boundary"></a>
 <figcaption>Case P has residuals (3, 4). Its distance from zero is 5, outside the disk of radius 4. <a href="error-geometry.svg">SVG</a></figcaption>
 <small>expose failure · delimit regime · explain intuition · motivate problem<br>geometric</small></figure>
 <div><h3>A case beyond the boundary</h3><p>Test a membership rule against paired errors in a common metric. Link exceptions to the contributing cases.</p><dl><dt>Inputs</dt><dd>two signed errors per case, metric and threshold, paired sample IDs</dd><dt>Assembly</dt><dd>Lead from a two-coordinate observation into the error plane. Use an unheaded leader to locate its point against the set.</dd><dt>Preserve</dt><dd>Use the same sign convention, units and axis scale for both coordinates.</dd><dt>Limit</dt><dd>Membership in a projection need not imply membership in a higher-dimensional set.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#signed-residual">signed-residual</a> · <a href="../micro/index.html#norm-components">norm-components</a></small>
+<small>Related local devices · <a href="../micro/index.html#signed-residual">signed-residual</a> · <a href="../micro/index.html#norm-components">norm-components</a></small><p>In context · <a href="../studies/index.html#error-geometry">error geometry</a> · <a href="../studies/audit.html#L4-error-geometry">Scope and gaps</a></p>
 <small><a href="#error-geometry">error-geometry</a> · <a href="#top">Contents</a></small></div></article>
 <article id="time-alignment"><figure>
 <a href="time-alignment.svg"><img width="420" height="180" src="time-alignment.svg" alt="Response around an event"></a>
 <figcaption>A peaks at the trigger. B peaks one tick later. Both return by tick 3. <a href="time-alignment.svg">SVG</a></figcaption>
 <small>expose failure · compare alternatives · explain mechanism · validate claim<br>temporal</small></figure>
 <div><h3>Response around an event</h3><p>Align event times to locate divergence and recovery relative to the same origin.</p><dl><dt>Inputs</dt><dd>event times, synchronized samples, units</dd><dt>Assembly</dt><dd>Register traces to the trigger. Compare changes vertically at each shared lag and mark the return to baseline.</dd><dt>Preserve</dt><dd>One offset and one vertical scale apply to both traces.</dd><dt>Limit</dt><dd>Do not interpolate an unobserved interval.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#event-alignment">event-alignment</a> · <a href="../micro/index.html#linked-event">linked-event</a></small>
+<small>Related local devices · <a href="../micro/index.html#event-alignment">event-alignment</a> · <a href="../micro/index.html#linked-event">linked-event</a></small><p><a href="../studies/audit.html#L4-time-alignment">Scope and gaps</a></p>
 <small><a href="#time-alignment">time-alignment</a> · <a href="#top">Contents</a></small></div></article>
 <article id="failure-atlas"><figure>
 <a href="failure-atlas.svg"><img width="420" height="180" src="failure-atlas.svg" alt="Mistakes back to cases"></a>
 <figcaption>Two true rings were classified as arcs. Both have gaps, suggesting a potential failure mode. <a href="failure-atlas.svg">SVG</a></figcaption>
 <small>expose failure · motivate problem<br>qualitative · matrix tensor · semantic</small></figure>
 <div><h3>Mistakes back to cases</h3><p>Ground a recurring confusion in inspectable examples.</p><dl><dt>Inputs</dt><dd>true and predicted classes, cell counts, case index</dd><dt>Assembly</dt><dd>Place errors in the off-diagonal cells. Lead from one cell to all its corresponding cases and show their predicted label.</dd><dt>Preserve</dt><dd>Case IDs and their true and predicted classes reconcile with the selected count.</dd><dt>Limit</dt><dd>Visual similarity alone cannot establish the cause of a model error.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#mapping">mapping</a> · <a href="../micro/index.html#paired-crop">paired-crop</a></small>
+<small>Related local devices · <a href="../micro/index.html#mapping">mapping</a> · <a href="../micro/index.html#paired-crop">paired-crop</a></small><p><a href="../studies/audit.html#L4-failure-atlas">Scope and gaps</a></p>
 <small><a href="#failure-atlas">failure-atlas</a> · <a href="#top">Contents</a></small></div></article>
 <h2 id="part-2">Theory and mechanism</h2>
 <article id="operator-map"><figure>
@@ -67,42 +69,42 @@ browser’s font fallback. Resolve manuscript fonts and review at publication wi
 <figcaption>Scaling only y by half sends (3, 2) to (3, 1). <a href="operator-map.svg">SVG</a></figcaption>
 <small>explain intuition · explain mechanism · define task · show workflow<br>geometric · structural</small></figure>
 <div><h3>Action on a vector</h3><p>Bind the operand and the changed output to the term responsible for that change.</p><dl><dt>Inputs</dt><dd>operand, operator in a named basis, result</dd><dt>Assembly</dt><dd>Place input and result at a shared origin. Project their endpoints onto the changed coordinate and bind its multiplier locally.</dd><dt>Preserve</dt><dd>Apply the stated operator to the same vector in the same basis.</dd><dt>Limit</dt><dd>Separate an algebraic action from its empirical consequences.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#term">term</a> · <a href="../micro/index.html#norm-components">norm-components</a></small>
+<small>Related local devices · <a href="../micro/index.html#term">term</a> · <a href="../micro/index.html#norm-components">norm-components</a></small><p><a href="../studies/audit.html#L4-operator-map">Scope and gaps</a></p>
 <small><a href="#operator-map">operator-map</a> · <a href="#top">Contents</a></small></div></article>
 <article id="proof-bound"><figure>
 <a href="proof-bound.svg"><img width="420" height="180" src="proof-bound.svg" alt="Tangent and gap"></a>
 <figcaption>At x = 2, x² exceeds the tangent at 1 by exactly 1. <a href="proof-bound.svg">SVG</a></figcaption>
 <small>explain intuition · validate claim<br>geometric</small></figure>
 <div><h3>Tangent and gap</h3><p>Expose both the equality case and the slack in an inequality.</p><dl><dt>Inputs</dt><dd>function and domain, expansion point, bound identity</dd><dt>Assembly</dt><dd>Overlay a function and its tangent. Mark contact, then compare a second evaluation using the exact gap identity.</dd><dt>Preserve</dt><dd>The tangent shares the function value and derivative at the contact point.</dd><dt>Limit</dt><dd>A plot over a finite range cannot establish a global inequality without proof.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#local-tangent">local-tangent</a> · <a href="../micro/index.html#constraint-slack">constraint-slack</a></small>
+<small>Related local devices · <a href="../micro/index.html#local-tangent">local-tangent</a> · <a href="../micro/index.html#constraint-slack">constraint-slack</a></small><p><a href="../studies/audit.html#L4-proof-bound">Scope and gaps</a></p>
 <small><a href="#proof-bound">proof-bound</a> · <a href="#top">Contents</a></small></div></article>
 <article id="field-location"><figure>
 <a href="field-location.svg"><img width="420" height="180" src="field-location.svg" alt="Read a level set"></a>
 <figcaption>For f = x² + y², point P = (2, 0) lies on level 4 and on the y = 0 section. <a href="field-location.svg">SVG</a></figcaption>
 <small>explain intuition · delimit regime · expose failure · explain mechanism<br>landscape</small></figure>
 <div><h3>Read a level set</h3><p>Locate samples or states on a defined field and identify which contour separates their outcomes.</p><dl><dt>Inputs</dt><dd>scalar field, domain and units, sample coordinates</dd><dt>Assembly</dt><dd>Nest contour lines around the extremum. Register a section through the center and locate the same sample on the section.</dd><dt>Preserve</dt><dd>The section evaluates the same field at the specified ordinate.</dd><dt>Limit</dt><dd>A plausible height profile supplies no measurement.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#field-probe">field-probe</a></small>
+<small>Related local devices · <a href="../micro/index.html#field-probe">field-probe</a></small><p>In context · <a href="../studies/index.html#drainage-ridge">drainage ridge</a> · <a href="../studies/audit.html#L4-field-location">Scope and gaps</a></p>
 <small><a href="#field-location">field-location</a> · <a href="#top">Contents</a></small></div></article>
 <article id="local-warp"><figure>
 <a href="local-warp.svg"><img width="420" height="180" src="local-warp.svg" alt="A deformed neighborhood"></a>
 <figcaption>A unit shear sends (1, 2) to (3, 2). Area is unchanged. <a href="local-warp.svg">SVG</a></figcaption>
 <small>explain intuition · define task<br>local transform · geometric</small></figure>
 <div><h3>A deformed neighborhood</h3><p>Distinguish shape distortion from a change in scale.</p><dl><dt>Inputs</dt><dd>coordinates, spatial map, landmark correspondence</dd><dt>Assembly</dt><dd>Align a reference mesh and its image. Recompute the grid and the same landmark under the map.</dd><dt>Preserve</dt><dd>Use a common scale and a stated forward mapping direction.</dd><dt>Limit</dt><dd>Do not infer physical displacement from a fitted registration alone.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#slice-registration">slice-registration</a> · <a href="../micro/index.html#mapping">mapping</a></small>
+<small>Related local devices · <a href="../micro/index.html#slice-registration">slice-registration</a> · <a href="../micro/index.html#mapping">mapping</a></small><p><a href="../studies/audit.html#L4-local-warp">Scope and gaps</a></p>
 <small><a href="#local-warp">local-warp</a> · <a href="#top">Contents</a></small></div></article>
 <article id="filtration"><figure>
 <a href="filtration.svg"><img width="420" height="180" src="filtration.svg" alt="Merge at a threshold"></a>
 <figcaption>On a line with sites 0, 1, 4 and 5, two pairs form at 1 and merge at 3. <a href="filtration.svg">SVG</a></figcaption>
 <small>explain intuition · explain mechanism · delimit regime<br>topological · multiscale</small></figure>
 <div><h3>Merge at a threshold</h3><p>Track a component through a filtration. Align the merge event with a change in the connectivity signature.</p><dl><dt>Inputs</dt><dd>fixed vertex set, distances and link rule, component counts</dd><dt>Assembly</dt><dd>Place the changing graph above a step function. Align a highlighted joining edge with the threshold that admits it.</dd><dt>Preserve</dt><dd>A pair joins at distance ≤ r. Include the equality case in the lower step.</dd><dt>Limit</dt><dd>A cluster hierarchy without a defined filtration is insufficient.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#states">states</a> · <a href="../micro/index.html#threshold-gate">threshold-gate</a></small>
+<small>Related local devices · <a href="../micro/index.html#states">states</a> · <a href="../micro/index.html#threshold-gate">threshold-gate</a></small><p><a href="../studies/audit.html#L4-filtration">Scope and gaps</a></p>
 <small><a href="#filtration">filtration</a> · <a href="#top">Contents</a></small></div></article>
 <article id="phase-sweep"><figure>
 <a href="phase-sweep.svg"><img width="420" height="180" src="phase-sweep.svg" alt="Sampled regimes"></a>
 <figcaption>For x(t+1) = a x(t), the sign alternates when a is negative and the magnitude grows when |a| &gt; 1. The traces start at 1 and use separate vertical scales. <a href="phase-sweep.svg">SVG</a></figcaption>
 <small>delimit regime · explain intuition<br>phase · dynamical</small></figure>
 <div><h3>Sampled regimes</h3><p>Locate qualitative behavior across tested parameter settings.</p><dl><dt>Inputs</dt><dd>parameter grid, classification criterion, representative traces</dd><dt>Assembly</dt><dd>Fill sampled settings with distinct regime symbols. Connect representative settings to their actual traces.</dd><dt>Preserve</dt><dd>Every trace uses its cell parameters and the same initial state.</dd><dt>Limit</dt><dd>Leave unsampled settings blank and avoid tracing an inferred boundary as exact.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#states">states</a></small>
+<small>Related local devices · <a href="../micro/index.html#states">states</a></small><p><a href="../studies/audit.html#L4-phase-sweep">Scope and gaps</a></p>
 <small><a href="#phase-sweep">phase-sweep</a> · <a href="#top">Contents</a></small></div></article>
 <h2 id="part-3">Architecture and algorithms</h2>
 <article id="indexed-coupling"><figure>
@@ -110,56 +112,56 @@ browser’s font fallback. Resolve manuscript fonts and review at publication wi
 <figcaption>The two highlighted ones encode a single undirected B–C edge. <a href="indexed-coupling.svg">SVG</a></figcaption>
 <small>explain mechanism · define task · show workflow · compare alternatives<br>relational · matrix tensor</small></figure>
 <div><h3>From adjacency to edge</h3><p>Highlight an indexed entry and follow its two indices into the corresponding link or observable pattern.</p><dl><dt>Inputs</dt><dd>node order, edge list, matrix convention</dd><dt>Assembly</dt><dd>Align an adjacency table with a labeled network. Repeat the selected pair in the table and along its edge.</dd><dt>Preserve</dt><dd>For an undirected graph mark both symmetric cells. Preserve node order.</dd><dt>Limit</dt><dd>Show index permutations explicitly. A nonzero entry alone does not establish influence.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#node-to-cell">node-to-cell</a></small>
+<small>Related local devices · <a href="../micro/index.html#node-to-cell">node-to-cell</a></small><p><a href="../studies/audit.html#L4-indexed-coupling">Scope and gaps</a></p>
 <small><a href="#indexed-coupling">indexed-coupling</a> · <a href="#top">Contents</a></small></div></article>
 <article id="sample-correspondence"><figure>
 <a href="sample-correspondence.svg"><img width="420" height="180" src="sample-correspondence.svg" alt="Follow one encoded sample"></a>
 <figcaption>For sample S, a strict positive threshold encodes six values as 011001. <a href="sample-correspondence.svg">SVG</a></figcaption>
 <small>show workflow · explain intuition · define task · expose failure · explain mechanism<br>semantic · qualitative</small></figure>
 <div><h3>Follow one encoded sample</h3><p>Trace one instance through the point where its representation changes. Preserve its source appearance.</p><dl><dt>Inputs</dt><dd>sample ID, ordered observations, encoding rule</dd><dt>Assembly</dt><dd>Start with a recognizable waveform. Align its threshold crossings to an encoded strip by sample index.</dd><dt>Preserve</dt><dd>Each code position comes from the observation directly above it.</dd><dt>Limit</dt><dd>A single instance cannot support a frequency claim.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#threshold-gate">threshold-gate</a> · <a href="../micro/index.html#mapping">mapping</a></small>
+<small>Related local devices · <a href="../micro/index.html#threshold-gate">threshold-gate</a> · <a href="../micro/index.html#mapping">mapping</a></small><p><a href="../studies/audit.html#L4-sample-correspondence">Scope and gaps</a></p>
 <small><a href="#sample-correspondence">sample-correspondence</a> · <a href="#top">Contents</a></small></div></article>
 <article id="tensor-slice"><figure>
 <a href="tensor-slice.svg"><img width="420" height="180" src="tensor-slice.svg" alt="Reduce one axis"></a>
 <figcaption>Two channels sum elementwise. Row 1, column 2 becomes 2 + 5 = 7. <a href="tensor-slice.svg">SVG</a></figcaption>
 <small>show workflow · explain mechanism<br>matrix tensor · information flow</small></figure>
 <div><h3>Reduce one axis</h3><p>Identify which entries contribute to an output slice.</p><dl><dt>Inputs</dt><dd>array shape, axis semantics, reduction rule</dd><dt>Assembly</dt><dd>Separate aligned channel planes, trace homologous entries and compute one output plane.</dd><dt>Preserve</dt><dd>Collapse only the named axis. Preserve spatial row and column indices.</dd><dt>Limit</dt><dd>A slice cannot represent all channels when the omitted dimensions vary.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#tensor-address">tensor-address</a> · <a href="../micro/index.html#sum-window">sum-window</a></small>
+<small>Related local devices · <a href="../micro/index.html#tensor-address">tensor-address</a> · <a href="../micro/index.html#sum-window">sum-window</a></small><p>In context · <a href="../studies/index.html#channel-sum">channel sum</a> · <a href="../studies/audit.html#L4-tensor-slice">Scope and gaps</a></p>
 <small><a href="#tensor-slice">tensor-slice</a> · <a href="#top">Contents</a></small></div></article>
 <article id="scale-expansion"><figure>
 <a href="scale-expansion.svg"><img width="420" height="180" src="scale-expansion.svg" alt="An operation in context"></a>
 <figcaption>The upper-left 2 × 2 window averages to 3. The output returns to row 1, column 1. <a href="scale-expansion.svg">SVG</a></figcaption>
 <small>show workflow · explain mechanism · explain intuition<br>multiscale · information flow · local transform</small></figure>
 <div><h3>An operation in context</h3><p>Expand the selected transformation at its parent location. Return each output to its named destination.</p><dl><dt>Inputs</dt><dd>parent array, window and stride, destination index</dd><dt>Assembly</dt><dd>Anchor a zoom to the selected input window. Show its local calculation and mark the corresponding output cell.</dd><dt>Preserve</dt><dd>Keep the window orientation and indexing through the reduction.</dd><dt>Limit</dt><dd>Do not equate drawing size with computational cost.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#zoom">zoom</a> · <a href="../micro/index.html#pixel-neighborhood">pixel-neighborhood</a> · <a href="../micro/index.html#sum-window">sum-window</a></small>
+<small>Related local devices · <a href="../micro/index.html#zoom">zoom</a> · <a href="../micro/index.html#pixel-neighborhood">pixel-neighborhood</a> · <a href="../micro/index.html#sum-window">sum-window</a></small><p><a href="../studies/audit.html#L4-scale-expansion">Scope and gaps</a></p>
 <small><a href="#scale-expansion">scale-expansion</a> · <a href="#top">Contents</a></small></div></article>
 <article id="typed-flow"><figure>
 <a href="typed-flow.svg"><img width="420" height="180" src="typed-flow.svg" alt="Prediction and supervision"></a>
 <figcaption>Doubling 3 predicts 6. A training target of 5 gives squared error 1. <a href="typed-flow.svg">SVG</a></figcaption>
 <small>show workflow · define task · explain mechanism<br>information flow</small></figure>
 <div><h3>Prediction and supervision</h3><p>Trace directed dependencies between ports. Distinguish supervision if present.</p><dl><dt>Inputs</dt><dd>input and target types, inference function, training objective</dd><dt>Assembly</dt><dd>Place the predictor on a continuous forward path. Bring the target into the loss on a separate training branch.</dd><dt>Preserve</dt><dd>Keep the target out of inference. Both quantities entering a loss use the same unit.</dd><dt>Limit</dt><dd>Do not include a loss route in inference.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#term">term</a> · <a href="../micro/index.html#contrast">contrast</a></small>
+<small>Related local devices · <a href="../micro/index.html#term">term</a> · <a href="../micro/index.html#contrast">contrast</a></small><p>In context · <a href="../studies/index.html#dual-head-loss">dual head loss</a> · <a href="../studies/audit.html#L4-typed-flow">Scope and gaps</a></p>
 <small><a href="#typed-flow">typed-flow</a> · <a href="#top">Contents</a></small></div></article>
 <article id="structural-contrast"><figure>
 <a href="structural-contrast.svg"><img width="420" height="180" src="structural-contrast.svg" alt="One altered dependency"></a>
 <figcaption>Adding the input as a skip connection changes the toy output from 4 to 6 for x = 2. <a href="structural-contrast.svg">SVG</a></figcaption>
 <small>explain mechanism · compare alternatives · change belief · isolate effect<br>structural</small></figure>
 <div><h3>One altered dependency</h3><p>Hold input and output ports fixed and highlight the altered internal dependency.</p><dl><dt>Inputs</dt><dd>two computation graphs, fixed ports, changed link</dd><dt>Assembly</dt><dd>Register the two paths at input, operator and output. Draw only the extra route in accent and evaluate both outputs.</dd><dt>Preserve</dt><dd>Use identical operand and operator parameters.</dd><dt>Limit</dt><dd>A structural difference alone supports no accuracy gain.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#contrast">contrast</a> · <a href="../micro/index.html#branch-expansion">branch-expansion</a></small>
+<small>Related local devices · <a href="../micro/index.html#contrast">contrast</a> · <a href="../micro/index.html#branch-expansion">branch-expansion</a></small><p><a href="../studies/audit.html#L4-structural-contrast">Scope and gaps</a></p>
 <small><a href="#structural-contrast">structural-contrast</a> · <a href="#top">Contents</a></small></div></article>
 <article id="state-sequence"><figure>
 <a href="state-sequence.svg"><img width="420" height="180" src="state-sequence.svg" alt="Propagating states"></a>
 <figcaption>A front advances one site per step in both directions from the central seed. Solid sites form the front. Pale sites have already been visited. <a href="state-sequence.svg">SVG</a></figcaption>
 <small>explain mechanism · explain intuition · show workflow · expose failure<br>dynamical · algorithmic</small></figure>
 <div><h3>Propagating states</h3><p>Locate the first change in an aligned representation sequence, keeping unchanged context recessive.</p><dl><dt>Inputs</dt><dd>initial state, update rule, ordered snapshots</dd><dt>Assembly</dt><dd>Repeat the fixed lattice along the update axis. Mark the current front separately from visited cells and dormant cells.</dd><dt>Preserve</dt><dd>Apply one simultaneous update per column of time. Keep the lattice extent fixed.</dd><dt>Limit</dt><dd>Label inferred transitions and simulated states. Show elapsed time only when known.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#update-frontier">update-frontier</a> · <a href="../micro/index.html#states">states</a></small>
+<small>Related local devices · <a href="../micro/index.html#update-frontier">update-frontier</a> · <a href="../micro/index.html#states">states</a></small><p><a href="../studies/audit.html#L4-state-sequence">Scope and gaps</a></p>
 <small><a href="#state-sequence">state-sequence</a> · <a href="#top">Contents</a></small></div></article>
 <article id="solver-trace"><figure>
 <a href="solver-trace.svg"><img width="420" height="180" src="solver-trace.svg" alt="Iterates and stopping"></a>
 <figcaption>Halving from 8 reaches the tolerance |x| ≤ 1 at step 3. <a href="solver-trace.svg">SVG</a></figcaption>
 <small>explain mechanism · document protocol<br>algorithmic · dynamical</small></figure>
 <div><h3>Iterates and stopping</h3><p>Reveal why a computation stops when it does.</p><dl><dt>Inputs</dt><dd>update rule, initial state, residual and tolerance</dd><dt>Assembly</dt><dd>Follow the iterate through a contraction. Align the residual history by step and distinguish the first valid stop.</dd><dt>Preserve</dt><dd>Evaluate the stopping criterion on the displayed iterate, before taking the next step.</dd><dt>Limit</dt><dd>Residual size alone need not bound solution error.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#stopping-rule">stopping-rule</a> · <a href="../micro/index.html#states">states</a></small>
+<small>Related local devices · <a href="../micro/index.html#stopping-rule">stopping-rule</a> · <a href="../micro/index.html#states">states</a></small><p><a href="../studies/audit.html#L4-solver-trace">Scope and gaps</a></p>
 <small><a href="#solver-trace">solver-trace</a> · <a href="#top">Contents</a></small></div></article>
 <h2 id="part-4">Comparisons and uncertainty</h2>
 <article id="matched-intervention"><figure>
@@ -167,42 +169,42 @@ browser’s font fallback. Resolve manuscript fonts and review at publication wi
 <figcaption>With U = 2, X = U and Y = X + 1, setting X to 0 changes Y from 3 to 1. <a href="matched-intervention.svg">SVG</a></figcaption>
 <small>define task · explain mechanism · explain intuition · compare alternatives · isolate effect<br>causal · counterfactual</small></figure>
 <div><h3>Cut one incoming cause</h3><p>Pair two defined worlds. Mark the intervention, the severed dependencies and the target outcome.</p><dl><dt>Inputs</dt><dd>structural equations, fixed unit, intervened node and value</dd><dt>Assembly</dt><dd>Pair factual and intervened graphs in register. Replace the assignment at the cut, then recompute its descendants.</dd><dt>Preserve</dt><dd>Hold the exogenous value constant across both worlds.</dd><dt>Limit</dt><dd>An observational difference cannot identify an intervention. Show assumed and identified quantities separately.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#intervention-cut">intervention-cut</a> · <a href="../micro/index.html#model-twin">model-twin</a></small>
+<small>Related local devices · <a href="../micro/index.html#intervention-cut">intervention-cut</a> · <a href="../micro/index.html#model-twin">model-twin</a></small><p><a href="../studies/audit.html#L4-matched-intervention">Scope and gaps</a></p>
 <small><a href="#matched-intervention">matched-intervention</a> · <a href="#top">Contents</a></small></div></article>
 <article id="paired-effects"><figure>
 <a href="paired-effects.svg"><img width="420" height="180" src="paired-effects.svg" alt="Within-unit changes"></a>
 <figcaption>The three changes are +3, −1 and +1. Their mean is +1. <a href="paired-effects.svg">SVG</a></figcaption>
 <small>compare alternatives · summarize evidence<br>statistical · relational</small></figure>
 <div><h3>Within-unit changes</h3><p>Separate directional agreement from an average change.</p><dl><dt>Inputs</dt><dd>paired measurements, unit IDs, change definition</dd><dt>Assembly</dt><dd>Join matched endpoints and align a column of signed differences with the unit rows. Finish with the paired mean.</dd><dt>Preserve</dt><dd>Compute the mean over complete pairs, counting each unit once.</dd><dt>Limit</dt><dd>Avoid connecting unpaired populations or silently excluding missing follow-ups.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#paired-subjects">paired-subjects</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small>
+<small>Related local devices · <a href="../micro/index.html#paired-subjects">paired-subjects</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small><p><a href="../studies/audit.html#L4-paired-effects">Scope and gaps</a></p>
 <small><a href="#paired-effects">paired-effects</a> · <a href="#top">Contents</a></small></div></article>
 <article id="evidence-forest"><figure>
 <a href="evidence-forest.svg"><img width="420" height="180" src="evidence-forest.svg" alt="Precision by cohort"></a>
 <figcaption>Only A has a displayed interval wholly above zero. Bounds are illustrative. <a href="evidence-forest.svg">SVG</a></figcaption>
 <small>quantify uncertainty · summarize evidence<br>statistical</small></figure>
 <div><h3>Precision by cohort</h3><p>Reveal the relative precision of estimates against a shared null.</p><dl><dt>Inputs</dt><dd>point estimates, interval method, common effect unit</dd><dt>Assembly</dt><dd>Order cohorts by design. Align their intervals against a common null and print the bounds for precise reading.</dd><dt>Preserve</dt><dd>Use the same confidence level, effect direction and scale for every row.</dd><dt>Limit</dt><dd>Interval overlap alone cannot test differences between cohorts.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#uncertainty-crossing">uncertainty-crossing</a></small>
+<small>Related local devices · <a href="../micro/index.html#uncertainty-crossing">uncertainty-crossing</a></small><p><a href="../studies/audit.html#L4-evidence-forest">Scope and gaps</a></p>
 <small><a href="#evidence-forest">evidence-forest</a> · <a href="#top">Contents</a></small></div></article>
 <article id="ablation-ladder"><figure>
 <a href="ablation-ladder.svg"><img width="420" height="180" src="ablation-ladder.svg" alt="Nested additions"></a>
 <figcaption>Adding A gives +4 points. Adding B after A gives one more point. <a href="ablation-ladder.svg">SVG</a></figcaption>
 <small>isolate effect · validate claim<br>structural · statistical</small></figure>
 <div><h3>Nested additions</h3><p>Read incremental changes conditional on components already present.</p><dl><dt>Inputs</dt><dd>nested variants, common evaluation, scores</dd><dt>Assembly</dt><dd>Stack component masks in construction order. Align scores to the right and identify the increment at each switch.</dd><dt>Preserve</dt><dd>One setting changes per step under a matched evaluation protocol.</dd><dt>Limit</dt><dd>Order-dependent increments cannot establish a standalone contribution.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#contrast">contrast</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small>
+<small>Related local devices · <a href="../micro/index.html#contrast">contrast</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small><p><a href="../studies/audit.html#L4-ablation-ladder">Scope and gaps</a></p>
 <small><a href="#ablation-ladder">ablation-ladder</a> · <a href="#top">Contents</a></small></div></article>
 <article id="gallery-pairs"><figure>
 <a href="gallery-pairs.svg"><img width="420" height="180" src="gallery-pairs.svg" alt="Compare corresponding crops"></a>
 <figcaption>Both toy masks are included. Removing isolated pixels erases a detached dot in A and leaves B intact. Here isolated means no occupied edge neighbor. <a href="gallery-pairs.svg">SVG</a></figcaption>
 <small>compare alternatives · expose failure · summarize evidence<br>semantic · qualitative</small></figure>
 <div><h3>Compare corresponding crops</h3><p>Compare equivalent crops of selected cases under the same conditions. Make selection and exclusions visible.</p><dl><dt>Inputs</dt><dd>selection policy, paired crops, common display scale</dd><dt>Assembly</dt><dd>Align crops by identity across two processing conditions. Place the full case list and selection basis alongside.</dd><dt>Preserve</dt><dd>Same framing, intensity limits and sample ID on each row.</dd><dt>Limit</dt><dd>Show selection policy. Do not infer population performance from selected examples.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#paired-crop">paired-crop</a> · <a href="../micro/index.html#pixel-neighborhood">pixel-neighborhood</a></small>
+<small>Related local devices · <a href="../micro/index.html#paired-crop">paired-crop</a> · <a href="../micro/index.html#pixel-neighborhood">pixel-neighborhood</a></small><p><a href="../studies/audit.html#L4-gallery-pairs">Scope and gaps</a></p>
 <small><a href="#gallery-pairs">gallery-pairs</a> · <a href="#top">Contents</a></small></div></article>
 <article id="metric-profile"><figure>
 <a href="metric-profile.svg"><img width="420" height="180" src="metric-profile.svg" alt="Reversals across measures"></a>
 <figcaption>B has higher recall and lower precision than A. A also takes less time. <a href="metric-profile.svg">SVG</a></figcaption>
 <small>compare alternatives · summarize evidence · validate claim<br>multivariate</small></figure>
 <div><h3>Reversals across measures</h3><p>Align metric rows by condition and preserve each unit. Identify reversals that a scalar average hides.</p><dl><dt>Inputs</dt><dd>metric definitions, per-condition values, better direction</dd><dt>Assembly</dt><dd>Use one row per measure. Directly label each endpoint, keep units local and mark the preferred direction.</dd><dt>Preserve</dt><dd>Each row has its own labeled scale. The same marker always denotes the same condition.</dd><dt>Limit</dt><dd>Avoid area comparisons across mixed units.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#contrast">contrast</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small>
+<small>Related local devices · <a href="../micro/index.html#contrast">contrast</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small><p><a href="../studies/audit.html#L4-metric-profile">Scope and gaps</a></p>
 <small><a href="#metric-profile">metric-profile</a> · <a href="#top">Contents</a></small></div></article>
 <h2 id="part-5">Limits, resources and protocols</h2>
 <article id="resource-frontier"><figure>
@@ -210,34 +212,34 @@ browser’s font fallback. Resolve manuscript fonts and review at publication wi
 <figcaption>Filled points have the highest score at each budget. Bars mark illustrative ranges. Open points are dominated. <a href="resource-frontier.svg">SVG</a></figcaption>
 <small>validate claim · compare alternatives · summarize evidence<br>resource</small></figure>
 <div><h3>Feasible choices</h3><p>Compare achievable quality at common budgets. Mark dominated configurations and uncertainty before connecting points.</p><dl><dt>Inputs</dt><dd>budget unit, candidate costs and scores, repeat variation</dd><dt>Assembly</dt><dd>Use increasing cost horizontally and increasing quality vertically. Pair repeated budgets, mark ranges and separate dominated choices.</dd><dt>Preserve</dt><dd>A point dominates another only if no worse in either criterion and strictly better in at least one.</dd><dt>Limit</dt><dd>Do not extrapolate beyond sampled budgets.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#budget-match">budget-match</a> · <a href="../micro/index.html#dominance-witness">dominance-witness</a></small>
+<small>Related local devices · <a href="../micro/index.html#budget-match">budget-match</a> · <a href="../micro/index.html#dominance-witness">dominance-witness</a></small><p><a href="../studies/audit.html#L4-resource-frontier">Scope and gaps</a></p>
 <small><a href="#resource-frontier">resource-frontier</a> · <a href="#top">Contents</a></small></div></article>
 <article id="scale-breakdown"><figure>
 <a href="scale-breakdown.svg"><img width="420" height="180" src="scale-breakdown.svg" alt="Where the budget goes"></a>
 <figcaption>Of 100 ms, 60 ms go to search. Ranking consumes 45 of these 60 ms. <a href="scale-breakdown.svg">SVG</a></figcaption>
 <small>summarize evidence · explain mechanism<br>resource · multiscale</small></figure>
 <div><h3>Where the budget goes</h3><p>Locate the largest contributor within a dominant cost.</p><dl><dt>Inputs</dt><dd>total cost, disjoint components, subcomponent costs</dd><dt>Assembly</dt><dd>Partition total length by cost. Expand the dominant segment onto its own normalized scale and print both denominators.</dd><dt>Preserve</dt><dd>Children sum to their parent and all costs share one accounting boundary.</dd><dt>Limit</dt><dd>Overlapping work cannot be stacked as elapsed time.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#zoom">zoom</a></small>
+<small>Related local devices · <a href="../micro/index.html#zoom">zoom</a></small><p><a href="../studies/audit.html#L4-scale-breakdown">Scope and gaps</a></p>
 <small><a href="#scale-breakdown">scale-breakdown</a> · <a href="#top">Contents</a></small></div></article>
 <article id="calibration-check"><figure>
 <a href="calibration-check.svg"><img width="420" height="180" src="calibration-check.svg" alt="Reliability and support"></a>
 <figcaption>At predicted 0.8 the event occurs in 3/5 cases. The middle bin has four times as much support. <a href="calibration-check.svg">SVG</a></figcaption>
 <small>expose failure · validate claim<br>statistical</small></figure>
 <div><h3>Reliability and support</h3><p>Compare predicted and observed frequencies while seeing sparse bins.</p><dl><dt>Inputs</dt><dd>probabilities, events per bin, bin counts</dd><dt>Assembly</dt><dd>Plot event rate against predicted probability with an identity line. Align a support strip directly below the probability axis.</dd><dt>Preserve</dt><dd>Use identical bins and a single population for both views.</dd><dt>Limit</dt><dd>Sparse bins do not support precise estimates of a calibration gap.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#denominator-shift">denominator-shift</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small>
+<small>Related local devices · <a href="../micro/index.html#denominator-shift">denominator-shift</a> · <a href="../micro/index.html#baseline-difference">baseline-difference</a></small><p><a href="../studies/audit.html#L4-calibration-check">Scope and gaps</a></p>
 <small><a href="#calibration-check">calibration-check</a> · <a href="#top">Contents</a></small></div></article>
 <article id="perturbation-response"><figure>
 <a href="perturbation-response.svg"><img width="420" height="180" src="perturbation-response.svg" alt="A tolerance test"></a>
 <figcaption>A change of −2 or +2 crosses the band. Intermediate sampled changes remain inside. <a href="perturbation-response.svg">SVG</a></figcaption>
 <small>test robustness · delimit regime<br>statistical</small></figure>
 <div><h3>A tolerance test</h3><p>Identify how far an input can move before a specification fails.</p><dl><dt>Inputs</dt><dd>perturbation levels, reference outcome, allowed deviation</dd><dt>Assembly</dt><dd>Place measured deviations about zero. Shade the tolerance band and mark the first sampled violation on each side.</dd><dt>Preserve</dt><dd>Compute all deviations from the same baseline under a fixed acceptance rule.</dd><dt>Limit</dt><dd>Do not label a sampled crossing as the exact critical value.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#baseline-difference">baseline-difference</a> · <a href="../micro/index.html#threshold-gate">threshold-gate</a></small>
+<small>Related local devices · <a href="../micro/index.html#baseline-difference">baseline-difference</a> · <a href="../micro/index.html#threshold-gate">threshold-gate</a></small><p><a href="../studies/audit.html#L4-perturbation-response">Scope and gaps</a></p>
 <small><a href="#perturbation-response">perturbation-response</a> · <a href="#top">Contents</a></small></div></article>
 <article id="split-timeline"><figure>
 <a href="split-timeline.svg"><img width="420" height="180" src="split-timeline.svg" alt="Rolling evaluation"></a>
 <figcaption>Two additional observations enter training at each origin. Each test follows a one-step gap. <a href="split-timeline.svg">SVG</a></figcaption>
 <small>document protocol · define task<br>temporal · algorithmic</small></figure>
 <div><h3>Rolling evaluation</h3><p>Audit which observations are available at each forecast origin.</p><dl><dt>Inputs</dt><dd>ordered records, forecast origin, gap and horizon</dd><dt>Assembly</dt><dd>Repeat the time axis across folds. Mark the expanding training prefix, waiting gap and held-out horizon.</dd><dt>Preserve</dt><dd>No record used for fitting may lie past its fold cutoff.</dd><dt>Limit</dt><dd>A time split does not prevent leakage from globally fitted preprocessing.</dd></dl>
-<small>Related local devices · <a href="../micro/index.html#fold-membership">fold-membership</a> · <a href="../micro/index.html#observation-gap">observation-gap</a></small>
+<small>Related local devices · <a href="../micro/index.html#fold-membership">fold-membership</a> · <a href="../micro/index.html#observation-gap">observation-gap</a></small><p><a href="../studies/audit.html#L4-split-timeline">Scope and gaps</a></p>
 <small><a href="#split-timeline">split-timeline</a> · <a href="#top">Contents</a></small></div></article>
 </body></html>

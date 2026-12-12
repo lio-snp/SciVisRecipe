@@ -265,6 +265,130 @@
       "inherit": true,
       "adjustment": 0,
       "later_evidence": null
+    },
+    {
+      "id": "error-geometry-placement",
+      "targets": [
+        "error-geometry@2"
+      ],
+      "author": "local reviewer",
+      "revision": "error-geometry@2",
+      "dimension": "visual reading",
+      "decision": "conditional guidance",
+      "source": "studies/error-geometry/review.md",
+      "lesson": "For two-coordinate membership, keep the key on the guide endpoint and place each sign clear of both curves. If the input is already a vector, show the matched points directly and omit any invented time axis.",
+      "applies": {
+        "inputs": [
+          "paired_errors",
+          "membership",
+          "id_map"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "channel-sum-placement",
+      "targets": [
+        "channel-sum@2"
+      ],
+      "author": "local reviewer",
+      "revision": "channel-sum@2",
+      "dimension": "visual reading",
+      "decision": "conditional guidance",
+      "source": "studies/channel-sum/review.md",
+      "lesson": "In this two-channel example an unshaded signed row looked like one arithmetic expression. Repeating the output cells and signs made the one-to-one correspondence legible locally. Recheck the layout if the row is long or channels have unequal grids.",
+      "applies": {
+        "inputs": [
+          "axis_indices",
+          "values",
+          "term_map",
+          "shared_frame"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "drainage-ridge-placement",
+      "targets": [
+        "drainage-ridge@2"
+      ],
+      "author": "local reviewer",
+      "revision": "drainage-ridge@2",
+      "dimension": "visual reading",
+      "decision": "conditional guidance",
+      "source": "studies/drainage-ridge/review.md",
+      "lesson": "Local screen review found that two initial-velocity labels obscured their own arrows. Offset the labels along the empty edge of a release crop. Use separate marks for limiting stationary points and finite-time samples when their positions nearly coincide.",
+      "applies": {
+        "inputs": [
+          "field_definition",
+          "ordered_states",
+          "locations"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "dual-head-loss-placement",
+      "targets": [
+        "dual-head-loss@2"
+      ],
+      "author": "local reviewer",
+      "revision": "dual-head-loss@2",
+      "dimension": "visual reading",
+      "decision": "conditional guidance",
+      "source": "studies/dual-head-loss/review.md",
+      "lesson": "On a three-logit output, a connector at the centre row looked like a scalar input to softmax. Enclose the vector with one bracket before the loss edge when the full vector is consumed. This cue would misrepresent a single-index gather.",
+      "applies": {
+        "inputs": [
+          "edge_types",
+          "ports",
+          "operation"
+        ],
+        "objects": [
+          "model_module"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "image-row-direction",
+      "targets": [
+        "error-geometry",
+        "error-geometry@2"
+      ],
+      "author": "local reviewer",
+      "revision": "spot-registration@1",
+      "dimension": "coordinate convention",
+      "decision": "conditional guidance",
+      "source": "research/spot-registration/README.md",
+      "lesson": "For image offsets, check the sign of the row index against the plotted vertical axis. Keep the target and centroid visible in each crop. Magnify close boundary calls when the rule is supplied.",
+      "applies": {
+        "objects": [
+          "image"
+        ],
+        "inputs": [
+          "paired_errors",
+          "samples",
+          "id_map"
+        ],
+        "relation": "constraint"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
     }
   ]
 }

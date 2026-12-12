@@ -3,6 +3,12 @@ import json
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING or __package__:
+    from .svg_type import preview, study_links
+else:
+    from svg_type import preview, study_links
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "stylebook" / "micro"
@@ -20,13 +26,19 @@ def card(key, record, primitives):
     source = ROOT / record["image"]
     if source != BOOK / f"{key}.svg":
         raise ValueError(f"{key} must have its own editable SVG")
-    svg = ElementTree.parse(source).getroot()
+    original = source.read_text(encoding="utf-8")
+    algebra = record["family"] == "term" and key not in {"unit-conversion", "constraint-slack"}
+    profile = "theory" if algebra else "diagnostic"
+    typed = preview(original, profile=profile, fraction=3/4)
+    svg = ElementTree.fromstring(typed)
     if svg.get("viewBox") != "0 0 300 120":
         raise ValueError(f"Unexpected preview size for {key}")
+    if original != typed:
+        source.write_text(typed, encoding="utf-8")
     links = []
     for primitive in record["primitives"]:
         name = escape(primitives[primitive]["name"])
-        links.append(f'<a href="../primitives/{primitive}.svg">{name}</a>')
+        links.append(f'<a href="../primitives/index.html#{primitive}">{name}</a>')
     rows = "".join(f"<dt>{label}</dt><dd>{escape(record[field])}</dd>"
                    for field, label in FIELDS.items())
     return f"""<article id="{key}">
@@ -35,7 +47,7 @@ def card(key, record, primitives):
  alt="{escape(record['purpose'])} {escape(record['combine'])}"></a>
 <p>{escape(record['purpose'])}</p>
 <dl>{rows}</dl>
-<footer>Objects · {' / '.join(links)}</footer>
+<footer>Objects · {' / '.join(links)}</footer>{study_links("L3", key)}
 </article>"""
 
 
@@ -70,6 +82,8 @@ footer{font-size:.9rem}p{margin:.7rem 0}
 </style></head><body id="top">
 <header><a href="../index.html">SciVisRecipe Stylebook</a> · L3
 <h1>Local relationships</h1>
+<p><a href="../studies/index.html">From symbol to complete figure</a> ·
+<a href="../../docs/preview-type.md">How live preview type works</a></p>
 <p>Choose the relationship a reader needs to see. Open a diagram to edit its SVG,
 or follow the object links to inspect its L2 building blocks. Pair a local cue with
 a <a href="../compositions/index.html">whole-figure composition</a> only when it

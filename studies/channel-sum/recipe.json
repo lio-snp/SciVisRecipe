@@ -1,0 +1,61 @@
+{
+  "id": "channel-sum",
+  "version": 2,
+  "parents": [
+    "channel-sum@1"
+  ],
+  "state": "reviewed",
+  "title": "What survives frame subtraction?",
+  "claim": "A shared signed channel reduction cancels a stationary stripe while retaining the locations of a decrease and an increase.",
+  "role": "explain_mechanism",
+  "perspective": "matrix_tensor",
+  "composition": "tensor-slice",
+  "primitives": [
+    "tensor-slice",
+    "matrix",
+    "weights"
+  ],
+  "micro": [
+    "tensor-address",
+    "sum-window",
+    "edge-coefficient"
+  ],
+  "references": [
+    "nestor-1",
+    "nerf-2"
+  ],
+  "profile": "architecture",
+  "layout": "operator_zoom",
+  "appearance": {
+    "palette": "orchard",
+    "typography": "scientific",
+    "text": "local"
+  },
+  "placement": "Method, when a reader might mistake a channel contraction for a spatial filter. The context and full views are alternatives for different placements.",
+  "evidence": "Original synthetic integer intensities in arbitrary units. Every output follows from a fixed linear filter. No measured image or fitted parameters.",
+  "inputs": [
+    "Two registered 7 by 9 intensity frames in earlier, later order",
+    "One coordinate system with zero-based row and column indices",
+    "Channel weights −1 and +1 shared at every site",
+    "Zero bias"
+  ],
+  "construction": "Use zero-based (channel, row, column). The background equals 4 in column 4 and 1 elsewhere. Add a spot centered at (3,2) in channel 0 and (3,6) in channel 1. Its code is the nearest integer to 6 exp(−d²/2) for Euclidean distance d in pixels. The signed map is later minus earlier, evaluated over both channels at all 63 positions.",
+  "context": "In the 252 pt view, look up row 3, column 6 on the two intensity planes. In channel order those entries give the column vector [1, 7]ᵀ. This identifies the support of one output before any weighting.",
+  "reading": "Follow the two outlined input rows to the channel-by-column matrix. Apply each signed factor along its row, then add down each column. Read the unchanged stripe and the new peak under the strip. Recover that strip at row 3 in the map, with a negative lobe at the earlier center and a positive lobe at the later center.",
+  "invariant": "Each column in the numeric slice retains its spatial index. Both frames share the same scale, orientation, sample grid and channel order. Only the channel axis disappears.",
+  "geometry": "The 504 × 236 pt application holds the two registered frames at 11 pt per cell, one expanded row at 15 pt per column and the signed map at 16 pt per cell. The 252 × 114 pt context gives both frames 9 pt cells and the selected pair a vertical bracket.",
+  "encoding": "Input intensity controls ink opacity linearly as value/7. Signed output uses orchard green for negative and purple for positive. Output fill opacity is (absolute change/6)^1.6 on both sides. The stepped key and printed signed values carry the scale. White cells are zero. The thin row outline locates the expansion. A heavier keyed outline identifies one address independently of fill.",
+  "bindings": [
+    "At row 3 the earlier row [2,5,7,5,5,1,1,1,1] and later row [1,1,1,1,5,5,7,5,2] give [−1,−4,−6,−4,0,4,6,4,1].",
+    "At column 4 the equal readings cancel. At column 6 the later intensity 7 minus the earlier 1 gives +6. Channel weights stay beside their own matrix rows."
+  ],
+  "alternative": "Use only the context when the reader needs the vector address. For displacement estimation, track the object and provide spatial correspondences plus the sampling interval.",
+  "limit": "A difference map alone cannot establish motion or identity. Registration errors and exposure changes can also yield signed differences. A spatial convolution needs its neighborhood and boundary rule.",
+  "caption": "Two registered synthetic frames show a spot on a fixed bright stripe. A shared 1 × 1 filter subtracts the earlier frame from the later one. At row 3, column 4, equal intensities cancel. The outlined column 6 gains six units. White output cells denote zero change. Indices start at zero.",
+  "lesson": "When a reduction preserves spatial position, expand one full row into a channel-by-column matrix. Bind each weight to its row and return the computed strip to the map at the original index. Include a second address where the same coefficients cancel.",
+  "location": "The two input row outlines lead to the middle matrix. Its framed column at index 6 holds the pair from the context. The strip below the sum rule matches the outlined row in the right-hand map. Two guides expose the zero and the gain beneath their own entries.",
+  "feedback": "In this two-channel example an unshaded signed row looked like one arithmetic expression. Repeating the output cells and signs made the one-to-one correspondence legible locally. Recheck the layout if the row is long or channels have unequal grids.",
+  "review": "review.md",
+  "reference_notes": "reference.md",
+  "reproduce": "python3 studies/channel-sum/draw.py --out /tmp/channel-study"
+}

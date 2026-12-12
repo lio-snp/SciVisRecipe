@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" role="img" data-profile="diagnostic" data-typography="scientific" data-placement="single" data-slot-pt="168" data-math="stix">
 <title>Point cloud</title>
 <desc>Illustrative synthetic example. Show gaps and clusters among unconnected observations.</desc>
-<g font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-linejoin="round" stroke-linecap="round">
 <circle cx="30" cy="61" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="58" cy="21" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
 <circle cx="166" cy="12" r="3.8" fill="#024638" stroke="none" stroke-width="1.8"/>
