@@ -1,0 +1,93 @@
+[
+  {
+    "id": "controlled-contrast",
+    "role": "motivation",
+    "aim": "Expose what a pooled summary conceals.",
+    "composition": "Show matched views with one meaningful change.",
+    "required_evidence": "Matched empirical evidence or a labeled construction.",
+    "avoid": "Do not infer prevalence or causality.",
+    "source": "https://arxiv.org/abs/1806.07366",
+    "locator": "Figure 1",
+    "observed_feature": "Discrete and continuous formulations share a visual comparison; the pooled-summary use is our adaptation.",
+    "evidence_basis": "reported visual observation in the original survey; recipe adaptation not tested",
+    "artwork": "reference link only; no artwork copied"
+  },
+  {
+    "id": "geometry-sweep",
+    "role": "motivation",
+    "aim": "Make a change in geometry visible across a parameter sweep.",
+    "composition": "Hold coordinates fixed and annotate successive parameter settings.",
+    "required_evidence": "A measured sweep, theorem, or explicit toy construction.",
+    "avoid": "Do not show a sharp boundary on the strength of sparse samples.",
+    "source": "https://transformer-circuits.pub/2022/toy_model/index.html",
+    "locator": "Feature-geometry examples, Geometry section",
+    "observed_feature": "Features illustrate geometric organization as sparsity changes.",
+    "evidence_basis": "reported visual observation in the original survey; recipe adaptation not tested",
+    "artwork": "reference link only; no artwork copied"
+  },
+  {
+    "id": "equation-object-map",
+    "role": "theory",
+    "aim": "Tie an operator to the object it acts on.",
+    "composition": "Put the equation by the transformation; point terms to corresponding visible objects.",
+    "required_evidence": "A correct mathematical definition and correspondence.",
+    "avoid": "A sketch is not a proof.",
+    "source": "https://arxiv.org/abs/1806.07366",
+    "locator": "Figure 2",
+    "observed_feature": "The state and adjoint trajectories share labeled time anchors.",
+    "evidence_basis": "reported visual observation in the original survey; recipe adaptation not tested",
+    "artwork": "reference link only; no artwork copied"
+  },
+  {
+    "id": "sample-trace",
+    "role": "framework",
+    "aim": "Show what changes as one sample moves through the method.",
+    "composition": "Track the same instance through input, representation and downstream module.",
+    "required_evidence": "A faithful trace or a clearly labeled construction.",
+    "avoid": "Do not use token colors to imply causal attribution.",
+    "source": "https://arxiv.org/abs/2010.11929",
+    "locator": "Figure 1",
+    "observed_feature": "Image patches become tokens and an internal block is expanded.",
+    "evidence_basis": "reported visual observation in the original survey; recipe adaptation not tested",
+    "artwork": "reference link only; no artwork copied"
+  },
+  {
+    "id": "progressive-zoom",
+    "role": "mechanism",
+    "aim": "Explain one local operation without losing the global path.",
+    "composition": "Start with an overview, link to an inset, then show the operator.",
+    "required_evidence": "Verified architecture or a trace.",
+    "avoid": "The inset link is not itself a causal claim.",
+    "source": "https://www.nature.com/articles/s41586-021-03819-2",
+    "locator": "Figure 3",
+    "observed_feature": "Evoformer overview leads to local pair and triangle operations.",
+    "evidence_basis": "reported visual observation in the original survey; recipe adaptation not tested",
+    "artwork": "reference link only; no artwork copied"
+  },
+  {
+    "id": "asymmetric-semantic-flow",
+    "role": "framework",
+    "aim": "Give the important stage more attention than routine setup or use.",
+    "composition": "Use one dominant panel with smaller upstream and downstream panels.",
+    "required_evidence": "Verified stage boundaries and transformations.",
+    "avoid": "Panel size is not a measurement of cost or accuracy.",
+    "source": "https://arxiv.org/abs/2103.00020",
+    "locator": "Figure 1",
+    "observed_feature": "Training, classifier construction and inference have different visual roles.",
+    "evidence_basis": "reported visual observation in the original survey; recipe adaptation not tested",
+    "artwork": "reference link only; no artwork copied"
+  },
+  {
+    "id": "holdout-target",
+    "role": "diagnostics",
+    "aim": "Show whether a prediction transfers beyond fitting observations.",
+    "composition": "Distinguish fit data, extrapolation and a marked held-out target.",
+    "required_evidence": "A declared fit set and a genuinely held-out target.",
+    "avoid": "Never show an in-sample result as held out.",
+    "source": "https://arxiv.org/abs/2303.08774",
+    "locator": "Figures 1–2",
+    "observed_feature": "Plots distinguish fit runs from the larger target model.",
+    "evidence_basis": "reported visual observation in the original survey; recipe adaptation not tested",
+    "artwork": "reference link only; no artwork copied"
+  }
+]
