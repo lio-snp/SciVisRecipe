@@ -1,23 +1,137 @@
-"""Check the seed catalog; this is structural validation, not a quality score."""
+"""Offline structural checks only. Never assign a visual verdict or approval."""
+import hashlib
 import json
 from pathlib import Path
 import re
+import struct
 from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
 
-catalog = Path(__file__).resolve().parents[1] / "knowledge" / "recipes.json"
-recipes = json.loads(catalog.read_text(encoding="utf-8"))
-assert isinstance(recipes, list) and recipes, "expected a nonempty list"
-seen = set()
-roles = {"motivation", "theory", "framework", "mechanism", "diagnostics", "results"}
-fields = ("id", "role", "aim", "composition", "required_evidence", "avoid",
-          "source", "locator", "observed_feature", "evidence_basis", "artwork")
-for recipe in recipes:
-    assert all(isinstance(recipe.get(key), str) and recipe[key].strip() for key in fields), recipe
-    key = recipe["id"]
-    assert re.fullmatch(r"[a-z]+(?:-[a-z]+)*", key) and key not in seen, key
-    seen.add(key)
-    assert recipe["role"] in roles, key
-    parsed = urlparse(recipe["source"])
-    assert parsed.scheme == "https" and parsed.netloc, key
-    assert recipe["artwork"].startswith("reference link only"), key
-print(f"Validated {len(seen)} recipes.")
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(name):
+    return json.loads((ROOT / "knowledge" / name).read_text(encoding="utf-8"))
+
+
+def check(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def require(record, fields, where):
+    for field in fields.split():
+        check(record.get(field) and str(record[field]).strip(), f"{where}: missing {field}")
+
+
+def records(rows):
+    result = {}
+    for row in rows:
+        key = row["id"]
+        check(re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", key) and key not in result,
+              f"Bad or duplicate ID: {key}")
+        result[key] = row
+    check(result, "Empty catalog")
+    return result
+
+
+def source(row):
+    url = urlparse(row["source"])
+    check(url.scheme == "https" and url.netloc and row["locator"], f"Source: {row}")
+
+
+def artifacts(folder, proof, style):
+    # These formats are the local Matplotlib exports, not arbitrary PDF/SVG files.
+    width, height = proof["size_pt"]
+    check(width == style["width_pt"], folder)
+    png = (folder / "figure.png").read_bytes()
+    check(png.startswith(b"\x89PNG\r\n\x1a\n") and len(png) > 24, folder)
+    px = struct.unpack(">II", png[16:24])
+    check(list(px) == proof["png_px"], folder)
+    check(px == tuple(round(n * style["dpi"]/72) for n in (width, height)), f"{folder}: PNG size")
+    svg = ET.parse(folder / "figure.svg").getroot()
+    check(svg.get("viewBox") == f"0 0 {width} {height}" and svg.find(".//{*}path") is not None,
+          f"{folder}: SVG bounds or content")
+    pdf = (folder / "figure.pdf").read_bytes()
+    check(pdf.startswith(b"%PDF") and f"/MediaBox [ 0 0 {width} {height} ]".encode() in pdf,
+          f"{folder}: PDF size")
+    check(pdf.count(b"/FontFile2") == pdf.count(b"/Type /FontDescriptor") > 0, f"{folder}: PDF fonts")
+    hashes = proof["sha256"]
+    check(set(hashes) == {"figure.pdf", "figure.png", "figure.svg", "draw.py", "recipe.json"}, folder)
+    for name, digest in hashes.items():
+        check(hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest,
+              f"{folder.name}/{name} differs from review. Reinspect before updating the record.")
+
+
+def main():
+    seeds = records(read("recipes.json"))
+    for key, seed in seeds.items():
+        require(seed, "role aim composition required_evidence avoid source locator observed_feature "
+                "evidence_basis artwork", key)
+        check(seed["role"] in {"motivation", "theory", "framework", "mechanism", "diagnostics", "results"}
+              and seed["artwork"].startswith("reference link only"), key)
+        source(seed)
+
+    registry = read("references.json")
+    require(registry, "license provenance", "references")
+    refs = records(registry["records"])
+    check({f"user-ref-{n:02}" for n in range(1, 15)} <= refs.keys(), "Incomplete audit")
+    for key, ref in refs.items():
+        require(ref, "title role objects relations lesson caution audit_locator audit_inspection", key)
+        if ref["publication_view"] is not None:
+            view = ref["publication_view"]
+            require(view, "visible transfer limit authors viewed method pdf_sha256", key)
+            source(view)
+
+    design, index = read("design.json"), read("index.json")
+    for pos, settings in design["positions"].items():
+        profile = design["profiles"][settings["profile"]]
+        check(settings["layout"] in profile["layouts"], pos)
+    for profile in design["profiles"].values():
+        check(set(profile["layouts"]) <= design["layouts"].keys(), profile)
+        check(profile["type_scale"] in design["typography"]["single_column_ranges_pt"], profile)
+    for arrow in design["arrows"].values():
+        check(arrow["stroke"] in design["strokes"], arrow)
+    for name, tags in index["recipes"].items():
+        check(tags.keys() == index["vocabulary"].keys(), name)
+        for dim, values in tags.items():
+            check(values and set(values) <= set(index["vocabulary"][dim]), f"{name}: {dim}")
+
+    feedback = read("feedback.json")
+    reviews = read("reviews.json")
+    for name in ("scripts/render.py", "knowledge/design.json"):
+        check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == reviews["shared_sha256"][name],
+              f"{name} differs from the reviewed version. Check all affected figures.")
+    proofs = reviews["examples"]
+    examples = {p.parent.name: p.parent for p in (ROOT / "examples").glob("*/recipe.json")}
+    check(set(examples) == set(proofs) and not seeds.keys() & examples.keys(), "Review inventory")
+    check(seeds.keys() | examples.keys() == index["recipes"].keys(), "Index inventory")
+    for key, folder in examples.items():
+        recipe = json.loads((folder / "recipe.json").read_text(encoding="utf-8"))
+        require(recipe, "version parents profile layout placement claim evidence assets objects "
+                "reading_order geometry_pt encoding bindings references alternative avoid caption review", key)
+        check(recipe["id"] == key and set(recipe["parents"]) <= seeds.keys(), key)
+        check(recipe["profile"] in index["recipes"][key]["profile"], key)
+        check(recipe["layout"] in design["profiles"][recipe["profile"]]["layouts"], key)
+        check(recipe["state"] in feedback["states"] and recipe["state"] == proofs[key]["state"], key)
+        proof = proofs[key]
+        check(proof["profile"] == recipe["profile"] and proof["version"] == recipe["version"], key)
+        check(set(proof["publication_views"]) == set(recipe["references"]), key)
+        check(folder / recipe["review"] == ROOT / proof["review"], key)
+        if recipe["state"] == "accepted":
+            require(proofs[key], "owner_decision", key)
+        for ref, transfer in recipe["references"].items():
+            check(refs[ref]["publication_view"] and transfer, f"{key}: uninspected reference {ref}")
+        check((folder / recipe["review"]).read_text(encoding="utf-8").strip(), key)
+        artifacts(folder, proofs[key], design["render"])
+    for key, item in records(feedback["records"]).items():
+        require(item, "decision source lesson recipes", key)
+        check(set(item["recipes"]) <= index["recipes"].keys(), key)
+        if "variant" in item:
+            check(item["variant"] in examples, key)
+    print(f"Structure verified: {len(seeds)} seeds, {len(refs)} observations, "
+          f"{len(examples)} example bundles. No visual or efficacy score.")
+
+
+if __name__ == "__main__":
+    main()

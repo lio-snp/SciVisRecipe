@@ -1,0 +1,171 @@
+{
+  "vocabulary": {
+    "position": ["teaser", "introduction", "problem_setup", "preliminaries", "theory", "method", "experiment", "analysis", "limitation", "appendix"],
+    "role": ["expose_failure", "change_belief", "define_task", "explain_intuition", "explain_mechanism", "show_workflow", "validate_claim", "delimit_regime", "compare_alternatives", "summarize_evidence"],
+    "object": ["sample", "distribution", "time_series", "field", "trajectory", "manifold", "graph", "matrix", "tensor", "representation", "model_module", "equation", "set", "uncertainty_region", "parameter_space", "resource", "vector", "image", "patch"],
+    "perspective": ["statistical", "temporal", "geometric", "dynamical", "structural", "causal", "topological", "semantic", "resource", "multiscale", "counterfactual", "phase", "multivariate", "information_flow", "relational", "landscape"],
+    "composition": ["asymmetric_focus", "progressive_zoom", "mirror_contrast", "sample_led_trace", "equation_object_coupling", "counterfactual_branch", "overview_plus_inset", "state_transition", "linked_views", "nested_structure"],
+    "evidence": ["observed_data", "heldout_result", "theoretical_result", "simulation", "planted_ground_truth", "qualitative_sample", "conceptual_illustration", "hypothesis", "synthetic"],
+    "profile": ["teaser", "motivation", "theory", "architecture", "empirical", "diagnostic", "gallery", "supplement", "slides"]
+  },
+  "aliases": {
+    "position": {"intro": "introduction", "motivation": "introduction", "framework": "method", "results": "experiment"},
+    "perspective": {"geometry": "geometric", "dynamics": "dynamical", "regime": "phase", "phase_map": "phase", "topology": "topological", "sample_led": "semantic", "semantic_examples": "semantic", "trade_off": "resource", "matrix_graph": "relational", "surface": "landscape"},
+    "evidence": {"theoretical": "theoretical_result", "conceptual": "conceptual_illustration", "held_out": "heldout_result"},
+    "profile": {"framework": "architecture", "experiment": "empirical"}
+  },
+  "families": [
+    {
+      "tags": ["geometric"],
+      "use": "Define axes, distance and region membership to reveal a constraint, projection or prediction set.",
+      "avoid": "A decorative landscape cannot supply a missing metric or a valid projection."
+    },
+    {
+      "tags": ["dynamical"],
+      "use": "Trace states of a defined evolution law through a field or phase portrait.",
+      "avoid": "A few checkpoints do not identify a continuous vector field."
+    },
+    {
+      "tags": ["phase"],
+      "use": "Place sampled settings on a parameter grid and annotate distinct regimes with exemplars.",
+      "avoid": "Interpolating a sharp boundary through sparse settings overstates precision."
+    },
+    {
+      "tags": ["topological", "multiscale"],
+      "use": "Link objects across a filtration and mark the scale where components join or holes close.",
+      "avoid": "A hierarchy of boxes alone supplies no connectivity or persistence evidence."
+    },
+    {
+      "tags": ["causal", "counterfactual"],
+      "use": "Pair worlds under explicit assumptions, keeping shared causes fixed and marking one intervention.",
+      "avoid": "Computation arrows carry no causal interpretation by default."
+    },
+    {
+      "tags": ["semantic"],
+      "use": "Keep one identifiable sample visible through changes in its representation or decision.",
+      "avoid": "One selected failure gives no estimate of its frequency."
+    },
+    {
+      "tags": ["resource"],
+      "use": "Compare cost and quality at several matched budgets, marking nondominated operating points.",
+      "avoid": "One operating point per method rarely identifies a frontier."
+    },
+    {
+      "tags": ["multivariate", "statistical"],
+      "use": "Compare aligned dot rows or heatmap cells for precise reads across metrics. Reserve radial shapes for a few ordered, normalized axes.",
+      "avoid": "Area comparisons on incompatible scales can reverse the apparent ranking."
+    },
+    {
+      "tags": ["information_flow", "structural"],
+      "use": "Show how a tensor splits, routes, reuses a module and rejoins, labeling the changed dimensions.",
+      "avoid": "Repeated blocks with no visible routing decision bury the operation."
+    },
+    {
+      "tags": ["relational"],
+      "use": "Trace the same node pair between a graph edge and its matrix entry with matching indices.",
+      "avoid": "Independent node and row orderings require an explicit permutation."
+    },
+    {
+      "tags": ["landscape"],
+      "use": "Show basins and saddles with contours or a surface when the field itself matters.",
+      "avoid": "Perspective can hide extrema. Use a planar map if exact parameter lookup matters."
+    },
+    {
+      "tags": ["temporal"],
+      "use": "Align forecast horizons, event ticks and trajectories on a shared clock.",
+      "avoid": "Per-point symbols on dense traces obscure timing and discontinuities."
+    }
+  ],
+  "recipes": {
+    "residual-shell": {
+      "position": ["introduction", "teaser"],
+      "role": ["expose_failure", "change_belief"],
+      "object": ["sample", "time_series", "trajectory", "set", "uncertainty_region", "distribution"],
+      "perspective": ["geometric", "temporal", "semantic", "statistical"],
+      "composition": ["asymmetric_focus", "overview_plus_inset", "linked_views"],
+      "evidence": ["synthetic"],
+      "profile": ["motivation"]
+    },
+    "spectral-filter": {
+      "position": ["theory", "preliminaries"],
+      "role": ["explain_intuition", "explain_mechanism"],
+      "object": ["matrix", "vector", "equation"],
+      "perspective": ["geometric", "structural"],
+      "composition": ["equation_object_coupling", "linked_views"],
+      "evidence": ["theoretical_result", "synthetic"],
+      "profile": ["theory"]
+    },
+    "patch-router": {
+      "position": ["method"],
+      "role": ["show_workflow", "explain_mechanism"],
+      "object": ["sample", "image", "patch", "representation", "model_module"],
+      "perspective": ["information_flow", "structural", "semantic"],
+      "composition": ["sample_led_trace", "linked_views"],
+      "evidence": ["synthetic"],
+      "profile": ["architecture"]
+    },
+    "controlled-contrast": {
+      "position": ["introduction", "analysis", "limitation"],
+      "role": ["expose_failure", "compare_alternatives"],
+      "object": ["sample", "distribution"],
+      "perspective": ["semantic", "statistical"],
+      "composition": ["mirror_contrast"],
+      "evidence": ["observed_data", "synthetic"],
+      "profile": ["motivation", "diagnostic"]
+    },
+    "geometry-sweep": {
+      "position": ["introduction", "analysis", "limitation"],
+      "role": ["explain_intuition", "delimit_regime"],
+      "object": ["parameter_space", "representation"],
+      "perspective": ["geometric", "phase"],
+      "composition": ["linked_views", "state_transition"],
+      "evidence": ["observed_data", "theoretical_result", "synthetic"],
+      "profile": ["motivation", "diagnostic"]
+    },
+    "equation-object-map": {
+      "position": ["preliminaries", "theory", "analysis"],
+      "role": ["explain_intuition", "explain_mechanism"],
+      "object": ["equation", "trajectory", "vector"],
+      "perspective": ["dynamical", "geometric"],
+      "composition": ["equation_object_coupling"],
+      "evidence": ["theoretical_result"],
+      "profile": ["theory"]
+    },
+    "sample-trace": {
+      "position": ["problem_setup", "method"],
+      "role": ["define_task", "show_workflow"],
+      "object": ["sample", "image", "patch", "representation", "model_module"],
+      "perspective": ["semantic", "information_flow"],
+      "composition": ["sample_led_trace"],
+      "evidence": ["qualitative_sample", "synthetic"],
+      "profile": ["architecture"]
+    },
+    "progressive-zoom": {
+      "position": ["method", "analysis"],
+      "role": ["explain_mechanism"],
+      "object": ["model_module", "tensor", "matrix"],
+      "perspective": ["structural", "information_flow"],
+      "composition": ["progressive_zoom", "nested_structure", "overview_plus_inset"],
+      "evidence": ["observed_data", "conceptual_illustration"],
+      "profile": ["architecture"]
+    },
+    "asymmetric-semantic-flow": {
+      "position": ["teaser", "method"],
+      "role": ["show_workflow"],
+      "object": ["sample", "model_module", "representation"],
+      "perspective": ["semantic", "information_flow"],
+      "composition": ["asymmetric_focus", "state_transition"],
+      "evidence": ["conceptual_illustration", "observed_data"],
+      "profile": ["teaser", "architecture"]
+    },
+    "holdout-target": {
+      "position": ["experiment", "analysis", "appendix"],
+      "role": ["validate_claim", "delimit_regime"],
+      "object": ["resource", "parameter_space"],
+      "perspective": ["statistical", "resource"],
+      "composition": ["asymmetric_focus"],
+      "evidence": ["heldout_result"],
+      "profile": ["empirical", "diagnostic", "supplement"]
+    }
+  }
+}

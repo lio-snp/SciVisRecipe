@@ -1,0 +1,35 @@
+{
+  "id": "spectral-filter",
+  "version": 1,
+  "state": "reviewed",
+  "parents": ["equation-object-map", "progressive-zoom"],
+  "profile": "theory",
+  "layout": "equation_map",
+  "placement": "Theory, immediately after the definition of a symmetric operator.",
+  "claim": "A positive anisotropic contraction can preserve one component exactly while shrinking the orthogonal component to one quarter.",
+  "evidence": "Exact, constructed linear algebra example in Euclidean 2-space. The parametric outlines are sampled for drawing only.",
+  "assets": [
+    "example() returns orthonormal columns u and v, a 2 by 2 operator A, unit input x and Ax. The linework and component bars use those same arrays.",
+    "Draw a 241-vertex unit circle and its pointwise image with equal horizontal and vertical units. Label the basis vectors in Cartesian coordinates."
+  ],
+  "objects": ["Unit circle and image ellipse", "two eigenvectors", "x and Ax", "shared projection", "diagonal matrix", "component bars"],
+  "reading_order": [
+    "Read the two outlines in one frame. At the u endpoints they touch. Along v the new radius is 1/4.",
+    "Trace the solid arrows from the origin to x on the circle and Ax on the ellipse. Both project to the marked point 0.8u. The solid short segment follows the same line as the dashed input projection.",
+    "Read the colored diagonal entries and the aligned coefficient rows. The lower pair of equations recombines the two components."
+  ],
+  "geometry_pt": "504 × 252. Origin (131,127), 95 pt per Cartesian unit, y inverted only on the drawing surface. The analytical view starts at x=265. Each bar has a 55 pt unit track regardless of component.",
+  "encoding": "Use knowledge/design.json render. Input circle 1 pt dashed slate and image ellipse 1.35 pt solid anchor at 19% jade fill. The input and output shafts are 1.45 and 1.8 pt. The highlighted v row uses focal ink, a text label and 3 pt length marks. Coefficients are nonnegative here.",
+  "bindings": [
+    "u=(0.8,0.6) and v=(−0.6,0.8) as column vectors. A=uuᵀ+0.25vvᵀ, so the displayed diagonal matrix is in basis (u,v). In Cartesian coordinates its rows are (0.73,0.36) and (0.36,0.52).",
+    "x=0.8u+0.6v=(0.28,0.96). Ax=0.8u+0.15v=(0.55,0.60). The bar lengths are dot products with u and v. The endpoint leader identifies the shortened vector."
+  ],
+  "references": {
+    "user-ref-02": "Align mathematical rows and keep coefficients beside the objects. Collapse the comparison into one operator and its two modes.",
+    "user-ref-05": "Reuse a term's accent on the transformation it defines. The two states lie in one frame. There is no learned dynamics."
+  },
+  "alternative": "For a claim about many eigenvalues, use a spectrum and one mode reconstruction. If signs can change, put a signed zero baseline in the coefficient view.",
+  "avoid": "The ellipse alone cannot establish a theorem. A general nonsymmetric operator may require separate input and output bases. This construction gives no statistical or optimization result.",
+  "caption": "An orthonormal change of basis exposes the action of A. The unit circle becomes an ellipse with semiaxes 1 and 1/4. For the displayed input the u coefficient stays at 0.8 and the v coefficient falls from 0.6 to 0.15.",
+  "review": "review.md"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "patch-router",
+  "version": 1,
+  "state": "reviewed",
+  "parents": ["sample-trace", "progressive-zoom", "asymmetric-semantic-flow"],
+  "profile": "architecture",
+  "layout": "operator_zoom",
+  "placement": "Method, when introducing the dispatch rule and the reconstruction interface.",
+  "claim": "Each patch selects exactly one operator from its own content and returns to its original spatial index.",
+  "evidence": "Original constructed 16 × 16 grayscale image, intensities in [0,1]. All intermediate arrays and outputs are computed from this input. The threshold and two operators are fixed by design.",
+  "assets": [
+    "scene() draws a sky, sun and two different mountain profiles with array masks. No external image data.",
+    "route() reshapes into [row,column,dy,dx] with shape [4,4,4,4], reduces over the last two axes, applies one operator per patch and inverts the permutation.",
+    "The gate, two input batches in row-major order, selected values and reassembled output come from the same trace. Pixel fills are linear in the supplied gray code with a fixed 0–1 display scale."
+  ],
+  "objects": ["Source pixels", "nonoverlapping 4 × 4 patches", "mean gate", "two disjoint batches", "two intensity transforms", "output mosaic", "expanded pixel calculation"],
+  "reading_order": [
+    "Read the input grid and gate with the same row and column order. Trace the outlined patch through the H branch to its position in the output.",
+    "Compare the L immediately to the left of the selection. The gate can choose different operators within one spatial row.",
+    "Read the lower expansion from left to right. Compare corresponding pixel values before and after the branch, then recover the selected coordinate."
+  ],
+  "geometry_pt": "504 × 252. Upper overview uses 88 pt grids at x=10,132,406. Two 106 × 46 pt frames enclose the operators and their incoming batches. Below y=152, two 60 pt patch views flank the expanded calculation.",
+  "encoding": "Use knowledge/design.json render. Preserve grayscale data. The 1.7 pt focal outline over a 3.2 pt white keyline links every selected occurrence. H/L and separate route paths supplement color. A 3 pt corner radius groups each branch. Only the input has white patch guides. Internal pixel rectangles overlap by 0.45 pt under their neighbors to suppress renderer seams.",
+  "bindings": [
+    "H if μ(P) ≥ 0.5, otherwise L. The H branch maps P to (1+P)/2 and the L branch maps P to P/2 elementwise. There are seven H and nine L patches.",
+    "One-based patch (2,3) is at zero-based (1,2). Its mean is (5×1+3×0.8+8×0.2)/16 = 0.5625. It is the sixth H entry. Input 0.2 becomes 0.6, 0.8 becomes 0.9 and 1 stays 1."
+  ],
+  "references": {
+    "user-ref-04": "Retain the selected branch through an overview, a matrix and a local expansion. Use a single hard dispatch rule with indexed reassembly.",
+    "user-ref-02": "Keep the sample, operator and corresponding values aligned. The values come from this synthetic scene alone."
+  },
+  "alternative": "When load imbalance is the claim, lead with measured per-branch traffic across many samples and keep this single path as a small explanation of assignment.",
+  "avoid": "No learned attention, training, image-quality gain or compute saving is demonstrated. The thumbnails inside the branch frames are incoming patches. Reassembly scatters transformed values without summing branches.",
+  "caption": "A deterministic router on a synthetic grayscale scene. Each 4 × 4 patch selects a transform by its mean intensity. The outlined patch at row 2, column 3 takes H. Its sixteen transformed pixels occupy the same position in the final image.",
+  "review": "review.md"
+}

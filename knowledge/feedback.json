@@ -1,0 +1,48 @@
+{
+  "states": {
+    "candidate": "Proposed or adapted. Record a parent and evidence before rendering.",
+    "reviewed": "A rendered version has a dated visual review with limitations.",
+    "accepted": "Requires an explicit owner decision on that version for that use."
+  },
+  "records": [
+    {
+      "id": "coverage-outline",
+      "recipes": [
+        "controlled-contrast",
+        "geometry-sweep",
+        "residual-shell"
+      ],
+      "source": "Owner evaluation and alignment audit (2026-12-12), sections 5\u20136. Rejected raster unavailable for independent review.",
+      "decision": "rejected composition",
+      "lesson": "For a pooled failure, link actual traces to one defined residual plane. Encode group mass by count. Move the protocol to Method. Equal tracks hid the weights and headings displaced the objects.",
+      "variant": "residual-shell"
+    },
+    {
+      "id": "residual-shell-v1",
+      "recipes": [
+        "residual-shell"
+      ],
+      "source": "examples/residual-shell/review.md",
+      "decision": "local revision, owner decision pending",
+      "lesson": "Leave the thin annulus clear of tick labels. Recompute trajectories after moving synthetic points. Never move a measured sample for spacing."
+    },
+    {
+      "id": "spectral-filter-v1",
+      "recipes": [
+        "spectral-filter"
+      ],
+      "source": "examples/spectral-filter/review.md",
+      "decision": "local revision, owner decision pending",
+      "lesson": "Key a shortened vector at its endpoint. A rotated label looked like the nearby basis axis. Keep the ordered basis beside the matrix."
+    },
+    {
+      "id": "patch-router-v1",
+      "recipes": [
+        "patch-router"
+      ],
+      "source": "examples/patch-router/review.md",
+      "decision": "local revision, owner decision pending",
+      "lesson": "Check a mixed routing row and recover the selected pixels. An input with a perfect horizontal split made the rule look position based."
+    }
+  ]
+}

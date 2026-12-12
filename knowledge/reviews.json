@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-12",
+  "reviewer": "Local agent, visual inspection. No owner acceptance or comparative evaluation.",
+  "environment": "Python 3.11.5, NumPy 1.26.1, Matplotlib 3.9.2, Ghostscript 10.04.0, librsvg 2.62.1",
+  "proof": "Opened PNG and SVG proofs at 1008 px wide. Opened PDF proofs in color at 144 dpi and grayscale at 96 dpi. Screen review, no physical print or color-vision simulation.",
+  "portable_text": "PDF contains embedded TrueType subsets of DejaVu Sans Regular and Bold plus STIXGeneral Regular and Italic. SVG live text caused overlapping math in librsvg. Rebuilt using glyph outlines and rechecked all three SVG proofs.",
+  "shared_sha256": {
+    "knowledge/design.json": "d964f53e801b4082210f7594c2d78f9b44bda33baa2719c51b907a4958e3735f",
+    "scripts/render.py": "72f5463f92e2b8bbcc1dade7a02e8f60498945bb011ec6cd9517f58764fbd171"
+  },
+  "examples": {
+    "patch-router": {
+      "state": "reviewed",
+      "version": 1,
+      "profile": "architecture",
+      "publication_views": [
+        "user-ref-04",
+        "user-ref-02"
+      ],
+      "size_pt": [
+        504,
+        252
+      ],
+      "png_px": [
+        2100,
+        1050
+      ],
+      "review": "examples/patch-router/review.md",
+      "sha256": {
+        "draw.py": "e26b90599cdb8f37ef6187fdf9a60c27041bf6c83b505417195caf55e516af1b",
+        "recipe.json": "1eb1386435ade0df41385101155ef4c865c9809574f829716af8d4c0cfcd9fe9",
+        "figure.png": "0b3670a81106c7c85c613b3bc021471717c24759dd31a55b299c17db6bd66c86",
+        "figure.pdf": "849f2468efedb8b72dbaf7df9cca7c3a12f1577603e19c2e894edd80ad22e26e",
+        "figure.svg": "7e8ce94f4b4e0b96e1c2b35c1ef19700a412b27b6c8da987cff25c7eafed4eac"
+      }
+    },
+    "residual-shell": {
+      "state": "reviewed",
+      "version": 1,
+      "profile": "motivation",
+      "publication_views": [
+        "user-ref-11",
+        "user-ref-05"
+      ],
+      "size_pt": [
+        504,
+        288
+      ],
+      "png_px": [
+        2100,
+        1200
+      ],
+      "review": "examples/residual-shell/review.md",
+      "sha256": {
+        "draw.py": "d439750f27903483ba45dbc7f0e6a3a7026fe390dcc249fd0f8899c1662c129f",
+        "recipe.json": "16accc63bef029161bbf879dc86403e1620d062d007f6e946bd10ff374f0ab3f",
+        "figure.png": "22905ff0ff1d0ab17f65e74142595e661e6cc7159f3edc07cfefc07160532faa",
+        "figure.pdf": "6c3aa941d0b07268ffbb29ae5db6ce5830ce709869d3ad06c2a70724e97729cc",
+        "figure.svg": "1fd9eae453f20367ff8faf427a9758476d494e26cc5922eceffb7be36fc6097f"
+      }
+    },
+    "spectral-filter": {
+      "state": "reviewed",
+      "version": 1,
+      "profile": "theory",
+      "publication_views": [
+        "user-ref-02",
+        "user-ref-05"
+      ],
+      "size_pt": [
+        504,
+        252
+      ],
+      "png_px": [
+        2100,
+        1050
+      ],
+      "review": "examples/spectral-filter/review.md",
+      "sha256": {
+        "draw.py": "43d64d8fdc076c83c36e92a6cc77cbe77e3740ae0f8323aa0c804e3804536dc7",
+        "recipe.json": "a96ec9e04bbed2b9d4ca0fd071b704527cf5069d78912760fcaa9ea07e8a4365",
+        "figure.png": "047cc99295620e4c2248c4e813af493978901f33923318196a42ab81df849e04",
+        "figure.pdf": "14ff9c2fdb51e0ca0e6ea8ff0b75c30a5105afa04cc34fcae7e197382c673710",
+        "figure.svg": "f76aee6670afd0336e0dc98daf0fc8eacab540e1d1fdf8b4f0573d73c9ad8b49"
+      }
+    }
+  }
+}

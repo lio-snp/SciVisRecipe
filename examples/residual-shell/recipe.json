@@ -1,0 +1,37 @@
+{
+  "id": "residual-shell",
+  "version": 1,
+  "state": "reviewed",
+  "parents": ["controlled-contrast", "geometry-sweep"],
+  "profile": "motivation",
+  "layout": "concept_inset",
+  "placement": "Introduction, after defining the two forecast horizons and before any proposed remedy.",
+  "claim": "A small group can have half its cases missed even at 90% pooled coverage. Enlarging a disk to include the misses also buys area in other directions.",
+  "evidence": "Original synthetic construction. Cases 1–90 are routine and 91–100 are a planted rare regime called tail. Group membership precedes the disk test. No quantile, population estimate or fitted forecaster is implied.",
+  "assets": [
+    "population() uses seed 730, spaced interior points and explicit boundary cases in common arbitrary units. The spacing is for visibility, so the cloud is unsuitable for estimating density.",
+    "traces() constructs two 12-step series over one shared forecast. The other 98 cases require only residual pairs. The same ordered array drives the plane, inset and selected examples."
+  ],
+  "objects": ["Forecast and realization", "100 two-horizon error pairs", "concentric disks", "difference annulus", "one mark per case in the inset"],
+  "reading_order": [
+    "Start with open marks between the boundaries. Read e_12 horizontally and e_6 vertically in the same units. One unit spans 96 pt on both axes.",
+    "Follow the two unheaded leaders to the spike and drift. The dots select horizons 6 and 12. Shading spans forecast to realization at identical scales.",
+    "Read the smaller 20 by 5 array by columns. Eighteen columns of routine circles and two of tail diamonds preserve the 90:10 weights. Open marks are original misses even after expansion.",
+    "Return to the lower-right annulus leader for the relative cost of expanding everywhere."
+  ],
+  "geometry_pt": "504 × 288. The left scene occupies about 61% of the width. The disk is centered at (153,140) from the upper left. The right strip starts at x=314 with a shared key, two traces and a compact count inset.",
+  "encoding": "Use knowledge/design.json render, base and added_region fills, boundary and extension strokes. Routine circles are 4 pt, tail diamonds 5.2 pt, inset symbols 4.1 pt. A solid 1.55 pt realization and dashed 1.1 pt forecast support gray printing. The same warm fill highlights differences in both views.",
+  "bindings": [
+    "e_t = y_t − ŷ_t. At (e_12,e_6), case 99 is (0.24,1.04) and case 100 is (1.07,0.10). Group shape and hit state stay fixed across views.",
+    "Inside means ||e||₂ ≤ 1. Routine hits 85/90 and tail hits 5/10 give (85+5)/100. Rounded percentages accompany exact counts. All cases fit inside radius 1.15.",
+    "The added 2D area relative to the original is π(1.15²−1)/π. The chosen expansion is illustrative and need not be minimal."
+  ],
+  "references": {
+    "user-ref-11": "Borrow the direct sample-to-location correspondence. Replace the conceptual terrain with a metric plane.",
+    "user-ref-05": "Keep transformed states and local equations together. Use two aligned paths with shared horizons and a signed residual definition."
+  },
+  "alternative": "For readers unfamiliar with forecasts, enlarge the two aligned time traces first, then project their two signed gaps to a smaller plane. If only counts exist, use a matched count comparison and omit invented paths.",
+  "avoid": "Do not infer impossibility, a conditional guarantee or benefits of an adaptive method. Only under uniform scaling of a fixed shape along all five dimensions does the separate volume ratio equal 1.15^5 ≈ 2.01. This plane supplies no five-dimensional measurement.",
+  "caption": "Synthetic forecast errors at two horizons. A unit disk contains 90 of 100 cases but only five of ten in a planted rare regime. Expanding the radius by 15% covers all displayed misses and adds 32.25% area, including directions without misses.",
+  "review": "review.md"
+}

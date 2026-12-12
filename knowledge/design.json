@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "status": "Design proposals. Verify each adaptation at its actual placement size.",
+  "provenance": {
+    "survey": "Scientific Figure Design Survey, Design Foundation and Seed Figure Recipes. Source of palette, preferred families, four single-column type scales and composition heuristics.",
+    "audit": "Alignment and Visual Design Audit (2026-12-12), sections 4, 6 and 7. Source of double-column prototype ranges and transfer constraints.",
+    "local": "Resolved renderer choices, component dimensions and additional profiles are local defaults. No source fonts, strokes or spacing were measured."
+  },
+  "units": {"pt_per_inch": 72, "size_basis": "final placed width", "dash_pt": "alternating painted and blank lengths, empty for solid", "opacity": "0 transparent to 1 opaque"},
+  "colors": {
+    "ink": "#2D3236", "slate": "#68737D", "anchor": "#024638", "focal": "#BF5700",
+    "warm_sand": "#D8B08C", "jade": "#5D9788", "blue": "#4E78A7", "violet": "#806FA3",
+    "grid": "#D9DDE0", "paper": "#FAFAF8", "white": "#FFFFFF"
+  },
+  "brand": {"ut_burnt_orange": "focal", "hku_green": "anchor"},
+  "render": {
+    "sans": "DejaVu Sans", "math": "stix",
+    "heading_pt": 9.5, "label_pt": 8.5, "note_pt": 7.5, "formula_pt": 10.5,
+    "line_pt": 1.25, "guide_pt": 0.65, "dpi": 300, "width_pt": 504
+  },
+  "typography": {
+    "families": {
+      "sans": ["Arial", "Helvetica", "Libre Franklin", "DejaVu Sans"],
+      "math": ["STIX Two Math", "STIXGeneral"],
+      "serif_optional": ["STIX Two Text", "Georgia", "DejaVu Serif"]
+    },
+    "roles": {
+      "panel_label": {"family": "sans", "weight": 700, "anchor": "upper left"},
+      "panel_title": {"family": "sans", "weight": 600, "anchor": "above region"},
+      "axis_label": {"family": "sans", "weight": 400, "anchor": "axis midpoint with units"},
+      "tick": {"family": "sans", "weight": 400, "anchor": "tick position"},
+      "legend": {"family": "sans", "weight": 400, "anchor": "by series or shared key"},
+      "module": {"family": "sans", "weight": 400, "anchor": "in or adjacent to module"},
+      "annotation": {"family": "sans", "weight": 400, "anchor": "nearest unambiguous edge"},
+      "formula": {"family": "math", "weight": 400, "anchor": "alongside defined operation"},
+      "symbol": {"family": "math", "weight": 400, "anchor": "directly on corresponding object"}
+    },
+    "outside_artwork": {"caption": "manuscript template", "review_metadata": "example review record"},
+    "single_column_width_pt": [237.6, 252],
+    "single_column_ranges_pt": {
+      "empirical": {
+        "panel_label": [9.5, 9.5], "panel_title": [9, 9], "axis_label": [8.5, 8.5], "tick": [7.5, 8],
+        "legend": [7.5, 8], "module": null, "annotation": [7.5, 8], "formula": [9, 10], "symbol": [7, 8]
+      },
+      "theory": {
+        "panel_label": [9.5, 9.5], "panel_title": [9, 9], "axis_label": [8, 8.5], "tick": [7.5, 8],
+        "legend": [7.5, 8], "module": [8, 9], "annotation": [8, 8], "formula": [10, 11], "symbol": [8, 8]
+      },
+      "architecture": {
+        "panel_label": [9.5, 9.5], "panel_title": [9, 9], "axis_label": null, "tick": null,
+        "legend": [7.5, 8], "module": [8, 9], "annotation": [7.5, 8], "formula": [9, 10], "symbol": [7, 8]
+      },
+      "teaser": {
+        "panel_label": [10, 10], "panel_title": [9.5, 10], "axis_label": null, "tick": null,
+        "legend": [8, 8], "module": [8.5, 9.5], "annotation": [8, 9], "formula": [10, 12], "symbol": [8, 8]
+      }
+    },
+    "double_column_prototype_ranges_pt": {"panel_title": [9, 9.5], "label": [8, 8.5], "annotation": [7.5, 8], "formula": [10, 10.5]}
+  },
+  "strokes": {
+    "primary": {"width_pt": 1.25, "dash_pt": [], "color": "ink"},
+    "reference": {"width_pt": 1, "dash_pt": [4, 2], "color": "slate"},
+    "boundary": {"width_pt": 1.1, "dash_pt": [], "color": "anchor"},
+    "extension": {"width_pt": 1.1, "dash_pt": [3, 2], "color": "focal"},
+    "axis": {"width_pt": 0.75, "dash_pt": [], "color": "ink"},
+    "leader": {"width_pt": 0.65, "dash_pt": [], "color": "slate"},
+    "inset": {"width_pt": 0.7, "dash_pt": [2.5, 2], "color": "slate"},
+    "loss": {"width_pt": 0.9, "dash_pt": [4, 1.5, 1, 1.5], "color": "blue"},
+    "grid": {"width_pt": 0.45, "dash_pt": [], "color": "grid"}
+  },
+  "arrows": {
+    "transform": {"stroke": "primary", "head": "filled", "length_pt": 5, "width_pt": 4, "meaning": "input to output"},
+    "dependency": {"stroke": "reference", "head": "open", "length_pt": 4, "width_pt": 4, "meaning": "conditioning input to consumer"},
+    "supervision": {"stroke": "loss", "head": "open", "length_pt": 4, "width_pt": 4, "meaning": "target to loss"},
+    "projection": {"stroke": "leader", "head": "open", "length_pt": 4, "width_pt": 3, "meaning": "map to labeled space or axis"},
+    "correspondence": {"stroke": "leader", "head": "none", "length_pt": 0, "width_pt": 0, "meaning": "same instance in linked views"},
+    "magnification": {"stroke": "inset", "head": "none", "length_pt": 0, "width_pt": 0, "meaning": "source extent to inset edge"}
+  },
+  "markers": {
+    "anchor": {"shape": "circle", "size_pt": 4, "edge": "anchor", "edge_pt": 0.6, "face": "anchor"},
+    "focal": {"shape": "diamond", "size_pt": 5, "edge": "focal", "edge_pt": 1.1, "face": "white"},
+    "context": {"shape": "square", "size_pt": 3.5, "edge": "slate", "edge_pt": 0.6, "face": "slate"},
+    "selected": {"shape": "ring", "size_pt": 8, "edge": "ink", "edge_pt": 0.8, "face": null}
+  },
+  "fills": {
+    "base": {"color": "jade", "opacity": 0.13, "stroke": "boundary"},
+    "added_region": {"color": "warm_sand", "opacity": 0.38, "stroke": "extension"},
+    "context": {"color": "paper", "opacity": 1, "stroke": "leader"},
+    "observed_sample": {"color": null, "opacity": 1, "stroke": null}
+  },
+  "spacing_pt": {
+    "outer_margin": 8, "panel_gutter": 12, "module_padding": 5, "label_gap": 3,
+    "arrow_clearance": 2, "inset_gap": 6, "parallel_routes": 4, "formula_clearance": 5
+  },
+  "containers": {
+    "module": {"stroke": "leader", "fill": "context", "radius_pt": 3, "meaning": "operation with a defined interface"},
+    "zoom_source": {"stroke": "inset", "fill": null, "radius_pt": 0, "meaning": "extent of expanded detail"},
+    "shared_stage": {"stroke": "boundary", "fill": "base", "radius_pt": 5, "meaning": "shared state or processing stage"}
+  },
+  "grids": {
+    "none": {"visible": false, "use": "alignment during drafting only"},
+    "horizontal": {"visible": true, "stroke": "grid", "use": "major y ticks for numerical comparison"},
+    "coordinates": {"visible": true, "stroke": "grid", "use": "major x and y ticks when position carries evidence"},
+    "phase": {"visible": true, "stroke": "leader", "use": "sampled cell edges or contours with support"}
+  },
+  "layouts": {
+    "concept_inset": {
+      "primary_area_fraction": [0.65, 0.75],
+      "order": ["central concept", "linked example", "small peripheral evidence inset"],
+      "gate": "Distinguish schematic and measured views. Keep a synthetic inset labeled as a construction."
+    },
+    "sample_trace": {
+      "order": ["sample", "representation", "decision"],
+      "gate": "Reuse identifiers and preserve indexing, orientation and crop through each transformation."
+    },
+    "operator_zoom": {
+      "overview_area_fraction": [0.45, 0.60], "expanded_operations": 1,
+      "order": ["overview", "selected block", "local operation"],
+      "gate": "Link the same block at both scales. Keep input, output and tensor dimensions consistent."
+    },
+    "equation_map": {
+      "highlighted_terms": [2, 4],
+      "order": ["object", "operator", "result"],
+      "gate": "Map each highlighted term to a specific vector, path or region. Use symbols alongside color."
+    },
+    "controlled_contrast": {
+      "order": ["shared input", "changed assumption or path", "paired outcome"],
+      "gate": "Align both views and hold all other encodings fixed. State what changed."
+    },
+    "local_diagnostic": {
+      "order": ["local failure", "linked cases", "pooled anchor"],
+      "gate": "Give the local pattern the main scene. Show denominators and group weights on the same population."
+    },
+    "regime_map": {
+      "exemplars": [2, 4],
+      "order": ["sampled parameter positions", "regime labels", "linked cases"],
+      "gate": "Show sparse samples as cells or points. Draw a boundary only with a stated basis and uncertainty."
+    },
+    "matched_series": {
+      "checkpoints_for_evolution": [3, 5],
+      "order": ["common axes and key", "aligned comparisons", "exception or uncertainty"],
+      "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+    },
+    "case_grid": {
+      "order": ["selection rule", "aligned cases by condition", "linked detail"],
+      "gate": "Use the same crop per case across methods. Disclose selection and retain natural sample colors."
+    }
+  },
+  "profiles": {
+    "motivation": {"type_scale": "teaser", "grid": "none", "layouts": ["concept_inset", "local_diagnostic", "sample_trace"], "focus": "Show the failure in context. Let one scene connect sample behavior to the aggregate."},
+    "teaser": {"type_scale": "teaser", "grid": "none", "layouts": ["concept_inset", "sample_trace", "controlled_contrast"], "focus": "A reader can locate the motivating conflict first."},
+    "theory": {"type_scale": "theory", "grid": "none", "layouts": ["equation_map", "controlled_contrast"], "focus": "Each highlighted symbol resolves to a visible object or change."},
+    "architecture": {"type_scale": "architecture", "grid": "none", "layouts": ["operator_zoom", "sample_trace", "controlled_contrast"], "focus": "Trace one instance through actual branches, merges and reused modules."},
+    "empirical": {"type_scale": "empirical", "grid": "horizontal", "layouts": ["matched_series", "controlled_contrast"], "focus": "Use comparable scales, label uncertainty and distinguish holdouts."},
+    "diagnostic": {"type_scale": "empirical", "grid": "none", "layouts": ["local_diagnostic", "regime_map", "matched_series"], "focus": "Locate heterogeneity and show support for each subgroup."},
+    "gallery": {"type_scale": "empirical", "grid": "none", "layouts": ["case_grid", "sample_trace"], "focus": "Keep sample identity readable across conditions."},
+    "supplement": {"type_scale": "empirical", "grid": "horizontal", "layouts": ["matched_series", "case_grid", "regime_map"], "focus": "Preserve units and identifiers across pages. Repeat keys where needed."},
+    "slides": {"type_scale": "teaser", "grid": "none", "layouts": ["concept_inset", "sample_trace", "operator_zoom"], "focus": "Reflow and resize for viewing distance. Check the projected slide separately."}
+  },
+  "positions": {
+    "teaser": {"profile": "teaser", "layout": "concept_inset", "job": "Show the central insight and its evidence status."},
+    "introduction": {"profile": "motivation", "layout": "concept_inset", "job": "Show the failure and why it matters. Move implementation details to Method."},
+    "problem_setup": {"profile": "theory", "layout": "controlled_contrast", "job": "Expose variables, assumptions and observability."},
+    "preliminaries": {"profile": "theory", "layout": "equation_map", "job": "Ground notation in a small worked construction."},
+    "theory": {"profile": "theory", "layout": "equation_map", "job": "Make the mapping and its conditions legible. Keep proof in the text."},
+    "method": {"profile": "architecture", "layout": "operator_zoom", "job": "Expand the computation that changes the output."},
+    "experiment": {"profile": "empirical", "layout": "matched_series", "job": "Compare like quantities and identify the primary result."},
+    "analysis": {"profile": "diagnostic", "layout": "local_diagnostic", "job": "Reveal where a pooled result breaks down."},
+    "limitation": {"profile": "diagnostic", "layout": "regime_map", "job": "Locate counterexamples and unsupported conditions."},
+    "appendix": {"profile": "supplement", "layout": "matched_series", "job": "Allow replication and full sensitivity checks."}
+  }
+}

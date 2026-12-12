@@ -1,0 +1,478 @@
+{
+  "provenance": "Audit transcription. Each audit_locator resolves in the owner-held observation file by record ID and original filename. Personal library links omitted. The four publication views are separate inspections. Raster identity, scientific claims and original typography remain unverified.",
+  "license": "Reuse permission unverified for all references. Link only. No third-party artwork distributed.",
+  "records": [
+    {
+      "id": "user-ref-01",
+      "title": "NESTOR held-out-loss comparisons",
+      "role": "Empirical comparison",
+      "objects": [
+        "parameter-size panels",
+        "loss trajectories and points",
+        "open markers",
+        "purple focal stars",
+        "shared legend"
+      ],
+      "relations": [
+        "consistent axes across comparisons",
+        "one shared encoding key"
+      ],
+      "lesson": "Highlight the focal result within substantial quantitative context; a panel grid is justified when the scientific comparison is parallel.",
+      "caution": "Do not adopt a broken axis without a clear quantitative reason.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-01 / image.webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-02",
+      "title": "NESTOR Figure 5: sample, flat and nested predictors",
+      "role": "Mechanism / structural comparison",
+      "objects": [
+        "input and output matrices",
+        "read/write operations",
+        "nested A and B matrix blocks",
+        "dimension labels",
+        "parameter-count formulas"
+      ],
+      "relations": [
+        "matched mathematical objects across alternatives",
+        "formulas directly under the structures they characterize"
+      ],
+      "lesson": "Treat matrices, dimensions and mathematical operators as designed objects. Keep a controlled comparison visually aligned.",
+      "caution": "The appearance does not establish the exact original font family or point size.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-02 / image(1).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": {
+        "source": "https://arxiv.org/pdf/2610.31818",
+        "authors": "Tianzhe Chu, Druv Pai and Yi Ma",
+        "locator": "v1, p. 9, Fig. 5 (a–c)",
+        "pdf_sha256": "bbcf944c6a1d010a89336e78fee1dc7eaea2e928ed0190e4efca170a198f4651",
+        "viewed": "2026-12-12",
+        "method": "Visual inspection of a local PDF page render before drawing",
+        "visible": "A thin vertical sample vector leads to read/write blocks. Rows line up across two arrangements, with dimension counts beneath their columns.",
+        "transfer": "Put each coefficient beside its component and align the two rows of the operator.",
+        "limit": "Do not transfer the predictors, parameter counts or an equal allocation to unrelated claims."
+      }
+    },
+    {
+      "id": "user-ref-03",
+      "title": "NESTOR Figure 2: scaling-law plot",
+      "role": "Empirical law / efficiency",
+      "objects": [
+        "measured points",
+        "fitted curves",
+        "in-plot equations",
+        "equal-loss arrows",
+        "top model-size axis",
+        "shaded extrapolation area"
+      ],
+      "relations": [
+        "horizontal equal-performance comparisons",
+        "equations bound to series",
+        "observed and extrapolated regions distinguished"
+      ],
+      "lesson": "A quantitative plot can carry an argument through local arrows, direct formulas and aligned comparisons, without a large slide title.",
+      "caution": "Extrapolation and ratios require the actual underlying calculation.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-03 / image(2).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-04",
+      "title": "NESTOR Figure 1: nested architecture and sparse attention",
+      "role": "Architecture / progressive zoom",
+      "objects": [
+        "network overview",
+        "block router",
+        "active columns",
+        "attention and expert operators",
+        "residual sum",
+        "sparse attention matrices"
+      ],
+      "relations": [
+        "overview-to-block-to-operator magnification",
+        "column colors linked to attention patterns"
+      ],
+      "lesson": "Use selective nested enlargement to reveal the novel operator and preserve object identity between structural and matrix views.",
+      "caution": "Containers should represent actual modules or scale changes, not generic decoration.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-04 / image(3).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": {
+        "source": "https://arxiv.org/pdf/2610.31818",
+        "authors": "Tianzhe Chu, Druv Pai and Yi Ma",
+        "locator": "v1, p. 2, Fig. 1 (a–b)",
+        "pdf_sha256": "bbcf944c6a1d010a89336e78fee1dc7eaea2e928ed0190e4efca170a198f4651",
+        "viewed": "2026-12-12",
+        "method": "Visual inspection of a local PDF page render before drawing",
+        "visible": "Grey wedges expand block 3 and then a purple column. Two active routes survive among grey columns. Matching colors reappear in four small sparse maps.",
+        "transfer": "Repeat one patch identity in the gate, route and output. Expand only one calculation.",
+        "limit": "The toy has one route per patch, no attention or residual path. Color alone cannot identify a route."
+      }
+    },
+    {
+      "id": "user-ref-05",
+      "title": "BiBridge Figure 2: forward and reverse SDE",
+      "role": "Theory / generative mechanism",
+      "objects": [
+        "forward and reverse equations",
+        "image-state sequence",
+        "endpoint states",
+        "shared U-Net",
+        "highlighted equation terms"
+      ],
+      "relations": [
+        "equations situated by their transformations",
+        "forward and reverse paths",
+        "shared network dependency"
+      ],
+      "lesson": "Combine samples, dynamics and local mathematics in one scientific scene. Reuse color selectively across corresponding terms and paths.",
+      "caution": "Do not invent an SDE, trajectory or shared-parameter relation for visual effect.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-05 / image(4).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": {
+        "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Hua_Bi-Bridge_Bidirectional_Diffusion_Bridges_for_Low-Light_Image_Enhancement_CVPR_2026_paper.pdf",
+        "authors": "Zeyu Hua et al.",
+        "locator": "CVPR 2026, PDF p. 3 (37457), Fig. 2",
+        "pdf_sha256": "9e4080652bb7ed4bd96da366da225d2c2090601a4d583e9617b5046cb6130191",
+        "viewed": "2026-12-12",
+        "method": "Visual inspection of a local PDF page render before drawing",
+        "visible": "A continuous strip repeats a mountain scene through noise levels. Blue and yellow callouts connect parts of two equations to short expressions above and below.",
+        "transfer": "Place a local equation beside the state change and repeat its symbol at the affected component.",
+        "limit": "No diffusion process or learned inverse is implied."
+      }
+    },
+    {
+      "id": "user-ref-06",
+      "title": "Ov3R Figure 2: image-to-scene overview",
+      "role": "Sample-led framework",
+      "objects": [
+        "RGB image stack",
+        "2D segments",
+        "3D scene points",
+        "segment matcher",
+        "fused descriptor",
+        "cosine-similarity module",
+        "semantic query outputs"
+      ],
+      "relations": [
+        "branching and merging representations",
+        "input sample identity through the pipeline"
+      ],
+      "lesson": "Draw what representations actually look like; small real samples can replace verbose boxes.",
+      "caution": "Preserve the actual data dependencies.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-06 / image(5).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-07",
+      "title": "CLIP3R Figure 3: feature and scene reconstruction",
+      "role": "Framework / supervision",
+      "objects": [
+        "RGB stream",
+        "image encoder",
+        "keyframe and supporting decoders",
+        "object-level feature map",
+        "point encoders",
+        "scene and registration heads",
+        "scene-point output"
+      ],
+      "relations": [
+        "main computation versus supervision",
+        "paired streams",
+        "feature paths tied to outputs"
+      ],
+      "lesson": "Separate computation, supervision and representation levels through route placement, symbols and restrained semantic color.",
+      "caution": "More connections only help if their meanings remain readable.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-07 / image(6).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-08",
+      "title": "PropFly Figure 3: training pipeline",
+      "role": "Training mechanism",
+      "objects": [
+        "video and style datasets",
+        "latent tensor blocks",
+        "text conditioning",
+        "frozen main blocks",
+        "trainable adapter",
+        "loss symbol",
+        "freeze and train symbols"
+      ],
+      "relations": [
+        "three actual computational stages",
+        "shared conditioning paths",
+        "trainable versus frozen components"
+      ],
+      "lesson": "A three-part layout works when it follows a genuine transformation. Small status glyphs can convey parameter state.",
+      "caution": "Icons need a defined meaning and an accessible textual key.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-08 / image(7).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-09",
+      "title": "Upsample Anything Figure 1: cross-domain montage",
+      "role": "Teaser / qualitative generality",
+      "objects": [
+        "eight domain-labelled image groups",
+        "input and reconstruction detail",
+        "central claim text",
+        "small corresponding visual comparisons"
+      ],
+      "relations": [
+        "consistent comparison positions within domain groups",
+        "domain coverage arranged around the contribution"
+      ],
+      "lesson": "Let qualitative evidence occupy the canvas. Preserve source-image colors while controlling labels and comparison order.",
+      "caution": "A selected gallery alone does not establish general performance or unbiased sampling.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-09 / image(8).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-10",
+      "title": "DPCache Figure 2: calibration, scheduling and inference",
+      "role": "Framework / algorithmic mechanism",
+      "objects": [
+        "calibration timeline",
+        "compute/cache/predict blocks",
+        "3D path-aware cost tensor",
+        "DP table",
+        "path table",
+        "inference timeline"
+      ],
+      "relations": [
+        "calibration creates a tensor",
+        "tensor feeds a recurrence",
+        "table yields a selected execution path",
+        "schedule applied in inference"
+      ],
+      "lesson": "Make the algorithm observable through its intermediate data structures and selected path; allocate more detail to the nontrivial step.",
+      "caution": "A cache or table should encode the actual algorithm, not be added as a generic technical motif.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-10 / image(9).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-11",
+      "title": "Rare-concept / hairy-frog density landscape",
+      "role": "Motivation / conceptual dynamics",
+      "objects": [
+        "frog and hairy-animal example images",
+        "rare compositional target",
+        "two high-density peaks",
+        "intermediate low-density region",
+        "score vectors",
+        "alternative denoising paths",
+        "local equations"
+      ],
+      "relations": [
+        "semantic examples linked to locations",
+        "path changes tied to a coefficient",
+        "low-density target contrasted with dominant modes"
+      ],
+      "lesson": "A motivation figure can be an integrated scene of examples, geometry, paths and equations instead of a collection of result plots.",
+      "caution": "Treat a conceptual landscape as conceptual; do not imply that its 3D height or paths were empirically measured.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-11 / image(10).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": {
+        "source": "https://arxiv.org/pdf/2603.19158",
+        "authors": "Kwanyoung Lee et al.",
+        "locator": "v1, p. 1, Fig. 1",
+        "pdf_sha256": "4befcfcc85f1e8985b6debbf8e33b3d3276254d1d923c27fb6a5a3bef378eb93",
+        "viewed": "2026-12-12",
+        "method": "Visual inspection of a local PDF page render before drawing",
+        "visible": "Three thumbnails point to different locations on one landscape. Dashed paths from a shared lower origin split toward the peaks, with formulas along the paths.",
+        "transfer": "Use direct leaders from two forecast traces to their coordinates on one plane. Bind area arithmetic to the boundary.",
+        "limit": "Use exact 2D coordinates. Neither terrain height nor generative paths transfer."
+      }
+    },
+    {
+      "id": "user-ref-12",
+      "title": "StyleExpert Figure 2: style encoder and MoE adapter",
+      "role": "Framework / trainability / zoom",
+      "objects": [
+        "style and target examples",
+        "style encoder",
+        "contrastive matrix",
+        "transformer layers",
+        "MoE adapter inset",
+        "LoRA experts",
+        "training and frozen glyphs",
+        "loss formulas"
+      ],
+      "relations": [
+        "two training stages",
+        "overview-to-adapter zoom",
+        "trainability states across modules"
+      ],
+      "lesson": "Real examples, module hierarchy, local mathematical losses and parameter-state symbols can coexist without equal-weight cards.",
+      "caution": "Preserve the actual frozen/trainable configuration when adapting.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-12 / image(20261212-014540).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-13",
+      "title": "SPD pose-estimation Figure 2",
+      "role": "Framework / geometry / equation coupling",
+      "objects": [
+        "scene images",
+        "feature-map stacks",
+        "covariance matrix",
+        "regression head",
+        "Cholesky triangular matrix",
+        "SO(3) geometry",
+        "bilinear and eigenvalue layers",
+        "input/output SPD matrices"
+      ],
+      "relations": [
+        "image-to-feature-to-matrix-to-pose trace",
+        "main architecture linked to two operator details",
+        "formula-to-matrix correspondence"
+      ],
+      "lesson": "Use representation-specific assets and local expansions to explain mathematical constraints and operations.",
+      "caution": "A drawn manifold or matrix pattern must correspond to the actual mathematical object.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-13 / image(20261212-014551).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    },
+    {
+      "id": "user-ref-14",
+      "title": "Point-cloud spectral-basis Figure 1",
+      "role": "Representation transformation",
+      "objects": [
+        "dragon point-cloud samples",
+        "colored spectral basis functions",
+        "smoothing-kernel operator",
+        "QR step",
+        "weighted projection",
+        "reconstruction loss"
+      ],
+      "relations": [
+        "same point-cloud object across transformations",
+        "spatial basis functions linked to algebraic operations"
+      ],
+      "lesson": "Keep the scientific object visible across representation changes; combine concrete geometry with compact linear-algebra labels.",
+      "caution": "Do not fabricate spectral values or a reconstruction example.",
+      "audit_locator": "SciVisRecipe_Reference_Observations_2026-12-12.json / user-ref-14 / image(20261212-014600).webp",
+      "audit_inspection": {
+        "date": "2026-12-12",
+        "method": "direct visual inspection",
+        "paper_claims_independently_verified": false,
+        "font_family": "unmeasured",
+        "font_size_pt": "unmeasured"
+      },
+      "audit_status": "observed_reference; adaptation not implemented or validated",
+      "original_raster_viewed_here": false,
+      "publication_view": null
+    }
+  ]
+}
