@@ -59,6 +59,18 @@ def _points(rows, plan):
         raise ValueError("Unknown landmark facet.")
     if not set(plan["annotations"]).issubset(grid):
         raise ValueError("Annotate measured conditions only.")
+    if any(
+        "anchor_ratio" in needs
+        for needs in (
+            plan.get("must", []),
+            plan.get("reading", {}).get("primary", []),
+            plan.get("reading", {}).get("local", []),
+        )
+    ):
+        if any(
+            not (series[x][2] and series[x][3]) for series in facets.values() for x in plan["annotations"]
+        ):
+            raise ValueError("A requested direct ratio needs a qualified pair at each anchor.")
     return facets, grid
 
 
@@ -162,6 +174,7 @@ def draw(plan, rows, style):
     focal = identities[method]
     strokes = style["strokes"]
     marks = plan["annotations"]
+    ranges = plan.get("show_ranges", "reading" not in plan)
     digits = plan["precision"]
     columns = min(3 if changing else 2, len(facets))
     stride = 134 if changing else 137
@@ -239,10 +252,11 @@ def draw(plan, rows, style):
         good = [x for x in grid if d[x][2] and d[x][3]]
         text(x0, top, facet, "panel_label")
         if changing:
-            text(x0, top - 10, f"Both pass  {_ranges(good)}", color=slate)
+            if ranges:
+                text(x0, top - 10, f"Both pass  {_ranges(good)}", color=slate)
             notes = [f"{x}: {_ratio(d[x][0], digits)}" if x in good else f"{x}: no pair" for x in marks]
             text(x0 + aw, top, ", ".join(notes), color=focal, align="right")
-        else:
+        elif ranges:
             text(x0 + aw, top, f"Both pass  {_ranges(good)}", color=focal, align="right")
         ax.set_xlim(grid[0] - 0.5, grid[-1] + 0.5)
         _limits(ax, [d[x][0] for x in good] if changing else shared, changing)
@@ -258,7 +272,7 @@ def draw(plan, rows, style):
         ax.set_axisbelow(True)
         ax.axhline(1, lw=strokes["reference"]["width_pt"], ls=(0, (3, 2)), color=slate)
         for x in marks:
-            if x in grid and changing:
+            if x in grid and changing and plan.get("guides", "reading" not in plan):
                 ax.axvline(x, color=guide, lw=0.7)
         for x in grid:
             v, name, _, _ = d[x]

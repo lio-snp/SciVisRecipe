@@ -42,8 +42,8 @@ def print_task(result):
     if "comparison" in result:
         for msg in comparison.summary(result["comparison"]):
             print(" ", msg)
-        if result["candidates"]:
-            print(json.dumps(result["candidates"][0]["plan"], indent=2, ensure_ascii=False))
+        for candidate in result["candidates"]:
+            print(json.dumps(candidate["plan"], indent=2, ensure_ascii=False))
     if "hierarchy" in result:
         print("  Focus", result["hierarchy"]["focal"])
         print("  Context", result["hierarchy"]["context"])

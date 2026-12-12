@@ -220,7 +220,7 @@ def select(task, *, use_feedback=True, diversify=True):
                              "Assume the stated prior. Label only what changes."})
     if "comparison" in result:
         result["reason"] = result["comparison"]["rationale"]
-        if eligible[0]["plan"]["mark"] == "lookup":
+        if result["comparison"]["selected"] == "lookup":
             result["action"] = "table"
     for name in sorted({e for entry in eligible for e in PATTERNS[entry["id"]]["illustrations"]}):
         if not set(task["objects"]) & set(INDEX["recipes"][name]["object"]):

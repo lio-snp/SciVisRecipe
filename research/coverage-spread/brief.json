@@ -7,6 +7,7 @@
   "evidence": "observed_data",
   "inputs": ["matched_conditions", "metric_values", "metric_units", "replicate_count", "interval_method"],
   "comparison": {
+    "style": {"publication": "double", "family": "editorial"},
     "duty": "robustness", "question": "uncertainty",
     "subfield": "sequential conformal forecasting", "structure": "method by dataset",
     "variable": "category", "axis": "Method", "facets": "Real time series",

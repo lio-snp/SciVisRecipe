@@ -1,0 +1,1 @@
+Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples. No qualification filter.

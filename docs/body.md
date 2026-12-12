@@ -4,7 +4,7 @@ A methods overview should expose an operation or dependency. A result should mak
 
 ## From prose to a decision
 
-Ask the author what a reader should be able to point to or quote. For instance, “the narrowest interval wins” calls for a lookup. “How much narrower as the target increases, and where does that reverse?” needs a sequence of quantitative effects. The same inputs can support both questions. Inspect the [synthetic inventory](../evals/comparisons/paper.json) and its [decision trace](../evals/comparisons/decisions.md).
+Start with the manuscript paragraph. State what a reader should be able to point to or quote. For instance, “the narrowest interval wins” calls for a lookup. “How much narrower as the target increases, and where does that reverse?” needs a sequence of quantitative effects. The same inputs can support both questions. Inspect the [synthetic inventory](../evals/comparisons/paper.json) and its [decision trace](../evals/comparisons/decisions.md).
 
 ```sh
 python3 scripts/find.py --layer papers --query "target sweep" --json
@@ -27,14 +27,14 @@ The analyst reads the claim, prior and gap and translates them into the optional
 
 ### What enters the drawing
 
-[Encoding contracts](../knowledge/comparisons.json) refine an eligible L4 composition. Each assessment records direct readings, losses, missing inputs, legend consultations, calculations, placement and a proposed gain. Legend counts estimate distinct keys to consult, not measured reader behavior. Inspect `candidates[0].plan` for the graphic, axes, facets, reference, support, annotations, table duties and later review checks. Open `visual_guidance` for related devices and proposed L5 adaptations. These are design neighbors only.
+[Encoding contracts](../knowledge/comparisons.json) refine an eligible L4 composition. Each assessment records direct readings, losses, missing inputs, legend consultations, calculations, placement and a proposed gain. Legend counts estimate distinct keys to consult, not measured reader behavior. Inspect each named `plan` for the graphic, axes, facets, reference, support, annotations, table duties and later review checks. Open `visual_guidance` for related devices and proposed L5 adaptations. These are design neighbors only.
 
 | Question | Starting comparison and alternative |
 | --- | --- |
 | fixed | Compare methods in aligned rows. Keep native units in separate panels. For exact values, prefer the table. |
-| ordered | Start with familiar native traces. Relative advantage needs paired ratios around one or signed differences around zero. Preserve changes of comparator. A single target can answer a separate snapshot question. |
+| ordered | Start with familiar native traces. Anchor relative effects to a table of paired operands or use a direct ratio or difference scale when the reader needs the effect path. Preserve changes of comparator. A single target can answer a separate snapshot question. |
 | paired | Bind each change to the same subject or evaluation unit. Inspect individual reversals against parity. |
-| contribution | Contrast absolute stage levels with signed savings divided by one starting value. Preserve the intervention order. A joint operation occupies one step. |
+| contribution | Keep levels and signed step savings on the same initial base when the reader needs the process. Compare a separate savings view for a lookup task. Preserve the intervention order. A joint operation occupies one step. |
 | uncertainty | Show an estimate and declared spread per row against the target. Keep exact statistics in the table. |
 | eligibility | Locate failures, holes or eligible winners. A status or winner grid can do this without encoding effect size. |
 | local | A time window needs an observed event clock and aligned trajectories. A local ratio reversal needs the original condition axis and common support. |
@@ -43,16 +43,43 @@ The analyst reads the claim, prior and gap and translates them into the optional
 
 ### When feedback changes the choice
 
-First apply ordinary evidence and component gates. Then reject any encoding missing a required reading, even the only candidate. A matching `decision: reselect` independently vetoes the named encodings under the specified duty and question. `exclude` suppresses that feedback record within its exception. Preference and implementation notes become review checks. A score cannot restore a rejected mark. Retain an adequate incumbent, otherwise take the first sufficient option in catalog order as a starting point. Inspect alternatives manually. The order carries no empirical quality rating. If none remain, `expand` returns a deferral. Obtain missing evidence or register and test a new composition before drawing.
+First apply ordinary evidence and component gates. Then reject any encoding missing a required reading, even the only candidate. A matching `decision: reselect` independently vetoes the named encodings under the specified duty and question. `exclude` suppresses that feedback record within its exception. Preference and implementation notes become review checks. A score cannot restore a rejected mark. A legacy brief without a reading plan retains a sufficient incumbent or a named question-specific recommendation where available. New reading plans return explicit alternatives. Neither the candidate list nor the order of the catalog records a visual decision. If none remain, `expand` returns a deferral. Obtain missing evidence or register and test a new composition before drawing.
 
 In the synthetic trace, the primary winner grid loses magnitude and trend. The same grid survives for eligible-winner lookup. The precise lookup becomes a table. In the first case the information gate alone also suffices. A separate [counterfactual test](../tests/test_comparison.py) removes and reinstates a scoped veto on an otherwise sufficient view, exercises the last-candidate case and checks its exception. No global matrix restriction follows.
 
 ### Evidence to pixels
 
-[The renderer](../scripts/body.py) calls selection again and dispatches only the selected mark. Other plans require an authored drawing. It uses the existing double-column type system, accepts a measured `width_pt` override and saves resolved fonts, physical dimensions, input digest, selection, PDF, SVG outlines and PNG. Keep the source CSV, code, task and caption together.
+[The renderer](../scripts/body.py) checks current eligibility again, then uses the requested option. Each plan names the renderer status. A manual handoff needs an authored source, proof and audit. Renderer availability gives no selection credit. Use `comparison.style` with `publication`, `family`, `typography`, `palette`, `marks` and optional paper font through the existing resolver. A measured `comparison.width_pt` overrides the profile width. Retain source, caption, actual embedded faces, physical dimensions and all three exports.
 
-* **ratio-series** needs `facet,x,ref,value,numerator,denominator,focal_ok,ref_ok`. Provide each integer setting on a shared grid, binary pass flags, native operands and their positive quotient. Leave an undefined quotient blank. A missing measurement needs explicit treatment before using this two-state adapter. Changing references use a log axis, distinct markers, switches and gaps. Fixed comparisons can show descriptive values in dots. Use `annotations` for shared targets and `landmarks` for local callouts on a changing sweep. Check the exact passing runs and annotate both sides of the important reversal when strips alone require counting.
+* **absolute-series** takes `facet,x,method,value,d,ok,pair_id` on a complete grid. List two to six methods in `methods` and keep every comparator. Use a matching sample key and dimension per facet and condition. For a root display supply positive native quantities. Use 1 for an unrestricted observation, and 1 or 0 for a measured pass or failure. Never encode missingness as failure. A shared legend fixes method identities. A scale break only uses a large empty interval that no method crosses. Check axis continuity and compare distances within a facet.
+* **stage-levels** takes the signed-steps input below with a fixed initial reference. For a process task ask for primary `levels,terminal,order` and local `sign,denominator,contribution`. Choose a short `initial_label`. The staircase or connected states show 100 Vj / V0. The saving at j is 100 (Vprev − Vj) / V0. It may be negative. Check joins and the telescoping total before rounding. A dark last state preserves the terminal comparison. Keep joint operations together and avoid attribution outside the observed order.
+
+* **ratio-series** needs `facet,x,ref,value,numerator,denominator,focal_ok,ref_ok`. Provide each integer setting on a shared grid, binary pass flags, native operands and their positive quotient. Leave an undefined quotient blank. A missing measurement needs explicit treatment before using this two-state adapter. Changing references use a log axis, distinct markers, switches and gaps. Fixed comparisons can show descriptive values in dots. Use `annotations` for shared targets and `landmarks` for local callouts on a changing sweep. Check exact passing runs. With a reading plan, `show_ranges` and `guides` default off. Restore only when the joined tracks need a second cue. Use two local labels for an important reversal.
 * **signed-steps** needs `facet,step,before,after` in consecutive order and a matching `operations` list. Each contribution is 100 times the decrease divided by the first level. The unrounded sum must telescope. Use matched, nonnegative levels, a positive base and a lower-is-better metric.
 * **interval-rows** needs `facet,method,mean,sd`, complete methods, a common numeric reference value and reported SD across at least two trials. Check the [published-data transfer](../research/coverage-spread/README.md) for a case where a whisker fits inside the point.
 
-Run the [placement review](review.md) after every material change. Ask a fresh reader to recover a change, a non-comparable case and the uncertainty definition from the figure and caption alone. Keep numerical audit, reader responses, local edits and owner approval separate.
+## Allocate evidence before previewing
+
+Use the [optimization brief](../research/optimization-path/brief.json) as a working input. Separate the following decisions.
+
+1. Keep `measure` as the scientific comparison. Record units, pairing, denominator, acceptable evidence, missingness and uncertainty. Native observations establish effects even when the display is transformed. Inspect the source tests behind the input flags. A plotting adapter checks consistency but cannot certify those tests.
+2. Add `comparison.reading`. The sentence `first` describes the initial impression. Put direct obligations in `primary`, nearby readings in `local`, and exact lookups in `table` with a `locator`. Write the neighboring `caption` and the source audit in `verify`. Neither prose field discharges a direct reading. The existing `must` and question requirements remain in force across the allowed channels.
+3. Inspect each proposal's `allocation`, including its compressed material, join and first reading. A request for relative magnitude can preserve named trajectories. Asking for `ratio` in primary requires a ratio display. For a printed ratio at measured points request `anchor_ratio` and supply `annotations` and qualified pairs. A table alone cannot supply either primary requirement.
+4. For a multi-method effect table, declare `measure` as `ratio`, require `ratio,exact,reference` in table and supply measured anchors. A fixed reference must be present. A changing reference requires its explicit `pool`. At the anchors the same rows supply unrounded operands, direction-specific best passing member, ties, identity, failed methods, unit and paired sample key. Unsupported ratios stay blank. Test the join in both directions. A table at one target does not establish every intermediate effect.
+5. With qualification, compare sparse marker fill against aligned method rows. Ask for `full_support` locally when every sampled status matters. If only the anchor matters, `anchor_status` costs less, but occlusion can overturn the compact choice. Without qualification the alternatives use shared axes or separate method rows. Ask for `crossings` directly when separate scales would break the reading.
+
+The optional portfolio `sequence` lists claim or inspected asset IDs in paper order. Record `insight`, `joins` and `boundary` for each, including a table or authored diagnosis. IDs and exact repeated statements are checked. Read across the rows for paraphrased repetitions, unexplained method changes, different denominators and the most important counterexample. No fixed sequence of figure numbers is implied.
+
+## Inspect and bind an actual decision
+
+```sh
+p=research/optimization-path
+python3 scripts/find.py --task "$p/brief.json"
+python3 scripts/body.py "$p/brief.json" "$p/data.csv" --preview absolute-series.overlay --out proofs/overlay
+python3 scripts/body.py "$p/brief.json" "$p/data.csv" --preview absolute-series.aligned --out proofs/aligned
+python3 scripts/body.py "$p/brief.json" "$p/data.csv" --decision "$p/decision.json" --out proofs/selected
+```
+
+The last command rechecks the [recorded comparison](../research/optimization-path/decision.json) and the archived previews next to that file. For a new decision, write a record next to the new previews. Use relative paths and copy each PNG digest and the digest of the corresponding `proof.json` into the review. Record concrete observations and why the chosen relation matters. Compare a second viable automatic option when available. A changed input, changed selected output or subsequent veto requires fresh review. Fonts and versions can change export bytes across machines. Keep the previous files, inspect new proofs and use a new output directory. A hash proves file identity only.
+
+Run [placement review](review.md) in two phases after source checks. First show a fresh reader only the anonymous proofs and necessary captions. Ask what stands out, what changes, what can be tracked and where the reading breaks. Then show original and reference versions and invite disagreement. Record that answer before disclosing a numerical task. Next ask for a specific comparison, verify operands, conditions, missing and failed cases, uncertainty and an exception against the source. Record the reader's exposure, the role of the table and local fixes separately from transferable conditions. Automated readers provide neither timed human results nor author acceptance.

@@ -1,0 +1,1559 @@
+{
+  "task": {
+    "claim": "The ordering of optimization errors can depend on curvature and when the run is stopped.",
+    "prior": "An early lead should persist to a fixed evaluation budget.",
+    "gap": "How do the two methods behave over the whole run, and how large is the relative error at the common budget?",
+    "position": "experiment",
+    "role": "compare_alternatives",
+    "relation": "contrast",
+    "objects": [
+      "metric"
+    ],
+    "audience": "specialist",
+    "purpose": "research",
+    "evidence": "synthetic",
+    "inputs": [
+      "matched_conditions",
+      "metric_values",
+      "metric_units",
+      "ordered_states",
+      "paired_ids",
+      "denominators"
+    ],
+    "comparison": {
+      "duty": "main_results",
+      "question": "ordered",
+      "subfield": "numerical optimization",
+      "structure": "iteration sweep",
+      "variable": "update",
+      "axis": "Update",
+      "facets": "Curvature",
+      "metric": "Distance to optimum",
+      "unit": "a.u.",
+      "direction": "lower",
+      "measure": "ratio",
+      "reference": {
+        "kind": "fixed",
+        "name": "Gradient"
+      },
+      "pairing": "Same quadratic, initial point, unit step and update index.",
+      "transform": "native",
+      "method": "Momentum",
+      "methods": [
+        "Momentum",
+        "Gradient"
+      ],
+      "identity": {
+        "Momentum": "#164E78",
+        "Gradient": "#A94824"
+      },
+      "eligibility": "none",
+      "uncertainty": "none",
+      "precision": 3,
+      "missing": "Both deterministic recurrences evaluated on every integer update.",
+      "must": [
+        "order",
+        "trend",
+        "identity",
+        "magnitude"
+      ],
+      "annotations": [
+        12
+      ],
+      "reading": {
+        "first": "Follow progress and returns away from the optimum over the whole run.",
+        "primary": [
+          "trajectories",
+          "identity",
+          "order",
+          "absolute",
+          "trend"
+        ],
+        "table": [
+          "exact",
+          "ratio",
+          "reference"
+        ],
+        "locator": "Endpoint table, curvature and update 12",
+        "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+        "verify": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction."
+      },
+      "style": {
+        "publication": "single",
+        "typography": "scientific",
+        "palette": "mineral",
+        "marks": "light"
+      }
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "metric-profile",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Compare behavior with each method's support at every condition.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [
+        {
+          "id": "update-path-ties",
+          "targets": [
+            "metric-profile"
+          ],
+          "encodings": [
+            "absolute-series"
+          ],
+          "author": "local agent review",
+          "revision": "body-v2",
+          "dimension": "implementation",
+          "decision": "conditional guidance",
+          "source": "research/optimization-path/README.md",
+          "applies": {
+            "question": "ordered",
+            "duty": "main_results",
+            "variable": "update"
+          },
+          "exclude": {},
+          "inherit": false,
+          "adjustment": 0,
+          "later_evidence": null,
+          "lesson": "Inspect coincident starts and report the first distinct update. Adjacent sampled points do not establish an observed tie between updates.",
+          "via": [
+            "metric-profile"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "plan": {
+        "duty": "main_results",
+        "question": "ordered",
+        "subfield": "numerical optimization",
+        "structure": "iteration sweep",
+        "variable": "update",
+        "axis": "Update",
+        "facets": "Curvature",
+        "metric": "Distance to optimum",
+        "unit": "a.u.",
+        "direction": "lower",
+        "measure": "ratio",
+        "reference": {
+          "kind": "fixed",
+          "name": "Gradient"
+        },
+        "pairing": "Same quadratic, initial point, unit step and update index.",
+        "transform": "native",
+        "method": "Momentum",
+        "methods": [
+          "Momentum",
+          "Gradient"
+        ],
+        "identity": {
+          "Momentum": "#164E78",
+          "Gradient": "#A94824"
+        },
+        "eligibility": "none",
+        "uncertainty": "none",
+        "precision": 3,
+        "missing": "Both deterministic recurrences evaluated on every integer update.",
+        "must": [
+          "order",
+          "trend",
+          "identity",
+          "magnitude"
+        ],
+        "annotations": [
+          12
+        ],
+        "reading": {
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "primary": [
+            "trajectories",
+            "identity",
+            "order",
+            "absolute",
+            "trend"
+          ],
+          "table": [
+            "exact",
+            "ratio",
+            "reference"
+          ],
+          "locator": "Endpoint table, curvature and update 12",
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "verify": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction."
+        },
+        "style": {
+          "publication": "single",
+          "typography": "scientific",
+          "palette": "mineral",
+          "marks": "light"
+        },
+        "mark": "absolute-series",
+        "graphic": "Compare behavior with each method's support at every condition.",
+        "x": "Update",
+        "y": "Distance to optimum (a.u.)",
+        "support": "No qualification filter.",
+        "table": "Endpoint table, curvature and update 12 — native ratio and named comparator at marked conditions.",
+        "binding": "Native operands only. Never divide plotted roots. Facet incompatible units.",
+        "review_checks": [
+          "Inspect coincident starts and report the first distinct update. Adjacent sampled points do not establish an observed tie between updates."
+        ],
+        "option": "absolute-series.aligned",
+        "variant": "aligned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [
+            "exact",
+            "ratio",
+            "reference"
+          ],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow each method on a separate, aligned row with shared scales.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Share ticks and the method key. Trade direct crossings for separation."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "application": {
+          "version": "optimization-path@1",
+          "parent": null,
+          "adapted_from": "metric-reversal",
+          "composition": "metric-profile",
+          "mark": "absolute-series",
+          "state": "reviewed",
+          "source": "research/optimization-path/recipe.json",
+          "image": "research/optimization-path/full/figure.svg",
+          "inspection": "research/optimization-path/README.md",
+          "location": "Two curvature regimes with the same iteration budget",
+          "lesson": "Inspect reversals along the path separately from the endpoint ratio. Match the endpoint table by curvature and update.",
+          "condition": "Deterministic synthetic matched updates. A crossing between samples does not identify an observed update.",
+          "evidence_for_claim": false
+        }
+      }
+    },
+    {
+      "id": "metric-profile",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Follow the focal curve among all methods, then examine the crossings.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [
+        {
+          "id": "update-path-ties",
+          "targets": [
+            "metric-profile"
+          ],
+          "encodings": [
+            "absolute-series"
+          ],
+          "author": "local agent review",
+          "revision": "body-v2",
+          "dimension": "implementation",
+          "decision": "conditional guidance",
+          "source": "research/optimization-path/README.md",
+          "applies": {
+            "question": "ordered",
+            "duty": "main_results",
+            "variable": "update"
+          },
+          "exclude": {},
+          "inherit": false,
+          "adjustment": 0,
+          "later_evidence": null,
+          "lesson": "Inspect coincident starts and report the first distinct update. Adjacent sampled points do not establish an observed tie between updates.",
+          "via": [
+            "metric-profile"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "plan": {
+        "duty": "main_results",
+        "question": "ordered",
+        "subfield": "numerical optimization",
+        "structure": "iteration sweep",
+        "variable": "update",
+        "axis": "Update",
+        "facets": "Curvature",
+        "metric": "Distance to optimum",
+        "unit": "a.u.",
+        "direction": "lower",
+        "measure": "ratio",
+        "reference": {
+          "kind": "fixed",
+          "name": "Gradient"
+        },
+        "pairing": "Same quadratic, initial point, unit step and update index.",
+        "transform": "native",
+        "method": "Momentum",
+        "methods": [
+          "Momentum",
+          "Gradient"
+        ],
+        "identity": {
+          "Momentum": "#164E78",
+          "Gradient": "#A94824"
+        },
+        "eligibility": "none",
+        "uncertainty": "none",
+        "precision": 3,
+        "missing": "Both deterministic recurrences evaluated on every integer update.",
+        "must": [
+          "order",
+          "trend",
+          "identity",
+          "magnitude"
+        ],
+        "annotations": [
+          12
+        ],
+        "reading": {
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "primary": [
+            "trajectories",
+            "identity",
+            "order",
+            "absolute",
+            "trend"
+          ],
+          "table": [
+            "exact",
+            "ratio",
+            "reference"
+          ],
+          "locator": "Endpoint table, curvature and update 12",
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "verify": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction."
+        },
+        "style": {
+          "publication": "single",
+          "typography": "scientific",
+          "palette": "mineral",
+          "marks": "light"
+        },
+        "mark": "absolute-series",
+        "graphic": "Follow the focal curve among all methods, then examine the crossings.",
+        "x": "Update",
+        "y": "Distance to optimum (a.u.)",
+        "support": "No qualification filter.",
+        "table": "Endpoint table, curvature and update 12 — native ratio and named comparator at marked conditions.",
+        "binding": "Native operands only. Never divide plotted roots. Facet incompatible units.",
+        "review_checks": [
+          "Inspect coincident starts and report the first distinct update. Adjacent sampled points do not establish an observed tie between updates."
+        ],
+        "option": "absolute-series.overlay",
+        "variant": "overlay",
+        "allocation": {
+          "main": [
+            "absolute",
+            "crossings",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [
+            "exact",
+            "ratio",
+            "reference"
+          ],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow the focal curve among all methods, then examine the crossings.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "One key. No repeated pass ranges. Link exact sampled operands to the table by facet and condition."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "application": {
+          "version": "optimization-path@1",
+          "parent": null,
+          "adapted_from": "metric-reversal",
+          "composition": "metric-profile",
+          "mark": "absolute-series",
+          "state": "reviewed",
+          "source": "research/optimization-path/recipe.json",
+          "image": "research/optimization-path/full/figure.svg",
+          "inspection": "research/optimization-path/README.md",
+          "location": "Two curvature regimes with the same iteration budget",
+          "lesson": "Inspect reversals along the path separately from the endpoint ratio. Match the endpoint table by curvature and update.",
+          "condition": "Deterministic synthetic matched updates. A crossing between samples does not identify an observed update.",
+          "evidence_for_claim": false
+        }
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "time-alignment",
+      "missing": [
+        "clock_alignment",
+        "shared_frame",
+        "time_index"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "gallery-pairs",
+      "missing": [
+        "sample_ids",
+        "samples",
+        "selection_rule"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "operation",
+        "ports"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "evidence-forest",
+      "missing": [
+        "interval_method",
+        "replicate_count"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [],
+  "evidence": "synthetic",
+  "comparison": {
+    "required": [
+      "absolute",
+      "exact",
+      "identity",
+      "magnitude",
+      "order",
+      "ratio",
+      "reference",
+      "trajectories",
+      "trend"
+    ],
+    "question": "How do the two methods behave over the whole run, and how large is the relative error at the common budget?",
+    "prior": null,
+    "action": "compare",
+    "selected": null,
+    "assessments": [
+      {
+        "mark": "ratio-series",
+        "pattern": "paired-effects",
+        "eligible": false,
+        "direct": [
+          "anchor_ratio",
+          "eligibility",
+          "full_support",
+          "identity",
+          "magnitude",
+          "order",
+          "ratio",
+          "reference",
+          "sign",
+          "trend"
+        ],
+        "lost": [
+          "absolute",
+          "exact",
+          "ratio",
+          "reference",
+          "trajectories"
+        ],
+        "missing": [
+          "eligibility_flags"
+        ],
+        "issues": [],
+        "veto": [],
+        "feedback": [
+          {
+            "id": "support-segments",
+            "targets": [
+              "paired-effects"
+            ],
+            "author": "drawing agent after independent reading",
+            "revision": "body-v1",
+            "dimension": "implementation",
+            "decision": "conditional guidance",
+            "source": "docs/body.md",
+            "lesson": "Read back the endpoints of passing runs. Where switches and gaps both interrupt lines, label joint runs and the values either side of the key reversal.",
+            "applies": {
+              "question": "ordered",
+              "measure": "ratio",
+              "duty": "main_results"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "encodings": [
+              "ratio-series"
+            ],
+            "via": [
+              "paired-effects"
+            ]
+          }
+        ],
+        "loss": "Absolute levels move to the companion table.",
+        "gain": "The vertical distance from parity and the valid run share a condition axis.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "ratio-series",
+        "allocation": {
+          "main": [
+            "anchor_ratio",
+            "eligibility",
+            "full_support",
+            "identity",
+            "magnitude",
+            "order",
+            "ratio",
+            "reference",
+            "sign",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "crossings",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [
+          {
+            "id": "update-path-ties",
+            "targets": [
+              "metric-profile"
+            ],
+            "encodings": [
+              "absolute-series"
+            ],
+            "author": "local agent review",
+            "revision": "body-v2",
+            "dimension": "implementation",
+            "decision": "conditional guidance",
+            "source": "research/optimization-path/README.md",
+            "applies": {
+              "question": "ordered",
+              "duty": "main_results",
+              "variable": "update"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "lesson": "Inspect coincident starts and report the first distinct update. Adjacent sampled points do not establish an observed tie between updates.",
+            "via": [
+              "metric-profile"
+            ]
+          }
+        ],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.overlay",
+        "allocation": {
+          "main": [
+            "absolute",
+            "crossings",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [
+            "exact",
+            "ratio",
+            "reference"
+          ],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow the focal curve among all methods, then examine the crossings.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "One key. No repeated pass ranges. Link exact sampled operands to the table by facet and condition."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [
+          {
+            "id": "update-path-ties",
+            "targets": [
+              "metric-profile"
+            ],
+            "encodings": [
+              "absolute-series"
+            ],
+            "author": "local agent review",
+            "revision": "body-v2",
+            "dimension": "implementation",
+            "decision": "conditional guidance",
+            "source": "research/optimization-path/README.md",
+            "applies": {
+              "question": "ordered",
+              "duty": "main_results",
+              "variable": "update"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "lesson": "Inspect coincident starts and report the first distinct update. Adjacent sampled points do not establish an observed tie between updates.",
+            "via": [
+              "metric-profile"
+            ]
+          }
+        ],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.aligned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [
+            "exact",
+            "ratio",
+            "reference"
+          ],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow each method on a separate, aligned row with shared scales.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Share ticks and the method key. Trade direct crossings for separation."
+        }
+      },
+      {
+        "mark": "winner-grid",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "eligibility",
+          "identity",
+          "order",
+          "winner"
+        ],
+        "lost": [
+          "absolute",
+          "exact",
+          "magnitude",
+          "ratio",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "missing": [
+          "eligibility_flags"
+        ],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Losing methods and numeric gaps disappear.",
+        "gain": "Locate eligible winners across many conditions.",
+        "legend_lookups": 1,
+        "calculation": "Magnitude cannot be recovered.",
+        "placement": "main",
+        "option": "winner-grid",
+        "allocation": {
+          "main": [
+            "eligibility",
+            "identity",
+            "order",
+            "winner"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "direction-grid",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "eligibility",
+          "identity",
+          "order",
+          "reference",
+          "sign"
+        ],
+        "lost": [
+          "absolute",
+          "exact",
+          "magnitude",
+          "ratio",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "missing": [
+          "eligibility_flags"
+        ],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Sign cannot distinguish a tiny difference from a large one.",
+        "gain": "Quickly locates changes of direction and one-sided support.",
+        "legend_lookups": 1,
+        "calculation": "Magnitude cannot be recovered.",
+        "placement": "main",
+        "option": "direction-grid",
+        "allocation": {
+          "main": [
+            "eligibility",
+            "identity",
+            "order",
+            "reference",
+            "sign"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "snapshot",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "identity",
+          "magnitude",
+          "ratio",
+          "reference",
+          "sign"
+        ],
+        "lost": [
+          "absolute",
+          "exact",
+          "order",
+          "ratio",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "All other settings disappear. Nearby points can coincide.",
+        "gain": "Exposes a change of conclusion between two denominators at one setting.",
+        "legend_lookups": 0,
+        "calculation": "Read two axes with different denominators.",
+        "placement": "supplement",
+        "option": "snapshot",
+        "allocation": {
+          "main": [
+            "identity",
+            "magnitude",
+            "ratio",
+            "reference",
+            "sign"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "winner-and-snapshot",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "eligibility",
+          "identity",
+          "order",
+          "winner"
+        ],
+        "lost": [
+          "absolute",
+          "exact",
+          "magnitude",
+          "ratio",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "missing": [
+          "eligibility_flags"
+        ],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "One magnitude snapshot cannot restore a sequence of effects.",
+        "gain": "Adds a single numerical anchor to a categorical lookup.",
+        "legend_lookups": 2,
+        "calculation": "Other magnitudes cannot be recovered.",
+        "placement": "supplement",
+        "option": "winner-and-snapshot",
+        "allocation": {
+          "main": [
+            "eligibility",
+            "identity",
+            "order",
+            "winner"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "lookup",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "eligibility",
+          "exact",
+          "identity",
+          "magnitude",
+          "ratio",
+          "reference",
+          "sign"
+        ],
+        "lost": [
+          "exact",
+          "order",
+          "ratio",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Trends require scanning and arithmetic.",
+        "gain": "Supports exact lookup without decoding marks.",
+        "legend_lookups": 0,
+        "calculation": "None",
+        "placement": "table",
+        "option": "lookup",
+        "allocation": {
+          "main": [
+            "absolute",
+            "eligibility",
+            "exact",
+            "identity",
+            "magnitude",
+            "ratio",
+            "reference",
+            "sign"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "difference-series",
+        "pattern": "paired-effects",
+        "eligible": false,
+        "direct": [
+          "difference",
+          "eligibility",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "sign",
+          "trend"
+        ],
+        "lost": [
+          "absolute",
+          "exact",
+          "ratio",
+          "reference",
+          "trajectories"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Absolute levels require the companion table.",
+        "gain": "Retains signed gaps on an additive scale without unstable quotients.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "difference-series",
+        "allocation": {
+          "main": [
+            "difference",
+            "eligibility",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "sign",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+          "validate": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction.",
+          "first": "Follow progress and returns away from the optimum over the whole run.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      }
+    ],
+    "references": [
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-f3",
+        "locator": "Fig. 3, p. 8",
+        "section": "§5.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "target sweep",
+        "variable": "nominal coverage from 0.50 to 0.95",
+        "metric": "empirical coverage as a fraction, area for particles and volume for drone",
+        "identity": "one legend spans both rows and all three columns",
+        "uncertainty": "shading spans two standard deviations on each side across three runs",
+        "observation": "Top panels place coverage against a diagonal. The row below tracks size on matching horizontal positions with separate scales.",
+        "interpretation": "Follow one method through both rows to tell when a small region undercovers.",
+        "adaptation": "Align the sampled targets. If reporting a ratio, name the reference and mark unsupported comparisons at the same x.",
+        "limits": "The original curves show levels. A ratio requires matched data. Repeat bands require compatible replication.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The rising curves above and the separation at high targets below survive page reduction. The red path recurs in all six panels.",
+          "identity": "One key below the grid names the color-coded paths. Small dots locate measured targets. The diagonal has its own dashed stroke.",
+          "transfer": "Keep the focal trajectory and strong alternatives continuous over observed settings. Read down a column at a shared target before comparing across settings.",
+          "caution": "Broad overlapping fills can draw more attention than the paths. The caption rules out some low-coverage results even though their size curves remain visible."
+        },
+        "grouping": "target sweep by method and simulation setting"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-f1",
+        "locator": "Fig. 1, p. 8",
+        "section": "§5.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "target sweep",
+        "variable": "five nominal levels from 0.75 through 0.95",
+        "metric": "coverage fraction and interval width in solar response units",
+        "identity": "one legend spans ARIMA and four EnbPI regressors across both feature sets",
+        "uncertainty": "§5.1 describes ten trials for randomized algorithms and one ARIMA fit. Shading statistic unspecified.",
+        "observation": "Coverage and width alternate across four panels. The visible target guide rises with the horizontal coordinate.",
+        "interpretation": "Readers can follow a short interval back to undercoverage under the same setting.",
+        "adaptation": "Align target ticks and preserve a method key across paired metrics.",
+        "limits": "The caption mentions 0.9 but the visible guide slopes. Verify the actual target at each x. Do not copy the conflicting description.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "Rising paths largely coincide in the coverage plots. Their separation is easier to see in the width plots.",
+          "identity": "One key spans the page. Method colors recur across the two pairs of panels. Dots locate the five target settings.",
+          "transfer": "Keep near-ties visible and unaltered. Carry the method key into the neighboring metric so the reader can test both properties.",
+          "caution": "Do not reuse a predictive model color for a different comparison group without an explicit new key."
+        },
+        "grouping": "target sweep by predictor and feature set"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-f4",
+        "locator": "Fig. 4, p. 9",
+        "section": "§5.3",
+        "duty": "main_results",
+        "questions": [
+          "ordered"
+        ],
+        "structure": "training size sweep",
+        "variable": "training fraction from 0.3 to 0.7",
+        "metric": "precision, recall and F1 as fractions",
+        "identity": "nine named detectors share a key across three panels",
+        "uncertainty": "no trial spread displayed",
+        "observation": "Three small plots use a single method key above a common range of training fractions.",
+        "interpretation": "Side-by-side metrics reveal when good recall and poor precision lead to a different F1 ranking.",
+        "adaptation": "Use aligned sweeps when the same intervention changes multiple quantities. Directly label focal traces if a shared key becomes crowded.",
+        "limits": "All three quantities concern detection. They cannot be interpreted as interval coverage or size.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The high blue path is easy to follow in the outer plots. The crowded lower paths are harder to identify.",
+          "identity": "A single nine-method key sits above three metrics. Points track the training fractions across panels.",
+          "transfer": "Check the same method at the same fraction across all metrics. Use sparse direct labels at ambiguous crossings.",
+          "caution": "A visually isolated method in one metric need not lead in another. Verify the overlapping alternatives before describing an advantage."
+        },
+        "grouping": "training fraction by detector on a common classification dataset"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "horizon sweep",
+        "variable": "number of prediction steps",
+        "metric": "coverage fraction and area in separate panels",
+        "identity": "shared four-method legend with Copula-RNN label",
+        "uncertainty": "bands shown, definition absent in this caption",
+        "observation": "Two narrow plots align horizon ticks. Only the coverage plot has a target line.",
+        "interpretation": "The reader compares degradation and growth as the forecast extends.",
+        "adaptation": "Reuse the shared x and compact placement when the same methods face longer horizons.",
+        "limits": "Horizon differs from target coverage. Table 2 beside the plots concerns another experiment.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The red coverage path stays near the guide while the size paths fan out to the right.",
+          "identity": "Color recurs across the pair. Dots mark the sampled horizons and the horizontal guide belongs to coverage only.",
+          "transfer": "Use adjacent axes for quantities with different units. Keep ticks aligned where the independent variable is identical.",
+          "caution": "The method key changes wording across figures. Resolve aliases in the manuscript before propagating colors."
+        },
+        "grouping": "forecast horizon by method on particle simulation"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-f7",
+        "locator": "Figs. 7–8, pp. 17–18",
+        "section": "Appendix C.2",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "target sweep",
+        "variable": "nominal confidence for daily and weekly forecasts",
+        "metric": "coverage fraction, daily or weekly mean width",
+        "identity": "five legend entries include two copula backbones",
+        "uncertainty": "shading shown without a local definition",
+        "observation": "The daily and weekly panels repeat the same two questions at different horizons.",
+        "interpretation": "An appendix can test sensitivity to aggregation without expanding the main comparison.",
+        "adaptation": "Retain the grouping and give each resolution its own units and horizon.",
+        "limits": "The appendix reassigns some method colors. Keep identity consistent in a new manuscript.",
+        "evidence": "reported results",
+        "grouping": "target sweep repeated at two temporal resolutions"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-t3",
+        "locator": "Table 3, p. 19 and Table 4, p. 20",
+        "section": "Appendix C.4",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "ordered",
+          "exact"
+        ],
+        "structure": "horizon sweep",
+        "variable": "90% and 99% targets, then 1, 5 and 15 drone steps",
+        "metric": "coverage percent and reported size columns",
+        "identity": "backbones stay explicit in method names",
+        "uncertainty": "plus/minus entries, local definition absent",
+        "observation": "Expanded method rows repeat paired columns for each setting.",
+        "interpretation": "The appendix preserves detail omitted by main plots.",
+        "adaptation": "Attach a lookup table to an ordered comparison when multiple backbones need exact values.",
+        "limits": "Check units before reuse. Table 3 prints an impossible 691.5 coverage entry. Table 4 is drone, while Fig. 5 is particle.",
+        "evidence": "reported results",
+        "grouping": "backbone by target and method by horizon"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-f11",
+        "locator": "Table 5, p. 20 and Fig. 11, p. 21",
+        "section": "Appendix C.5",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "ordered",
+          "uncertainty"
+        ],
+        "structure": "paired policies",
+        "variable": "step within prediction horizon",
+        "metric": "table coverage and area, plot of per-step nominal probability",
+        "identity": "fixed and varying searches with a Bonferroni reference",
+        "uncertainty": "Fig. 11 shows standard deviation across three runs",
+        "observation": "A horizontal policy and a varying trace appear in each dataset panel. Summary outcomes stay in the table.",
+        "interpretation": "Similar aggregate outcomes can hide different allocations across steps.",
+        "adaptation": "Pair parameter diagnostics with outcomes only when the parameter explains the comparison.",
+        "limits": "The caption calls both curves blue. The legend distinguishes them. These are policy contrasts, not sequential increments.",
+        "evidence": "reported results",
+        "grouping": "two search policies with stepwise parameter traces"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f4",
+        "locator": "Fig. 4, p. 8",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "ordered series index, window length 50 for wind and 100 for solar and electric",
+        "metric": "rolling coverage fraction and width in series units",
+        "identity": "four method traces repeat across the left and right panels",
+        "uncertainty": "shading describes trial variation. Exact multiplier is unspecified in the caption.",
+        "observation": "Each series has synchronized coverage and width plots. A horizontal guide appears on the coverage side.",
+        "interpretation": "The reader locates local deterioration and width changes hidden by Table 3.",
+        "adaptation": "Preserve window length, time alignment and method keys. Label exceptions on the corresponding segment.",
+        "limits": "The four methods form a subset of Table 3. Overlapping windows are dependent. Index and physical time differ across datasets.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "At column width the width traces separate more clearly than the tightly packed rolling coverage paths. The bright magenta band attracts attention.",
+          "identity": "The black path identifies the same method on both sides of each row. Repeated insets name four methods. The lines carry local dynamics without point symbols.",
+          "transfer": "Preserve the time correspondence within each row and read across at the dip. Try one shared key when inset keys compete with the data.",
+          "caution": "Windows differ by series. The marginal values in Table 3 cannot certify the coverage of a local window."
+        },
+        "grouping": "rolling windows by data index and method"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "case",
+        "questions": [
+          "local",
+          "ordered",
+          "paired"
+        ],
+        "structure": "time series",
+        "variable": "prediction index within each panel, horizon across panels",
+        "metric": "wind speed in m/s and per-panel coverage and width",
+        "identity": "EnbPI at steps 1 and 4, SPCI at steps 1 through 4",
+        "uncertainty": "colored bands are predictive intervals around the series",
+        "observation": "Small multiples overlay observations on bands and give summary values above each axis.",
+        "interpretation": "The reader can inspect adaptation at a particular time and see which horizons are comparable.",
+        "adaptation": "Use the intersection of observed conditions for direct contrasts and mark missing combinations.",
+        "limits": "Check vertical limits across panels. Predictive bands and variability across runs answer different questions.",
+        "evidence": "selected example",
+        "grouping": "forecast intervals over the same wind segment by horizon"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-fa1",
+        "locator": "Figs. A.1–A.2, p. 19",
+        "section": "Appendix B.1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered"
+        ],
+        "structure": "time series",
+        "variable": "test time and residual lag on separate axes",
+        "metric": "rolling coverage fraction, interval width and unitless partial correlation",
+        "identity": "SPCI before adjustment for drift and changepoint simulations",
+        "uncertainty": "rolling window of 50 per §5.1. PACF uses 300 or 200 residuals.",
+        "observation": "Vertical marks at indices 500 and 1500 line up with coverage dips and wider intervals. Separate lag panels examine residual dependence.",
+        "interpretation": "Timing distinguishes an abrupt failure and recovery from an aggregate shortfall.",
+        "adaptation": "Align event guides across local metrics when event times are known. Keep lag separate from time.",
+        "limits": "The simulation provides the changepoints. A visual dip alone does not establish a cause.",
+        "evidence": "reported results",
+        "grouping": "two simulated regimes with aligned event and lag views"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-f2",
+        "locator": "Fig. 2, p. 8",
+        "section": "§5.1",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "uncertainty",
+          "eligibility"
+        ],
+        "structure": "training size sweep",
+        "variable": "training shares labeled 0.1, 0.19 and 0.28",
+        "metric": "coverage fraction around 0.9 and width in solar response units",
+        "identity": "within-group boxes for EnbPI, ICP and weighted ICP",
+        "uncertainty": "ten independent trials per box",
+        "observation": "Grouped boxes repeat in matched coverage and width blocks with columns for Ridge, NN and RNN.",
+        "interpretation": "The spread answers whether a result is stable as training data vary.",
+        "adaptation": "Preserve the replicate unit and the grouping key. Separate the two metrics while keeping conditions aligned.",
+        "limits": "Boxes require replicate distributions or documented quantiles. Mean and standard deviation cannot supply them. The x title says percent but tick labels look fractional.",
+        "evidence": "reported results",
+        "grouping": "training share by regressor, feature set, method and trial"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-t1",
+        "locator": "Table 1, p. 7",
+        "section": "§5",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "exact"
+        ],
+        "structure": "method by dataset",
+        "variable": "nominal coverage fixed at 90%",
+        "metric": "coverage in percent, area or volume in domain units",
+        "identity": "five method columns within each dataset",
+        "uncertainty": "plus/minus values printed, statistic unspecified in this caption",
+        "observation": "Gray entries mark missed coverage. Size sits immediately below coverage.",
+        "interpretation": "One can qualify a method before comparing its size and check the exact printed values.",
+        "adaptation": "Keep the lookup table and pair each effect with the actual eligibility rule.",
+        "limits": "Empirical coverage is a different test from two lower bounds. Keep area and volume on their own scales.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "A bold final column stands out before the smaller uncertainty figures.",
+          "identity": "Dataset separators hold coverage and size together under each method heading. Gray type marks failed entries.",
+          "transfer": "Keep precise values and their conditions together at the named target. Tell readers which simulated settings correspond to the sweep.",
+          "caution": "The table covers additional datasets and includes a method absent from the sweep key. Check row and column correspondence. Faint gray can disappear in print."
+        },
+        "grouping": "dataset blocks by method with paired metric rows"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-t6",
+        "locator": "Table 6, p. 21 and Table 7, p. 22",
+        "section": "Appendix C.6",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "exact",
+          "eligibility"
+        ],
+        "structure": "method by dataset",
+        "variable": "90% target",
+        "metric": "coverage percent and reported area",
+        "identity": "particle alternatives first, then EllipsoidalCP and CopulaCPTS by domain",
+        "uncertainty": "plus/minus entries without a local definition",
+        "observation": "The appendix places new comparator families in separate tables.",
+        "interpretation": "These extend baseline coverage while preserving the main table size.",
+        "adaptation": "Name the comparator family and mark where its domain support changes.",
+        "limits": "Audit dimensionality before combining the size columns across tables.",
+        "evidence": "reported results",
+        "grouping": "extra baselines by dataset"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "spci-t3",
+        "locator": "Table 3, p. 9",
+        "section": "§5.2",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "exact",
+          "uncertainty",
+          "eligibility"
+        ],
+        "structure": "method by dataset",
+        "variable": "nominal coverage 0.9",
+        "metric": "coverage fraction and interval width in each series’ units. Appendix B describes wind in m/s, electric transfer and solar irradiance.",
+        "identity": "method rows persist across wind, electric and solar column pairs",
+        "uncertainty": "parentheses give standard deviation across three independent trials",
+        "observation": "Each dataset header pairs a marginal coverage column with width. DeepAR and TFT occupy a separate row block.",
+        "interpretation": "Precise entries allow direct lookup of both metrics before considering a local episode.",
+        "adaptation": "Preserve the pair, the reported precision and the spread definition. Use separate width scales in a plot.",
+        "limits": "The published summaries cannot reconstruct paired runs or confidence intervals for differences. A rounded mean is not a lower bound.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "A stable sequence of paired columns lets the eye scan a method across three series.",
+          "identity": "The method name anchors each row. Series order differs from Fig. 4 and two extra methods appear below a rule.",
+          "transfer": "Carry series names across the table and local plots. Keep the reported standard deviations beside the corresponding means.",
+          "caution": "Matching by ordinal position would exchange the Electric and Solar series."
+        },
+        "grouping": "six methods by three real series at a fixed target"
+      }
+    ],
+    "rationale": "Compare the named proposals at placement size. Supply an explicit reviewed decision."
+  },
+  "reason": "Compare the named proposals at placement size. Supply an explicit reviewed decision.",
+  "hierarchy": {
+    "focal": "How do the two methods behave over the whole run, and how large is the relative error at the common budget?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

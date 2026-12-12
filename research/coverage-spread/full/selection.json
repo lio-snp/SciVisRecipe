@@ -20,6 +20,10 @@
       "interval_method"
     ],
     "comparison": {
+      "style": {
+        "publication": "double",
+        "family": "editorial"
+      },
       "duty": "robustness",
       "question": "uncertainty",
       "subfield": "sequential conformal forecasting",
@@ -146,6 +150,10 @@
       "omit": [],
       "avoid": "Spread is not an interval for a difference. Do not claim significance from overlap.",
       "plan": {
+        "style": {
+          "publication": "double",
+          "family": "editorial"
+        },
         "duty": "robustness",
         "question": "uncertainty",
         "subfield": "sequential conformal forecasting",
@@ -280,6 +288,10 @@
       "omit": [],
       "avoid": "Avoid area comparisons across mixed units.",
       "plan": {
+        "style": {
+          "publication": "double",
+          "family": "editorial"
+        },
         "duty": "robustness",
         "question": "uncertainty",
         "subfield": "sequential conformal forecasting",
@@ -598,6 +610,13 @@
         "adaptation": "Preserve the pair, the reported precision and the spread definition. Use separate width scales in a plot.",
         "limits": "The published summaries cannot reconstruct paired runs or confidence intervals for differences. A rounded mean is not a lower bound.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "A stable sequence of paired columns lets the eye scan a method across three series.",
+          "identity": "The method name anchors each row. Series order differs from Fig. 4 and two extra methods appear below a rule.",
+          "transfer": "Carry series names across the table and local plots. Keep the reported standard deviations beside the corresponding means.",
+          "caution": "Matching by ordinal position would exchange the Electric and Solar series."
+        },
         "grouping": "six methods by three real series at a fixed target"
       },
       {
@@ -656,6 +675,13 @@
         "adaptation": "Align the sampled targets. If reporting a ratio, name the reference and mark unsupported comparisons at the same x.",
         "limits": "The original curves show levels. A ratio requires matched data. Repeat bands require compatible replication.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The rising curves above and the separation at high targets below survive page reduction. The red path recurs in all six panels.",
+          "identity": "One key below the grid names the color-coded paths. Small dots locate measured targets. The diagonal has its own dashed stroke.",
+          "transfer": "Keep the focal trajectory and strong alternatives continuous over observed settings. Read down a column at a shared target before comparing across settings.",
+          "caution": "Broad overlapping fills can draw more attention than the paths. The caption rules out some low-coverage results even though their size curves remain visible."
+        },
         "grouping": "target sweep by method and simulation setting"
       },
       {
@@ -711,6 +737,13 @@
         "adaptation": "Reuse the shared x and compact placement when the same methods face longer horizons.",
         "limits": "Horizon differs from target coverage. Table 2 beside the plots concerns another experiment.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The red coverage path stays near the guide while the size paths fan out to the right.",
+          "identity": "Color recurs across the pair. Dots mark the sampled horizons and the horizontal guide belongs to coverage only.",
+          "transfer": "Use adjacent axes for quantities with different units. Keep ticks aligned where the independent variable is identical.",
+          "caution": "The method key changes wording across figures. Resolve aliases in the manuscript before propagating colors."
+        },
         "grouping": "forecast horizon by method on particle simulation"
       },
       {
@@ -769,9 +802,9 @@
         "grouping": "backbone by target and method by horizon"
       }
     ],
-    "rationale": "Retain an adequate incumbent, then use the first sufficient reading in the catalog."
+    "rationale": "Provisional reading match. Inspect the visual hierarchy before drawing."
   },
-  "reason": "Retain an adequate incumbent, then use the first sufficient reading in the catalog.",
+  "reason": "Provisional reading match. Inspect the visual hierarchy before drawing.",
   "hierarchy": {
     "focal": "How far is each published mean from the target and what variation across runs accompanies it?",
     "compress": [],

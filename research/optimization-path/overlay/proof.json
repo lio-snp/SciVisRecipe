@@ -1,0 +1,15 @@
+{
+  "option": "absolute-series.overlay",
+  "inputs": {
+    "brief": "b7a50454d33d51efb4a7e11c21cd6c691c65246b71ceeaa877fbc361c7082a81",
+    "data": "8642c1505d2d607ab8a05b85b19cb27de734421db8adc658fc876c7175f5f729"
+  },
+  "files": {
+    "caption.txt": "dff1ac6a9a317b153cb6aca08bac9f47404725725976dc9ccf7ec2fd5bbe036e",
+    "figure.pdf": "adf43c10cc06275bbcd2789a08c86f65e2a2a990625fcd48710950940115cd4c",
+    "figure.png": "22c71594929176d1ca8345a73282d903b1a85d6467fb5674bffdd6c78e81a105",
+    "figure.svg": "4c42336021882f4825ea92b62be624f9b2f65db94f22cc7cf46389d3d5ba295b",
+    "resolved.json": "335280b4a25588dd6df3c20bc22a9bc67466728d675a96e3a3ef8a244c197988",
+    "table.csv": "41d7aa2b593bc1e8f4d8da8836207396bbd669819d77c5bb28b006a5b22a79b0"
+  }
+}

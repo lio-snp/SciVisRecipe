@@ -11,6 +11,7 @@ else:
     from lineage import feedback_for
 
 VIEWS = load("comparisons")
+AUTOMATIC = {"absolute-series", "stage-levels", "signed-steps", "ratio-series", "interval-rows"}
 INPUTS = {"eligibility_flags", "reference_ids", "native_values"}
 READS = {
     "fixed": {"identity", "absolute", "magnitude"},
@@ -93,12 +94,28 @@ def required(c):
     if c.get("current") and c["current"] not in VIEWS:
         raise ValueError("Unknown prior encoding")
     needs = READS[q] | set(must)
-    if c["measure"] == "absolute":
+    if "reading" in c:
+        r = c["reading"]
+        if not isinstance(r, dict) or any(
+            not isinstance(r.get(k), str) or not r[k].strip() for k in ("first", "caption", "verify")
+        ):
+            raise ValueError("State the first reading, neighboring caption and verification duty")
+        for channel in ("primary", "local", "table"):
+            if not isinstance(r.get(channel, []), list) or not all(
+                isinstance(v, str) for v in r.get(channel, [])
+            ):
+                raise ValueError(f"List reading.{channel} requirements")
+        if not r.get("primary"):
+            raise ValueError("Specify what must be directly visible")
+        needs |= set(r["primary"] + r.get("local", []) + r.get("table", []))
+    if c["measure"] == "absolute" and "reading" not in c:
         needs.add("absolute")
     if c["measure"] == "status":
         needs.add("eligibility")
     if c["measure"] in ("ratio", "difference", "contribution"):
-        needs |= {c["measure"], "magnitude"}
+        needs.add("magnitude")
+        if "reading" not in c or c["measure"] == "contribution":
+            needs.add(c["measure"])
     if c["eligibility"] != "none":
         needs.add("eligibility")
     if c["uncertainty"] != "none":
@@ -111,12 +128,12 @@ def required(c):
 def recipe(c, mark, row):
     """A concrete drawing handoff. The associated pattern still supplies layout and type."""
     x, y = c["axis"], c["metric"] + " (" + c["unit"] + ")"
-    if mark in ("signed-steps", "stage-levels"):
-        x, y = (
-            ("Savings (% of initial " + c["metric"].lower() + ")", c["facets"])
-            if mark == "signed-steps"
-            else (x, y)
-        )
+    if mark == "signed-steps":
+        x, y = "Savings (% of initial " + c["metric"].lower() + ")", c["facets"]
+    elif mark == "stage-levels":
+        y = "Remaining " + c["metric"].lower() + " (% of initial)"
+    elif mark == "absolute-series" and c["transform"] == "root":
+        y = c.get("ylabel", "Root scale of " + c["metric"].lower())
     elif mark == "ratio-series":
         y = c["metric"] + " ratio"
     elif mark in ("paired-change", "difference-series"):
@@ -155,6 +172,108 @@ def recipe(c, mark, row):
     )
 
 
+def allocate(c, mark, variant, view, shown, needed, issues):
+    """Assign readings only to implemented components with a specific join."""
+    r = c["reading"]
+    local = set(view.get("local", []))
+    table = set()
+    support = view.get("support", "")
+    if mark == "absolute-series":
+        methods = c.get("methods", [])
+        if (
+            not isinstance(methods, list)
+            or not 2 <= len(methods) <= 6
+            or not all(isinstance(m, str) and m.strip() for m in methods)
+            or len(set(methods)) != len(methods)
+            or c["method"] not in methods
+            or not set(methods) <= set(c["identity"])
+        ):
+            issues.append("Declare the complete ordered method key")
+            methods = []
+        shown |= {"trajectories", "crossings"}
+        if (
+            c["measure"] in ("ratio", "difference")
+            and c["reference"]["kind"] == "fixed"
+            and c["reference"]["name"] not in methods
+        ):
+            issues.append("Include the fixed comparator in the method key")
+        if c["transform"] == "root":
+            shown.discard("absolute")
+            shown.add("root_scale")
+        if c["reference"]["kind"] == "changing":
+            shown.discard("reference")
+        if c["eligibility"] == "none":
+            local.clear()
+            shown.discard("eligibility")
+            support = "No qualification filter."
+            if variant == "aligned":
+                view = dict(
+                    view,
+                    first="Follow each method on a separate, aligned row with shared scales.",
+                    compress="Share ticks and the method key. Trade direct crossings for separation.",
+                )
+                shown.discard("crossings")
+        elif not c.get("annotations"):
+            issues.append("Specify the marked qualification anchors")
+        if r.get("table"):
+            # The renderer derives a keyed table from the very same native observations.
+            if not r.get("locator") or not c.get("annotations"):
+                issues.append("A companion lookup needs a locator and measured conditions")
+            if c["measure"] == "ratio":
+                table = {"ratio", "exact", "reference"}
+                names = c["reference"].get("pool", [c["reference"]["name"]])
+                if (
+                    not isinstance(names, list)
+                    or not names
+                    or not all(isinstance(m, str) for m in names)
+                    or len(set(names)) != len(names)
+                    or c["method"] in names
+                    or not set(names) <= set(methods)
+                    or (c["reference"]["kind"] == "changing" and c["direction"] == "target")
+                    or (c["reference"]["kind"] == "fixed" and names != [c["reference"]["name"]])
+                    or (c["reference"]["kind"] == "changing" and "pool" not in c["reference"])
+                ):
+                    issues.append("Invalid comparator set")
+    if mark == "stage-levels":
+        if c["transform"] != "native":
+            issues.append("Normalize original levels before comparing contributions")
+        shown.clear()
+        shown.update({"identity", "order", "levels", "terminal", "magnitude"})
+    if mark == "ratio-series" and c.get("annotations"):
+        # A numeric label at a specified measured condition is stronger than a ratio axis.
+        shown.add("anchor_ratio")
+    if mark == "ratio-series":
+        shown.add("full_support")
+        if c["measure"] != "ratio":
+            issues.append("Specify a native ratio before requesting a ratio scale")
+    direct = set(r["primary"])
+    close = set(r.get("local", []))
+    lookup = set(r.get("table", []))
+    lost = (
+        (needed - shown - local - (table & lookup))
+        | (direct - shown)
+        | (close - local - shown)
+        | (lookup - table)
+    )
+    if "eligibility" in needed and "eligibility" not in shown:
+        lost.add("eligibility")
+    allocation = dict(
+        main=sorted(shown),
+        local=sorted(local),
+        table=sorted(table & lookup),
+        caption=r["caption"],
+        validate=r["verify"],
+        first=view.get("first", r["first"]),
+        binding=(
+            "Match facet, condition, method, native unit and paired observations."
+            if mark != "stage-levels"
+            else "Match by facet and consecutive stage ID on one base."
+        ),
+        compress=view.get("compress", "Use one explanation per distinct reading."),
+    )
+    return lost, allocation, support
+
+
 def decide(task, candidates, blocked, use_feedback):
     c = task["comparison"]
     needed = required(c)
@@ -163,6 +282,7 @@ def decide(task, candidates, blocked, use_feedback):
     unavailable = {o["id"]: o for o in blocked}
     records, options = [], []
     prior = c.get("current")
+    layouts = "reading" in c
     for mark, row in VIEWS.items():
         if c["question"] not in row["questions"] and mark != prior:
             continue
@@ -209,7 +329,14 @@ def decide(task, candidates, blocked, use_feedback):
             needs.add("reference_ids")
         if c["transform"] == "root" and c["measure"] != "status":
             needs.add("native_values")
-        if mark == "signed-steps" and c["direction"] != "lower":
+        if (
+            layouts
+            and mark == "absolute-series"
+            and c["measure"] in ("ratio", "difference")
+            and c["reference"]["name"] == c["method"]
+        ):
+            issues.append("A comparison needs a distinct reference")
+        if mark in ("signed-steps", "stage-levels") and c["direction"] != "lower":
             issues.append("Savings require a lower-is-better quantity")
         if c["variable"] in ("category", "fixed") and "order" in needed:
             issues.append("No measured ordering for this reading")
@@ -226,33 +353,84 @@ def decide(task, candidates, blocked, use_feedback):
             else []
         )
         veto = [f["id"] for f in feedback if f["decision"] == "reselect"]
-        lost = sorted(needed - shown)
-        ok = not (lost or missing or veto or issues)
-        records.append(
-            dict(
+        variants = row.get("variants", {}) if layouts else {}
+        for variant, view in (variants or {"": {}}).items():
+            faults = list(issues)
+            primary = set(shown)
+            name = f"{mark}.{variant}" if variant else mark
+            loss = needed - primary
+            if layouts:
+                loss, allocation, support = allocate(c, mark, variant, view, primary, needed, faults)
+            ok = not (loss or missing or veto or faults)
+            assessment = dict(
                 mark=mark,
                 pattern=pattern,
                 eligible=ok,
-                direct=sorted(shown),
-                lost=lost,
+                direct=sorted(primary),
+                lost=sorted(loss),
                 missing=missing,
-                issues=issues,
+                issues=faults,
                 veto=veto,
                 feedback=feedback,
                 **{k: row[k] for k in ("loss", "gain", "legend_lookups", "calculation", "placement")},
             )
-        )
-        if ok:
-            plan = recipe(c, mark, row)
-            plan["review_checks"] = [f["lesson"] for f in feedback]
-            options.append(
-                dict(avail, plan=plan, focus=row["graphic"], feedback=avail["feedback"] + feedback)
-            )
-    # Retain a sufficient incumbent. Selection failures override any aesthetic preference.
-    options.sort(key=lambda o: o["plan"]["mark"] != prior)
-    chosen = options[0]["plan"]["mark"] if options else None
+            if layouts:
+                assessment.update(option=name, allocation=allocation)
+            records.append(assessment)
+            if ok:
+                plan = recipe(c, mark, row)
+                plan["review_checks"] = [f["lesson"] for f in feedback]
+                if layouts:
+                    plan.update(
+                        option=name,
+                        variant=variant,
+                        allocation=allocation,
+                        renderer="automatic" if mark in AUTOMATIC else "manual handoff",
+                    )
+                    if support:
+                        plan["support"] = support
+                    if allocation["table"]:
+                        plan["table"] = (
+                            f"{c['reading']['locator']} — native ratio and named comparator at marked conditions."
+                        )
+                    if variant:
+                        plan["graphic"] = view["first"]
+                options.append(
+                    dict(avail, plan=plan, focus=plan["graphic"], feedback=avail["feedback"] + feedback)
+                )
+    # A provisional legacy recommendation never resolves a comparison of rendered proposals.
+    names = {o["plan"]["mark"] for o in options}
+    if layouts:
+        chosen = "lookup" if names == {"lookup"} else None
+    elif prior in names:
+        chosen = prior
+    elif len(names) == 1:
+        chosen = next(iter(names))
+    else:
+        default = {
+            "eligibility": "support-map",
+            "uncertainty": "interval-rows",
+            "fixed": "aligned-dots",
+        }.get(c["question"])
+        chosen = default if default in names else None
+    options.sort(key=lambda o: (o["plan"]["mark"] != chosen, o["plan"].get("option", o["plan"]["mark"])))
     change = (
-        "expand" if not chosen else "select" if not prior else "retain" if prior == chosen else "replace"
+        "expand"
+        if not options
+        else (
+            "compare"
+            if not chosen
+            else "select" if not prior else "retain" if prior == chosen else "replace"
+        )
+    )
+    rationale = (
+        "No eligible primary. Find more evidence or register a different composition."
+        if not options
+        else (
+            "Compare the named proposals at placement size. Supply an explicit reviewed decision."
+            if not chosen
+            else "Provisional reading match. Inspect the visual hierarchy before drawing."
+        )
     )
     decision = dict(
         required=sorted(needed),
@@ -262,21 +440,23 @@ def decide(task, candidates, blocked, use_feedback):
         selected=chosen,
         assessments=records,
         references=examples(c),
-        rationale=(
-            "Retain an adequate incumbent, then use the first sufficient reading in the catalog."
-            if chosen
-            else "No eligible primary. Find more evidence or register a different composition."
-        ),
+        rationale=rationale,
     )
     return options, decision
 
 
 def summary(decision):
-    yield f"{decision['action']} · {decision['prior'] or 'no incumbent'} → {decision['selected'] or 'expand search'}"
+    if decision["action"] == "compare":
+        yield decision["rationale"]
+    else:
+        yield f"{decision['action']} · {decision['prior'] or 'no incumbent'} → {decision['selected'] or 'expand search'}"
     for row in decision["assessments"]:
         if not row["eligible"]:
             causes = row["lost"] + row["missing"] + row["issues"] + row["veto"]
-            yield f"Withhold {row['mark']} — {', '.join(causes)}"
+            yield f"Withhold {row.get('option',row['mark'])} — {', '.join(causes)}"
+        elif "allocation" in row:
+            a = row["allocation"]
+            yield f"Preview {row['option']} — {a['first']} {a['compress']}"
         elif row["mark"] == decision["selected"]:
             yield f"Gain — {row['gain']} Limit — {row['loss']}"
             for f in row["feedback"]:
@@ -288,6 +468,9 @@ def summary(decision):
 def validate(patterns, inputs):
     """Validate cross-links without awarding a visual rating."""
     for mark, row in VIEWS.items():
+        for view in row.get("variants", {}).values():
+            if not all(view.get(k) for k in ("first", "compress", "support", "local")):
+                raise ValueError(f"Incomplete comparison proposal for {mark}")
         if (
             row["pattern"] not in patterns
             or not row["questions"]

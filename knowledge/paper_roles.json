@@ -111,6 +111,13 @@
         "adaptation": "Keep the lookup table and pair each effect with the actual eligibility rule.",
         "limits": "Empirical coverage is a different test from two lower bounds. Keep area and volume on their own scales.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "A bold final column stands out before the smaller uncertainty figures.",
+          "identity": "Dataset separators hold coverage and size together under each method heading. Gray type marks failed entries.",
+          "transfer": "Keep precise values and their conditions together at the named target. Tell readers which simulated settings correspond to the sweep.",
+          "caution": "The table covers additional datasets and includes a method absent from the sweep key. Check row and column correspondence. Faint gray can disappear in print."
+        },
         "grouping": "dataset blocks by method with paired metric rows"
       },
       {
@@ -133,6 +140,13 @@
         "adaptation": "Align the sampled targets. If reporting a ratio, name the reference and mark unsupported comparisons at the same x.",
         "limits": "The original curves show levels. A ratio requires matched data. Repeat bands require compatible replication.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The rising curves above and the separation at high targets below survive page reduction. The red path recurs in all six panels.",
+          "identity": "One key below the grid names the color-coded paths. Small dots locate measured targets. The diagonal has its own dashed stroke.",
+          "transfer": "Keep the focal trajectory and strong alternatives continuous over observed settings. Read down a column at a shared target before comparing across settings.",
+          "caution": "Broad overlapping fills can draw more attention than the paths. The caption rules out some low-coverage results even though their size curves remain visible."
+        },
         "grouping": "target sweep by method and simulation setting"
       },
       {
@@ -174,6 +188,13 @@
         "adaptation": "Reuse the shared x and compact placement when the same methods face longer horizons.",
         "limits": "Horizon differs from target coverage. Table 2 beside the plots concerns another experiment.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The red coverage path stays near the guide while the size paths fan out to the right.",
+          "identity": "Color recurs across the pair. Dots mark the sampled horizons and the horizontal guide belongs to coverage only.",
+          "transfer": "Use adjacent axes for quantities with different units. Keep ticks aligned where the independent variable is identical.",
+          "caution": "The method key changes wording across figures. Resolve aliases in the manuscript before propagating colors."
+        },
         "grouping": "forecast horizon by method on particle simulation"
       },
       {
@@ -444,6 +465,13 @@
         "adaptation": "Preserve the pair, the reported precision and the spread definition. Use separate width scales in a plot.",
         "limits": "The published summaries cannot reconstruct paired runs or confidence intervals for differences. A rounded mean is not a lower bound.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "A stable sequence of paired columns lets the eye scan a method across three series.",
+          "identity": "The method name anchors each row. Series order differs from Fig. 4 and two extra methods appear below a rule.",
+          "transfer": "Carry series names across the table and local plots. Keep the reported standard deviations beside the corresponding means.",
+          "caution": "Matching by ordinal position would exchange the Electric and Solar series."
+        },
         "grouping": "six methods by three real series at a fixed target"
       },
       {
@@ -466,6 +494,13 @@
         "adaptation": "Preserve window length, time alignment and method keys. Label exceptions on the corresponding segment.",
         "limits": "The four methods form a subset of Table 3. Overlapping windows are dependent. Index and physical time differ across datasets.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "At column width the width traces separate more clearly than the tightly packed rolling coverage paths. The bright magenta band attracts attention.",
+          "identity": "The black path identifies the same method on both sides of each row. Repeated insets name four methods. The lines carry local dynamics without point symbols.",
+          "transfer": "Preserve the time correspondence within each row and read across at the dip. Try one shared key when inset keys compete with the data.",
+          "caution": "Windows differ by series. The marginal values in Table 3 cannot certify the coverage of a local window."
+        },
         "grouping": "rolling windows by data index and method"
       },
       {
@@ -509,6 +544,13 @@
         "adaptation": "Identify the shared methods and explicitly state what was withheld.",
         "limits": "No run-level pairing is printed. This cannot identify an additive contribution for each component.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The upper line groups methods while a second line repeats the coverage and width pair.",
+          "identity": "One pair per method describes a single setting. The caption identifies the change relative to Table 1.",
+          "transfer": "Retain an explicit setting label. Use the table to compare alternatives in parallel.",
+          "caution": "Reading across the methods as if they were successive states would invent a sequence and an attribution."
+        },
         "grouping": "feature availability comparison against Table 1"
       },
       {
@@ -664,6 +706,13 @@
         "adaptation": "Align target ticks and preserve a method key across paired metrics.",
         "limits": "The caption mentions 0.9 but the visible guide slopes. Verify the actual target at each x. Do not copy the conflicting description.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "Rising paths largely coincide in the coverage plots. Their separation is easier to see in the width plots.",
+          "identity": "One key spans the page. Method colors recur across the two pairs of panels. Dots locate the five target settings.",
+          "transfer": "Keep near-ties visible and unaltered. Carry the method key into the neighboring metric so the reader can test both properties.",
+          "caution": "Do not reuse a predictive model color for a different comparison group without an explicit new key."
+        },
         "grouping": "target sweep by predictor and feature set"
       },
       {
@@ -707,6 +756,13 @@
         "adaptation": "Use a separate strip for status when effect magnitude already needs a quantitative axis. Match extents before vertically aligning values.",
         "limits": "An observation hit differs from qualification of two methods. State the test and denominator explicitly. Selected hours cannot estimate a population rate.",
         "evidence": "selected examples",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "Sparse and frequent misses are easier to distinguish on separate binary rows than among the interval bounds.",
+          "identity": "Hour labels link the traces to hit records. The two rows use different date ranges.",
+          "transfer": "For a common range, align the status strip with the measured conditions and explain its test once. If ranges differ, draw distinct axes.",
+          "caution": "An apparently aligned strip can invite a false pointwise match. Compare the first and last dates before reading vertically."
+        },
         "grouping": "selected hours by date with bounds and a status strip"
       },
       {
@@ -727,6 +783,13 @@
         "adaptation": "Use aligned sweeps when the same intervention changes multiple quantities. Directly label focal traces if a shared key becomes crowded.",
         "limits": "All three quantities concern detection. They cannot be interpreted as interval coverage or size.",
         "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The high blue path is easy to follow in the outer plots. The crowded lower paths are harder to identify.",
+          "identity": "A single nine-method key sits above three metrics. Points track the training fractions across panels.",
+          "transfer": "Check the same method at the same fraction across all metrics. Use sparse direct labels at ambiguous crossings.",
+          "caution": "A visually isolated method in one metric need not lead in another. Verify the overlapping alternatives before describing an advantage."
+        },
         "grouping": "training fraction by detector on a common classification dataset"
       }
     ],

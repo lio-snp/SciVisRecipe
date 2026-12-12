@@ -1,0 +1,15 @@
+{
+  "version": "optimization-path@1",
+  "parent": null,
+  "adapted_from": "metric-reversal",
+  "composition": "metric-profile",
+  "mark": "absolute-series",
+  "state": "reviewed",
+  "source": "research/optimization-path/recipe.json",
+  "image": "research/optimization-path/full/figure.svg",
+  "inspection": "research/optimization-path/README.md",
+  "location": "Two curvature regimes with the same iteration budget",
+  "lesson": "Inspect reversals along the path separately from the endpoint ratio. Match the endpoint table by curvature and update.",
+  "condition": "Deterministic synthetic matched updates. A crossing between samples does not identify an observed update.",
+  "evidence_for_claim": false
+}

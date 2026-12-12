@@ -45,12 +45,36 @@
     "requires": [
       "ordered_states"
     ],
-    "graphic": "Native traces by method, separate facets per unit. Identify the reference at each condition, break at gaps and align support to x.",
-    "loss": "Readers must pair methods and calculate relative effects.",
-    "gain": "Preserves original units and method trajectories.",
+    "graphic": "Trace each named method across the measured grid. Keep the member curves even when the qualifying reference changes.",
+    "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+    "gain": "Trace the same method through separation and crossing without changing its visual identity.",
     "legend_lookups": 1,
     "calculation": "Divide matched values for a ratio.",
-    "placement": "main"
+    "placement": "main",
+    "variants": {
+      "overlay": {
+        "first": "Follow the focal curve among all methods, then examine the crossings.",
+        "support": "Marker fill indicates eligibility only at the marked targets.",
+        "compress": "One key. No repeated pass ranges. Link exact sampled operands to the table by facet and condition.",
+        "local": [
+          "anchor_status"
+        ]
+      },
+      "aligned": {
+        "first": "Compare behavior with each method's support at every condition.",
+        "support": "Status rows follow the method key. The vertical guide locates the table comparison.",
+        "compress": "No repeated ranges or endpoint badges. Reserve space for the status rows.",
+        "local": [
+          "anchor_status",
+          "full_support"
+        ]
+      }
+    },
+    "example": {
+      "recipe": "research/optimization-path/recipe.json",
+      "reference": "fixed",
+      "uncertainty": "none"
+    }
   },
   "signed-steps": {
     "pattern": "ablation-ladder",
@@ -84,12 +108,34 @@
       "absolute"
     ],
     "requires": [],
-    "graphic": "Absolute stage levels with changes relative to the previous stage.",
-    "loss": "Local percentages do not add.",
-    "gain": "Preserves each absolute stage.",
+    "graphic": "Keep levels on one initial scale and bind a signed saving to each transition.",
+    "loss": "Finer differences require the source table. The order does not isolate joint interventions.",
+    "gain": "Trace initial, intermediate and final states and see exactly where an expansion occurs.",
     "legend_lookups": 0,
-    "calculation": "Recompute differences and divide by the initial level.",
-    "placement": "main"
+    "calculation": "Read the level and adjacent signed decrease on the same base.",
+    "placement": "main",
+    "variants": {
+      "staircase": {
+        "first": "Trace the full intervention sequence and the remaining fraction at its end.",
+        "support": "Each label gives the saving from the preceding state.",
+        "compress": "Share an ordered operation key. Preserve joint names.",
+        "local": [
+          "contribution",
+          "sign",
+          "denominator"
+        ]
+      },
+      "connected": {
+        "first": "Follow the connected states and compare adjacent savings separately.",
+        "support": "Each saving is printed under its destination state.",
+        "compress": "Use a common stage key and one starting level.",
+        "local": [
+          "contribution",
+          "sign",
+          "denominator"
+        ]
+      }
+    }
   },
   "interval-rows": {
     "pattern": "evidence-forest",

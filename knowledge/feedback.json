@@ -587,6 +587,125 @@
       "encodings": [
         "ratio-series"
       ]
+    },
+    {
+      "id": "trace-continuity",
+      "targets": [
+        "metric-profile"
+      ],
+      "encodings": [
+        "absolute-series"
+      ],
+      "author": "owner via task",
+      "revision": "body-v2",
+      "dimension": "preference",
+      "decision": "conditional guidance",
+      "source": "docs/body.md",
+      "applies": {
+        "question": "ordered",
+        "duty": "main_results",
+        "variable": "coverage_target"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "The owner preferred the original multi-method curves over a changing quotient with repeated strips. Compare the visibility of strong rivals, crossings and the focal trajectory at print size."
+    },
+    {
+      "id": "stage-continuity",
+      "targets": [
+        "ablation-ladder"
+      ],
+      "encodings": [
+        "stage-levels"
+      ],
+      "author": "owner via task",
+      "revision": "body-v2",
+      "dimension": "preference",
+      "decision": "conditional guidance",
+      "source": "docs/body.md",
+      "applies": {
+        "question": "contribution",
+        "duty": "ablation",
+        "variable": "configuration"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "The owner preferred the original cumulative process to separate bars. Preserve the terminal state and compare a connected alternative. Recompute adjacent labels on one starting base."
+    },
+    {
+      "id": "aligned-status-review",
+      "targets": [
+        "metric-profile"
+      ],
+      "encodings": [
+        "absolute-series"
+      ],
+      "author": "local agent review",
+      "revision": "body-v2",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "docs/body.md",
+      "applies": {
+        "question": "ordered",
+        "duty": "main_results",
+        "variable": "coverage_target"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "When traces coincide, inspect ambiguous hollow markers before choosing the smaller layout. Align a status row to each method if eligibility changes between marked points. Match the row key to the line key."
+    },
+    {
+      "id": "update-path-ties",
+      "targets": [
+        "metric-profile"
+      ],
+      "encodings": [
+        "absolute-series"
+      ],
+      "author": "local agent review",
+      "revision": "body-v2",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "research/optimization-path/README.md",
+      "applies": {
+        "question": "ordered",
+        "duty": "main_results",
+        "variable": "update"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Inspect coincident starts and report the first distinct update. Adjacent sampled points do not establish an observed tie between updates."
+    },
+    {
+      "id": "stage-label-ownership",
+      "targets": [
+        "ablation-ladder"
+      ],
+      "encodings": [
+        "stage-levels"
+      ],
+      "author": "local agent review",
+      "revision": "body-v2",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "docs/body.md",
+      "applies": {
+        "question": "contribution",
+        "duty": "ablation"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "At a near-zero step inspect space below the facet title. A row of numbers below destinations aids lookup but can look cumulative. State the common base and sign beside the key."
     }
   ]
 }

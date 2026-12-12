@@ -1,0 +1,19 @@
+{
+  "choice": "absolute-series.overlay",
+  "why": "Use one coordinate system per curvature. The changing order near the end is the reader's question. The adjacent table gives the exact matched endpoint effect. Neither method needs a status channel.",
+  "authority": "Local design decision after agent review. Owner approval pending.",
+  "previews": {
+    "absolute-series.aligned": {
+      "path": "aligned",
+      "observation": "The rebound is isolated, but vertical row position can be mistaken for the error ordering. Comparing near ties requires aligning two scales by eye.",
+      "sha256": "47f8948b2e4ac0ae849965d72af1199ee2354f850aa5894dcfff33622e41b3f8",
+      "proof_sha256": "fd0cf91aa049a376bc9132a3847a57f09a094258174067304947ddedcc50a289"
+    },
+    "absolute-series.overlay": {
+      "path": "overlay",
+      "observation": "The two distances exchange order visibly. Initial ties overlap and the endpoint values require the table.",
+      "sha256": "22c71594929176d1ca8345a73282d903b1a85d6467fb5674bffdd6c78e81a105",
+      "proof_sha256": "f81ee9be5c8f7f8584d8e15e35777388bc6f0d2765572d0d0e2f373b1fff6d15"
+    }
+  }
+}

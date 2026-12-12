@@ -1,0 +1,15 @@
+{
+  "option": "absolute-series.aligned",
+  "inputs": {
+    "brief": "b7a50454d33d51efb4a7e11c21cd6c691c65246b71ceeaa877fbc361c7082a81",
+    "data": "8642c1505d2d607ab8a05b85b19cb27de734421db8adc658fc876c7175f5f729"
+  },
+  "files": {
+    "caption.txt": "dff1ac6a9a317b153cb6aca08bac9f47404725725976dc9ccf7ec2fd5bbe036e",
+    "figure.pdf": "917feaa7badb18c3a4b2c30462e34d2cc5b3d5fb395b7a9fe495e69b3eb1ea70",
+    "figure.png": "47f8948b2e4ac0ae849965d72af1199ee2354f850aa5894dcfff33622e41b3f8",
+    "figure.svg": "37cdb75ce60b37deb2bd7512ecf32cbb39d2ef3b455e14a1e0b6ecb5db2770ab",
+    "resolved.json": "95c9216cdda55a1714710cf35b412315ee4fc25328af1b400f8dc732de5bc398",
+    "table.csv": "41d7aa2b593bc1e8f4d8da8836207396bbd669819d77c5bb28b006a5b22a79b0"
+  }
+}

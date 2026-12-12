@@ -1,0 +1,87 @@
+{
+  "claim": "The ordering of optimization errors can depend on curvature and when the run is stopped.",
+  "prior": "An early lead should persist to a fixed evaluation budget.",
+  "gap": "How do the two methods behave over the whole run, and how large is the relative error at the common budget?",
+  "position": "experiment",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "objects": [
+    "metric"
+  ],
+  "audience": "specialist",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "inputs": [
+    "matched_conditions",
+    "metric_values",
+    "metric_units",
+    "ordered_states",
+    "paired_ids",
+    "denominators"
+  ],
+  "comparison": {
+    "duty": "main_results",
+    "question": "ordered",
+    "subfield": "numerical optimization",
+    "structure": "iteration sweep",
+    "variable": "update",
+    "axis": "Update",
+    "facets": "Curvature",
+    "metric": "Distance to optimum",
+    "unit": "a.u.",
+    "direction": "lower",
+    "measure": "ratio",
+    "reference": {
+      "kind": "fixed",
+      "name": "Gradient"
+    },
+    "pairing": "Same quadratic, initial point, unit step and update index.",
+    "transform": "native",
+    "method": "Momentum",
+    "methods": [
+      "Momentum",
+      "Gradient"
+    ],
+    "identity": {
+      "Momentum": "#164E78",
+      "Gradient": "#A94824"
+    },
+    "eligibility": "none",
+    "uncertainty": "none",
+    "precision": 3,
+    "missing": "Both deterministic recurrences evaluated on every integer update.",
+    "must": [
+      "order",
+      "trend",
+      "identity",
+      "magnitude"
+    ],
+    "annotations": [
+      12
+    ],
+    "reading": {
+      "first": "Follow progress and returns away from the optimum over the whole run.",
+      "primary": [
+        "trajectories",
+        "identity",
+        "order",
+        "absolute",
+        "trend"
+      ],
+      "table": [
+        "exact",
+        "ratio",
+        "reference"
+      ],
+      "locator": "Endpoint table, curvature and update 12",
+      "caption": "Distance from zero for f(x) = h x²/2. Both methods start at 1 with a unit step. Momentum uses coefficient 0.75 and zero initial velocity. The endpoint table compares Momentum to Gradient at update 12 within each curvature. These are deterministic examples.",
+      "verify": "Check each update against the recurrence and the terminal ratio against paired distances. Absolute values erase direction."
+    },
+    "style": {
+      "publication": "single",
+      "typography": "scientific",
+      "palette": "mineral",
+      "marks": "light"
+    }
+  }
+}

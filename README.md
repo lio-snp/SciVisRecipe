@@ -10,6 +10,8 @@ Download or clone the checkout and open the [offline Stylebook](stylebook/index.
 
 [Trace one winner grid through two different decisions](evals/comparisons/decisions.md) and [compare paper-level precedents](docs/paper-roles.md). Use the [body comparison guide](docs/body.md) to test a candidate against required readings, then [replay a published-data example](research/coverage-spread/README.md).
 
+[Compare two rendered proposals for one optimization problem](research/optimization-path/README.md). Follow a method through a reversal, then look up the exact endpoint effect. A named review binds the choice to the inspected files.
+
 ![Reported marginal coverage against one target](research/coverage-spread/full/figure.png)
 
 ### Choose the first thing a reader should see

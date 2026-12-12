@@ -4,16 +4,20 @@ import argparse
 import csv
 from hashlib import sha256
 import json
-from math import ceil, floor, isclose, isfinite
+from math import ceil, floor, isfinite
 from pathlib import Path
 from typing import TYPE_CHECKING
+from tempfile import TemporaryDirectory
+from shutil import copytree
 
 if TYPE_CHECKING or __package__:
-    from . import render, ratio_view
+    from . import render, ratio_view, traces, stages
     from .planning import select
 else:
     import render
     import ratio_view
+    import stages
+    import traces
     from planning import select
 
 from matplotlib.text import Text
@@ -24,22 +28,7 @@ LABEL_BG = dict(facecolor="white", edgecolor="none", pad=0.35)
 
 def changes(rows, operations):
     """Savings telescope only on a common base and an uninterrupted chain."""
-    by_unit = {}
-    for row in rows:
-        chain = by_unit.setdefault(row["facet"], [])
-        start, end = float(row["before"]), float(row["after"])
-        if not (isfinite(start) and isfinite(end) and start >= 0 and end >= 0):
-            raise ValueError("Require finite nonnegative levels")
-        if int(row["step"]) != len(chain) + 1 or (chain and not isclose(chain[-1][1], start)):
-            raise ValueError("Unmatched successive stages")
-        chain.append((start, end))
-    result = {}
-    for unit, chain in by_unit.items():
-        base = chain[0][0]
-        if not base or len(chain) != len(operations):
-            raise ValueError("Need a positive baseline and all named stages")
-        result[unit] = [100 * (a - b) / base for a, b in chain]
-    return result
+    return {facet: savings for facet, (_, savings) in stages.levels(rows, operations).items()}
 
 
 def signed_steps(plan, rows, spec):
@@ -170,20 +159,119 @@ def intervals(plan, rows, spec):
     return page
 
 
-DRAW = {"ratio-series": ratio_view.draw, "signed-steps": signed_steps, "interval-rows": intervals}
+DRAW = {
+    "ratio-series": ratio_view.draw,
+    "signed-steps": signed_steps,
+    "interval-rows": intervals,
+    "absolute-series": traces.draw,
+    "stage-levels": stages.draw,
+}
 
 
-def generate(brief, data, out):
-    decision = select(json.loads(brief.read_text()))
-    if decision["action"] != "propose":
-        raise ValueError(f"Do not draw: {decision['action']} — {decision['reason']}")
-    selected = decision["candidates"][0]
+def companion(plan, rows):
+    """Join the exact readout at the same conditions as the plotted methods, before any transform."""
+    ref = plan["reference"]
+    names = ref.get("pool", [ref["name"]])
+    method = plan["method"]
+    grouped = {}
+    for row in rows:
+        key = (row["facet"], float(row["x"]))
+        grouped.setdefault(key, {})[row["method"]] = row
+    for (facet, x), group in grouped.items():
+        if x not in plan["annotations"]:
+            continue
+        focal = group[method]
+        passing = [m for m in names if group[m]["ok"] == "1"]
+        if any(float(group[m]["value"]) <= 0 for m in passing):
+            raise ValueError("A ratio needs a positive native denominator.")
+        if ref["kind"] == "changing" and passing:
+            best = min if plan["direction"] == "lower" else max
+            value = best(float(group[m]["value"]) for m in passing)
+            passing = [m for m in passing if float(group[m]["value"]) == value]
+        for name in passing or ([ref["name"]] if ref["kind"] == "fixed" else [""]):
+            denom = group[name]["value"] if name else ""
+            ratio = float(focal["value"]) / float(denom) if passing and focal["ok"] == "1" else None
+            if ratio is not None and not isfinite(ratio):
+                raise ValueError("Invalid native ratio")
+            yield dict(
+                facet=facet,
+                x=x,
+                method=method,
+                value=focal["value"],
+                ok=focal["ok"],
+                reference=name,
+                denominator=denom,
+                reference_ok=int(bool(passing)),
+                ratio=ratio,
+                failed_methods=" | ".join(m for m in plan["methods"] if group[m]["ok"] == "0"),
+                unit=plan["unit"],
+                d=focal["d"],
+                pair_id=focal["pair_id"],
+            )
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def save(path, obj):
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+
+
+def reviewed(path, options, inputs):
+    """Recheck eligibility, source binding and the actual inspected exports."""
+    record = json.loads(path.read_text())
+    choice = record["choice"]
+    if choice not in options or not record["why"].strip():
+        raise ValueError("Unavailable choice or missing rationale")
+    eligible = {key for key, row in options.items() if row["plan"]["mark"] in DRAW}
+    inspected = set(record["previews"])
+    if choice not in inspected or not inspected <= eligible or len(inspected) < min(2, len(eligible)):
+        raise ValueError("Include the selected proof and a viable alternative when available")
+    for key, review in record["previews"].items():
+        root = path.parent / review["path"]
+        proof = json.loads((root / "proof.json").read_text())
+        if (
+            digest(root / "proof.json") != review["proof_sha256"]
+            or proof["inputs"] != inputs
+            or proof["option"] != key
+            or not review["observation"].strip()
+            or proof["files"]["figure.png"] != review["sha256"]
+            or any(digest(root / name) != h for name, h in proof["files"].items())
+        ):
+            raise ValueError(f"Stale or mismatched review for {key}")
+    return record
+
+
+def generate(brief, data, out, *, preview=None, decision=None):
+    result = select(json.loads(brief.read_text()))
+    if result["action"] != "propose" or "comparison" not in result:
+        raise ValueError(f"Do not draw: {result['action']} — {result['reason']}")
+    inputs = {"brief": digest(brief), "data": digest(data)}
+    options = {c["plan"].get("option", c["plan"]["mark"]): c for c in result["candidates"]}
+    record = reviewed(decision, options, inputs) if decision else None
+    choice = record["choice"] if record else preview or result["comparison"]["selected"]
+    if choice not in options:
+        raise ValueError("Name an eligible --preview or give a reviewed --decision")
+    selected = options[choice]
     plan = selected["plan"]
-    if plan["mark"] not in DRAW:
+    if plan["mark"] not in DRAW or (
+        plan["mark"] in ("stage-levels", "absolute-series") and "variant" not in plan
+    ):
         raise ValueError("No automatic renderer for this plan. Follow its explicit handoff.")
+    if (out / "proof.json").exists():
+        old = json.loads((out / "proof.json").read_text())
+        if old["option"] != choice or old["inputs"] != inputs:
+            raise ValueError("Use a separate folder for a different proposal or source revision.")
+    if (out / "decision.json").exists() and (
+        not record or record != json.loads((out / "decision.json").read_text())
+    ):
+        raise ValueError("Keep the reviewed export. Use a fresh output path for a different decision.")
     render.configure()
-    spec = render.resolve(render.DESIGN, selected, publication="double", family="editorial")
+    spec = render.resolve(render.DESIGN, selected, **plan.get("style", {}))
     spec["width_pt"] = plan.get("width_pt", spec["width_pt"])
+    if not isfinite(spec["width_pt"]) or spec["width_pt"] <= 0:
+        raise ValueError("Choose a positive publication width.")
     with data.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     if not rows:
@@ -196,16 +284,32 @@ def generate(brief, data, out):
         bounds = label.get_window_extent()
         if not all(fig.bbox.padded(0.2).contains(*xy) for xy in bounds.get_points()):
             raise ValueError(f"Outside page: {label.get_text()}")
-    # Reuse the existing export contract, including embedded-face and SVG inspection.
     page.used.update(
-        min_text_pt=min(t.get_fontsize() for t in labels),
-        source_sha256=sha256(data.read_bytes()).hexdigest(),
-        mark=plan["mark"],
+        min_text_pt=min(t.get_fontsize() for t in labels), source_sha256=inputs["data"], mark=plan["mark"]
     )
-    out.mkdir(parents=True, exist_ok=True)
-    page.save(out)
-    (out / "selection.json").write_text(json.dumps(decision, indent=2, ensure_ascii=False) + "\n")
-    print(selected["id"], plan["mark"], out)
+    with TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        page.save(dest)
+        if "allocation" in plan:
+            (dest / "caption.txt").write_text(plan["reading"]["caption"] + " " + plan["support"] + "\n")
+            if plan["allocation"]["table"]:
+                table = list(companion(plan, rows))
+                with (dest / "table.csv").open("w", newline="") as f:
+                    writer = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
+                    writer.writeheader()
+                    writer.writerows(table)
+            files = {p.name: digest(p) for p in sorted(dest.iterdir()) if p.is_file()}
+            if record:
+                preview_path = decision.parent / record["previews"][choice]["path"]
+                if files != json.loads((preview_path / "proof.json").read_text())["files"]:
+                    raise ValueError("Selected output changed since review. Recheck the preview.")
+                save(dest / "decision.json", record)
+                result["comparison"].update(action="reviewed", selected=choice, rationale=record["why"])
+                result["reason"] = record["why"]
+            save(dest / "proof.json", dict(option=choice, inputs=inputs, files=files))
+        save(dest / "selection.json", result)
+        copytree(dest, out, dirs_exist_ok=True)
+    print(selected["id"], choice, out)
 
 
 if __name__ == "__main__":
@@ -213,5 +317,8 @@ if __name__ == "__main__":
     parser.add_argument("brief", type=Path)
     parser.add_argument("data", type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--preview")
+    group.add_argument("--decision", type=Path)
     args = parser.parse_args()
-    generate(args.brief, args.data, args.out)
+    generate(args.brief, args.data, args.out, preview=args.preview, decision=args.decision)
