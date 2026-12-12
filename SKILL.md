@@ -21,6 +21,10 @@ python3 scripts/find.py --coverage
 
 Substitute the paper's own file for the example. Inspect the returned decision and [selection rules](docs/selection.md). Cross-reference a sufficient existing figure, consolidate repeated questions, or identify the specific evidence needed to proceed. Respect a request for proposals only. When the claim warrants a figure, continue through rendering and review.
 
+For quantitative body claims, read the [paper-level precedents](docs/paper-roles.md) and open the source pages and captions. Identify the separate jobs of the table, main figure, diagnostic and appendix. Translate the claim, prior and gap into [comparison requirements](docs/body.md) before choosing marks. Preserve the incumbent as a candidate. Record paired units, variable order, denominator identity and switches, eligibility, precision and uncertainty. Inspect the lost readings and scoped vetoes. Follow a table or deferral decision. A legacy metric layout alone leaves the encoding undecided.
+
+Inspect the selected plan and the linked L4 and L5 examples. Use `python3 scripts/body.py BRIEF DATA --out FOLDER` for a supported plan or author the specified drawing. Ask a fresh reader for the magnitude, comparator, qualifying range and a case that cannot be decided. Give the figure and caption without the answer or source. Keep the draft, check the revision at placement size and write back scoped lessons. A missing effect requires reselection. A misplaced label needs local revision.
+
 For an opening or a crowded placement use [the scene decisions](docs/scenes.md). Record the concrete entry, visible tension and basis, dominant scene, available materials, expansion and compression, and expected visual transfer. Add `presentation` to the brief as in [the rim comparison](scenes/rim/brief.json). Inspect the returned views and lettering after checking the evidence decision. A lookup, an existing figure or a missing measurement may end the drawing task here.
 
 ## 2. Look at the source figures before drawing

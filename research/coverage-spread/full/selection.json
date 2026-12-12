@@ -1,0 +1,780 @@
+{
+  "task": {
+    "claim": "The reported marginal coverage of one competing method falls short on solar but clears the same nominal level on the other series.",
+    "prior": "The average across datasets might suggest uniformly adequate marginal coverage.",
+    "gap": "How far is each published mean from the target and what variation across runs accompanies it?",
+    "position": "experiment",
+    "role": "summarize_evidence",
+    "relation": "contrast",
+    "objects": [
+      "metric"
+    ],
+    "audience": "specialist",
+    "purpose": "research",
+    "evidence": "observed_data",
+    "inputs": [
+      "matched_conditions",
+      "metric_values",
+      "metric_units",
+      "replicate_count",
+      "interval_method"
+    ],
+    "comparison": {
+      "duty": "robustness",
+      "question": "uncertainty",
+      "subfield": "sequential conformal forecasting",
+      "structure": "method by dataset",
+      "variable": "category",
+      "axis": "Method",
+      "facets": "Real time series",
+      "metric": "Marginal coverage",
+      "unit": "%",
+      "direction": "target",
+      "measure": "absolute",
+      "reference": {
+        "kind": "fixed",
+        "name": "Nominal coverage",
+        "value": 90
+      },
+      "pairing": "Same benchmark by dataset. Trial matching unavailable.",
+      "transform": "native",
+      "method": "SPCI",
+      "identity": {
+        "SPCI": "#314B85",
+        "EnbPI": "#A53B2D",
+        "AdaptiveCI": "#68737D",
+        "NEX-CP": "#68737D",
+        "DeepAR": "#68737D",
+        "TFT": "#68737D"
+      },
+      "eligibility": "none",
+      "uncertainty": "SD",
+      "repeats": 3,
+      "precision": 0,
+      "missing": "No absent cells in Table 3",
+      "must": [
+        "absolute",
+        "spread",
+        "reference",
+        "identity"
+      ]
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "evidence-forest",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Points with labelled intervals against a common reference, one row per method.",
+      "perspective": "statistical",
+      "fit": {
+        "relation": "contrast",
+        "role": "summarize_evidence",
+        "objects": [
+          "metric"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "interval_method",
+          "matched_conditions",
+          "metric_units",
+          "metric_values",
+          "replicate_count"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [
+        {
+          "id": "interval-label-clearance",
+          "targets": [
+            "evidence-forest"
+          ],
+          "author": "drawing agent after independent reading",
+          "revision": "body-v1",
+          "dimension": "implementation",
+          "decision": "conditional guidance",
+          "source": "research/coverage-spread/README.md",
+          "lesson": "Compare whisker length to marker width at placement size. Label reported equality and unusually small SDs directly. Keep the precise spread in a table.",
+          "applies": {
+            "question": "uncertainty"
+          },
+          "exclude": {},
+          "inherit": false,
+          "adjustment": 0,
+          "later_evidence": null,
+          "encodings": [
+            "interval-rows"
+          ],
+          "via": [
+            "evidence-forest"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Spread is not an interval for a difference. Do not claim significance from overlap.",
+      "plan": {
+        "duty": "robustness",
+        "question": "uncertainty",
+        "subfield": "sequential conformal forecasting",
+        "structure": "method by dataset",
+        "variable": "category",
+        "axis": "Method",
+        "facets": "Real time series",
+        "metric": "Marginal coverage",
+        "unit": "%",
+        "direction": "target",
+        "measure": "absolute",
+        "reference": {
+          "kind": "fixed",
+          "name": "Nominal coverage",
+          "value": 90
+        },
+        "pairing": "Same benchmark by dataset. Trial matching unavailable.",
+        "transform": "native",
+        "method": "SPCI",
+        "identity": {
+          "SPCI": "#314B85",
+          "EnbPI": "#A53B2D",
+          "AdaptiveCI": "#68737D",
+          "NEX-CP": "#68737D",
+          "DeepAR": "#68737D",
+          "TFT": "#68737D"
+        },
+        "eligibility": "none",
+        "uncertainty": "SD",
+        "repeats": 3,
+        "precision": 0,
+        "missing": "No absent cells in Table 3",
+        "must": [
+          "absolute",
+          "spread",
+          "reference",
+          "identity"
+        ],
+        "mark": "interval-rows",
+        "graphic": "Points with labelled intervals against a common reference, one row per method.",
+        "x": "Marginal coverage (%)",
+        "y": "Method",
+        "support": "No qualification filter.",
+        "annotations": [],
+        "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
+        "binding": "Native operands only. Never divide plotted roots. Facet incompatible units.",
+        "review_checks": [
+          "Compare whisker length to marker width at placement size. Label reported equality and unusually small SDs directly. Keep the precise spread in a table."
+        ]
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/evidence-forest.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "uncertainty-crossing"
+        ],
+        "proposed_recipes": [
+          "interval-by-site"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "application": {
+          "version": "coverage-spread@2",
+          "parent": "coverage-spread@1",
+          "adapted_from": "interval-by-site",
+          "composition": "evidence-forest",
+          "mark": "interval-rows",
+          "state": "reviewed",
+          "source": "research/coverage-spread/recipe.json",
+          "image": "research/coverage-spread/full/figure.svg",
+          "inspection": "research/coverage-spread/README.md",
+          "location": "Method rows on three matched coverage axes",
+          "lesson": "Mark reported equality and unusually narrow spread beside the point. Keep the SD definition with the target.",
+          "condition": "A common numeric target and reported means with between-trial SD in one compatible unit. No inference about a paired difference.",
+          "evidence_for_claim": false
+        }
+      }
+    },
+    {
+      "id": "metric-profile",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Table by method and condition with units, supplied precision, qualification, reported spread and explicit operands for derived cells.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "contrast",
+        "role": "summarize_evidence",
+        "objects": [
+          "metric"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "plan": {
+        "duty": "robustness",
+        "question": "uncertainty",
+        "subfield": "sequential conformal forecasting",
+        "structure": "method by dataset",
+        "variable": "category",
+        "axis": "Method",
+        "facets": "Real time series",
+        "metric": "Marginal coverage",
+        "unit": "%",
+        "direction": "target",
+        "measure": "absolute",
+        "reference": {
+          "kind": "fixed",
+          "name": "Nominal coverage",
+          "value": 90
+        },
+        "pairing": "Same benchmark by dataset. Trial matching unavailable.",
+        "transform": "native",
+        "method": "SPCI",
+        "identity": {
+          "SPCI": "#314B85",
+          "EnbPI": "#A53B2D",
+          "AdaptiveCI": "#68737D",
+          "NEX-CP": "#68737D",
+          "DeepAR": "#68737D",
+          "TFT": "#68737D"
+        },
+        "eligibility": "none",
+        "uncertainty": "SD",
+        "repeats": 3,
+        "precision": 0,
+        "missing": "No absent cells in Table 3",
+        "must": [
+          "absolute",
+          "spread",
+          "reference",
+          "identity"
+        ],
+        "mark": "lookup",
+        "graphic": "Table by method and condition with units, supplied precision, qualification, reported spread and explicit operands for derived cells.",
+        "x": "Marginal coverage (%) by Method",
+        "y": "Method within Real time series",
+        "support": "No qualification filter.",
+        "annotations": [],
+        "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
+        "binding": "Native operands only. Never divide plotted roots. Facet incompatible units.",
+        "review_checks": []
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "time-alignment",
+      "missing": [
+        "clock_alignment",
+        "ordered_states",
+        "shared_frame",
+        "time_index"
+      ],
+      "reasons": [
+        "no shared scientific object",
+        "different rhetorical job"
+      ]
+    },
+    {
+      "id": "gallery-pairs",
+      "missing": [
+        "sample_ids",
+        "samples",
+        "selection_rule"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "operation",
+        "ports"
+      ],
+      "reasons": [
+        "no shared scientific object",
+        "different rhetorical job"
+      ]
+    },
+    {
+      "id": "ablation-ladder",
+      "missing": [
+        "denominators",
+        "ordered_states"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "paired-effects",
+      "missing": [
+        "paired_ids"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [],
+  "evidence": "observed_data",
+  "comparison": {
+    "required": [
+      "absolute",
+      "identity",
+      "reference",
+      "spread"
+    ],
+    "question": "How far is each published mean from the target and what variation across runs accompanies it?",
+    "prior": null,
+    "action": "select",
+    "selected": "interval-rows",
+    "assessments": [
+      {
+        "mark": "interval-rows",
+        "pattern": "evidence-forest",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude",
+          "reference",
+          "spread"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [
+          {
+            "id": "interval-label-clearance",
+            "targets": [
+              "evidence-forest"
+            ],
+            "author": "drawing agent after independent reading",
+            "revision": "body-v1",
+            "dimension": "implementation",
+            "decision": "conditional guidance",
+            "source": "research/coverage-spread/README.md",
+            "lesson": "Compare whisker length to marker width at placement size. Label reported equality and unusually small SDs directly. Keep the precise spread in a table.",
+            "applies": {
+              "question": "uncertainty"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "encodings": [
+              "interval-rows"
+            ],
+            "via": [
+              "evidence-forest"
+            ]
+          }
+        ],
+        "loss": "No trial trajectories or paired differences.",
+        "gain": "Separates spread from rank and preserves distance to the target.",
+        "legend_lookups": 0,
+        "calculation": "None",
+        "placement": "main"
+      },
+      {
+        "mark": "aligned-dots",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude"
+        ],
+        "lost": [
+          "reference",
+          "spread"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "No sweep or sampling distribution.",
+        "gain": "Compares positions without inventing order between categories.",
+        "legend_lookups": 1,
+        "calculation": "Subtract two positions if a gap is needed.",
+        "placement": "main"
+      },
+      {
+        "mark": "lookup",
+        "pattern": "metric-profile",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "eligibility",
+          "exact",
+          "identity",
+          "magnitude",
+          "reference",
+          "spread"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Trends require scanning and arithmetic.",
+        "gain": "Supports exact lookup without decoding marks.",
+        "legend_lookups": 0,
+        "calculation": "None",
+        "placement": "table"
+      }
+    ],
+    "references": [
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "subfield",
+          "duty",
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-t1",
+        "locator": "Tables 1–2, p. 8",
+        "section": "§5.1",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "method by dataset",
+        "variable": "nonstationarity, heteroskedasticity, drift or changepoint",
+        "metric": "coverage fraction and width in simulated response units",
+        "identity": "adjusted and unadjusted SPCI occupy separate rows in Table 2",
+        "uncertainty": "Table 2 labels standard deviations over ten regenerated trials. Starred baseline comes from prior work.",
+        "observation": "Tables separate the EnbPI and NEX-CP comparisons. The second caption specifies different adjusted levels by regime.",
+        "interpretation": "The reader can distinguish protocol changes from method differences.",
+        "adaptation": "Show adjusted conditions and provenance beside values.",
+        "limits": "Imported baselines without matched trials cannot supply paired uncertainty. Do not infer the same repeat design for Table 1.",
+        "evidence": "reported results",
+        "grouping": "method by simulated regime"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "subfield",
+          "duty",
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-ta2",
+        "locator": "Table A.2, p. 19",
+        "section": "Appendix B.2",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "method by dataset",
+        "variable": "90% target",
+        "metric": "coverage fraction and width in closing-price units",
+        "identity": "SPCI and AdaptiveCI rows across equities",
+        "uncertainty": "standard deviations across three independent trials",
+        "observation": "Coverage and width repeat across the three stocks, including a pair below the target.",
+        "interpretation": "A supplement can expose unsupported comparisons alongside favorable ones.",
+        "adaptation": "Report both failures even when neither method qualifies.",
+        "limits": "Use the stated test for eligibility. The discussion calls one printed 0.89 valid without supplying a strict threshold rule.",
+        "evidence": "reported results",
+        "grouping": "three equities by two methods"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "subfield",
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-t3",
+        "locator": "Table 3, p. 9",
+        "section": "§5.2",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "exact",
+          "uncertainty",
+          "eligibility"
+        ],
+        "structure": "method by dataset",
+        "variable": "nominal coverage 0.9",
+        "metric": "coverage fraction and interval width in each series’ units. Appendix B describes wind in m/s, electric transfer and solar irradiance.",
+        "identity": "method rows persist across wind, electric and solar column pairs",
+        "uncertainty": "parentheses give standard deviation across three independent trials",
+        "observation": "Each dataset header pairs a marginal coverage column with width. DeepAR and TFT occupy a separate row block.",
+        "interpretation": "Precise entries allow direct lookup of both metrics before considering a local episode.",
+        "adaptation": "Preserve the pair, the reported precision and the spread definition. Use separate width scales in a plot.",
+        "limits": "The published summaries cannot reconstruct paired runs or confidence intervals for differences. A rounded mean is not a lower bound.",
+        "evidence": "reported results",
+        "grouping": "six methods by three real series at a fixed target"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "subfield",
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-f2",
+        "locator": "Fig. 2, p. 8",
+        "section": "§5.1",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "uncertainty",
+          "eligibility"
+        ],
+        "structure": "training size sweep",
+        "variable": "training shares labeled 0.1, 0.19 and 0.28",
+        "metric": "coverage fraction around 0.9 and width in solar response units",
+        "identity": "within-group boxes for EnbPI, ICP and weighted ICP",
+        "uncertainty": "ten independent trials per box",
+        "observation": "Grouped boxes repeat in matched coverage and width blocks with columns for Ridge, NN and RNN.",
+        "interpretation": "The spread answers whether a result is stable as training data vary.",
+        "adaptation": "Preserve the replicate unit and the grouping key. Separate the two metrics while keeping conditions aligned.",
+        "limits": "Boxes require replicate distributions or documented quantiles. Mean and standard deviation cannot supply them. The x title says percent but tick labels look fractional.",
+        "evidence": "reported results",
+        "grouping": "training share by regressor, feature set, method and trial"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-f3",
+        "locator": "Fig. 3, p. 8",
+        "section": "§5.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "target sweep",
+        "variable": "nominal coverage from 0.50 to 0.95",
+        "metric": "empirical coverage as a fraction, area for particles and volume for drone",
+        "identity": "one legend spans both rows and all three columns",
+        "uncertainty": "shading spans two standard deviations on each side across three runs",
+        "observation": "Top panels place coverage against a diagonal. The row below tracks size on matching horizontal positions with separate scales.",
+        "interpretation": "Follow one method through both rows to tell when a small region undercovers.",
+        "adaptation": "Align the sampled targets. If reporting a ratio, name the reference and mark unsupported comparisons at the same x.",
+        "limits": "The original curves show levels. A ratio requires matched data. Repeat bands require compatible replication.",
+        "evidence": "reported results",
+        "grouping": "target sweep by method and simulation setting"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-f11",
+        "locator": "Table 5, p. 20 and Fig. 11, p. 21",
+        "section": "Appendix C.5",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "ordered",
+          "uncertainty"
+        ],
+        "structure": "paired policies",
+        "variable": "step within prediction horizon",
+        "metric": "table coverage and area, plot of per-step nominal probability",
+        "identity": "fixed and varying searches with a Bonferroni reference",
+        "uncertainty": "Fig. 11 shows standard deviation across three runs",
+        "observation": "A horizontal policy and a varying trace appear in each dataset panel. Summary outcomes stay in the table.",
+        "interpretation": "Similar aggregate outcomes can hide different allocations across steps.",
+        "adaptation": "Pair parameter diagnostics with outcomes only when the parameter explains the comparison.",
+        "limits": "The caption calls both curves blue. The legend distinguishes them. These are policy contrasts, not sequential increments.",
+        "evidence": "reported results",
+        "grouping": "two search policies with stepwise parameter traces"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "horizon sweep",
+        "variable": "number of prediction steps",
+        "metric": "coverage fraction and area in separate panels",
+        "identity": "shared four-method legend with Copula-RNN label",
+        "uncertainty": "bands shown, definition absent in this caption",
+        "observation": "Two narrow plots align horizon ticks. Only the coverage plot has a target line.",
+        "interpretation": "The reader compares degradation and growth as the forecast extends.",
+        "adaptation": "Reuse the shared x and compact placement when the same methods face longer horizons.",
+        "limits": "Horizon differs from target coverage. Table 2 beside the plots concerns another experiment.",
+        "evidence": "reported results",
+        "grouping": "forecast horizon by method on particle simulation"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-f7",
+        "locator": "Figs. 7–8, pp. 17–18",
+        "section": "Appendix C.2",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "target sweep",
+        "variable": "nominal confidence for daily and weekly forecasts",
+        "metric": "coverage fraction, daily or weekly mean width",
+        "identity": "five legend entries include two copula backbones",
+        "uncertainty": "shading shown without a local definition",
+        "observation": "The daily and weekly panels repeat the same two questions at different horizons.",
+        "interpretation": "An appendix can test sensitivity to aggregation without expanding the main comparison.",
+        "adaptation": "Retain the grouping and give each resolution its own units and horizon.",
+        "limits": "The appendix reassigns some method colors. Keep identity consistent in a new manuscript.",
+        "evidence": "reported results",
+        "grouping": "target sweep repeated at two temporal resolutions"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-t3",
+        "locator": "Table 3, p. 19 and Table 4, p. 20",
+        "section": "Appendix C.4",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "ordered",
+          "exact"
+        ],
+        "structure": "horizon sweep",
+        "variable": "90% and 99% targets, then 1, 5 and 15 drone steps",
+        "metric": "coverage percent and reported size columns",
+        "identity": "backbones stay explicit in method names",
+        "uncertainty": "plus/minus entries, local definition absent",
+        "observation": "Expanded method rows repeat paired columns for each setting.",
+        "interpretation": "The appendix preserves detail omitted by main plots.",
+        "adaptation": "Attach a lookup table to an ordered comparison when multiple backbones need exact values.",
+        "limits": "Check units before reuse. Table 3 prints an impossible 691.5 coverage entry. Table 4 is drone, while Fig. 5 is particle.",
+        "evidence": "reported results",
+        "grouping": "backbone by target and method by horizon"
+      }
+    ],
+    "rationale": "Retain an adequate incumbent, then use the first sufficient reading in the catalog."
+  },
+  "reason": "Retain an adequate incumbent, then use the first sufficient reading in the catalog.",
+  "hierarchy": {
+    "focal": "How far is each published mean from the target and what variation across runs accompanies it?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

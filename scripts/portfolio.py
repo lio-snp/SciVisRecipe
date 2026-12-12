@@ -5,14 +5,17 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
+    from .comparison import summary
     from .planning import select
 else:
+    from comparison import summary
     from planning import select
 
 
 def plan(paper):
     rows = []
     proposed = {}
+    identities = dict(paper.get("identity", {}))
     if len({c["id"] for c in paper["claims"]}) != len(paper["claims"]):
         raise ValueError("Duplicate claim ID")
     for claim in paper["claims"]:
@@ -21,8 +24,13 @@ def plan(paper):
             raise ValueError(f"Missing evidence locator for {claim['id']}")
         task = {**paper["context"], **claim, "existing": paper["existing"],
                 "inputs": source["inputs"], "evidence": source["evidence"]}
+        if "comparison" in task:
+            for method, color in task["comparison"]["identity"].items():
+                if identities.setdefault(method, color) != color:
+                    raise ValueError(f"Paper identity conflict for {method}")
         decision = select(task)
-        key = (task["gap"], task["source"], task["relation"], tuple(sorted(task["objects"])))
+        key = (task["gap"], task["source"], task["relation"], tuple(sorted(task["objects"])),
+               json.dumps(task.get("comparison"), sort_keys=True))
         if decision["action"] == "propose":
             if key in proposed:
                 decision.pop("presentation", None)
@@ -45,6 +53,15 @@ def markdown(report):
         lines.extend(["", f"## {row['action'].capitalize()} · {row['id']} · {task['position']}", "",
                       task["claim"], "", f"Reader prior — {task['prior']}",
                       "", f"Gap — {task['gap']}", "", f"Evidence — {row['evidence']}, {row['locator']}.", ""])
+        if "comparison_needed" in row:
+            lines.append(row["comparison_needed"])
+        if "comparison" in row:
+            lines.extend(f"- {message}" for message in summary(row["comparison"]))
+            if row["candidates"]:
+                draw = row["candidates"][0]["plan"]
+                lines.extend(["", f"{draw['graphic']} X — {draw['x']}. Y — {draw['y']}.",
+                              f"Facets — {draw['facets']}. Reference — {draw['reference']['name']}.",
+                              draw["support"], draw["table"], ""])
         for lesson in row.get("history", []):
             lines.extend([f"History · {task['lineage']} · {lesson['dimension']} — {lesson['lesson']}", ""])
         if row["action"] in ("keep", "reuse"):

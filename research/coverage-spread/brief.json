@@ -1,0 +1,22 @@
+{
+  "claim": "The reported marginal coverage of one competing method falls short on solar but clears the same nominal level on the other series.",
+  "prior": "The average across datasets might suggest uniformly adequate marginal coverage.",
+  "gap": "How far is each published mean from the target and what variation across runs accompanies it?",
+  "position": "experiment", "role": "summarize_evidence", "relation": "contrast",
+  "objects": ["metric"], "audience": "specialist", "purpose": "research",
+  "evidence": "observed_data",
+  "inputs": ["matched_conditions", "metric_values", "metric_units", "replicate_count", "interval_method"],
+  "comparison": {
+    "duty": "robustness", "question": "uncertainty",
+    "subfield": "sequential conformal forecasting", "structure": "method by dataset",
+    "variable": "category", "axis": "Method", "facets": "Real time series",
+    "metric": "Marginal coverage", "unit": "%", "direction": "target", "measure": "absolute",
+    "reference": {"kind": "fixed", "name": "Nominal coverage", "value": 90},
+    "pairing": "Same benchmark by dataset. Trial matching unavailable.",
+    "transform": "native", "method": "SPCI",
+    "identity": {"SPCI":"#314B85","EnbPI":"#A53B2D","AdaptiveCI":"#68737D","NEX-CP":"#68737D","DeepAR":"#68737D","TFT":"#68737D"},
+    "eligibility": "none", "uncertainty": "SD", "repeats": 3,
+    "precision": 0, "missing": "No absent cells in Table 3",
+    "must": ["absolute", "spread", "reference", "identity"]
+  }
+}

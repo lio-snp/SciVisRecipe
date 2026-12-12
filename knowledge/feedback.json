@@ -487,6 +487,106 @@
       "inherit": false,
       "adjustment": 0,
       "later_evidence": null
+    },
+    {
+      "id": "ordered-effect-loss",
+      "targets": [
+        "metric-profile"
+      ],
+      "author": "owner via task",
+      "revision": "body-v1",
+      "dimension": "selection",
+      "decision": "reselect",
+      "source": "docs/body.md",
+      "lesson": "Replace the primary encoding if an ordered effect is reduced to winners, signs or a single target. Keep a map only for a separate support lookup.",
+      "applies": {
+        "duty": "main_results",
+        "question": "ordered",
+        "variable": "coverage_target",
+        "measure": "ratio"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "encodings": [
+        "winner-grid",
+        "direction-grid",
+        "winner-and-snapshot",
+        "snapshot"
+      ]
+    },
+    {
+      "id": "shared-axis-reading",
+      "targets": [
+        "paired-effects",
+        "metric-profile"
+      ],
+      "author": "owner via task",
+      "revision": "body-v1",
+      "dimension": "preference",
+      "decision": "conditional guidance",
+      "source": "docs/body.md",
+      "lesson": "Prefer aligned coverage axes and a short stable method key when the reader follows a quantitative gap. Preserve genuine gaps.",
+      "applies": {
+        "duty": "main_results",
+        "question": "ordered",
+        "variable": "coverage_target"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "encodings": [
+        "ratio-series",
+        "absolute-series"
+      ]
+    },
+    {
+      "id": "interval-label-clearance",
+      "targets": [
+        "evidence-forest"
+      ],
+      "author": "drawing agent after independent reading",
+      "revision": "body-v1",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "research/coverage-spread/README.md",
+      "lesson": "Compare whisker length to marker width at placement size. Label reported equality and unusually small SDs directly. Keep the precise spread in a table.",
+      "applies": {
+        "question": "uncertainty"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "encodings": [
+        "interval-rows"
+      ]
+    },
+    {
+      "id": "support-segments",
+      "targets": [
+        "paired-effects"
+      ],
+      "author": "drawing agent after independent reading",
+      "revision": "body-v1",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "docs/body.md",
+      "lesson": "Read back the endpoints of passing runs. Where switches and gaps both interrupt lines, label joint runs and the values either side of the key reversal.",
+      "applies": {
+        "question": "ordered",
+        "measure": "ratio",
+        "duty": "main_results"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "encodings": [
+        "ratio-series"
+      ]
     }
   ]
 }

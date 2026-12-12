@@ -14,7 +14,7 @@ python3 scripts/lineage.py sensor-pooling@1
 
 ## Navigate the five levels
 
-Use `--layer L1` through `--layer L5` or `--layer atlas` with an optional `--query` substring. Use `--json` for full records. L4 and L5 accept one exact role and one exact perspective from [the visual coordinates](../knowledge/coordinates.json). The [scope ledger](progress.md) includes a worked path. Only the 17 operational patterns have evidence gates. Their task results link to L4 examples, component specimens and related devices after ranking. The other L4 designs and new L5 plans need manual input checks. The legacy exact browser and `--coverage` describe operational availability. Use the layer browser to explore the wider design space.
+Use `--layer L1` through `--layer L5` or `--layer atlas` with an optional `--query` substring. Use `--json` for full records. L4 and L5 accept one exact role and one exact perspective from [the visual coordinates](../knowledge/coordinates.json). The [scope ledger](progress.md) includes a worked path. Seventeen general patterns have evidence gates. Three additional patterns require a [structured comparison](body.md). Use `--layer papers` to retrieve paper roles and limits. Their task results link to L4 examples, component specimens and related devices after ranking. The other L4 designs and new L5 plans need manual input checks. The legacy exact browser and `--coverage` describe operational availability. Use the layer browser to explore the wider design space.
 
 ## Retrieve a placed example
 
@@ -43,11 +43,14 @@ Copy a [brief](../evals/tasks/shadow-boundary.json) outside this repository. The
 | `evidence`, `inputs` | Declare one evidence class and the inputs actually available to this claim. For mixed evidence, separate the claims and link them in the inventory. An input token is a promise the author must verify. |
 | Optional `focal_inputs`, `known` | Identify the available inputs central to the question and details the reader already understands. Use consistent terms for known questions across the inventory. |
 | Optional `existing` | Give each figure an ID, an inspection note and a `covers` list with the exact gap wording. Verify that the existing view applies to these data and this setting. |
+| Optional `comparison` | Specify [body readings and losses](body.md). The structured route checks the incumbent before keeping it and can return a table. |
 | Optional `presentation` | Describe the first object, tension, basis, available material, density, background, text owners and placement. See the [worked brief](../scenes/rim/brief.json). |
 | Optional `lineage` | Give a versioned ID to surface inherited feedback on this specific adaptation. |
 | Optional `additions` | Each entry names a component, its distinct question and a binding to an object or required input in the primary view. Check identity and units manually. |
 
 ## Interpret a decision
+
+The following is the ordinary layout path. For a comparison, apply the [reading gates](body.md) before retaining or ranking an encoding. Portfolio reuse also requires matching comparison details.
 
 1. **Keep** a view with a declared inspection and matching gap. Otherwise check [patterns](../knowledge/patterns.json) for the requested relation. Require the role, compatible evidence, at least one shared object and every input required by the pattern and its active [components](../knowledge/components.json). The blocked list reports mismatches within that relation. **Defer** if none survives.
 2. **Propose** eligible compositions. Score two points per shared object and per matched focal input, one each for section and audience fit, then add scoped feedback adjustments. Ties use IDs. Promote the highest ranked member of each distinct primary perspective before repeats. These weights are initial heuristics. Inspect the breakdown and compare the actual scientific questions.

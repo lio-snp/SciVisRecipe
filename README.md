@@ -6,6 +6,12 @@ Use [the skill](SKILL.md) to find a relationship missing from a paper, choose ho
 
 Download or clone the checkout and open the [offline Stylebook](stylebook/index.html) in a browser. Switch the four habitat proofs in place, inspect the [typography evidence](docs/typography.md), or browse [objects](stylebook/primitives/index.html), [local relationships](stylebook/micro/index.html), [whole compositions](stylebook/compositions/index.html) and [adaptive recipes](stylebook/recipes/index.html).
 
+### Decide what a body figure should preserve
+
+[Trace one winner grid through two different decisions](evals/comparisons/decisions.md) and [compare paper-level precedents](docs/paper-roles.md). Use the [body comparison guide](docs/body.md) to test a candidate against required readings, then [replay a published-data example](research/coverage-spread/README.md).
+
+![Reported marginal coverage against one target](research/coverage-spread/full/figure.png)
+
 ### Choose the first thing a reader should see
 
 [Switch between the photograph, surface, coordinate check and ideal illustration](stylebook/index.html#scenes). Compare [open, nested and single-boundary equations](stylebook/index.html#groups) on the same synthetic loss. See [published paired runs](scenes/paired-runs/review.md) for a single-column opener with no filled modules. The [scene guide](docs/scenes.md) connects the choices to evidence and placement.

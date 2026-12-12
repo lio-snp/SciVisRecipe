@@ -1,0 +1,15 @@
+{
+  "version": "coverage-spread@2",
+  "parent": "coverage-spread@1",
+  "adapted_from": "interval-by-site",
+  "composition": "evidence-forest",
+  "mark": "interval-rows",
+  "state": "reviewed",
+  "source": "research/coverage-spread/recipe.json",
+  "image": "research/coverage-spread/full/figure.svg",
+  "inspection": "research/coverage-spread/README.md",
+  "location": "Method rows on three matched coverage axes",
+  "lesson": "Mark reported equality and unusually narrow spread beside the point. Keep the SD definition with the target.",
+  "condition": "A common numeric target and reported means with between-trial SD in one compatible unit. No inference about a paired difference.",
+  "evidence_for_claim": false
+}

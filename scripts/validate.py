@@ -7,6 +7,7 @@ import struct
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
+import comparison
 import lineage
 import library
 import planning
@@ -165,6 +166,7 @@ def check_studies(design):
 
 def main():
     library.check_library()
+    comparison.validate(planning.PATTERNS, planning.INPUTS)
     lineage.validate()
     references.validate()
     seeds = records(read("recipes.json"))

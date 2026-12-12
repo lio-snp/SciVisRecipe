@@ -1,0 +1,738 @@
+{
+  "copulacpts": {
+    "title": "Copula Conformal Prediction for Multi-Step Time Series Forecasting",
+    "authors": "Sophia Sun and Rose Yu",
+    "community": "machine learning / predictive uncertainty",
+    "subfield": "multi-step conformal forecasting",
+    "paper_type": "method with a finite-sample result and simulated and observed applications",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+    "version": "ICLR 2024 conference paper",
+    "inspection": {
+      "date": "2026-12-12",
+      "pdf_pages": 22,
+      "viewed_pages": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "sha256": "85852adb03119e48ab939223280eb490a76386ba78388f45da95c2a24a880750",
+      "method": "Opened the publisher PDF pages listed here as rendered images. Checked captions, labels and nearby prose. One-based PDF pages. Other pages searched for locators and context."
+    },
+    "rights": "Link only. No third-party artwork bundled. Redistribution permission has not been verified.",
+    "division": "Figures 1–2 establish the sampling unit and dependence model. Algorithm 1 handles execution. Table 1 fixes the target, Fig. 3 varies it and Fig. 5 varies the horizon. Fig. 4 shows the consequence on individual examples. Table 2 compares autoregressive policies. Appendices B–C separate rationale, additional examples, backbone and search comparisons. The paper does not identify additive causal contributions.",
+    "items": [
+      {
+        "id": "copulacpts-f1",
+        "locator": "Fig. 1, p. 1",
+        "section": "§1",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "nested observations",
+        "variable": "time within a path versus sample index",
+        "metric": "positions on a road map",
+        "identity": "history and future share a path",
+        "uncertainty": "illustrative region only",
+        "observation": "One annotated turn precedes several offset street maps.",
+        "interpretation": "The contrast places dependence and independence at different levels.",
+        "adaptation": "Draw one nested observation before describing its sampling unit.",
+        "limits": "The maps cannot establish independence empirically.",
+        "evidence": "conceptual illustration",
+        "grouping": "one trajectory and a collection of trajectories"
+      },
+      {
+        "id": "copulacpts-f2",
+        "locator": "Fig. 2, p. 4",
+        "section": "§3.2",
+        "duty": "theory",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "joint distribution",
+        "variable": "two coordinates, then two marginal probabilities",
+        "metric": "CDF values on a probability scale",
+        "identity": "subscripts link the two marginals to the surface inputs",
+        "uncertainty": "illustrative Gaussian example",
+        "observation": "Small marginal curves sit between a point cloud with an inset surface and the larger copula.",
+        "interpretation": "The reader can follow what part of the joint model encodes dependence.",
+        "adaptation": "Use a surface when the joint function itself is the object. Keep the coordinate change visible.",
+        "limits": "A pictorial combination symbol needs the equation to explain composition.",
+        "evidence": "mathematical illustration",
+        "grouping": "joint sample, two marginal CDFs and a copula surface"
+      },
+      {
+        "id": "copulacpts-a1",
+        "locator": "Algorithm 1, p. 6",
+        "section": "§4",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "procedure",
+        "variable": "training, calibration and prediction",
+        "metric": "scores and thresholds by forecast step",
+        "identity": "each empirical distribution refers to its own split",
+        "uncertainty": "guarantee stated separately in Theorem 4.1",
+        "observation": "Indented loops and named splits precede the test operation.",
+        "interpretation": "The procedure already locates where each fitted quantity comes from.",
+        "adaptation": "Retain pseudocode for execution order. Add a diagram only for an unresolved dependency.",
+        "limits": "Do not merge the two calibration samples.",
+        "evidence": "algorithm",
+        "grouping": "ordered procedure with two calibration subsets"
+      },
+      {
+        "id": "copulacpts-t1",
+        "locator": "Table 1, p. 7",
+        "section": "§5",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "exact"
+        ],
+        "structure": "method by dataset",
+        "variable": "nominal coverage fixed at 90%",
+        "metric": "coverage in percent, area or volume in domain units",
+        "identity": "five method columns within each dataset",
+        "uncertainty": "plus/minus values printed, statistic unspecified in this caption",
+        "observation": "Gray entries mark missed coverage. Size sits immediately below coverage.",
+        "interpretation": "One can qualify a method before comparing its size and check the exact printed values.",
+        "adaptation": "Keep the lookup table and pair each effect with the actual eligibility rule.",
+        "limits": "Empirical coverage is a different test from two lower bounds. Keep area and volume on their own scales.",
+        "evidence": "reported results",
+        "grouping": "dataset blocks by method with paired metric rows"
+      },
+      {
+        "id": "copulacpts-f3",
+        "locator": "Fig. 3, p. 8",
+        "section": "§5.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "target sweep",
+        "variable": "nominal coverage from 0.50 to 0.95",
+        "metric": "empirical coverage as a fraction, area for particles and volume for drone",
+        "identity": "one legend spans both rows and all three columns",
+        "uncertainty": "shading spans two standard deviations on each side across three runs",
+        "observation": "Top panels place coverage against a diagonal. The row below tracks size on matching horizontal positions with separate scales.",
+        "interpretation": "Follow one method through both rows to tell when a small region undercovers.",
+        "adaptation": "Align the sampled targets. If reporting a ratio, name the reference and mark unsupported comparisons at the same x.",
+        "limits": "The original curves show levels. A ratio requires matched data. Repeat bands require compatible replication.",
+        "evidence": "reported results",
+        "grouping": "target sweep by method and simulation setting"
+      },
+      {
+        "id": "copulacpts-f4",
+        "locator": "Fig. 4, p. 9 and Fig. 10, p. 20",
+        "section": "§5.2 and Appendix C.4",
+        "duty": "case",
+        "questions": [
+          "paired"
+        ],
+        "structure": "matched cases",
+        "variable": "calendar day or forecast step along a route",
+        "metric": "new case counts or spatial region extent",
+        "identity": "CF-RNN and CopulaCPTS overlays share observations",
+        "uncertainty": "90% predictive regions for selected examples",
+        "observation": "Temporal envelopes and spatial footprints share a method key. Two road views recur alongside new cases in the appendix.",
+        "interpretation": "The images show what excessive size means for a particular decision.",
+        "adaptation": "Keep a decisive example in the body. Group extra cases by failure mode in the appendix.",
+        "limits": "Repeated panels supply context only. Counting them twice would inflate the evidence.",
+        "evidence": "selected examples",
+        "grouping": "two methods on one observed path per panel"
+      },
+      {
+        "id": "copulacpts-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "horizon sweep",
+        "variable": "number of prediction steps",
+        "metric": "coverage fraction and area in separate panels",
+        "identity": "shared four-method legend with Copula-RNN label",
+        "uncertainty": "bands shown, definition absent in this caption",
+        "observation": "Two narrow plots align horizon ticks. Only the coverage plot has a target line.",
+        "interpretation": "The reader compares degradation and growth as the forecast extends.",
+        "adaptation": "Reuse the shared x and compact placement when the same methods face longer horizons.",
+        "limits": "Horizon differs from target coverage. Table 2 beside the plots concerns another experiment.",
+        "evidence": "reported results",
+        "grouping": "forecast horizon by method on particle simulation"
+      },
+      {
+        "id": "copulacpts-t2",
+        "locator": "Table 2, p. 9 and Fig. 6, p. 16",
+        "section": "§5.2 and Appendix B.4",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "mechanism"
+        ],
+        "structure": "paired policies",
+        "variable": "re-estimated, fixed or joint prediction policy",
+        "metric": "coverage percent and area as labeled",
+        "identity": "named rows for three policies, illustrative paths separate",
+        "uncertainty": "point summaries in the table",
+        "observation": "A grayed row flags the fixed policy. The appendix contrasts changing and stable dependence.",
+        "interpretation": "A small area can accompany insufficient coverage. The paths explain a possible mechanism.",
+        "adaptation": "List outcomes by policy. Label hypothetical explanations as constructions.",
+        "limits": "These alternatives do not form an additive sequence.",
+        "evidence": "reported comparison and constructed illustration",
+        "grouping": "categorical policy comparison and separate illustrative paths"
+      },
+      {
+        "id": "copulacpts-f7",
+        "locator": "Figs. 7–8, pp. 17–18",
+        "section": "Appendix C.2",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "target sweep",
+        "variable": "nominal confidence for daily and weekly forecasts",
+        "metric": "coverage fraction, daily or weekly mean width",
+        "identity": "five legend entries include two copula backbones",
+        "uncertainty": "shading shown without a local definition",
+        "observation": "The daily and weekly panels repeat the same two questions at different horizons.",
+        "interpretation": "An appendix can test sensitivity to aggregation without expanding the main comparison.",
+        "adaptation": "Retain the grouping and give each resolution its own units and horizon.",
+        "limits": "The appendix reassigns some method colors. Keep identity consistent in a new manuscript.",
+        "evidence": "reported results",
+        "grouping": "target sweep repeated at two temporal resolutions"
+      },
+      {
+        "id": "copulacpts-f9",
+        "locator": "Fig. 9, p. 18 and Fig. 12, p. 22",
+        "section": "Appendices C.4 and C.6",
+        "duty": "case",
+        "questions": [
+          "paired"
+        ],
+        "structure": "matched cases",
+        "variable": "forecast positions on a common path",
+        "metric": "spatial extent in three or two coordinates",
+        "identity": "method names label individual views",
+        "uncertainty": "selected predictive sets, drone caption specifies 99%",
+        "observation": "Repeated 3D perspectives and a separate 2D particle grid let the reader follow a fixed path.",
+        "interpretation": "The geometry reveals local inflation that aggregate area hides.",
+        "adaptation": "Lock viewpoint and bounds when comparing spatial methods.",
+        "limits": "A projection cannot certify relative volume or population coverage.",
+        "evidence": "selected examples",
+        "grouping": "one trajectory across alternative methods"
+      },
+      {
+        "id": "copulacpts-t3",
+        "locator": "Table 3, p. 19 and Table 4, p. 20",
+        "section": "Appendix C.4",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "ordered",
+          "exact"
+        ],
+        "structure": "horizon sweep",
+        "variable": "90% and 99% targets, then 1, 5 and 15 drone steps",
+        "metric": "coverage percent and reported size columns",
+        "identity": "backbones stay explicit in method names",
+        "uncertainty": "plus/minus entries, local definition absent",
+        "observation": "Expanded method rows repeat paired columns for each setting.",
+        "interpretation": "The appendix preserves detail omitted by main plots.",
+        "adaptation": "Attach a lookup table to an ordered comparison when multiple backbones need exact values.",
+        "limits": "Check units before reuse. Table 3 prints an impossible 691.5 coverage entry. Table 4 is drone, while Fig. 5 is particle.",
+        "evidence": "reported results",
+        "grouping": "backbone by target and method by horizon"
+      },
+      {
+        "id": "copulacpts-f11",
+        "locator": "Table 5, p. 20 and Fig. 11, p. 21",
+        "section": "Appendix C.5",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "ordered",
+          "uncertainty"
+        ],
+        "structure": "paired policies",
+        "variable": "step within prediction horizon",
+        "metric": "table coverage and area, plot of per-step nominal probability",
+        "identity": "fixed and varying searches with a Bonferroni reference",
+        "uncertainty": "Fig. 11 shows standard deviation across three runs",
+        "observation": "A horizontal policy and a varying trace appear in each dataset panel. Summary outcomes stay in the table.",
+        "interpretation": "Similar aggregate outcomes can hide different allocations across steps.",
+        "adaptation": "Pair parameter diagnostics with outcomes only when the parameter explains the comparison.",
+        "limits": "The caption calls both curves blue. The legend distinguishes them. These are policy contrasts, not sequential increments.",
+        "evidence": "reported results",
+        "grouping": "two search policies with stepwise parameter traces"
+      },
+      {
+        "id": "copulacpts-t6",
+        "locator": "Table 6, p. 21 and Table 7, p. 22",
+        "section": "Appendix C.6",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "exact",
+          "eligibility"
+        ],
+        "structure": "method by dataset",
+        "variable": "90% target",
+        "metric": "coverage percent and reported area",
+        "identity": "particle alternatives first, then EllipsoidalCP and CopulaCPTS by domain",
+        "uncertainty": "plus/minus entries without a local definition",
+        "observation": "The appendix places new comparator families in separate tables.",
+        "interpretation": "These extend baseline coverage while preserving the main table size.",
+        "adaptation": "Name the comparator family and mark where its domain support changes.",
+        "limits": "Audit dimensionality before combining the size columns across tables.",
+        "evidence": "reported results",
+        "grouping": "extra baselines by dataset"
+      }
+    ],
+    "topic": "joint multi-step conformal regions",
+    "status": "publisher pages inspected",
+    "transfer": "Use the fixed-target table for exact lookup and the target sweep for shape.",
+    "limit": "Do not treat the horizon sweep or an autoregressive policy comparison as another target sweep."
+  },
+  "spci": {
+    "title": "Sequential Predictive Conformal Inference for Time Series",
+    "authors": "Chen Xu and Yao Xie",
+    "community": "machine learning / predictive uncertainty",
+    "subfield": "sequential conformal forecasting",
+    "paper_type": "algorithm and theory with simulation and real-data comparisons",
+    "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+    "version": "ICML 2023, PMLR 202",
+    "inspection": {
+      "date": "2026-12-12",
+      "pdf_pages": 21,
+      "viewed_pages": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        18,
+        19,
+        20,
+        21
+      ],
+      "sha256": "c9d75513be1a1c16e089cd27a9b7d35516b658c1d4ef0077c881c5d4f83bf66b",
+      "method": "Opened the publisher PDF pages listed here as rendered images. Checked captions, labels and nearby prose. One-based PDF pages. Other pages searched for locators and context."
+    },
+    "rights": "Link only. No third-party artwork bundled. Redistribution permission has not been verified.",
+    "division": "The opening residual example motivates ordering. Figs. 2–3 distinguish the data assumption from the feedback path. Algorithm 1 specifies execution. Tables 1–2 stress the method in simulation and Table 3 gives real-series aggregates. Figs. 4–5 locate time variation and show interval behavior. Appendix B adds missing-feature sensitivity, failures, extra markets and multi-step details. No chart isolates additive contributions.",
+    "items": [
+      {
+        "id": "spci-f1",
+        "locator": "Fig. 1, p. 2",
+        "section": "§1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "mechanism"
+        ],
+        "structure": "residual distribution and lag",
+        "variable": "residual magnitude and lag",
+        "metric": "residual values and unitless partial correlation",
+        "identity": "one-step random forest on Atlanta solar data",
+        "uncertainty": "no uncertainty envelope drawn",
+        "observation": "The skewed histogram and early lag peak use the same residual stream.",
+        "interpretation": "Shape and serial dependence are distinct reasons to question a simple reference.",
+        "adaptation": "Keep both plots when both properties motivate the model.",
+        "limits": "A lag plot does not localize a change in calendar time. Avoid inferring significance from height alone.",
+        "evidence": "reported results",
+        "grouping": "residual histogram beside partial autocorrelation"
+      },
+      {
+        "id": "spci-f2",
+        "locator": "Fig. 2, p. 3",
+        "section": "§§1–2",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "sampling order",
+        "variable": "residual index and prediction boundary",
+        "metric": "symbolic residuals",
+        "identity": "identical residual notation in both settings",
+        "uncertainty": "conceptual contrast",
+        "observation": "A boxed permutation equation faces a line with a dashed boundary and the next residual.",
+        "interpretation": "The arrangement contrasts exchangeability with sequential availability.",
+        "adaptation": "Mark the last observed index before drawing an update.",
+        "limits": "The boundary establishes ordering only. It gives no size or coverage result.",
+        "evidence": "conceptual illustration",
+        "grouping": "permutation statement beside a timeline"
+      },
+      {
+        "id": "spci-f3",
+        "locator": "Fig. 3, p. 4 and Algorithm 1, p. 5",
+        "section": "§§2–3",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "procedure",
+        "variable": "prediction index",
+        "metric": "signed residual in response units",
+        "identity": "predicted and observed values meet at subtraction",
+        "uncertainty": "interval procedure, no empirical spread",
+        "observation": "A returning arrow leaves the residual and enters the predictor. The algorithm places interval construction before the residual update.",
+        "interpretation": "The loop explains what changes between predictions. The procedure specifies when.",
+        "adaptation": "Use a separate visual treatment for returned observations and mark their availability.",
+        "limits": "Prevent a same-step feedback arrow from suggesting access to the future outcome.",
+        "evidence": "algorithm and diagram",
+        "grouping": "forecast and observation paths with delayed feedback"
+      },
+      {
+        "id": "spci-t1",
+        "locator": "Tables 1–2, p. 8",
+        "section": "§5.1",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "method by dataset",
+        "variable": "nonstationarity, heteroskedasticity, drift or changepoint",
+        "metric": "coverage fraction and width in simulated response units",
+        "identity": "adjusted and unadjusted SPCI occupy separate rows in Table 2",
+        "uncertainty": "Table 2 labels standard deviations over ten regenerated trials. Starred baseline comes from prior work.",
+        "observation": "Tables separate the EnbPI and NEX-CP comparisons. The second caption specifies different adjusted levels by regime.",
+        "interpretation": "The reader can distinguish protocol changes from method differences.",
+        "adaptation": "Show adjusted conditions and provenance beside values.",
+        "limits": "Imported baselines without matched trials cannot supply paired uncertainty. Do not infer the same repeat design for Table 1.",
+        "evidence": "reported results",
+        "grouping": "method by simulated regime"
+      },
+      {
+        "id": "spci-t3",
+        "locator": "Table 3, p. 9",
+        "section": "§5.2",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "exact",
+          "uncertainty",
+          "eligibility"
+        ],
+        "structure": "method by dataset",
+        "variable": "nominal coverage 0.9",
+        "metric": "coverage fraction and interval width in each series’ units. Appendix B describes wind in m/s, electric transfer and solar irradiance.",
+        "identity": "method rows persist across wind, electric and solar column pairs",
+        "uncertainty": "parentheses give standard deviation across three independent trials",
+        "observation": "Each dataset header pairs a marginal coverage column with width. DeepAR and TFT occupy a separate row block.",
+        "interpretation": "Precise entries allow direct lookup of both metrics before considering a local episode.",
+        "adaptation": "Preserve the pair, the reported precision and the spread definition. Use separate width scales in a plot.",
+        "limits": "The published summaries cannot reconstruct paired runs or confidence intervals for differences. A rounded mean is not a lower bound.",
+        "evidence": "reported results",
+        "grouping": "six methods by three real series at a fixed target"
+      },
+      {
+        "id": "spci-f4",
+        "locator": "Fig. 4, p. 8",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "ordered series index, window length 50 for wind and 100 for solar and electric",
+        "metric": "rolling coverage fraction and width in series units",
+        "identity": "four method traces repeat across the left and right panels",
+        "uncertainty": "shading describes trial variation. Exact multiplier is unspecified in the caption.",
+        "observation": "Each series has synchronized coverage and width plots. A horizontal guide appears on the coverage side.",
+        "interpretation": "The reader locates local deterioration and width changes hidden by Table 3.",
+        "adaptation": "Preserve window length, time alignment and method keys. Label exceptions on the corresponding segment.",
+        "limits": "The four methods form a subset of Table 3. Overlapping windows are dependent. Index and physical time differ across datasets.",
+        "evidence": "reported results",
+        "grouping": "rolling windows by data index and method"
+      },
+      {
+        "id": "spci-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "case",
+        "questions": [
+          "local",
+          "ordered",
+          "paired"
+        ],
+        "structure": "time series",
+        "variable": "prediction index within each panel, horizon across panels",
+        "metric": "wind speed in m/s and per-panel coverage and width",
+        "identity": "EnbPI at steps 1 and 4, SPCI at steps 1 through 4",
+        "uncertainty": "colored bands are predictive intervals around the series",
+        "observation": "Small multiples overlay observations on bands and give summary values above each axis.",
+        "interpretation": "The reader can inspect adaptation at a particular time and see which horizons are comparable.",
+        "adaptation": "Use the intersection of observed conditions for direct contrasts and mark missing combinations.",
+        "limits": "Check vertical limits across panels. Predictive bands and variability across runs answer different questions.",
+        "evidence": "selected example",
+        "grouping": "forecast intervals over the same wind segment by horizon"
+      },
+      {
+        "id": "spci-ta1",
+        "locator": "Table A.1, p. 18",
+        "section": "Appendix B.1",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "exact"
+        ],
+        "structure": "method by dataset",
+        "variable": "time information withheld",
+        "metric": "coverage fraction and simulated width",
+        "identity": "four methods with two also in Table 1",
+        "uncertainty": "parenthesized values, caption refers to Table 1 setup",
+        "observation": "Four method blocks report the setting without time information.",
+        "interpretation": "Reading the same method across tables tests dependence on a feature.",
+        "adaptation": "Identify the shared methods and explicitly state what was withheld.",
+        "limits": "No run-level pairing is printed. This cannot identify an additive contribution for each component.",
+        "evidence": "reported results",
+        "grouping": "feature availability comparison against Table 1"
+      },
+      {
+        "id": "spci-fa1",
+        "locator": "Figs. A.1–A.2, p. 19",
+        "section": "Appendix B.1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered"
+        ],
+        "structure": "time series",
+        "variable": "test time and residual lag on separate axes",
+        "metric": "rolling coverage fraction, interval width and unitless partial correlation",
+        "identity": "SPCI before adjustment for drift and changepoint simulations",
+        "uncertainty": "rolling window of 50 per §5.1. PACF uses 300 or 200 residuals.",
+        "observation": "Vertical marks at indices 500 and 1500 line up with coverage dips and wider intervals. Separate lag panels examine residual dependence.",
+        "interpretation": "Timing distinguishes an abrupt failure and recovery from an aggregate shortfall.",
+        "adaptation": "Align event guides across local metrics when event times are known. Keep lag separate from time.",
+        "limits": "The simulation provides the changepoints. A visual dip alone does not establish a cause.",
+        "evidence": "reported results",
+        "grouping": "two simulated regimes with aligned event and lag views"
+      },
+      {
+        "id": "spci-ta2",
+        "locator": "Table A.2, p. 19",
+        "section": "Appendix B.2",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "method by dataset",
+        "variable": "90% target",
+        "metric": "coverage fraction and width in closing-price units",
+        "identity": "SPCI and AdaptiveCI rows across equities",
+        "uncertainty": "standard deviations across three independent trials",
+        "observation": "Coverage and width repeat across the three stocks, including a pair below the target.",
+        "interpretation": "A supplement can expose unsupported comparisons alongside favorable ones.",
+        "adaptation": "Report both failures even when neither method qualifies.",
+        "limits": "Use the stated test for eligibility. The discussion calls one printed 0.89 valid without supplying a strict threshold rule.",
+        "evidence": "reported results",
+        "grouping": "three equities by two methods"
+      },
+      {
+        "id": "spci-a3",
+        "locator": "Algorithms 2–3, pp. 20–21",
+        "section": "Appendices B.3 and C",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "procedure",
+        "variable": "test index and horizon",
+        "metric": "residual quantiles and interval endpoints",
+        "identity": "exchangeable and delayed-feedback variants",
+        "uncertainty": "procedural descriptions",
+        "observation": "Separate listings distinguish a single calibration split from a loop over horizon-specific fits.",
+        "interpretation": "These details explain the availability constraints in the wind case.",
+        "adaptation": "Move implementation variants to the appendix when the main diagram already explains the feedback.",
+        "limits": "The base procedure does not specify which future features are available in a delayed batch.",
+        "evidence": "algorithms",
+        "grouping": "sample split versus horizon-specific models"
+      }
+    ],
+    "topic": "sequential conditional intervals",
+    "status": "publisher pages inspected",
+    "transfer": "Compare aggregate outcomes first, then locate time-local failures with synchronized windows.",
+    "limit": "Trial spread, rolling variation and predictive intervals have different meanings."
+  },
+  "enbpi": {
+    "title": "Conformal Prediction Interval for Dynamic Time-Series",
+    "authors": "Chen Xu and Yao Xie",
+    "community": "machine learning / predictive uncertainty",
+    "subfield": "sequential conformal forecasting",
+    "paper_type": "algorithm and coverage theory with empirical robustness and detection applications",
+    "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+    "version": "ICML 2021, PMLR 139, conference PDF",
+    "inspection": {
+      "date": "2026-12-12",
+      "pdf_pages": 11,
+      "viewed_pages": [
+        2,
+        3,
+        7,
+        8,
+        9
+      ],
+      "sha256": "d7f3850a67f7bc7d2326d2bff426130184272c802af6ae85e1d958f804b0568e",
+      "method": "Opened the publisher PDF pages listed here as rendered images. Checked captions, labels and nearby prose. One-based PDF pages. Other pages searched for locators and context."
+    },
+    "rights": "Link only. No third-party artwork bundled. Redistribution permission has not been verified.",
+    "division": "Table 1 organizes assumptions. Algorithm 1 locates the update. The empirical comparison lives in Figs. 1–2, with different independent variables. Fig. 3 examines hourly conditional failures. Fig. 4 changes application and metrics. No separate numerical leaderboard or isolated component ladder appears. Sections 5.1–5.3 point to extra sites, missing-data contrasts and ECAD details in an appendix absent from this 11-page file. Those appendix images remain unseen.",
+    "items": [
+      {
+        "id": "enbpi-t1",
+        "locator": "Table 1, p. 2",
+        "section": "§1",
+        "duty": "theory",
+        "questions": [
+          "fixed",
+          "mechanism"
+        ],
+        "structure": "assumption by guarantee",
+        "variable": "distributional setting",
+        "metric": "symbolic coverage level",
+        "identity": "each row names the assumption and citation",
+        "uncertainty": "exact or approximate symbolic statements",
+        "observation": "Two columns place theoretical and empirical forms beside exchangeability, shift and mixing assumptions.",
+        "interpretation": "The symbols expose where a guarantee is approximate.",
+        "adaptation": "Use an assumption table when conditions change the meaning of the claim.",
+        "limits": "The entries are statements of guarantees. They cannot serve as measured benchmark coverage.",
+        "evidence": "literature comparison",
+        "grouping": "assumptions by type of guarantee"
+      },
+      {
+        "id": "enbpi-a1",
+        "locator": "Algorithm 1, p. 3",
+        "section": "§3",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "procedure",
+        "variable": "prediction index and batch size",
+        "metric": "absolute residuals and interval bounds in response units",
+        "identity": "out-of-bag models are indexed by the sample they omit",
+        "uncertainty": "construction of predictive intervals",
+        "observation": "A nested update appears after interval output and inside a batch boundary condition.",
+        "interpretation": "The procedure locates which labels become available for later predictions.",
+        "adaptation": "Preserve the gate if translating delayed feedback into a diagram.",
+        "limits": "A continuous feedback edge without a batch marker could imply earlier label access.",
+        "evidence": "algorithm",
+        "grouping": "bootstrap fits and guarded batch update"
+      },
+      {
+        "id": "enbpi-f1",
+        "locator": "Fig. 1, p. 8",
+        "section": "§5.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "target sweep",
+        "variable": "five nominal levels from 0.75 through 0.95",
+        "metric": "coverage fraction and interval width in solar response units",
+        "identity": "one legend spans ARIMA and four EnbPI regressors across both feature sets",
+        "uncertainty": "§5.1 describes ten trials for randomized algorithms and one ARIMA fit. Shading statistic unspecified.",
+        "observation": "Coverage and width alternate across four panels. The visible target guide rises with the horizontal coordinate.",
+        "interpretation": "Readers can follow a short interval back to undercoverage under the same setting.",
+        "adaptation": "Align target ticks and preserve a method key across paired metrics.",
+        "limits": "The caption mentions 0.9 but the visible guide slopes. Verify the actual target at each x. Do not copy the conflicting description.",
+        "evidence": "reported results",
+        "grouping": "target sweep by predictor and feature set"
+      },
+      {
+        "id": "enbpi-f2",
+        "locator": "Fig. 2, p. 8",
+        "section": "§5.1",
+        "duty": "robustness",
+        "questions": [
+          "ordered",
+          "uncertainty",
+          "eligibility"
+        ],
+        "structure": "training size sweep",
+        "variable": "training shares labeled 0.1, 0.19 and 0.28",
+        "metric": "coverage fraction around 0.9 and width in solar response units",
+        "identity": "within-group boxes for EnbPI, ICP and weighted ICP",
+        "uncertainty": "ten independent trials per box",
+        "observation": "Grouped boxes repeat in matched coverage and width blocks with columns for Ridge, NN and RNN.",
+        "interpretation": "The spread answers whether a result is stable as training data vary.",
+        "adaptation": "Preserve the replicate unit and the grouping key. Separate the two metrics while keeping conditions aligned.",
+        "limits": "Boxes require replicate distributions or documented quantiles. Mean and standard deviation cannot supply them. The x title says percent but tick labels look fractional.",
+        "evidence": "reported results",
+        "grouping": "training share by regressor, feature set, method and trial"
+      },
+      {
+        "id": "enbpi-f3",
+        "locator": "Fig. 3, p. 9",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "calendar time within each hour of day",
+        "metric": "solar readings, prediction endpoints, binary inclusion and coverage fractions",
+        "identity": "EnbPI with random forest under missingness, six selected hours",
+        "uncertainty": "one trial shown per p. 8. The two traces bound predictions.",
+        "observation": "Each top track places points between two bounds. A binary strip underneath marks hits and misses. The tracks cover April–June and April–December respectively.",
+        "interpretation": "A status row exposes concentrations of failures that an overall average conceals.",
+        "adaptation": "Use a separate strip for status when effect magnitude already needs a quantitative axis. Match extents before vertically aligning values.",
+        "limits": "An observation hit differs from qualification of two methods. State the test and denominator explicitly. Selected hours cannot estimate a population rate.",
+        "evidence": "selected examples",
+        "grouping": "selected hours by date with bounds and a status strip"
+      },
+      {
+        "id": "enbpi-f4",
+        "locator": "Fig. 4, p. 9",
+        "section": "§5.3",
+        "duty": "main_results",
+        "questions": [
+          "ordered"
+        ],
+        "structure": "training size sweep",
+        "variable": "training fraction from 0.3 to 0.7",
+        "metric": "precision, recall and F1 as fractions",
+        "identity": "nine named detectors share a key across three panels",
+        "uncertainty": "no trial spread displayed",
+        "observation": "Three small plots use a single method key above a common range of training fractions.",
+        "interpretation": "Side-by-side metrics reveal when good recall and poor precision lead to a different F1 ranking.",
+        "adaptation": "Use aligned sweeps when the same intervention changes multiple quantities. Directly label focal traces if a shared key becomes crowded.",
+        "limits": "All three quantities concern detection. They cannot be interpreted as interval coverage or size.",
+        "evidence": "reported results",
+        "grouping": "training fraction by detector on a common classification dataset"
+      }
+    ],
+    "topic": "bootstrap prediction intervals with delayed feedback",
+    "status": "publisher pages inspected",
+    "transfer": "Separate effect size, repeated measurements and local status into different readings.",
+    "limit": "Align time extents before reading an event strip against the value above it."
+  }
+}

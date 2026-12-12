@@ -5,6 +5,7 @@ from pathlib import Path
 
 from lineage import feedback_for
 import library
+import comparison
 from planning import (COMPONENTS, INDEX, INPUTS, PATTERNS, PROOFS, RELATIONS, VOCAB, coverage,
                       read, requirements, select, tags)
 
@@ -36,6 +37,13 @@ def print_task(result):
     print(result["action"].upper(), result["reason"])
     print(result["task"]["claim"])
     print("  Evidence", result["evidence"], "·", result["status"])
+    if "comparison_needed" in result:
+        print(" ", result["comparison_needed"])
+    if "comparison" in result:
+        for msg in comparison.summary(result["comparison"]):
+            print(" ", msg)
+        if result["candidates"]:
+            print(json.dumps(result["candidates"][0]["plan"], indent=2, ensure_ascii=False))
     if "hierarchy" in result:
         print("  Focus", result["hierarchy"]["focal"])
         print("  Context", result["hierarchy"]["context"])
@@ -65,6 +73,8 @@ def print_task(result):
         print("  Check", c["reading"]["gate"])
         guide = c["visual_guidance"]
         print("  Inspect", guide["composition"], "· related devices", *guide["related_micro"])
+        if "application" in guide:
+            print("  Application", guide["application"]["source"], guide["application"]["condition"])
         if guide["proposed_recipes"]:
             print("  Proposed L5 adaptations", *guide["proposed_recipes"])
         for study in guide.get("studies", []):
@@ -91,7 +101,7 @@ def print_task(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--layer", choices=["L1", *library.LAYERS, "atlas", "studies"])
+    mode.add_argument("--layer", choices=["L1", *library.LAYERS, "atlas", "studies", "papers"])
     parser.add_argument("--query", default="", help="Search a layer by ID, purpose or input")
     mode.add_argument("--list", action="store_true")
     mode.add_argument("--reference", metavar="TEXT")
@@ -145,7 +155,8 @@ def main():
             result = select(json.loads(args.task.read_text(encoding="utf-8")))
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
-        library.attach_examples(result["candidates"], result["task"])
+        if "comparison" not in result:
+            library.attach_examples(result["candidates"], result["task"])
         if not args.json:
             return print_task(result)
     elif args.reference is not None:

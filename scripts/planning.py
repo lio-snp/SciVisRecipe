@@ -4,9 +4,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
+    from . import comparison, library
     from .presentation import choose
     from .lineage import NODES, feedback_for
 else:
+    import comparison, library
     from presentation import choose
     from lineage import NODES, feedback_for
 
@@ -25,7 +27,7 @@ PROOFS = REVIEWS["examples"]
 DESIGN = read("design")
 VOCAB = INDEX["vocabulary"]
 RELATIONS = sorted({r for p in PATTERNS.values() for r in p["relations"]})
-INPUTS = sorted({i for p in PATTERNS.values() for i in p["requires"]} |
+INPUTS = sorted(comparison.INPUTS | {i for p in PATTERNS.values() for i in p["requires"]} |
                 {i for c in COMPONENTS.values() for i in c["inputs"]})
 
 
@@ -67,6 +69,8 @@ def coverage():
 def validate_brief(task):
     if not isinstance(task, dict):
         raise ValueError("Expected a JSON object")
+    if "comparison" in task:
+        comparison.required(task["comparison"])
     if "lineage" in task and (not isinstance(task["lineage"], str) or task["lineage"] not in NODES):
         raise ValueError("Unknown version in lineage")
     for key in ("claim", "gap", "prior"):
@@ -141,13 +145,20 @@ def select(task, *, use_feedback=True, diversify=True):
               "illustrations": [], "evidence": task["evidence"]}
     existing = [view["id"] for view in task.get("existing", []) if task["gap"] in view["covers"]
                 and isinstance(view.get("inspection"), str) and view["inspection"].strip()]
-    if existing:
+    if existing and "comparison" not in task:
         return dict(result, action="keep", reason="Gap already covered.", existing=existing)
+
+    if ("comparison" not in task and "metric" in task["objects"] and
+            task["position"] in ("experiment", "analysis", "appendix")):
+        result["comparison_needed"] = ("Before choosing marks, translate claim, prior and gap into "
+                                       "the readings in docs/body.md. This only proposes a layout.")
 
     if use_feedback and "lineage" in task:
         result["history"] = feedback_for(task["lineage"], task)
     eligible = []
     for key, pattern in PATTERNS.items():
+        if pattern.get("comparison_only") and "comparison" not in task:
+            continue
         if task["relation"] not in pattern["relations"]:
             continue
         overlap = sorted(set(pattern["object"]) & set(task["objects"]))
@@ -181,7 +192,7 @@ def select(task, *, use_feedback=True, diversify=True):
                                       focal_inputs=sorted(focal), supported_by=required),
                              score=score, feedback=feedback, components=plan, omit=omissions,
                              avoid=pattern["avoid"]))
-    if not eligible:
+    if not eligible and "comparison" not in task:
         return dict(result, reason="No eligible composition. Resolve the listed gaps or narrow the claim.")
 
     eligible.sort(key=lambda p: (-sum(p["score"].values()), p["id"]))
@@ -193,11 +204,24 @@ def select(task, *, use_feedback=True, diversify=True):
             (repeat if entry["perspective"] in seen else first).append(entry)
             seen.add(entry["perspective"])
         eligible = first + repeat
+    if "comparison" in task:
+        eligible, review = comparison.decide(task, eligible, result["blocked"], use_feedback)
+        result["comparison"] = review
+        if not eligible:
+            return dict(result, reason=review["rationale"])
+        library.attach_examples(eligible, task)
+        if existing and review["action"] == "retain":
+            return dict(result, action="keep", reason="Inspected encoding preserves the required readings.",
+                        existing=existing)
     result.update(action="propose", candidates=eligible,
                   reason="Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
                   hierarchy={"focal": task["gap"], "compress": task.get("known", []),
                              "context": task["prior"] if task["audience"] == "general" else
                              "Assume the stated prior. Label only what changes."})
+    if "comparison" in result:
+        result["reason"] = result["comparison"]["rationale"]
+        if eligible[0]["plan"]["mark"] == "lookup":
+            result["action"] = "table"
     for name in sorted({e for entry in eligible for e in PATTERNS[entry["id"]]["illustrations"]}):
         if not set(task["objects"]) & set(INDEX["recipes"][name]["object"]):
             continue

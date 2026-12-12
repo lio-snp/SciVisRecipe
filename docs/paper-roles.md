@@ -1,0 +1,28 @@
+# How three forecasting papers divide the work
+
+Use [the paper records](../knowledge/paper_roles.json) to ask what a neighboring paper lets a reader compare and what it leaves elsewhere. These three method papers provide examples from conformal forecasting. They cannot estimate how common any chart is, establish a venue rule or predict an author's taste.
+
+```sh
+python3 scripts/find.py --layer papers --query "target sweep"
+python3 scripts/find.py --layer papers --query "spci-f4" --json
+```
+
+Layer search returns the whole matching paper so the surrounding table or appendix stays available. For a task, describe the subfield, duty, reading question and data structure in the comparison brief. Inspect the matching dimensions and the original pages before transferring anything. The records store a short structure name separately from the actual grouping, variable, metric, identity and uncertainty. A match on structure alone can still change the scientific question.
+
+| Subfield | Duty | Question | Structure | Inspect together |
+| --- | --- | --- | --- | --- |
+| multi-step conformal forecasting | main_results | ordered | target sweep | [CopulaCPTS Fig. 3](https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf#page=8) tracks levels by target. [Table 1](https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf#page=7) retains printed values and flags insufficient coverage at one target. |
+| multi-step conformal forecasting | robustness | ordered | horizon sweep | [CopulaCPTS Fig. 5 and Table 2](https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf#page=9) occupy the same row. One varies particle horizon. The other compares policies on a different dataset. |
+| sequential conformal forecasting | main_results | uncertainty | method by dataset | [SPCI Table 3](https://proceedings.mlr.press/v202/xu23r/xu23r.pdf#page=9) pairs marginal coverage with width and reports standard deviations. Nearby Fig. 5 shows a particular wind series with prediction intervals. |
+| sequential conformal forecasting | diagnostics | local | time series | [SPCI Fig. 4](https://proceedings.mlr.press/v202/xu23r/xu23r.pdf#page=8) follows rolling coverage and width for a subset of the table's methods. [Fig. A.1](https://proceedings.mlr.press/v202/xu23r/xu23r.pdf#page=19) marks known simulation events. |
+| sequential conformal forecasting | robustness | uncertainty | training size sweep | [EnbPI Fig. 2](https://proceedings.mlr.press/v139/xu21h/xu21h.pdf#page=8) compares trial distributions. Fig. 1 above varies the target, with a different method key. |
+| sequential conformal forecasting | diagnostics | eligibility | time series | [EnbPI Fig. 3](https://proceedings.mlr.press/v139/xu21h/xu21h.pdf#page=9) separates outcomes from hit indicators. Check the two displayed date ranges before aligning a new status strip. |
+
+## Transfer a reading task
+
+- **Procedure.** [SPCI Fig. 3](https://proceedings.mlr.press/v202/xu23r/xu23r.pdf#page=4) traces a residual back to an update. [Algorithm 1](https://proceedings.mlr.press/v202/xu23r/xu23r.pdf#page=5) orders the update after prediction. Keep both only if the loop and the timing need distinct explanations.
+- **Magnitude and qualification.** The most compact chart may already be a table. For change across a condition, keep the measured order and the same method key. If replacing absolute outcomes with ratios, explicitly recover the denominator identity, the support of each pair and any necessary raw units. An individual hit, a coverage average and a lower-bound check are different observations.
+- **Ablation.** [CopulaCPTS Table 5](https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf#page=20) compares search policies. [SPCI Table A.1](https://proceedings.mlr.press/v202/xu23r/xu23r.pdf#page=18) changes feature availability relative to Table 1. Neither supplies an ordered additive decomposition. For that task, require actual intermediate outcomes, a named initial denominator and the intervention order. Treat joint operations as joint.
+- **Case selection.** [CopulaCPTS Fig. 4](https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf#page=9) gives a spatial interpretation of region size. [Fig. 10](https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf#page=20) includes recurring examples. Match cases and count unique samples before claiming more evidence.
+
+The version, SHA-256, one-based page list and viewing limits are attached to each paper. The supplied EnbPI PDF ends after references. Its discussion of appendix contents is recorded separately from direct visual observations. All source illustrations remain with their publishers.

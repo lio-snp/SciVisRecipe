@@ -21,6 +21,9 @@ def load(name):
 
 
 def catalog(layer):
+    if layer == "papers":
+        return {key: dict(record, purpose=record["division"], locator=record["url"])
+                for key, record in load("paper_roles").items()}
     if layer == "L1":
         design = load("design")
         return {key: dict(row, image=f"stylebook/{path}/figure.svg", status="rendered")
@@ -58,10 +61,20 @@ def catalog(layer):
     return rows
 
 
+def comparison_examples():
+    for mark, view in load("comparisons").items():
+        if "example" in view:
+            route = view["example"]
+            example = json.loads((ROOT / route["recipe"]).read_text())
+            if example["mark"] != mark or example["composition"] != view["pattern"]:
+                raise ValueError(f"Unresolved comparison example for {mark}")
+            yield route, example
+
+
 def placed_views(layer):
     """Expose scene applications without renumbering the archived sketch inventory."""
     rows = catalog(layer)
-    if layer == "studies":
+    if layer in ("studies", "papers"):
         return rows
     if layer == "L1":
         rows["group-spacing"] = dict(load("groups"), status="rendered",
@@ -79,6 +92,10 @@ def placed_views(layer):
                 ("window-center", "Connect a sample extent to its enlarged center.", "rim/photo")):
             rows[key] = dict(purpose=purpose, image=f"scenes/{specimen}/figure.svg", status="rendered",
                              source=f"scenes/{specimen.split('/')[0]}/review.md")
+    if layer in ("L4", "L5"):
+        for _, example in comparison_examples():
+            key = example["composition" if layer == "L4" else "adapted_from"]
+            rows[key].setdefault("applications", {})[example["version"]] = example
     for name, view in load("views").items():
         image = Path(view["image"])
         folder = image.parent.parent
@@ -161,6 +178,7 @@ def attach_examples(candidates, task):
     compositions = load("compositions")
     recipes = load("applications")
     micro, primitives = load("micro"), load("primitives")
+    examples = list(comparison_examples()) if "comparison" in task else []
     for option in candidates:
         plan = compositions[option["id"]]
         option["visual_guidance"] = {
@@ -171,6 +189,11 @@ def attach_examples(candidates, task):
             "proposed_recipes": [key for key, row in recipes.items() if row["composition"] == option["id"]],
             "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
         }
+        for route, example in examples:
+            draw = option["plan"]
+            if (draw["mark"] == example["mark"] and draw["uncertainty"] == route["uncertainty"]
+                    and draw["reference"]["kind"] == route["reference"]):
+                option["visual_guidance"]["application"] = example
         relevant = list(lessons(option, task))
         if relevant:
             option["visual_guidance"]["studies"] = relevant

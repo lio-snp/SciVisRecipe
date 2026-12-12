@@ -1,0 +1,167 @@
+{
+  "title": "Synthetic comparison checks",
+  "description": "New selection fixture only. No measured outcome, rendering or assessment of visual quality.",
+  "context": {
+    "role": "compare_alternatives",
+    "position": "experiment",
+    "objects": [
+      "metric"
+    ],
+    "audience": "specialist",
+    "relation": "contrast",
+    "purpose": "research"
+  },
+  "identity": {
+    "Trial": "#354875",
+    "Base": "#5D6267",
+    "Other": "#C05534"
+  },
+  "existing": [],
+  "shared": {
+    "width": "Width is in seconds."
+  },
+  "claims": [
+    {
+      "id": "gap",
+      "claim": "The relative width advantage changes with the target.",
+      "prior": "A single winner is enough to assess the saving.",
+      "gap": "How far from parity at each supported target?",
+      "comparison": {
+        "subfield": "multi-step conformal forecasting",
+        "metric": "Interval width",
+        "unit": "s",
+        "axis": "Coverage target (%)",
+        "variable": "coverage_target",
+        "pairing": "Same held-out events at each horizon and target",
+        "measure": "ratio",
+        "method": "Trial",
+        "identity": {
+          "Trial": "#354875",
+          "Base": "#5D6267",
+          "Other": "#C05534"
+        },
+        "transform": "native",
+        "direction": "lower",
+        "precision": 2,
+        "eligibility": "Empirical coverage must reach the target",
+        "missing": "Keep unobserved cells separate",
+        "uncertainty": "none",
+        "structure": "target sweep",
+        "facets": "Horizon",
+        "current": "winner-grid",
+        "reference": {
+          "kind": "changing",
+          "name": "narrowest eligible baseline"
+        },
+        "question": "ordered",
+        "duty": "main_results",
+        "must": [
+          "magnitude",
+          "trend",
+          "reference",
+          "eligibility"
+        ]
+      },
+      "source": "fixture"
+    },
+    {
+      "id": "key",
+      "claim": "A user needs a method key by target.",
+      "prior": "The same method wins everywhere.",
+      "gap": "Which eligible method wins here?",
+      "comparison": {
+        "subfield": "multi-step conformal forecasting",
+        "metric": "Interval width",
+        "unit": "s",
+        "axis": "Coverage target (%)",
+        "variable": "coverage_target",
+        "pairing": "Same held-out events at each horizon and target",
+        "measure": "status",
+        "method": "Trial",
+        "identity": {
+          "Trial": "#354875",
+          "Base": "#5D6267",
+          "Other": "#C05534"
+        },
+        "transform": "native",
+        "direction": "lower",
+        "precision": 2,
+        "eligibility": "Empirical coverage must reach the target",
+        "missing": "Keep unobserved cells separate",
+        "uncertainty": "none",
+        "structure": "target sweep",
+        "facets": "Horizon",
+        "current": "winner-grid",
+        "reference": {
+          "kind": "none",
+          "name": "No focal denominator"
+        },
+        "question": "eligibility",
+        "duty": "diagnostics",
+        "must": [
+          "winner",
+          "eligibility"
+        ]
+      },
+      "source": "fixture"
+    },
+    {
+      "id": "table",
+      "claim": "The nominal setting can be audited.",
+      "prior": "The marks have sufficient precision.",
+      "gap": "What widths and pass flags were recorded?",
+      "comparison": {
+        "subfield": "multi-step conformal forecasting",
+        "metric": "Interval width",
+        "unit": "s",
+        "axis": "Method",
+        "variable": "fixed",
+        "pairing": "Same held-out events at each horizon and target",
+        "measure": "absolute",
+        "method": "Trial",
+        "identity": {
+          "Trial": "#354875",
+          "Base": "#5D6267",
+          "Other": "#C05534"
+        },
+        "transform": "native",
+        "direction": "lower",
+        "precision": 2,
+        "eligibility": "Empirical coverage must reach the target",
+        "missing": "Keep unobserved cells separate",
+        "uncertainty": "none",
+        "structure": "method by dataset",
+        "facets": "Horizon",
+        "current": "aligned-dots",
+        "reference": {
+          "kind": "none",
+          "name": "All methods"
+        },
+        "question": "exact",
+        "duty": "main_results",
+        "must": [
+          "absolute",
+          "exact",
+          "eligibility"
+        ]
+      },
+      "source": "fixture"
+    }
+  ],
+  "sources": {
+    "fixture": {
+      "evidence": "synthetic",
+      "locator": "Synthetic schema for choosing encodings only",
+      "inputs": [
+        "metric_units",
+        "metric_values",
+        "matched_conditions",
+        "paired_ids",
+        "ordered_states",
+        "eligibility_flags",
+        "denominators",
+        "reference_ids"
+      ]
+    }
+  }
+}

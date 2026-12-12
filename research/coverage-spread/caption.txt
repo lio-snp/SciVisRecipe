@@ -1,0 +1,1 @@
+Published marginal coverage estimates at the common nominal level. Horizontal bars use reported between-trial dispersion. Labels identify means on or below target and unusually narrow bars. Some SDs are narrower than the marker. Methods use separate training procedures. No inference on paired differences.
