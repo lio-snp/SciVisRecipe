@@ -2,7 +2,7 @@
   "vocabulary": {
     "position": ["teaser", "introduction", "problem_setup", "preliminaries", "theory", "method", "experiment", "analysis", "limitation", "appendix"],
     "role": ["expose_failure", "change_belief", "define_task", "explain_intuition", "explain_mechanism", "show_workflow", "validate_claim", "delimit_regime", "compare_alternatives", "summarize_evidence"],
-    "object": ["sample", "distribution", "time_series", "field", "trajectory", "manifold", "graph", "matrix", "tensor", "representation", "model_module", "equation", "set", "uncertainty_region", "parameter_space", "resource", "vector", "image", "patch"],
+    "object": ["sample", "distribution", "time_series", "field", "trajectory", "manifold", "graph", "matrix", "tensor", "representation", "model_module", "equation", "set", "uncertainty_region", "parameter_space", "resource", "vector", "image", "patch", "group", "metric", "event", "state", "intervention"],
     "perspective": ["statistical", "temporal", "geometric", "dynamical", "structural", "causal", "topological", "semantic", "resource", "multiscale", "counterfactual", "phase", "multivariate", "information_flow", "relational", "landscape"],
     "composition": ["asymmetric_focus", "progressive_zoom", "mirror_contrast", "sample_led_trace", "equation_object_coupling", "counterfactual_branch", "overview_plus_inset", "state_transition", "linked_views", "nested_structure"],
     "evidence": ["observed_data", "heldout_result", "theoretical_result", "simulation", "planted_ground_truth", "qualitative_sample", "conceptual_illustration", "hypothesis", "synthetic"],

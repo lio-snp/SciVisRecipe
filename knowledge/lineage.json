@@ -1,0 +1,131 @@
+[
+  {
+    "ref": "controlled-contrast@1",
+    "kind": "seed",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Expose what a pooled summary conceals."
+  },
+  {
+    "ref": "geometry-sweep@1",
+    "kind": "seed",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Make a change in geometry visible across a parameter sweep."
+  },
+  {
+    "ref": "equation-object-map@1",
+    "kind": "seed",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Tie an operator to the object it acts on."
+  },
+  {
+    "ref": "sample-trace@1",
+    "kind": "seed",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Show what changes as one sample moves through the method."
+  },
+  {
+    "ref": "progressive-zoom@1",
+    "kind": "seed",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Explain one local operation without losing the global path."
+  },
+  {
+    "ref": "asymmetric-semantic-flow@1",
+    "kind": "seed",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Give the important stage more attention than routine setup or use."
+  },
+  {
+    "ref": "holdout-target@1",
+    "kind": "seed",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Show whether a prediction transfers beyond fitting observations."
+  },
+  {
+    "ref": "patch-router@1",
+    "kind": "example",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "sample-trace@1",
+        "kind": "adapt"
+      },
+      {
+        "ref": "progressive-zoom@1",
+        "kind": "compose"
+      },
+      {
+        "ref": "asymmetric-semantic-flow@1",
+        "kind": "compose"
+      }
+    ],
+    "reason": "Each patch selects exactly one operator from its own content and returns to its original spatial index."
+  },
+  {
+    "ref": "residual-shell@1",
+    "kind": "example",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "controlled-contrast@1",
+        "kind": "adapt"
+      },
+      {
+        "ref": "geometry-sweep@1",
+        "kind": "compose"
+      }
+    ],
+    "reason": "A small group can have half its cases missed even at 90% pooled coverage. Enlarging a disk to include the misses also buys area in other directions."
+  },
+  {
+    "ref": "spectral-filter@1",
+    "kind": "example",
+    "state": "reviewed",
+    "parents": [
+      {
+        "ref": "equation-object-map@1",
+        "kind": "adapt"
+      },
+      {
+        "ref": "progressive-zoom@1",
+        "kind": "compose"
+      }
+    ],
+    "reason": "A positive anisotropic contraction can preserve one component exactly while shrinking the orthogonal component to one quarter."
+  },
+  {
+    "ref": "patch-router@2",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "patch-router@1",
+        "kind": "revise"
+      }
+    ],
+    "reason": "Unrendered alternative for experienced readers. Retain dispatch identity and compress elementary arithmetic."
+  },
+  {
+    "ref": "sensor-pooling@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "patch-router@2",
+        "kind": "adapt"
+      },
+      {
+        "ref": "equation-object-map@1",
+        "kind": "compose"
+      }
+    ],
+    "reason": "Design lineage only. Replace one-to-one dispatch by many-to-many sensor incidence. Bind a matrix term to the two receiving regions."
+  }
+]

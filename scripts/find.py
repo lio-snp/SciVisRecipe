@@ -1,100 +1,155 @@
-"""Look up compatible figure recipes. A match supplies no evidence of efficacy."""
+"""Browse exact tags, inspect references, or select compositions for an evidence brief."""
 import argparse
 import json
 from pathlib import Path
 
-KNOWLEDGE = Path(__file__).resolve().parents[1] / "knowledge"
+from lineage import feedback_for
+from planning import (COMPONENTS, INDEX, INPUTS, PATTERNS, PROOFS, RELATIONS, VOCAB, coverage,
+                      read, requirements, select, tags)
 
 
-def read(name):
-    return json.loads((KNOWLEDGE / name).read_text(encoding="utf-8"))
-
-
-def matches(index, filters):
-    seeds = {r["id"] for r in read("recipes.json")}
-    feedback = read("feedback.json")["records"]
-    for key in sorted(index["recipes"], key=lambda k: k in seeds):
-        tags = index["recipes"][key]
-        if not all(set(values) <= set(tags[dim]) for dim, values in filters.items()):
+def matches(filters):
+    """Exact intersection for browsing. No rank is implied by alphabetical order."""
+    catalog = dict(INDEX["recipes"])
+    catalog.update({key: tags(p) for key, p in PATTERNS.items()})
+    context = {k: v[0] for k, v in filters.items() if len(v) == 1}
+    context["objects"] = filters.get("object", [])
+    for key, dimensions in sorted(catalog.items()):
+        if not all(set(values) <= set(dimensions[k]) for k, values in filters.items()):
             continue
-        path = "knowledge/recipes.json" if key in seeds else f"examples/{key}/recipe.json"
-        yield {
-            "id": key,
-            "source": path,
-            "tags": tags,
-            "feedback": [r for r in feedback if key in r["recipes"]],
-        }
+        pattern = PATTERNS.get(key)
+        row = dict(id=key, tags=dimensions, feedback=feedback_for(key, context))
+        if pattern:
+            row.update(kind="pattern", source="knowledge/patterns.json", focus=pattern["focus"],
+                       requires={r: requirements(pattern, r) for r in pattern["relations"]},
+                       evidence_meaning="admissible", components=pattern["components"])
+        elif key in PROOFS:
+            row.update(kind="illustration", source=f"examples/{key}/recipe.json",
+                       evidence_meaning="origin", state=PROOFS[key]["state"])
+        else:
+            row.update(kind="seed", source="knowledge/recipes.json", evidence_meaning="admissible")
+        yield row
+
+
+def print_task(result):
+    print(result["action"].upper(), result["reason"])
+    print(result["task"]["claim"])
+    print("  Evidence", result["evidence"], "·", result["status"])
+    if "hierarchy" in result:
+        print("  Focus", result["hierarchy"]["focal"])
+        print("  Context", result["hierarchy"]["context"])
+        if result["hierarchy"]["compress"]:
+            print("  Compress", ", ".join(result["hierarchy"]["compress"]))
+    for lesson in result.get("history", []):
+        print("  History", lesson["lesson"])
+    for key in result.get("existing", []):
+        print("  Reuse", key)
+    for c in result["candidates"]:
+        fit = c["fit"]
+        print(f"\n{c['id']} ({c['perspective']})  {c['focus']}")
+        print("  Fits", fit["relation"], "via", ", ".join(fit["objects"]), "using",
+              ", ".join(fit["supported_by"]))
+        print("  Read", c["profile"], "/", c["layout"], " → ".join(c["reading"]["order"]))
+        print("  Check", c["reading"]["gate"])
+        for part in c["components"]:
+            print(f"  {part['component']} [{part['source']}]  {part['job']}  {part['preserve']}")
+        for item in c["omit"]:
+            print("  Omit", item["component"], item["reason"], *item.get("missing", []))
+        for f in c["feedback"]:
+            print("  Feedback", f["lesson"])
+        print("  Limit", c["avoid"])
+    for row in result["blocked"]:
+        detail = ["missing", *row["missing"]] if row["missing"] else []
+        print("Withheld", row["id"], *row["reasons"], *detail)
+    for ex in result["illustrations"]:
+        print("Illustration only", ex["source"], *ex["origin"], ex["state"],
+              "in-scope acceptance" if ex["accepted_here"] else "no in-scope acceptance")
+        for item in ex["feedback"]:
+            print(" ", item["lesson"])
 
 
 def main():
-    index = read("index.json")
-    parser = argparse.ArgumentParser(description=__doc__, epilog=(
-        "All filters must match. Repeat a flag to require several tags. "
-        "Examples appear before planning seeds."
-    ))
-    parser.add_argument("--list", action="store_true", help="show vocabulary and selection cues")
-    parser.add_argument("--reference", metavar="TEXT",
-                        help="search the audit register separately by ID, title, object or relation")
-    parser.add_argument("--json", action="store_true", help="print machine-readable results")
-    for dim in index["vocabulary"]:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true")
+    mode.add_argument("--reference", metavar="TEXT")
+    mode.add_argument("--coverage", action="store_true")
+    mode.add_argument("--task", type=Path, help="structured JSON brief, separate from tag browsing")
+    parser.add_argument("--json", action="store_true")
+    for dim in VOCAB:
         parser.add_argument(f"--{dim}", action="append", default=[], metavar="TAG")
     args = parser.parse_args()
-
     filters = {}
-    for dim, allowed in index["vocabulary"].items():
+    for dim, allowed in VOCAB.items():
         for value in getattr(args, dim):
             tag = value.lower().replace("-", "_").replace(" ", "_")
-            tag = index["aliases"].get(dim, {}).get(tag, tag)
+            tag = INDEX["aliases"].get(dim, {}).get(tag, tag)
             if tag not in allowed:
                 parser.error(f"unknown {dim} {value!r}. Choose from {', '.join(allowed)}")
             filters.setdefault(dim, []).append(tag)
-
-    if args.reference is not None:
-        if filters or args.list:
-            parser.error("Search references separately from recipe tags.")
-        register = read("references.json")
+    if filters and (args.reference is not None or args.list or args.coverage or args.task):
+        parser.error("Use exact tags separately from task, coverage, vocabulary or reference modes.")
+    if args.task:
+        try:
+            result = select(json.loads(args.task.read_text(encoding="utf-8")))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        if not args.json:
+            return print_task(result)
+    elif args.reference is not None:
+        register = read("references")
         rows = [r for r in register["records"]
                 if args.reference.casefold() in json.dumps(r, ensure_ascii=False).casefold()]
-        if args.json:
-            print(json.dumps({**register, "records": rows}, indent=2))
+        components = {r["id"]: [key for key, part in COMPONENTS.items()
+                                if part.get("reference") == r["id"]] for r in rows}
+        result = {**register, "records": rows, "reusable_components": components}
+        if not args.json:
+            print(register["license"])
+            for row in rows:
+                print(f"\n{row['id']}  {row['title']}\n  Audit: {row['audit_locator']}")
+                print(f"  {row['lesson']}\n  {row['caution']}")
+                view = row["publication_view"]
+                for key in components[row["id"]]:
+                    part = COMPONENTS[key]
+                    print(f"  Component {key} · {part['purpose']} Requires {', '.join(part['inputs'])}.")
+                if view:
+                    print(f"  Publication viewed: {view['source']}  {view['locator']}\n  {view['visible']}")
+                else:
+                    print("  Audit transcription only. Resolve the original before using it.")
             return
-        print(register["license"])
-        for row in rows:
-            print(f"\n{row['id']}  {row['title']}\n  Audit: {row['audit_locator']}")
-            print(f"  {row['lesson']}\n  {row['caution']}")
-            view = row["publication_view"]
-            if view:
-                print(f"  Publication viewed: {view['source']}  {view['locator']}")
-                print(f"  {view['visible']}\n  {view['transfer']}\n  {view['limit']}")
-            else:
-                print("  Audit transcription only. Original raster unavailable here.")
-        return
-
-    if args.list:
-        if filters:
-            parser.error("--list describes all tags. Omit it to filter recipes.")
-        if args.json:
-            print(json.dumps({k: v for k, v in index.items() if k != "recipes"}, indent=2))
+    elif args.coverage:
+        result = coverage()
+        if not args.json:
+            for group, values in result.items():
+                for name, row in values.items():
+                    print(group, name, row["level"], *row["patterns"])
             return
-        for dim, tags in index["vocabulary"].items():
-            print(f"--{dim}  {' '.join(tags)}")
-        for family in index["families"]:
-            print(f"\n{' / '.join(family['tags'])}\n  {family['use']}\n  {family['avoid']}")
-        return
-
-    results = list(matches(index, filters))
-    if args.json:
-        print(json.dumps(results, indent=2))
-        return
-    if not results:
-        print("No matching recipe. Check --list for other perspectives and keep evidence limits explicit.")
-    for result in results:
-        tags = result["tags"]
-        print(f"{result['id']}  {result['source']}")
-        for dim in ("perspective", "composition", "evidence"):
-            print(f"  {dim}  {', '.join(tags[dim])}")
-        for item in result["feedback"]:
-            print(f"  knowledge/feedback.json  {item['id']}  {item['lesson']}")
+    elif args.list:
+        result = dict(vocabulary=VOCAB, aliases=INDEX["aliases"], families=INDEX["families"],
+                      relations=RELATIONS, inputs=INPUTS)
+        if not args.json:
+            for dim, values in VOCAB.items():
+                print(f"--{dim}  {' '.join(values)}")
+            print("Task relations", *RELATIONS)
+            print("Task inputs", *INPUTS)
+            for family in INDEX["families"]:
+                print(f"\n{' / '.join(family['tags'])}\n  {family['use']}\n  {family['avoid']}")
+            return
+    else:
+        result = list(matches(filters))
+        if not args.json:
+            if not result:
+                print("No exact match. Use --coverage to inspect guidance and gaps.")
+            for row in result:
+                print(row["kind"], row["id"], row["source"])
+                print(" ", row.get("focus", ", ".join(row["tags"]["perspective"])))
+                print(" ", row["evidence_meaning"], *row["tags"]["evidence"])
+                for relation, inputs in row.get("requires", {}).items():
+                    print(" ", relation, "requires", *inputs)
+                for item in row["feedback"]:
+                    print(" ", item["id"], item["lesson"])
+            return
+    print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

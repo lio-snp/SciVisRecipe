@@ -1,0 +1,9 @@
+{
+  "claim": "An input patch is shared between two matrix rows.",
+  "prior": "The reader expects a different patch for each row.",
+  "gap": "Which entries connect both rows to the same patch?",
+  "position": "method", "role": "explain_mechanism", "relation": "structure_effect",
+  "audience": "specialist", "purpose": "research", "objects": ["matrix", "patch"],
+  "known": ["operation"], "evidence": "synthetic",
+  "inputs": ["axis_indices", "links", "values", "id_map", "extent", "operation", "ports"]
+}

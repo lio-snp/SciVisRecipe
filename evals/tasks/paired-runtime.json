@@ -1,0 +1,10 @@
+{
+  "claim": "The faster decoder depends on the clip.",
+  "prior": "One decoder may win on every clip.",
+  "gap": "Which decoder is faster for each clip?",
+  "position": "experiment", "role": "compare_alternatives", "relation": "contrast",
+  "audience": "specialist", "purpose": "research", "objects": ["metric", "resource"],
+  "evidence": "observed_data", "inputs": ["metric_values", "metric_units", "matched_conditions"],
+  "existing": [{"id": "Figure 4", "covers": ["Which decoder is faster for each clip?"],
+                "inspection": "Named pairs share a millisecond axis. Clip 07 reverses the order."}]
+}

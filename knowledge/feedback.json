@@ -7,42 +7,154 @@
   "records": [
     {
       "id": "coverage-outline",
-      "recipes": [
-        "controlled-contrast",
-        "geometry-sweep",
-        "residual-shell"
+      "targets": [
+        "controlled-contrast@1",
+        "group-comparison",
+        "nested-exceptions",
+        "error-geometry"
       ],
-      "source": "Owner evaluation and alignment audit (2026-12-12), sections 5\u20136. Rejected raster unavailable for independent review.",
+      "author": "owner via audit",
+      "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+      "dimension": "scientific relationship",
       "decision": "rejected composition",
-      "lesson": "For a pooled failure, link actual traces to one defined residual plane. Encode group mass by count. Move the protocol to Method. Equal tracks hid the weights and headings displaced the objects.",
-      "variant": "residual-shell"
+      "source": "Owner evaluation and alignment audit (2026-12-12), sections 5–6. Rejected raster unavailable for independent review.",
+      "lesson": "Make local contributions to the aggregate traceable. Preserve group sizes and the pooling rule. Separate implementation details from the motivating failure.",
+      "applies": {
+        "relation": "aggregate_local"
+      },
+      "exclude": {},
+      "inherit": true,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "forecast-link",
+      "targets": [
+        "error-geometry",
+        "residual-shell@1"
+      ],
+      "author": "local reviewer",
+      "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+      "dimension": "case linkage",
+      "decision": "conditional guidance",
+      "source": "Owner evaluation and alignment audit (2026-12-12), sections 5–6. Rejected raster unavailable for independent review.",
+      "lesson": "Only when the same cases are identified, link forecast traces to their own error coordinates.",
+      "applies": {
+        "objects": [
+          "time_series"
+        ],
+        "inputs": [
+          "ordered_states",
+          "paired_errors",
+          "id_map"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
     },
     {
       "id": "residual-shell-v1",
-      "recipes": [
-        "residual-shell"
+      "targets": [
+        "residual-shell@1"
       ],
+      "author": "local reviewer",
+      "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+      "dimension": "implementation",
+      "decision": "local repair",
       "source": "examples/residual-shell/review.md",
-      "decision": "local revision, owner decision pending",
-      "lesson": "Leave the thin annulus clear of tick labels. Recompute trajectories after moving synthetic points. Never move a measured sample for spacing."
+      "lesson": "Leave the thin annulus clear of tick labels. Recompute trajectories after moving synthetic points. Never move a measured sample for spacing.",
+      "applies": {},
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
     },
     {
       "id": "spectral-filter-v1",
-      "recipes": [
-        "spectral-filter"
+      "targets": [
+        "spectral-filter@1"
       ],
+      "author": "local reviewer",
+      "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+      "dimension": "implementation",
+      "decision": "local repair",
       "source": "examples/spectral-filter/review.md",
-      "decision": "local revision, owner decision pending",
-      "lesson": "Key a shortened vector at its endpoint. A rotated label looked like the nearby basis axis. Keep the ordered basis beside the matrix."
+      "lesson": "Key a shortened vector at its endpoint. A rotated label looked like the nearby basis axis. Keep the ordered basis beside the matrix.",
+      "applies": {},
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
     },
     {
       "id": "patch-router-v1",
-      "recipes": [
-        "patch-router"
+      "targets": [
+        "patch-router@1"
       ],
+      "author": "local reviewer",
+      "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+      "dimension": "implementation",
+      "decision": "local repair",
       "source": "examples/patch-router/review.md",
-      "decision": "local revision, owner decision pending",
-      "lesson": "Check a mixed routing row and recover the selected pixels. An input with a perfect horizontal split made the rule look position based."
+      "lesson": "Check a mixed routing row and recover the selected pixels. An input with a perfect horizontal split made the rule look position based.",
+      "applies": {},
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "style-shortfall",
+      "targets": [
+        "residual-shell@1",
+        "patch-router@1",
+        "spectral-filter@1"
+      ],
+      "author": "owner via project audit",
+      "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+      "dimension": "style fit",
+      "decision": "unmet preference",
+      "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+      "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+      "applies": {},
+      "exclude": {},
+      "inherit": true,
+      "adjustment": 0,
+      "later_evidence": null
+    },
+    {
+      "id": "compress-familiar-detail",
+      "targets": [
+        "scale-expansion"
+      ],
+      "author": "local reviewer",
+      "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+      "dimension": "information selection",
+      "decision": "tentative inference",
+      "source": "Project Audit 3fd8e74, sections 6 and 10",
+      "lesson": "For specialists who already know the operation, prioritize the resulting pattern over a second tutorial expansion. Keep the zoom if it exposes a hidden operation.",
+      "applies": {
+        "purpose": "research",
+        "audience": "specialist",
+        "relation": "structure_effect",
+        "inputs": [
+          "links",
+          "axis_indices",
+          "values",
+          "id_map"
+        ],
+        "known": [
+          "operation"
+        ]
+      },
+      "exclude": {
+        "role": "define_task"
+      },
+      "inherit": false,
+      "adjustment": -2,
+      "later_evidence": null
     }
   ]
 }

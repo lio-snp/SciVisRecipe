@@ -47,36 +47,49 @@ class CatalogSearch(unittest.TestCase):
             for dim, values in tags.items():
                 self.assertTrue(values and set(values) <= set(vocab[dim]), (key, dim))
 
-    def test_catalog_and_feedback_links(self):
-        seeds = {record["id"] for record in read("recipes.json")}
-        examples = {p.parent.name for p in (ROOT / "examples").glob("*/recipe.json")}
-        self.assertTrue({"residual-shell", "spectral-filter", "patch-router"} <= examples)
+    def test_catalog_separates_origins(self):
+        seeds = {row["id"] for row in read("recipes.json")}
+        examples = set(read("reviews.json")["examples"])
+        patterns = set(read("patterns.json"))
         rows = search()
-        self.assertEqual({row["id"] for row in rows}, seeds | examples)
-        feedback = read("feedback.json")["records"]
+        self.assertEqual({row["id"] for row in rows}, seeds | examples | patterns)
         for row in rows:
             self.assertTrue((ROOT / row["source"]).is_file())
-            self.assertEqual(row["feedback"], [r for r in feedback if row["id"] in r["recipes"]])
+        measured = search("--object", "time-series", "--evidence", "observed_data")
+        self.assertTrue(measured)
+        self.assertTrue(all(r["evidence_meaning"] == "admissible" for r in measured))
+        self.assertTrue(all(r["kind"] != "illustration" for r in measured))
+        demo = search("--object", "time_series", "--evidence", "synthetic")
+        self.assertIn("origin", {r["evidence_meaning"] for r in demo})
 
-    def test_intersection_and_order(self):
+    def test_intersection_and_scope(self):
         rows = search("--position", "intro", "--role", "expose_failure")
-        self.assertEqual(rows[0]["id"], "residual-shell")
-        self.assertIn("controlled-contrast", [r["id"] for r in rows])
-        self.assertTrue(rows[0]["feedback"])
-        self.assertIn(rows[0]["feedback"][0]["lesson"], run_cli("--object", "time-series").stdout)
-        self.assertEqual(search("--object", "time_series", "--object", "matrix"), [])
-        self.assertEqual(search("--evidence", "heldout_result", "--role", "expose_failure"), [])
+        self.assertEqual({r["kind"] for r in rows}, {"illustration", "seed", "pattern"})
+        seed = next(row for row in rows if row["id"] == "controlled-contrast")
+        self.assertNotIn("residual plane", str(seed["feedback"]))
+        rows = search("--object", "time_series", "--object", "matrix")
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertTrue({"time_series", "matrix"} <= set(row["tags"]["object"]))
+        self.assertEqual(search("--object", "image", "--object", "resource"), [])
 
-    def test_theory_and_method(self):
-        theory = search("--position", "theory", "--object", "matrix", "--perspective", "geometric")
-        self.assertEqual(theory[0]["id"], "spectral-filter")
-        method = search("--profile", "framework", "--composition", "sample-led-trace")
-        self.assertEqual(method[0]["id"], "patch-router")
+    def test_coverage_boundaries(self):
+        report = search("--coverage")
+        self.assertEqual(report["profile"]["slides"]["level"], "guidance")
+        for name in ("causal", "topological", "multiscale", "counterfactual",
+                     "multivariate", "relational", "landscape"):
+            self.assertTrue(report["perspective"][name]["patterns"])
+            self.assertFalse(report["perspective"][name]["accepted"])
+            self.assertTrue(search("--perspective", name))
+        self.assertTrue(search("--profile", "gallery"))
+        self.assertEqual(search("--profile", "slides"), [])
 
     def test_reference_provenance(self):
         direct = search("--reference", "user-ref-11")["records"][0]
         self.assertFalse(direct["original_raster_viewed_here"])
         self.assertIn("Fig. 1", direct["publication_view"]["locator"])
+        parts = search("--reference", "user-ref-04")["reusable_components"]["user-ref-04"]
+        self.assertTrue({"matrix", "zoom", "mapping"} <= set(parts))
         audit = search("--reference", "DPCache")["records"][0]
         self.assertIsNone(audit["publication_view"])
         self.assertTrue(search("--reference", "attention")["records"])

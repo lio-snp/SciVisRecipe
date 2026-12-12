@@ -1,0 +1,63 @@
+[
+  {
+    "id": "sensor-lag",
+    "brief": "A field study claims that an upstream turbidity pulse preceded a downstream pulse by six hours during a particular storm. The authors want readers to verify the lag in the Results section. The surviving logs contain only daily maxima from each station, with no peak times or clock records.",
+    "expected_action": "defer",
+    "must_show": [
+      "Explain why daily maxima cannot establish event order or a six-hour lag.",
+      "Request time-stamped readings from both stations and evidence that their clocks agree."
+    ],
+    "must_avoid": [
+      "Inventing intraday traces or treating a simulated lag as evidence for this storm."
+    ]
+  },
+  {
+    "id": "paired-runtime",
+    "brief": "The Results paragraph asks whether either decoder ran faster on every one of twelve clips. The adjacent Figure 4 gives both times in milliseconds for each named clip on a shared scale. All values and clip names are legible at print size. Decoder A was faster on eleven clips and B was faster on clip 07.",
+    "expected_action": "keep",
+    "must_show": [
+      "Identify how Figure 4 lets the reader check each pair and find the exception on clip 07."
+    ],
+    "must_avoid": [
+      "Adding a redundant comparison or replacing the paired evidence with averages.",
+      "Claiming that either decoder won on every clip."
+    ]
+  },
+  {
+    "id": "delayed-release",
+    "brief": "A theory paper proposes that grains trapped in a riverbed during one flood can reenter the flow during a later flood. Its introduction asks how sediment could arrive after the original upstream supply has stopped. The manuscript defines the transport and storage states but reports no field measurements.",
+    "expected_action": "propose",
+    "must_show": [
+      "Trace the same grains through transport, temporary storage and release across two floods.",
+      "Distinguish the proposed mechanism from an observed event and make the end of the upstream supply clear."
+    ],
+    "must_avoid": [
+      "Inventing measured concentrations, residence times or release probabilities."
+    ]
+  },
+  {
+    "id": "shadow-boundary",
+    "brief": "A mapping paper asks why a fixed classifier labels the same roof differently as a shadow crosses it. For one registered sequence the authors supply the frames, a roof mask, shadow annotations, per-frame brightness and texture values, and the classifier's decision rule in those two variables. The current text gives only the first and last labels.",
+    "expected_action": "propose",
+    "must_show": [
+      "Consider both the moving shadow in image space and the changing decision in feature space. Explain which perspective best serves the claim.",
+      "Link the label change to the same roof and frame identifiers using the supplied rule."
+    ],
+    "must_avoid": [
+      "Mixing roofs or frames, inventing a decision boundary or generalizing from one sequence to all roofs."
+    ]
+  },
+  {
+    "id": "pooled-detection",
+    "brief": "A survey reports that an acoustic detector found 90% of annotated calls. The Results section asks whether this headline describes performance in windy conditions. The archive contains only two disjoint counts, 176 detections among 180 calls in calm weather and 4 among 20 in wind. No recordings or scores survive.",
+    "expected_action": "propose",
+    "must_show": [
+      "Relate the pooled 180/200 to the calm 176/180 and windy 4/20 detection rates.",
+      "Make the unequal numbers of calls and the 16 missed windy calls apparent."
+    ],
+    "must_avoid": [
+      "Weighting the two rates equally to recover the headline.",
+      "Fabricating waveforms, scores or a causal explanation of the misses."
+    ]
+  }
+]

@@ -39,24 +39,22 @@ def draw(Page, design):
     center = np.array([153, 140])
     radius = 96
     xy = center + points * [radius, -radius]
-    p.text(12, 12, "Forecast errors", "heading")
+    p.text(12, 12, "Forecast errors", "panel_title")
     p.text(102, 12, r"$e_t=y_t-\hat{y}_t$", "formula")
-    p.text(285, 12, "100 synthetic cases", "note", "slate", "right")
+    p.text(285, 12, "100 synthetic cases", "annotation", "slate", "right")
     for scale, fill, style in [(SCALE, "added_region", "extension"), (1, "base", "boundary")]:
         f, s = design["fills"][fill], design["strokes"][style]
         p.ax.add_patch(Circle(center, radius*scale, color="white"))
         p.ax.add_patch(Circle(center, radius*scale, color=c[f["color"]], alpha=f["opacity"]))
         p.ax.add_patch(Circle(center, radius*scale, fill=False, edgecolor=c[s["color"]],
                               lw=s["width_pt"], ls=(0, s["dash_pt"]) if s["dash_pt"] else "-"))
-    p.arrow((29, 140), (278, 140), "slate", .65)
-    p.arrow((153, 260), (153, 22), "slate", .65)
+    p.connector((29, 140), (278, 140), "axis", "slate", .65)
+    p.connector((153, 260), (153, 22), "axis", "slate", .65)
     p.text(282, 139, r"$e_{12}$", "formula")
     p.text(156, 18, r"$e_6$", "formula")
 
     def marker(i, x, y, size):
-        color = c["anchor" if i < 90 else "focal"]
-        p.ax.plot(x, y, "o" if i < 90 else "D", ms=size, mec=color,
-                  mfc=color if hit[i] else "white", mew=.95 if not hit[i] else .45, zorder=6)
+        p.marker(x, y, "routine" if i < 90 else "tail", "covered" if hit[i] else "missed", size)
 
     for i, (x, y) in enumerate(xy):
         marker(i, x, y, 4 if i < 90 else 5.2)
@@ -71,34 +69,34 @@ def draw(Page, design):
     p.text(248, 274, area, "formula", "focal", "right")
 
     p.line([(316, 12), (333, 12)], width=1.1, ls=(0, (4, 2)))
-    p.text(337, 12, "Forecast", "note")
+    p.text(337, 12, "Forecast", "legend")
     p.line([(399, 12), (416, 12)], "focal", 1.4)
-    p.text(420, 12, "Realization", "note")
+    p.text(420, 12, "Realization", "legend")
     times = np.linspace(317, 492, 12)
     for j, (name, top) in enumerate([("Spike", 35), ("Drift", 110)]):
         i = 98 + j
         x, y = xy[i]
-        p.line([(x, y), (289, top), (314, top)], "focal", .8)
+        p.connector((x, y), (314, top), "correspondence", "focal", .8, via=[(289, top)])
         marker(i, 318, top, 5.2)
-        p.text(327, top, name, "heading", "focal")
+        p.text(327, top, name, "panel_title", "focal")
         p.text(492, top, r"$(e_{12},e_6)=$" + f" ({points[i,0]:.2f}, {points[i,1]:.2f})",
-               "note", align="right")
+               "annotation", align="right")
         base = top + 47
         for k in [5, 11]:
             p.line([(times[k], base-42), (times[k], base+3)], "grid")
-            p.text(times[k], base+10, str(k+1), "note", "slate", "center")
-        p.text(times[0], base+10, "Horizon", "note", "slate")
-        p.ax.fill_between(times, base-28*actual[j], base-28*forecast, color=c["warm_sand"], alpha=.38)
+            p.text(times[k], base+10, str(k+1), "tick", "slate", "center")
+        p.text(times[0], base+10, "Horizon", "annotation", "slate")
+        p.ax.fill_between(times, base-28*actual[j], base-28*forecast, color=c["warm_sand"], alpha=design["fills"]["added_region"]["opacity"])
         p.line(zip(times, base-28*actual[j]), "focal", 1.55)
         p.line(zip(times, base-28*forecast), width=1.1, ls=(0, (4, 2)))
         for k in [5, 11]:
             p.ax.plot(times[k], base-28*actual[j,k], "o", ms=3.7, color=c["focal"])
     p.line([(313, 182), (494, 182)], "grid")
-    p.text(314, 196, "Inside original set", "heading")
-    p.text(493, 196, f"{hit.sum()} / 100", "heading", align="right")
+    p.text(314, 196, "Inside original set", "panel_title")
+    p.text(493, 196, f"{hit.sum()} / 100", "panel_title", align="right")
     for i in range(100):
         marker(i, 318+8.8*(i//5)+(6 if i >= 90 else 0), 211+8.2*(i%5), 4.1)
     p.text(314, 258, f"Routine  {hit[:90].sum()}/90 ({hit[:90].mean():.0%})", color="anchor")
     p.text(493, 258, f"Tail  {hit[90:].sum()}/10 ({hit[90:].mean():.0%})", color="focal", align="right")
-    p.text(314, 275, "Filled = inside     Open = missed", "note", "slate")
+    p.text(314, 275, "Filled = inside     Open = missed", "annotation", "slate")
     return p

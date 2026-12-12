@@ -1,0 +1,69 @@
+{
+  "description": "Planning exercise on the [synthetic draft](draft.md).",
+  "title": "Sparse pooling on a sensor network",
+  "context": {"audience": "specialist", "purpose": "research", "known": ["matrix multiplication", "what a sensor is"]},
+  "shared": {
+    "nodes": "Sensors 1, 2, 3 in that order. Label sensor 2 with the same ring in every view.",
+    "matrix": "B has region rows and sensor columns. Preserve the 2 by 3 orientation.",
+    "symbols": "x is the sensor vector and y is the regional vector. δ changes only x₂.",
+    "identity": "Sensor 2 uses blue and a ring. Regions use text IDs. Do not recolor measured intensities."
+  },
+  "sources": {
+    "definition": {
+      "evidence": "synthetic",
+      "locator": "draft.md, Method, B and x",
+      "inputs": ["axis_indices", "values", "id_map", "links", "operation", "ports", "equation", "term_map", "edge_types", "extent"]
+    },
+    "sensitivity": {
+      "evidence": "theoretical_result",
+      "locator": "draft.md, Method, perturbation identity",
+      "inputs": ["operation", "ports", "equation", "term_map"]
+    },
+    "outages": {"evidence": "hypothesis", "locator": "draft.md, Results and questions, final sentence", "inputs": []}
+  },
+  "existing": [{"id": "Figure A", "inspection": "The fictional draft specifies both labeled values on a shared axis.", "covers": ["What are the two regional averages?"]}],
+  "claims": [
+    {
+      "id": "shared-input", "lineage": "sensor-pooling@1", "source": "definition", "position": "method", "role": "explain_mechanism",
+      "claim": "One sensor contributes to both regional averages.",
+      "prior": "The regions could pool disjoint sensors.",
+      "gap": "Which connections make the two regions share a reading?",
+      "relation": "structure_effect", "objects": ["graph", "matrix"],
+      "bindings": {"indexed-coupling": "Pair the two nonzero cells B₁₂ and B₂₂ with the two links from sensor 2. Keep both rows visible and write ½ on each link. The incidence pattern is the question. A zoom of one multiplication would hide the shared column."},
+      "additions": [
+        {"component": "term", "binding": "matrix", "question": "Which entries of B weight that reading?"},
+        {"component": "operation", "binding": "matrix", "question": "matrix multiplication"},
+        {"component": "sample", "binding": "graph", "question": "Where was each sensor photographed?"}
+      ]
+    },
+    {
+      "id": "propagation", "source": "sensitivity", "position": "theory", "role": "explain_mechanism",
+      "claim": "A change δ at sensor 2 adds δ/2 to each regional output.",
+      "prior": "Sharing alone does not specify the magnitude.",
+      "gap": "How does a perturbation propagate to the two outputs?",
+      "bindings": {"operator-map": "Carry the sensor ring from the network to δe₂. Bind the second column of B to the two equal increments (δ/2, δ/2). Omit the unchanged readings and refer back to the network for topology."},
+      "relation": "transformation", "objects": ["vector", "equation"]
+    },
+    {
+      "id": "averages", "source": "definition", "position": "experiment", "role": "summarize_evidence",
+      "claim": "The example produces outputs 3 and 6.",
+      "prior": "The averages might agree.",
+      "gap": "What are the two regional averages?",
+      "relation": "contrast", "objects": ["metric"]
+    },
+    {
+      "id": "recap", "source": "definition", "position": "analysis", "role": "explain_mechanism",
+      "claim": "Both rows use the same sensor.",
+      "prior": "The reader knows the pooling rule.",
+      "gap": "Which connections make the two regions share a reading?",
+      "relation": "structure_effect", "objects": ["graph", "matrix"]
+    },
+    {
+      "id": "outage-effect", "source": "outages", "position": "analysis", "role": "explain_mechanism",
+      "claim": "Removing an edge might improve outage robustness.",
+      "prior": "A shared edge could also provide redundancy.",
+      "gap": "What changes under the edge intervention?",
+      "relation": "intervention", "objects": ["graph", "intervention"]
+    }
+  ]
+}

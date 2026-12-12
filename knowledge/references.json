@@ -66,8 +66,16 @@
         "viewed": "2026-12-12",
         "method": "Visual inspection of a local PDF page render before drawing",
         "visible": "A thin vertical sample vector leads to read/write blocks. Rows line up across two arrangements, with dimension counts beneath their columns.",
-        "transfer": "Put each coefficient beside its component and align the two rows of the operator.",
-        "limit": "Do not transfer the predictors, parameter counts or an equal allocation to unrelated claims."
+        "pdf_page": 9,
+        "composition": {
+          "hierarchy": "The sample occupies the left column. Two aligned alternatives fill the rest of the width.",
+          "mark_weight": "Faint connecting strokes sit behind outlined read and write rows.",
+          "semantic_color": "Blue and green separate two groups in both predictors.",
+          "density": "The middle uses six read units where the right groups them into two. Write rows retain their order.",
+          "mathematics": "Short operator symbols label edges and blocks. Counts sit under the columns.",
+          "complementarity": "The sample explains the operands. Aligned alternatives show which operations are shared."
+        },
+        "confidence": "Direct visual reading of the publication. Color roles and hierarchy are interpretations. No font, size or stroke measurements."
       }
     },
     {
@@ -137,8 +145,16 @@
         "viewed": "2026-12-12",
         "method": "Visual inspection of a local PDF page render before drawing",
         "visible": "Grey wedges expand block 3 and then a purple column. Two active routes survive among grey columns. Matching colors reappear in four small sparse maps.",
-        "transfer": "Repeat one patch identity in the gate, route and output. Expand only one calculation.",
-        "limit": "The toy has one route per patch, no attention or residual path. Color alone cannot identify a route."
+        "pdf_page": 2,
+        "composition": {
+          "hierarchy": "A small stack leads to a larger block and one enlarged column. Four maps occupy the right edge.",
+          "mark_weight": "Light expansion wedges contrast with dark active arrows and dotted inactive routes.",
+          "semantic_color": "Blue and purple highlight active columns. Colored map headings and cells identify their column.",
+          "density": "Many small cells occupy the map grid. The network overview elides layers with dots.",
+          "mathematics": "Weights label converging paths. Sum nodes mark aggregation and a dashed enclosure marks repetition.",
+          "complementarity": "Nested computation and the resulting attention patterns share column identities."
+        },
+        "confidence": "Direct visual reading of the publication. Color roles and hierarchy are interpretations. No font, size or stroke measurements."
       }
     },
     {
@@ -177,8 +193,16 @@
         "viewed": "2026-12-12",
         "method": "Visual inspection of a local PDF page render before drawing",
         "visible": "A continuous strip repeats a mountain scene through noise levels. Blue and yellow callouts connect parts of two equations to short expressions above and below.",
-        "transfer": "Place a local equation beside the state change and repeat its symbol at the affected component.",
-        "limit": "No diffusion process or learned inverse is implied."
+        "pdf_page": 3,
+        "composition": {
+          "hierarchy": "A horizontal sequence of image states separates the upper equation from the lower network diagram.",
+          "mark_weight": "Dashed branches and a fine wavy path differ from the solid arrows through the central model.",
+          "semantic_color": "Blue highlights the upper term, yellow the lower term and pink the shared module.",
+          "density": "The image strip carries fine texture. The lower path compresses the model into one node.",
+          "mathematics": "Arrows connect boxed terms to expressions directly above and below.",
+          "complementarity": "The sequence preserves scene identity through noise. The lower path shows the shared model dependency."
+        },
+        "confidence": "Direct visual reading of the publication. Color roles and hierarchy are interpretations. No font, size or stroke measurements."
       }
     },
     {
@@ -374,8 +398,16 @@
         "viewed": "2026-12-12",
         "method": "Visual inspection of a local PDF page render before drawing",
         "visible": "Three thumbnails point to different locations on one landscape. Dashed paths from a shared lower origin split toward the peaks, with formulas along the paths.",
-        "transfer": "Use direct leaders from two forecast traces to their coordinates on one plane. Bind area arithmetic to the boundary.",
-        "limit": "Use exact 2D coordinates. Neither terrain height nor generative paths transfer."
+        "pdf_page": 1,
+        "composition": {
+          "hierarchy": "Three small images identify locations above one broad surface with two dominant peaks.",
+          "mark_weight": "Dark thumbnail leaders contrast with dashed side trajectories and short central vectors.",
+          "semantic_color": "A continuous hue gradient covers the surface. Blue and green vectors recur in a small key.",
+          "density": "The center packs short arrows and local symbols into the gap between two sparse side paths.",
+          "mathematics": "Score expressions lie along the paths and the lower origin carries a state symbol.",
+          "complementarity": "Thumbnails identify concepts. The shared landscape places them relative to competing trajectories."
+        },
+        "confidence": "Direct visual reading of the publication. Color roles and hierarchy are interpretations. No font, size or stroke measurements."
       }
     },
     {

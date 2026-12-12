@@ -1,0 +1,15 @@
+# What the five new decisions leave to the designer
+
+An independent scenario writer supplied [briefs and checks](challenges.json) without seeing the selector. The implementer could see the checks while coding the inputs, refining the catalog and reading the results. The cases were outside the three examples. They are now regression fixtures. This is an open development review, with no independent rating or measurements of reader response.
+
+The [run](report.md) compares two output budgets on identical inputs. Both arms return the same actions and the same first choices. Two cases have a useful second perspective. Returning more choices alone accounts for the difference here. A separate overlap test exercises the actual reordering step.
+
+| Brief | What the run supplies | Local decision after reading the brief | Failure to watch |
+| --- | --- | --- | --- |
+| Storm | Withholds temporal comparison and requests clock alignment and timestamps. | Daily maxima lose the order within the day. Obtain time-stamped readings for both stations, verify synchronized clocks and sampling resolution before testing a six-hour lag. | The input vocabulary does not check timestamp precision or the original logs. |
+| Decoders | Reuses Figure 4 from the supplied inventory. | Read the two values at clip 07 against the common scale. B wins there and A wins on the other eleven. Neither wins everywhere. | The inventory author has to inspect the existing figure. Matching a gap string cannot verify a chart. |
+| Grains | Permits one schematic progression, with no quantitative time axis. | Show the same marked grains moving into storage in flood one. End the upstream supply there, then trace their release in flood two. Label this proposed mechanism. | A generic state sequence leaves the supply cutoff implicit. Add it explicitly without inventing time, concentration or probability. |
+| Roof | A recommends a decision field with a sample link. B also offers a registered sequence. | The supplied rule in brightness–texture space explains the switch. Put consecutive frame IDs on either side of that boundary. Use the same masked roof crops to check shadow motion, preserving brightness. | The sequence alone cannot establish where the classifier changes. The focal inputs were identified by the analyst. No images or classifier were supplied for a numerical check. |
+| Calls | A preserves group denominators. B adds a proportional partition. | Compare 176/180 and 4/20 against 180/200, with widths proportional to 180 and 20. A partition makes 16 of 20 misses in wind easy to count. The aligned rates make comparison easier. | The selector does not compute these numbers. Averaging the rates equally would be wrong. The counts provide neither scores nor a causal explanation. |
+
+The scenario key and these decisions are distinct from the structured fields passed to the selector. The author must still bind each component to specific evidence. The proposals have no final-size review, accepted visual style or verified cross-task transfer. Use [the pilot protocol](pilot.md) for the separate reader study.

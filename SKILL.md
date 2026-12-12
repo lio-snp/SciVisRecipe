@@ -1,34 +1,37 @@
 ---
 name: scivisrecipe
-description: Find a missing scientific relationship in a paper, inspect references, draw an editable figure, render it, compare the proofs and record revisions.
+description: Plan a scientific figure portfolio, select and combine evidence-compatible views for a paper claim, inspect references, draw editable figures and review rendered proofs.
 ---
 
 # Make a research figure
 
 Use paths relative to this file. Work in the paper's authorized output directory. Keep personal drafts, source screenshots, credentials and unlicensed art outside this repository. A digest helps find files. It cannot establish that you saw a reference or completed the figure.
 
-## 1. Fix the claim and scale
+## 1. Read the paper and decide whether a figure is needed
 
-Read the surrounding paper, captions and existing figures. Write the one inference the reader cannot yet make. Record placement, final width in points or mm, available inputs, sample identifiers, units, selection rule and evidence class. Separate calculations, measurements, illustrations and hypotheses. If the existing view already answers the question, explain why. Respect a request for proposals only.
+Read the surrounding text, experiment plan, available outputs, captions and existing figures. For each claim, state the reader's prior belief, one missing visible relationship, what the section needs to establish and what can be assumed familiar. Check sample IDs, units, transformations, denominators, available inputs and evidence class. Record placement and physical width. Separate calculations, measurements, illustrations and hypotheses.
 
-Use [the paper guide](docs/survey.md) and [the seven dimensions](knowledge/index.json). For example, from this directory run
+For a manuscript, follow [the paper guide](docs/survey.md). Build a private inventory like [this example](portfolio/paper.json), including sources, existing coverage, unresolved questions and shared identities. For a single claim use a [structured brief](evals/tasks/shadow-boundary.json). Translate the actual evidence into inputs before looking at candidates. Run the appropriate entry point from this directory.
 
 ```sh
-python3 scripts/find.py --position introduction --role expose_failure --object time_series
-python3 scripts/find.py --reference user-ref-11
+python3 scripts/portfolio.py portfolio/paper.json
+python3 scripts/find.py --task evals/tasks/shadow-boundary.json --json
+python3 scripts/find.py --coverage
 ```
 
-Open the returned full recipe, its parents in [the seed catalog](knowledge/recipes.json), [feedback](knowledge/feedback.json), [design tokens](knowledge/design.json), actual rendered example and review. Read the corresponding source code to understand how identities and dimensions are preserved. An index hit alone is insufficient.
+Substitute the paper's own file for the example. Inspect the returned decision and [selection rules](docs/selection.md). Cross-reference a sufficient existing figure, consolidate repeated questions, or identify the specific evidence needed to proceed. Respect a request for proposals only. When the claim warrants a figure, continue through rendering and review.
 
 ## 2. Look at the source figures before drawing
 
-Choose a small set by scientific relationship. Resolve IDs in [the reference register](knowledge/references.json). Open the publication page or authorized original **as an image**. Check the locator against its caption. Record date, actual version and page, visible structure, a relationship to borrow, what would be misleading to copy, and rights status. Record an unavailable image as unseen. If possible inspect another relevant source and identify it explicitly. Never label an audit transcription, URL, text extraction or someone else's inspection as your own viewing.
+Choose a small set by scientific relationship. Use [the resolver](docs/references.md) to locate sources such as `python3 scripts/references.py user-ref-04`. Read the [observations](knowledge/references.json) separately from [prior adaptations](knowledge/adaptations.json). Open the publication page or authorized original **as an image**. Check the locator against its caption. Record date, actual version and page, visible structure, a relationship to borrow, what would be misleading to copy, and rights status. Record an unavailable image as unseen. If possible inspect another relevant source and identify it explicitly. Never label an audit transcription, URL, text extraction or someone else's inspection as your own viewing.
 
 ## 3. Compare perspectives
 
-Offer two different ways to expose the same relationship, such as tracing a single forecast first or starting with joint error geometry. Choose using the claim and the evidence. Specify the main scene, reading order, spatial allocations, correspondence versus transformation, coordinates, local equations, missing data and alternative. Reserve details of fitting and calibration for Method when the introduction only needs the failure.
+Compare scientifically distinct perspectives when evidence supports them. Explain which inference each enables and what it loses. If only one is justified, give the limiting reason. Separate what the reader should see first from context, supporting evidence and details that can be omitted.
 
-Select the section profile and a compatible layout in [the design guide](docs/design.md). Record resolved fonts, sizes, strokes, markers, fills, arrow meanings, formula bindings and gaps at placement scale. Use frames to group related operations, color to preserve identities and density for genuine structure. Matched panels, strong color and nested boxes can be appropriate. Keep the manuscript caption and review notes outside the artwork.
+Choose [components](knowledge/components.json) for the missing relation. Specify an actual object or operation, its inputs, output, coordinates, identifiers and invariants for each. Bind formula terms locally. Name the additional question each secondary view answers and how the same object links back. Compress familiar steps. Record the visible reference feature, the new application and the transfer limit separately. If borrowing from a worked illustration, open its recipe, parent history, source, proofs and review. Filter [feedback](knowledge/feedback.json) by task and version. Keep the demonstrations' unresolved style preference visible.
+
+Choose a compatible layout, publication width and style family in [the design guide](docs/design.md). Use the resolved specification for typography, semantic connectors, marker state and fills. Keep entity identity consistent across the paper. Choose frames, color, alignment and density according to scientific meaning. Preserve native image intensities and signed quantitative scales where relevant. Keep the manuscript caption and review notes outside the artwork.
 
 ## 4. Draw and render
 
@@ -44,4 +47,4 @@ This regenerates the documented example. For new work build the requested figure
 
 Open the actual proofs in color and grayscale at placement size. Compare with the selected reference images and the intended reading order. Follow a specific example across every view. Check scales, denominators, arithmetic, uncertainty, overlap, arrow endpoints, equation glyphs, contrast and redundant encodings. Write down what failed and why. Edit the source, regenerate all outputs and reopen them until the issues are resolved or explicitly reported. Keep a dated [review record](knowledge/reviews.json) linking the exact files, references, profile and limitations. Report which inspections could not be done.
 
-For catalog changes, use a new variant ID with parents. Preserve previous recipes, index the new variant, record feedback and freeze the reviewed inputs and outputs by checksum. See [review practice](docs/review.md). Run `python3 scripts/validate.py` and the relevant tests. Deliver the figure, editable source, recipe, caption, reproduction command and actual visual findings. Reserve acceptance for the owner's decision and efficacy for controlled evaluation.
+For catalog changes, add a versioned variant and pin its parents in [lineage](knowledge/lineage.json). Preserve previous recipes, index the new variant, record feedback and freeze the reviewed inputs and outputs by checksum. See [review practice](docs/review.md). Run `python3 scripts/validate.py` and the relevant tests. Deliver the figure, editable source, recipe, caption, reproduction command and actual visual findings. Reserve acceptance for the owner's decision and efficacy for controlled evaluation.

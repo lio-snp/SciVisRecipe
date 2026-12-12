@@ -1,0 +1,8 @@
+{
+  "claim": "Storage during one flood could supply sediment to another.",
+  "prior": "Stopping upstream supply should stop downstream arrival.",
+  "gap": "Where can the grains go between floods?",
+  "position": "introduction", "role": "explain_intuition", "relation": "state_change",
+  "audience": "general", "purpose": "research", "objects": ["state", "trajectory"],
+  "evidence": "conceptual_illustration", "inputs": ["ordered_states", "shared_frame"]
+}

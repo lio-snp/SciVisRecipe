@@ -1,76 +1,128 @@
 """Render editable constructions at final physical size. No network or local skill imports."""
 import argparse
+from functools import partial
 import json
 import os
 from pathlib import Path
 import runpy
+from typing import TYPE_CHECKING
 
 import matplotlib as mpl
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.patches import FancyArrowPatch
 
+if TYPE_CHECKING or __package__:
+    from .style import resolve
+else:
+    from style import resolve
+
 ROOT = Path(__file__).resolve().parents[1]
 DESIGN = json.loads((ROOT / "knowledge/design.json").read_text())
-STYLE = DESIGN["render"]
-COLORS = DESIGN["colors"]
 EXAMPLES = sorted(p.parent.name for p in (ROOT / "examples").glob("*/draw.py"))
 
 
 class Page:
     """Coordinates in points from the upper left. Keep the entire page on export."""
-    def __init__(self, height):
-        width = STYLE["width_pt"]
+    def __init__(self, height, spec):
+        self.spec = spec
+        self.colors = spec["colors"]
+        self.used = {"roles": [], "connectors": [], "markers": [], "line_overrides": []}
+        width = spec["width_pt"]
         self.fig = Figure(figsize=(width / 72, height / 72), dpi=144)
         FigureCanvasAgg(self.fig)
         self.ax = self.fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
         self.ax.axis("off")
 
-    def text(self, x, y, value, role="label", color="ink", align="left", **kwargs):
-        self.ax.text(x, y, value, fontsize=STYLE[role + "_pt"], color=COLORS[color],
-                     ha=align, va="center", weight="bold" if role == "heading" else "normal",
-                     zorder=8, **kwargs)
+    def record(self, key, item):
+        if item not in self.used[key]:
+            self.used[key].append(item)
+
+    def text(self, x, y, value, role="axis_label", color="ink", align="left", **kwargs):
+        if role not in self.spec["roles"]:
+            raise ValueError(f"No {role} role at this placement and profile")
+        style = self.spec["roles"][role]
+        self.record("roles", {"role": role, "color": color})
+        return self.ax.text(x, y, value, fontsize=style["size_pt"], color=self.colors[color],
+                            family=style["family"], math_fontfamily=self.spec["mathtext"],
+                            ha=align, va="center", weight=style["weight"], zorder=8, **kwargs)
 
     def line(self, points, color="slate", width=None, **kwargs):
-        self.ax.plot(*zip(*points), color=COLORS[color], lw=width or STYLE["guide_pt"],
+        if width is not None:
+            linestyle = kwargs.get("ls", "-")
+            self.record("line_overrides", {"color": color, "width_pt": width, "linestyle": linestyle})
+        self.ax.plot(*zip(*points), color=self.colors[color],
+                     lw=width or self.spec["strokes"]["leader"]["width_pt"],
                      solid_capstyle="round", **kwargs)
 
-    def arrow(self, start, end, color="ink", width=None, **kwargs):
-        self.ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=8,
-                          color=COLORS[color], lw=width or STYLE["line_pt"],
+    def connector(self, start, end, kind, color=None, width=None, via=()):
+        arrow = self.spec["connectors"][kind]
+        stroke = self.spec["strokes"][arrow["stroke"]]
+        color, width = color or stroke["color"], width or stroke["width_pt"]
+        self.record("connectors", dict(kind=kind, color=color, width_pt=width))
+        kwargs = {"ls": (0, stroke["dash_pt"])} if stroke["dash_pt"] else {}
+        if arrow["head"] == "none":
+            self.line([start, *via, end], color, width, **kwargs)
+            return
+        if via:
+            raise ValueError("Headed connectors require a straight segment")
+        head = "-|>" if arrow["head"] == "filled" else "->"
+        style = f'{head},head_length={arrow["length_pt"]},head_width={arrow["width_pt"]/2}'
+        self.ax.add_patch(FancyArrowPatch(start, end, arrowstyle=style, mutation_scale=1,
+                          color=self.colors[color], lw=width,
                           shrinkA=0, shrinkB=0, zorder=4, **kwargs))
 
+    def marker(self, x, y, entity, state, size, *, selected=False):
+        identity, status = self.spec["entities"][entity], self.spec["states"][state]
+        self.record("markers", dict(entity=entity, state=state, size_pt=size, selected=selected))
+        shape = {"circle": "o", "diamond": "D", "square": "s"}[identity["shape"]]
+        color = identity["hex"]
+        face = color if status["face"] == "entity" else self.colors[status["face"]]
+        self.ax.plot(x, y, shape, ms=size, mec=color, mfc=face, mew=status["edge_pt"], zorder=6)
+        if "overlay" in status:
+            self.ax.plot(x, y, status["overlay"], ms=size, color=color, zorder=7)
+        if selected:
+            ring = self.spec["selected"]
+            self.ax.plot(x, y, "o", ms=max(ring["size_pt"], size*1.6), mfc="none",
+                         mec=self.colors[ring["edge"]], mew=ring["edge_pt"], zorder=7)
+
     def save(self, folder):
-        # A geometry check catches clipped labels. It cannot judge legibility.
         self.fig.canvas.draw()
         for label in self.ax.texts:
             box = label.get_window_extent()
             if not all(self.fig.bbox.contains(*xy) for xy in box.get_points()):
                 raise ValueError(f"Outside page: {label.get_text()}")
         for ext in ("png", "pdf", "svg"):
-            self.fig.savefig(folder / f"figure.{ext}", dpi=STYLE["dpi"], facecolor="white")
-        # Matplotlib leaves trailing blanks on every line of a multi-line SVG path.
+            self.fig.savefig(folder / f"figure.{ext}", dpi=self.spec["dpi"], facecolor="white")
         svg = folder / "figure.svg"
         svg.write_bytes(b"".join(line.rstrip() + b"\n" for line in svg.read_bytes().splitlines()))
+        report = dict(self.spec, height_pt=round(self.fig.get_figheight()*72, 3), used=self.used)
+        (folder / "resolved.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("example", nargs="?", choices=EXAMPLES + ["all"], default="all")
     parser.add_argument("--out", type=Path, default=ROOT / "examples", help="parent of example directories")
+    parser.add_argument("--style", choices=DESIGN["style_families"], default="legacy")
     args = parser.parse_args()
+    if args.style != "legacy" and args.out.resolve() == (ROOT / "examples").resolve():
+        parser.error("Use --out with a separate proof directory for alternate styles")
     os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
     mpl.rcdefaults()
-    mpl.rcParams.update({"font.family": STYLE["sans"], "mathtext.fontset": STYLE["math"],
+    mpl.rcParams.update({"font.family": DESIGN["render"]["sans"], "mathtext.fontset": DESIGN["render"]["math"],
                          "pdf.fonttype": 42, "svg.fonttype": "path", "svg.hashsalt": "scivisrecipe",
                          "lines.scale_dashes": False})
     for name in EXAMPLES if args.example == "all" else [args.example]:
+        source = ROOT / "examples" / name
+        recipe = json.loads((source / "recipe.json").read_text(encoding="utf-8"))
+        spec = resolve(DESIGN, recipe, family=args.style)
         folder = args.out / name
         folder.mkdir(exist_ok=True, parents=True)
-        draw = runpy.run_path(str(ROOT / "examples" / name / "draw.py"))["draw"]
-        page = draw(Page, DESIGN)
+        draw = runpy.run_path(str(source / "draw.py"))["draw"]
+        page = draw(partial(Page, spec=spec), {**DESIGN, **spec})
         page.save(folder)
-        print(f"{name}: {folder} (PNG, PDF, SVG)")
+        print(f"{name}: {folder} (PNG, PDF, SVG, resolved.json)")
 
 
 if __name__ == "__main__":

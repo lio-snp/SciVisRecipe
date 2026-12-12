@@ -1,0 +1,11 @@
+{
+  "claim": "A fixed rule assigns different labels to a single roof as the shadow moves.",
+  "prior": "Unchanged roof identity might imply unchanged predictions.",
+  "gap": "Where do the observations of that roof cross the classifier boundary?",
+  "position": "analysis", "role": "explain_mechanism", "relation": "state_change",
+  "audience": "specialist", "purpose": "research", "objects": ["image", "field", "trajectory"],
+  "evidence": "observed_data",
+  "inputs": ["samples", "sample_ids", "ordered_states", "shared_frame", "id_map", "locations", "coordinates", "field_definition"],
+  "focal_inputs": ["field_definition", "locations"],
+  "additions": [{"component": "sample", "question": "Where is the shadow on this roof?", "binding": "trajectory"}]
+}

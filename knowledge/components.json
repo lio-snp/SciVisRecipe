@@ -1,0 +1,112 @@
+{
+  "sample": {
+    "purpose": "Anchor an abstract claim in an identifiable case.",
+    "inputs": ["sample_ids", "samples"],
+    "output": "Identified sample view",
+    "invariant": "Retain IDs, native colors, orientation and the same crop in every paired view. Disclose selection and any resampling.",
+    "variants": ["full sample", "matched crop with extent", "aligned event excerpt"],
+    "avoid": "Separate cherry-picked cases from prevalence estimates.",
+    "reference": "user-ref-11",
+    "visible": "Three thumbnails above the field, each with a distinct referent."
+  },
+  "mapping": {
+    "purpose": "Recover a source object after a change of representation.",
+    "inputs": ["id_map"],
+    "output": "Cross-view correspondence",
+    "invariant": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+    "variants": ["matching keyed marks", "paired guides", "lookup strip"],
+    "avoid": "An embedding neighborhood cannot supply a missing ID map.",
+    "reference": "user-ref-04",
+    "visible": "Column identifiers recur beside their attention maps."
+  },
+  "matrix": {
+    "purpose": "Expose a selected relation inside an indexed array.",
+    "inputs": ["axis_indices", "values"],
+    "output": "Indexed cell or tensor slice",
+    "invariant": "Name axis order, shape, units and slice. Preserve signed versus unsigned scales. Distinguish masked entries from zero.",
+    "variants": ["sparse cell map", "aligned tensor slices", "matrix with dimension braces"],
+    "avoid": "Do not infer spatial adjacency from channel order.",
+    "reference": "user-ref-04",
+    "visible": "The four indexed triangular maps on the right."
+  },
+  "operation": {
+    "purpose": "Make the transformation visible at its interface.",
+    "inputs": ["operation", "ports"],
+    "output": "Named operation with directed input and output ports",
+    "invariant": "Match dimensions and units at each port. Draw shared parameters once or key every reuse. Distinguish repeated calls from independent weights.",
+    "variants": ["branch and merge", "shared operator with multiple calls", "direct input-output pair"],
+    "avoid": "Unverified trainability and shared parameters stay unspecified.",
+    "reference": "user-ref-02",
+    "visible": "Separate read blocks in the middle versus grouped reads on the right."
+  },
+  "edges": {
+    "purpose": "Distinguish what flows from what constrains the computation.",
+    "inputs": ["edge_types", "ports"],
+    "output": "Typed links between named ports",
+    "invariant": "Resolve each edge as transform, dependency, supervision, projection, correspondence or magnification. Separate any training-only loss path.",
+    "variants": ["directed flow", "open dependency", "side loss branch", "unheaded leader"],
+    "avoid": "A computation arrow is insufficient evidence of a causal effect.",
+    "reference": "user-ref-05",
+    "visible": "The lower network path and the separate equation callouts."
+  },
+  "term": {
+    "purpose": "Explain one symbol by pointing to its operand or action.",
+    "inputs": ["equation", "term_map"],
+    "output": "Term-to-mark binding",
+    "invariant": "Use the paper's symbol and sign. A term must identify a particular object, edge, state or region with the same units.",
+    "variants": ["local expression", "bracket on a segment", "shared symbol on edge and term"],
+    "avoid": "Move algebra that repeats a visible number to the caption.",
+    "reference": "user-ref-05",
+    "visible": "Blue and yellow terms of the equations and their short expansions."
+  },
+  "zoom": {
+    "purpose": "Reveal a hidden operation without losing its location.",
+    "inputs": ["extent", "id_map"],
+    "output": "Focus and context at linked scales",
+    "invariant": "Key the same object at both scales and preserve boundary ports. A zoom connector has no data-flow arrowhead.",
+    "variants": ["nested enlargement", "cutaway", "detail within an aligned row"],
+    "avoid": "Do not magnify routine steps solely because space is available.",
+    "reference": "user-ref-04",
+    "visible": "The wedges from the selected block to a column and then its contents."
+  },
+  "states": {
+    "purpose": "Locate a change between ordered observations.",
+    "inputs": ["ordered_states", "shared_frame"],
+    "output": "Aligned sequence",
+    "invariant": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+    "variants": ["aligned snapshots", "overlaid tracks", "event strip"],
+    "avoid": "Snapshots alone do not establish a continuous path.",
+    "reference": "user-ref-05",
+    "visible": "The repeated mountain scene through the central sequence."
+  },
+  "field": {
+    "purpose": "Relate local behavior to a global constraint or field.",
+    "inputs": ["coordinates", "field_definition"],
+    "output": "Region or field in a specified metric",
+    "invariant": "Specify axes, normalization and meaning of level sets. Label conceptual heights. Use equal units when distance matters.",
+    "variants": ["level sets", "nested feasible regions", "surface with sampled positions"],
+    "avoid": "Do not reconstruct a measured field from isolated examples.",
+    "reference": "user-ref-11",
+    "visible": "Two outer peaks and the central target on one conceptual landscape."
+  },
+  "weights": {
+    "purpose": "Show how a subgroup contributes to an aggregate.",
+    "inputs": ["group_counts", "denominators"],
+    "output": "Part-to-whole accounting",
+    "invariant": "Check partition, denominator and weighting rule. Treat overlapping groups separately. Report uncertainty when making an inferential comparison.",
+    "variants": ["width for group mass with aligned rate dots", "proportional cells", "contribution table"],
+    "avoid": "Within-group percentages alone do not determine the pooled value.",
+    "example": "residual-shell",
+    "visible": "The count array below the traces, with each case appearing once."
+  },
+  "contrast": {
+    "purpose": "Isolate what differs between matched conditions.",
+    "inputs": ["matched_conditions"],
+    "output": "Matched comparison",
+    "invariant": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+    "variants": ["aligned rows", "paired differences", "overlay with a shared baseline"],
+    "avoid": "Matching presentation alone cannot identify a cause.",
+    "reference": "user-ref-02",
+    "visible": "Aligned read and write rows across the two predictors."
+  }
+}

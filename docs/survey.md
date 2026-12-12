@@ -25,10 +25,10 @@ All requested tags must match, including repeated flags. Use separate queries to
 | `--object` | Identify something drawable, such as a `trajectory` or `matrix`. |
 | `--perspective` | Choose what to reveal, such as shape, timing or information flow. |
 | `--composition` | Choose how views relate, such as an inset, matched comparison or trace. |
-| `--evidence` | Restrict to examples using this evidence or seeds compatible with it. |
+| `--evidence` | Restrict to illustrations using this evidence or compatible seeds and patterns. |
 | `--profile` | Look up the [physical design settings](../knowledge/design.json) for that kind of figure. |
 
-Search returns worked examples first for ease of inspection. Seed matches point to the record with that ID in the original catalog. Read its required evidence and failure mode. For example, a conceptual zoom still needs verified module connections. A matching tag cannot establish that the paper supplies them. The CLI also returns linked [feedback](../knowledge/feedback.json) so earlier rejection reasons travel with the design. Open the full recipe, references and render before adapting any example.
+Exact results are alphabetical. Use [task selection](selection.md) for ranked alternatives, missing inputs and coverage levels. Seed matches point to the record with that ID in the original catalog. Read its required evidence and failure mode. For example, a conceptual zoom still needs verified module connections. A matching tag cannot establish that the paper supplies them. The CLI also returns linked [feedback](../knowledge/feedback.json) so earlier rejection reasons travel with the design. Open the full recipe, references and render before adapting any example.
 
 ## Work through a decision
 
@@ -42,7 +42,7 @@ Keep the alternatives that answer the question with available evidence. If a req
 
 ## Plan the paper as a whole
 
-For each main claim, write down the reader's prior belief, current evidence, visible objects, hidden relationship and the figure or passage that already covers it. Use the rows below to choose where a new view earns space.
+Run `python3 scripts/portfolio.py portfolio/paper.json` to reproduce the [sensor case](../portfolio/decisions.md). For each main claim, write down the reader's prior belief, current evidence, visible objects, hidden relationship and the figure or passage that already covers it. Use the rows below to choose where a new view earns space.
 
 | Gap in the paper | Candidate view | Evidence check |
 | --- | --- | --- |

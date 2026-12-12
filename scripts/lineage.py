@@ -1,0 +1,120 @@
+"""Read the version graph and apply feedback within its stated scope."""
+import argparse
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name):
+    return json.loads((ROOT / "knowledge" / name).read_text(encoding="utf-8"))
+
+
+def graph(rows):
+    nodes = {}
+    for node in rows:
+        key = node["ref"]
+        if not re.fullmatch(r"[a-z][a-z0-9-]*@[1-9][0-9]*", key) or key in nodes:
+            raise ValueError(f"Invalid or duplicate version: {key}")
+        nodes[key] = node
+    return nodes
+
+
+NODES = graph(load("lineage.json"))
+FEEDBACK = load("feedback.json")
+PATTERNS = load("patterns.json")
+CURRENT = {s["id"]: s["id"] + "@1" for s in load("recipes.json")}
+CURRENT.update({k: f"{k}@{proof['version']}" for k, proof in load("reviews.json")["examples"].items()})
+
+
+def ancestry(key, nodes=NODES, path=()):
+    if key not in nodes:
+        raise ValueError(f"Missing version: {key}")
+    if key in path:
+        raise ValueError(f"Cycle through {key}")
+    result = {key}
+    for edge in nodes[key]["parents"]:
+        if edge["kind"] not in {"revise", "compose", "adapt"}:
+            raise ValueError(f"Unknown edge: {edge}")
+        result.update(ancestry(edge["ref"], nodes, (*path, key)))
+    return result
+
+
+def in_scope(scope, task):
+    for field, condition in scope.items():
+        if isinstance(condition, list):
+            if not set(condition) <= set(task.get(field, [])):
+                return False
+        elif task.get(field) != condition:
+            return False
+    return True
+
+
+def feedback_for(key, task, records=None):
+    key = CURRENT.get(key, key)
+    family = ancestry(key) if key in NODES else {key}
+    result = []
+    for f in FEEDBACK["records"] if records is None else records:
+        targets = set(f["targets"])
+        if not (targets & family if f["inherit"] else key in targets):
+            continue
+        if not in_scope(f["applies"], task) or (f["exclude"] and in_scope(f["exclude"], task)):
+            continue
+        result.append({**f, "via": sorted(targets & family)})
+    return result
+
+
+def validate():
+    seeds = {s["id"] for s in load("recipes.json")}
+    proofs = load("reviews.json")["examples"]
+    if any(NODES.get(key, {}).get("kind") != ("seed" if k in seeds else "example")
+           for k, key in CURRENT.items()):
+        raise ValueError("Each active catalog ID needs a version")
+    for key, node in NODES.items():
+        ancestry(key)
+        if node["state"] not in FEEDBACK["states"] or not node["reason"].strip():
+            raise ValueError(key)
+        if node["kind"] == "proposal":
+            if node["state"] != "candidate" or not node["parents"]:
+                raise ValueError(f"Proposals need a parent and cannot certify use: {key}")
+        elif node["kind"] == "example":
+            name, version = key.split("@")
+            if name not in proofs:
+                raise ValueError(f"Unregistered example: {name}")
+            if CURRENT[name] != key:
+                continue
+            recipe = json.loads((ROOT / "examples" / name / "recipe.json").read_text(encoding="utf-8"))
+            # Original recipes used bare parent IDs for v1. New links can pin any version.
+            expected = [k if "@" in k else f"{k}@1" for k in recipe["parents"]]
+            if (recipe["version"] != int(version) or node["state"] != recipe["state"]
+                    or [p["ref"] for p in node["parents"]] != expected):
+                raise ValueError(f"Recipe and lineage disagree: {key}")
+        elif node["kind"] != "seed" or key.split("@")[0] not in seeds:
+            raise ValueError(key)
+    seen = set()
+    for f in FEEDBACK["records"]:
+        if f["id"] in seen or not f["targets"] or set(f["targets"]) - NODES.keys() - PATTERNS.keys():
+            raise ValueError(f"Invalid feedback target or ID: {f['id']}")
+        seen.add(f["id"])
+        if not all(f.get(field) for field in ("dimension", "decision", "source", "lesson", "author", "revision")):
+            raise ValueError(f["id"])
+        if not isinstance(f["inherit"], bool) or not -3 <= f["adjustment"] <= 3:
+            raise ValueError(f["id"])
+        if f["adjustment"] and not f["applies"]:
+            raise ValueError("Ranking changes must have a scope")
+        if f["decision"] == "accepted" and (
+                not f["applies"] or f["author"] != "owner" or f["inherit"]
+                or any(t not in NODES or NODES[t]["state"] != "accepted" for t in f["targets"])):
+            raise ValueError("An acceptance needs explicit owner scope")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("version", help="Versioned recipe, e.g. sensor-pooling@1")
+    args = parser.parse_args()
+    validate()
+    if args.version not in NODES:
+        parser.error("Unknown version. See knowledge/lineage.json.")
+    print(json.dumps({"history": [NODES[key] for key in sorted(ancestry(args.version))],
+                      "unconditional_feedback": feedback_for(args.version, {})}, indent=2))

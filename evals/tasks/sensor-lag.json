@@ -1,0 +1,8 @@
+{
+  "claim": "The upstream pulse preceded the downstream pulse by six hours in one storm.",
+  "prior": "Either station might have peaked first.",
+  "gap": "Can we read off the time difference between these two peaks?",
+  "position": "experiment", "role": "validate_claim", "relation": "state_change",
+  "audience": "specialist", "purpose": "research", "objects": ["time_series", "event"],
+  "evidence": "observed_data", "inputs": ["metric_values"]
+}

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "Design proposals. Verify each adaptation at its actual placement size.",
   "provenance": {
     "survey": "Scientific Figure Design Survey, Design Foundation and Seed Figure Recipes. Source of palette, preferred families, four single-column type scales and composition heuristics.",
@@ -15,8 +15,41 @@
   "brand": {"ut_burnt_orange": "focal", "hku_green": "anchor"},
   "render": {
     "sans": "DejaVu Sans", "math": "stix",
-    "heading_pt": 9.5, "label_pt": 8.5, "note_pt": 7.5, "formula_pt": 10.5,
-    "line_pt": 1.25, "guide_pt": 0.65, "dpi": 300, "width_pt": 504
+    "dpi": 300, "width_pt": 504
+  },
+  "publication_profiles": {
+    "double": {"width_pt": 504, "role_pt": {"panel_label": 10, "panel_title": 9.5, "axis_label": 8.5, "tick": 7.5, "legend": 7.5, "module": 8.5, "annotation": 7.5, "formula": 10.5, "symbol": 8}},
+    "single": {"width_pt": 252, "role_source": "single_column_ranges_pt"}
+  },
+  "style_families": {
+    "legacy": {
+      "title_family": "DejaVu Sans", "title_weight": 700,
+      "palette": {}, "stroke_factor": 1, "fill_factor": 1,
+      "transform_head_pt": [3.2, 3.2],
+      "purpose": "Reproduce the reviewed double-column fixtures."
+    },
+    "editorial": {
+      "title_family": "DejaVu Serif", "title_weight": 400,
+      "palette": {"anchor": "#224A79", "focal": "#953F67", "jade": "#608DC0", "warm_sand": "#CB83A4"},
+      "stroke_factor": 0.85, "fill_factor": 0.8,
+      "purpose": "Keep normal-weight headings behind the scientific marks and use distinct cool and warm accents."
+    }
+  },
+  "encodings": {
+    "importance": {"primary": "ink", "secondary": "slate", "guide": "grid"},
+    "entities": {
+      "residual-shell": {"routine": {"color": "anchor", "shape": "circle"}, "tail": {"color": "focal", "shape": "diamond"}},
+      "patch-router": {"high": {"color": "anchor"}, "low": {"color": "ink"}, "selected_outline": {"color": "focal"}},
+      "spectral-filter": {"preserved": {"color": "anchor"}, "contracted": {"color": "focal"}}
+    },
+    "states": {
+      "covered": {"face": "entity", "edge_pt": 0.45},
+      "missed": {"face": "white", "edge_pt": 0.95},
+      "active": {"face": "entity", "edge_pt": 0.8},
+      "frozen": {"face": "white", "edge_pt": 0.8},
+      "uncertain": {"face": "white", "edge_pt": 0.8, "overlay": "x"}
+    },
+    "scales": {"sequential": "viridis", "diverging": "RdBu_r", "normalized_intensity": "gray", "natural_image": "preserve source channels"}
   },
   "typography": {
     "families": {
@@ -69,6 +102,8 @@
     "grid": {"width_pt": 0.45, "dash_pt": [], "color": "grid"}
   },
   "arrows": {
+    "axis": {"stroke": "axis", "head": "filled", "length_pt": 3.2, "width_pt": 3.2, "meaning": "positive coordinate direction"},
+    "vector": {"stroke": "primary", "head": "filled", "length_pt": 3.2, "width_pt": 3.2, "meaning": "geometric displacement"},
     "transform": {"stroke": "primary", "head": "filled", "length_pt": 5, "width_pt": 4, "meaning": "input to output"},
     "dependency": {"stroke": "reference", "head": "open", "length_pt": 4, "width_pt": 4, "meaning": "conditioning input to consumer"},
     "supervision": {"stroke": "loss", "head": "open", "length_pt": 4, "width_pt": 4, "meaning": "target to loss"},
@@ -77,9 +112,6 @@
     "magnification": {"stroke": "inset", "head": "none", "length_pt": 0, "width_pt": 0, "meaning": "source extent to inset edge"}
   },
   "markers": {
-    "anchor": {"shape": "circle", "size_pt": 4, "edge": "anchor", "edge_pt": 0.6, "face": "anchor"},
-    "focal": {"shape": "diamond", "size_pt": 5, "edge": "focal", "edge_pt": 1.1, "face": "white"},
-    "context": {"shape": "square", "size_pt": 3.5, "edge": "slate", "edge_pt": 0.6, "face": "slate"},
     "selected": {"shape": "ring", "size_pt": 8, "edge": "ink", "edge_pt": 0.8, "face": null}
   },
   "fills": {
@@ -104,6 +136,26 @@
     "phase": {"visible": true, "stroke": "leader", "use": "sampled cell edges or contours with support"}
   },
   "layouts": {
+    "indexed_pair": {
+      "order": ["named rows and columns", "selected entries", "corresponding links"],
+      "gate": "Check both indices and every nonzero contribution. Keep any changes of order visible."
+    },
+    "ordered_states": {
+      "order": ["initial state", "change", "consequence"],
+      "gate": "Hold coordinates fixed. Identify unobserved intervals and avoid time claims without a scale."
+    },
+    "field_links": {
+      "order": ["defined field", "specific positions", "linked evidence"],
+      "gate": "Verify coordinates, contours and case identity. Separate hypotheses from measurements."
+    },
+    "part_whole": {
+      "order": ["population", "group contributions", "exceptions"],
+      "gate": "Check denominators, partition and weighting. Align rates or encode absolute counts."
+    },
+    "dependency_path": {
+      "order": ["required input", "decisive link", "dependent output"],
+      "gate": "Resolve edge meanings and check port dimensions. Separate any supervision path."
+    },
     "concept_inset": {
       "primary_area_fraction": [0.65, 0.75],
       "order": ["central concept", "linked example", "small peripheral evidence inset"],
@@ -147,26 +199,26 @@
     }
   },
   "profiles": {
-    "motivation": {"type_scale": "teaser", "grid": "none", "layouts": ["concept_inset", "local_diagnostic", "sample_trace"], "focus": "Show the failure in context. Let one scene connect sample behavior to the aggregate."},
+    "motivation": {"type_scale": "teaser", "grid": "none", "layouts": ["concept_inset", "local_diagnostic", "sample_trace", "controlled_contrast", "equation_map", "case_grid", "part_whole", "field_links", "matched_series", "indexed_pair", "ordered_states"], "focus": "Expose the unresolved question, tension or limit in the reader's current model."},
     "teaser": {"type_scale": "teaser", "grid": "none", "layouts": ["concept_inset", "sample_trace", "controlled_contrast"], "focus": "A reader can locate the motivating conflict first."},
-    "theory": {"type_scale": "theory", "grid": "none", "layouts": ["equation_map", "controlled_contrast"], "focus": "Each highlighted symbol resolves to a visible object or change."},
-    "architecture": {"type_scale": "architecture", "grid": "none", "layouts": ["operator_zoom", "sample_trace", "controlled_contrast"], "focus": "Trace one instance through actual branches, merges and reused modules."},
-    "empirical": {"type_scale": "empirical", "grid": "horizontal", "layouts": ["matched_series", "controlled_contrast"], "focus": "Use comparable scales, label uncertainty and distinguish holdouts."},
-    "diagnostic": {"type_scale": "empirical", "grid": "none", "layouts": ["local_diagnostic", "regime_map", "matched_series"], "focus": "Locate heterogeneity and show support for each subgroup."},
+    "theory": {"type_scale": "theory", "grid": "none", "layouts": ["equation_map", "controlled_contrast", "field_links", "indexed_pair", "ordered_states", "operator_zoom", "dependency_path"], "focus": "Each highlighted symbol resolves to a visible object or change."},
+    "architecture": {"type_scale": "architecture", "grid": "none", "layouts": ["operator_zoom", "sample_trace", "controlled_contrast", "equation_map", "indexed_pair", "ordered_states", "dependency_path"], "focus": "Preserve the interfaces and dependencies that determine the output."},
+    "empirical": {"type_scale": "empirical", "grid": "horizontal", "layouts": ["matched_series", "controlled_contrast", "part_whole", "case_grid"], "focus": "Use comparable scales, label uncertainty and distinguish holdouts."},
+    "diagnostic": {"type_scale": "empirical", "grid": "none", "layouts": ["local_diagnostic", "regime_map", "matched_series", "part_whole", "field_links", "equation_map", "indexed_pair", "sample_trace", "ordered_states", "operator_zoom", "dependency_path", "controlled_contrast"], "focus": "Locate heterogeneity and show support for each subgroup."},
     "gallery": {"type_scale": "empirical", "grid": "none", "layouts": ["case_grid", "sample_trace"], "focus": "Keep sample identity readable across conditions."},
-    "supplement": {"type_scale": "empirical", "grid": "horizontal", "layouts": ["matched_series", "case_grid", "regime_map"], "focus": "Preserve units and identifiers across pages. Repeat keys where needed."},
+    "supplement": {"type_scale": "empirical", "grid": "horizontal", "layouts": ["matched_series", "case_grid", "regime_map", "controlled_contrast"], "focus": "Preserve units and identifiers across pages. Repeat keys where needed."},
     "slides": {"type_scale": "teaser", "grid": "none", "layouts": ["concept_inset", "sample_trace", "operator_zoom"], "focus": "Reflow and resize for viewing distance. Check the projected slide separately."}
   },
   "positions": {
-    "teaser": {"profile": "teaser", "layout": "concept_inset", "job": "Show the central insight and its evidence status."},
-    "introduction": {"profile": "motivation", "layout": "concept_inset", "job": "Show the failure and why it matters. Move implementation details to Method."},
-    "problem_setup": {"profile": "theory", "layout": "controlled_contrast", "job": "Expose variables, assumptions and observability."},
-    "preliminaries": {"profile": "theory", "layout": "equation_map", "job": "Ground notation in a small worked construction."},
-    "theory": {"profile": "theory", "layout": "equation_map", "job": "Make the mapping and its conditions legible. Keep proof in the text."},
-    "method": {"profile": "architecture", "layout": "operator_zoom", "job": "Expand the computation that changes the output."},
-    "experiment": {"profile": "empirical", "layout": "matched_series", "job": "Compare like quantities and identify the primary result."},
-    "analysis": {"profile": "diagnostic", "layout": "local_diagnostic", "job": "Reveal where a pooled result breaks down."},
-    "limitation": {"profile": "diagnostic", "layout": "regime_map", "job": "Locate counterexamples and unsupported conditions."},
-    "appendix": {"profile": "supplement", "layout": "matched_series", "job": "Allow replication and full sensitivity checks."}
+    "teaser": {"profile": "teaser", "job": "Show the central insight and its evidence status."},
+    "introduction": {"profile": "motivation", "job": "Establish why the problem matters, what is unknown or where intuition breaks."},
+    "problem_setup": {"profile": "theory", "job": "Expose variables, assumptions and observability."},
+    "preliminaries": {"profile": "theory", "job": "Ground notation in a small worked construction."},
+    "theory": {"profile": "theory", "job": "Make the mapping and its conditions legible. Keep proof in the text."},
+    "method": {"profile": "architecture", "job": "Identify the consequential operation, dependency or design choice."},
+    "experiment": {"profile": "empirical", "job": "Compare like quantities and identify the primary result."},
+    "analysis": {"profile": "diagnostic", "job": "Resolve a mechanism, a sensitivity or an unexplained discrepancy."},
+    "limitation": {"profile": "diagnostic", "job": "Locate counterexamples and unsupported conditions."},
+    "appendix": {"profile": "supplement", "job": "Allow replication and full sensitivity checks."}
   }
 }

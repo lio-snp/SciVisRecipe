@@ -1,0 +1,8 @@
+{
+  "claim": "The pooled detection rate can hide misses in wind.",
+  "prior": "A reader might expect the headline rate to hold in each condition.",
+  "gap": "How much do windy calls contribute to the total and to the misses?",
+  "position": "experiment", "role": "expose_failure", "relation": "aggregate_local",
+  "audience": "general", "purpose": "research", "objects": ["group", "metric"],
+  "evidence": "observed_data", "inputs": ["group_counts", "denominators", "partition"]
+}

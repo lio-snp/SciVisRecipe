@@ -7,6 +7,11 @@ import struct
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
+import lineage
+import planning
+import references
+from style import resolve
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -57,13 +62,15 @@ def artifacts(folder, proof, style):
           f"{folder}: PDF size")
     check(pdf.count(b"/FontFile2") == pdf.count(b"/Type /FontDescriptor") > 0, f"{folder}: PDF fonts")
     hashes = proof["sha256"]
-    check(set(hashes) == {"figure.pdf", "figure.png", "figure.svg", "draw.py", "recipe.json"}, folder)
+    check(set(hashes) == {"figure.pdf", "figure.png", "figure.svg", "draw.py", "recipe.json", "resolved.json"}, folder)
     for name, digest in hashes.items():
         check(hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest,
               f"{folder.name}/{name} differs from review. Reinspect before updating the record.")
 
 
 def main():
+    lineage.validate()
+    references.validate()
     seeds = records(read("recipes.json"))
     for key, seed in seeds.items():
         require(seed, "role aim composition required_evidence avoid source locator observed_feature "
@@ -80,13 +87,12 @@ def main():
         require(ref, "title role objects relations lesson caution audit_locator audit_inspection", key)
         if ref["publication_view"] is not None:
             view = ref["publication_view"]
-            require(view, "visible transfer limit authors viewed method pdf_sha256", key)
+            require(view, "visible composition confidence authors viewed method pdf_sha256", key)
             source(view)
 
     design, index = read("design.json"), read("index.json")
     for pos, settings in design["positions"].items():
-        profile = design["profiles"][settings["profile"]]
-        check(settings["layout"] in profile["layouts"], pos)
+        check(settings["profile"] in design["profiles"] and settings["job"] and "layout" not in settings, pos)
     for profile in design["profiles"].values():
         check(set(profile["layouts"]) <= design["layouts"].keys(), profile)
         check(profile["type_scale"] in design["typography"]["single_column_ranges_pt"], profile)
@@ -97,11 +103,36 @@ def main():
         for dim, values in tags.items():
             check(values and set(values) <= set(index["vocabulary"][dim]), f"{name}: {dim}")
 
+    check(not planning.PATTERNS.keys() & index["recipes"].keys(), "Ambiguous pattern ID")
+    for key, part in planning.COMPONENTS.items():
+        require(part, "purpose inputs output invariant variants avoid visible", key)
+        if "reference" in part:
+            check(refs[part["reference"]]["publication_view"] and "example" not in part, key)
+        else:
+            check(part["example"] in planning.PROOFS, key)
+    for key, pattern in planning.PATTERNS.items():
+        require(pattern, "relations components focus avoid audience", key)
+        for dim, values in planning.tags(pattern).items():
+            check(values and set(values) <= set(index["vocabulary"][dim]), f"{key}: {dim}")
+        for profile in pattern["profile"]:
+            check(pattern["layout"] in design["profiles"][profile]["layouts"], key)
+        check(set(pattern.get("when", {})) <= set(pattern["relations"]), key)
+        check(set(pattern["illustrations"]) <= planning.PROOFS.keys(), key)
+        for relation in pattern["relations"]:
+            parts = planning.parts(pattern, relation)
+            check(set(parts) <= planning.COMPONENTS.keys() and len(parts) == len(set(parts)), key)
+            check(planning.requirements(pattern, relation), key)
+
     feedback = read("feedback.json")
     reviews = read("reviews.json")
-    for name in ("scripts/render.py", "knowledge/design.json"):
+    for name in ("scripts/render.py", "scripts/style.py", "knowledge/design.json"):
         check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == reviews["shared_sha256"][name],
               f"{name} differs from the reviewed version. Check all affected figures.")
+    for transfer in reviews["verified_transfers"]:
+        require(transfer, "pattern task version review", "verified transfer")
+        check(transfer["pattern"] in planning.PATTERNS and transfer["version"] in lineage.NODES
+              and lineage.NODES[transfer["version"]]["state"] in ("reviewed", "accepted")
+              and (ROOT / transfer["review"]).is_file(), transfer)
     proofs = reviews["examples"]
     examples = {p.parent.name: p.parent for p in (ROOT / "examples").glob("*/recipe.json")}
     check(set(examples) == set(proofs) and not seeds.keys() & examples.keys(), "Review inventory")
@@ -110,7 +141,10 @@ def main():
         recipe = json.loads((folder / "recipe.json").read_text(encoding="utf-8"))
         require(recipe, "version parents profile layout placement claim evidence assets objects "
                 "reading_order geometry_pt encoding bindings references alternative avoid caption review", key)
-        check(recipe["id"] == key and set(recipe["parents"]) <= seeds.keys(), key)
+        check(recipe["id"] == key, key)
+        spec = json.loads((folder / "resolved.json").read_text(encoding="utf-8"))
+        check(all(spec[k] == v for k, v in resolve(design, recipe).items()), f"{key}: resolved style")
+        check([spec["width_pt"], spec["height_pt"]] == proofs[key]["size_pt"], key)
         check(recipe["profile"] in index["recipes"][key]["profile"], key)
         check(recipe["layout"] in design["profiles"][recipe["profile"]]["layouts"], key)
         check(recipe["state"] in feedback["states"] and recipe["state"] == proofs[key]["state"], key)
@@ -124,11 +158,6 @@ def main():
             check(refs[ref]["publication_view"] and transfer, f"{key}: uninspected reference {ref}")
         check((folder / recipe["review"]).read_text(encoding="utf-8").strip(), key)
         artifacts(folder, proofs[key], design["render"])
-    for key, item in records(feedback["records"]).items():
-        require(item, "decision source lesson recipes", key)
-        check(set(item["recipes"]) <= index["recipes"].keys(), key)
-        if "variant" in item:
-            check(item["variant"] in examples, key)
     print(f"Structure verified: {len(seeds)} seeds, {len(refs)} observations, "
           f"{len(examples)} example bundles. No visual or efficacy score.")
 

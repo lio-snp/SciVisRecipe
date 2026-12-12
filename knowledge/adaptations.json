@@ -1,0 +1,47 @@
+{
+  "scope": "Local decisions for particular recipe versions. Each source can support other interpretations and arrangements. No finding of effectiveness.",
+  "records": [
+    {
+      "recipe": "patch-router",
+      "version": 1,
+      "reference": "user-ref-04",
+      "transfer": "Repeat one patch identity in the gate, route and output. Expand only one calculation.",
+      "limit": "The toy has one route per patch, no attention or residual path. Color alone cannot identify a route."
+    },
+    {
+      "recipe": "patch-router",
+      "version": 1,
+      "reference": "user-ref-02",
+      "transfer": "Align the selected input pixels with their outputs to make indexed correspondence inspectable.",
+      "limit": "The two predictor alternatives and their parameter counts do not describe patch intensities."
+    },
+    {
+      "recipe": "residual-shell",
+      "version": 1,
+      "reference": "user-ref-11",
+      "transfer": "Use direct leaders from two forecast traces to their coordinates on one plane. Bind area arithmetic to the boundary.",
+      "limit": "Use exact 2D coordinates. Neither terrain height nor generative paths transfer."
+    },
+    {
+      "recipe": "residual-shell",
+      "version": 1,
+      "reference": "user-ref-05",
+      "transfer": "Align two realizations at the same horizons and place the residual definition beside the error coordinates.",
+      "limit": "No diffusion dynamics or denoising model enters the forecast example."
+    },
+    {
+      "recipe": "spectral-filter",
+      "version": 1,
+      "reference": "user-ref-02",
+      "transfer": "Put each coefficient beside its component and align the two rows of the operator.",
+      "limit": "Do not transfer the predictors, parameter counts or an equal allocation to unrelated claims."
+    },
+    {
+      "recipe": "spectral-filter",
+      "version": 1,
+      "reference": "user-ref-05",
+      "transfer": "Place a local equation beside the state change and repeat its symbol at the affected component.",
+      "limit": "No diffusion process or learned inverse is implied."
+    }
+  ]
+}
