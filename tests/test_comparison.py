@@ -27,6 +27,31 @@ FIXED = {"kind": "fixed", "name": "Base"}
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_width_guidance_changes_review_only(self):
+        brief = read("learning/cases/width-at-target/probe.json")
+        before = select(brief, use_feedback=False)
+        after = select(brief)
+        key = "width-comparator-switch"
+        self.assertEqual(after["action"], "propose")
+        self.assertIsNone(after["comparison"]["selected"])
+
+        def options(result):
+            return [(c["plan"]["option"], c["score"]) for c in result["candidates"]]
+
+        self.assertEqual(options(before), options(after))
+        marked = set()
+        for candidate in after["candidates"]:
+            for record in candidate["feedback"]:
+                if record["id"] == key:
+                    self.assertIn(record["lesson"], candidate["plan"]["review_checks"])
+                    marked.add(candidate["plan"]["option"])
+        self.assertEqual(marked, {"aligned-dots", "lookup"})
+        control = deepcopy(brief)
+        control["comparison"]["metric"] = "Mean absolute error"
+        others = select(control)["candidates"]
+        self.assertTrue(others)
+        self.assertFalse(any(f["id"] == key for c in others for f in c["feedback"]))
+
     def test_action_depends_on_question_and_inspection(self):
         paper = read("evals/comparisons/paper.json")
         report = portfolio.plan(paper)

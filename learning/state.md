@@ -1,0 +1,25 @@
+# Visual learning state
+
+## Resume here
+
+- As of 13 December 2026 (Hong Kong), the [first manual run](runs/2026-12-13-01.md) is complete. Its [adaptive](runs/2026-12-13-adaptive.md) and [horizon](runs/2026-12-13-horizon.md) notes are supporting ledgers for that one run. Consolidate any same-day retry here.
+- Continue in this checkout on `learning/visual-taste`. The starting point was `6d367fbc391ea94494c03ccba382ef1f943d3e5b`. Read [alignment](README.md), latest owner feedback outside the repository and the case before choosing new material. No open cases, blocking issues or pending tests. Keep earlier manuscript work frozen.
+- [width-at-target](cases/width-at-target/README.md) completed the blind design, reveal, comparison, revised pair and retrieval probe. The [readers](cases/width-at-target/first-read.md) preferred different views for different duties. A conditional review check is available in feedback as `width-comparator-switch`. It changes no scores. No candidate promoted, no owner decision and no independent transfer result.
+- Open issues include the unreadable Electric DeepAR width SD, reference identification in the overview, crowded Wind labels, and the gray 2.7% requiring an explanation. Do not impute the SD. Check whether a figure is worth the space before revisiting these.
+- Next learning question: across measured operating points, when does changing the comparator obscure method identity? Consider a source with actual ordered observations and a rule that can leave no comparator available. Inspect the no-comparison case and the table alternative. Do not infer a sweep from the aggregate data used here.
+
+## Transfer checkpoints
+
+- Completed distinct case IDs: `width-at-target` (1). Count each case once when complete, even across several days.
+- Last verified milestone: 0. Pending milestones: none. Next milestone: 5 completed cases.
+- Exposed during learning: SPCI, EnbPI, Adaptive Conformal Inference, Beyond Exchangeability, CopulaCPTS, ConForME and the synthetic crop-yield probe. The case is already related to a prior coverage example. See the dated ledgers for abstract-only screening. Exclude exposed tasks and close variants from independent verification. No held-out evaluation task has been spent.
+
+Reconcile counts against the dated records on each run. Combine retries by Hong Kong date. At every multiple of five, queue a dedicated transfer check for the next run. Keep the milestone pending until the comparison and reviews are documented, including negative results. A transfer check does not increase the case count.
+
+## Handoff between runs
+
+Read this file and the latest run record before choosing work. Resume an open case first. Record the next concrete action, unresolved evidence, source exposure, outstanding tests and links to the most recent run and case here before returning. Preserve previous runs under `runs/<run-id>.md` and case evidence under `cases/<case-id>/`. Link existing library entries when they already cover an observation.
+
+For each blind exercise keep separate records of the sanitized input, the design frozen before disclosure, the reference comparison and the subsequent revisions. Record what each designer and reviewer could see. Save the anonymous first reading before supplying scientific checks. Keep unlicensed originals and private notes outside Git.
+
+Track observations, candidate explanations, independent support, transfer checks and owner decisions separately. Never infer approval from test results or a successful render.

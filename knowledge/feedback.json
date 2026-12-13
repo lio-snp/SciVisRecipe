@@ -706,6 +706,33 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "At a near-zero step inspect space below the facet title. A row of numbers below destinations aids lookup but can look cumulative. State the common base and sign beside the key."
+    },
+    {
+      "id": "width-comparator-switch",
+      "targets": [
+        "metric-profile"
+      ],
+      "encodings": [
+        "aligned-dots",
+        "lookup"
+      ],
+      "author": "local agent review",
+      "revision": "width-at-target-v1",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "learning/cases/width-at-target/README.md",
+      "applies": {
+        "question": "fixed",
+        "duty": "main_results",
+        "metric": "Mean interval width",
+        "direction": "lower",
+        "measure": "absolute"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "At one target, pair each interval width with its achieved coverage if available. If the narrowest rival falls short, keep that contrast and identify the narrowest alternative meeting the stated rule, if any. Mark the shortfall on the method that missed. Check the focal method too. A rounded mean cannot certify coverage. A short table may suffice."
     }
   ]
 }

@@ -1,0 +1,5 @@
+series,comparator,spci_coverage,other_coverage,spci_width,other_width,reduction_percent
+Wind,EnbPI,0.95,0.93,2.65,6.38,58.5
+Electric,EnbPI,0.93,0.91,0.22,0.32,31.3
+Solar,EnbPI,0.91,0.88,47.61,48.95,2.7
+Solar,AdaptiveCI,0.91,0.96,47.61,56.34,15.5

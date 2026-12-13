@@ -1,0 +1,23 @@
+# What should a result figure let a reader check?
+
+The first [case](cases/width-at-target/README.md) pairs interval width with the coverage attained at one target. Start at the [run ledger](runs/2026-12-13-01.md) or [resume handoff](state.md).
+
+## Scope at 6d367fb
+
+Retain the [v0.1 scope and maturity ledger](../docs/progress.md) and [roadmap](../ROADMAP.md). A filled inventory, a legible proof, successful transfer and a reader's approval answer different questions.
+
+1. Preserve traceable, searchable knowledge. Carry each locator, evidence type and interpretation separately through [reference reading](../docs/references.md), adaptation and version history.
+2. Make the [Stylebook](../stylebook/index.html) usable at publication size. Follow L1 Design Tokens through L2 Visual Primitives and L3 Micro-patterns to L4 Composition Patterns and L5 Figure Recipes. Inspect actual type, mathematical glyphs, marks and materials in context.
+3. Exercise visual judgment. Portfolio Reasoning assigns duties across the paper. Choose a figure, an existing asset, a table, prose or a deferral based on what remains hard to see and which measurements exist.
+4. Learn from use. Preserve rejected attempts and scoped feedback. Test retrieval with a new brief that names no recipe. Keep a separate held-out set for assessing transfer.
+5. Require real research validation before a stable release. A screened reference, a synthetic probe or a model preference cannot grant acceptance.
+
+## Working preferences and boundaries
+
+An opening scene can introduce an object and a conflict. A method view should expose operations. A results view can preserve identifiable methods through a sweep or retain cumulative states in an ablation. A diagnostic needs the context of a failure. Figure number alone determines none of these. Share the evidence with a keyed table, a caption and prose.
+
+Use the existing UT Austin and HKU families as starting points. Inspect the actual exported faces and avoid treating any previously tried face as a universal preference. Match text boundaries to ownership. Let panel names or local labels lead when a repeated headline would compete with the data.
+
+At intake the [habitat](../stylebook/auto/habitat-links/figure.png) places a numerical condition beside the bridge. The [type proof](../stylebook/type/mixed/figure.png) keeps a coefficient adjacent to its vector. The [optimization example](../research/optimization-path/README.md) makes a reversal visible and delegates exact effects to lookup. The [coverage proof](../research/coverage-spread/README.md) answers a dispersion question. Its means do not reveal interval widths. This last gap motivates the first exercise.
+
+Keep paused manuscript work frozen. Store only public citations, facts, original analysis and original artwork here. Keep private feedback and paper caches outside the repository. Freeze blind work before disclosure and label any accidental exposure.

@@ -1,0 +1,26 @@
+{
+  "claim": "A local model produces short harvest prediction intervals under a nominal 95% coverage target.",
+  "prior": "The methods are evaluated on the same held-out plots. Synthetic widths in t/ha and achieved coverage are Local 1.80 at 96%, Pooled 1.70 at 92%, Regional 2.00 at 95%.",
+  "gap": "Is there a width gain worth highlighting once observed coverage is visible?",
+  "position": "experiment", "role": "summarize_evidence", "relation": "contrast",
+  "objects": ["metric"], "audience": "specialist", "purpose": "research",
+  "evidence": "synthetic", "inputs": ["matched_conditions", "metric_values", "metric_units"],
+  "comparison": {
+    "duty": "main_results", "question": "fixed",
+    "subfield": "crop yield prediction", "structure": "method at one nominal level",
+    "variable": "category", "axis": "Method", "facets": "One growing region",
+    "metric": "Mean interval width", "unit": "t/ha", "direction": "lower", "measure": "absolute",
+    "reference": {"kind": "none", "name": "No prescribed baseline"},
+    "pairing": "Common test plots in one region.", "transform": "native", "method": "Local",
+    "identity": {"Local":"#024638","Pooled":"#BF5700","Regional":"#68737D"},
+    "eligibility": "none", "uncertainty": "none", "precision": 2,
+    "missing": "All means supplied. No trial uncertainties.",
+    "must": ["absolute", "identity", "magnitude"],
+    "reading": {
+      "first": "Compare native interval widths for a single target.",
+      "primary": ["identity", "absolute", "magnitude"], "local": [], "table": [],
+      "caption": "Use observed coverage descriptively. No formal pass criterion.",
+      "verify": "Check method identities and the direction of the comparison."
+    }
+  }
+}
