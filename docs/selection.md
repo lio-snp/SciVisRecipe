@@ -12,6 +12,18 @@ python3 scripts/references.py user-ref-04
 python3 scripts/lineage.py sensor-pooling@1
 ```
 
+## Find a precedent by the relationship
+
+```sh
+python3 scripts/find.py --query "When coverage falls in a rolling window, does the interval widen?"
+python3 scripts/find.py --query "Compare several models' forecast bands over the same trace" --json
+python3 scripts/find.py --layer papers --query "How do latency and throughput change over time?"
+```
+
+A direct query returns individual figures, matched concepts, a local illustration, a link to the inspection and a transfer limit. Use the paper layer to keep surrounding figures and tables. It also retains literal substring search. The [relationship index](../knowledge/relationships.json) requires every concept in at least one group. For example, monitoring two quantities on the same clock can transfer to server performance. A single average cannot supply that clock. Search uses a small English and Chinese vocabulary. It can miss paraphrases or match a negated phrase. Inspect the source and confirm the relationship before borrowing it.
+
+These routes supply reading material only. For a structured task, feedback compares the whole metric name after folding case, spacing, hyphens and underscores. A leading `average`, `avg` or `avg.` reads as `mean`. Extra qualifiers remain significant. The supplied label, comparison gates and scores are unchanged.
+
 ## Navigate the five levels
 
 Use `--layer L1` through `--layer L5` or `--layer atlas` with an optional `--query` substring. Use `--json` for full records. L4 and L5 accept one exact role and one exact perspective from [the visual coordinates](../knowledge/coordinates.json). The [scope ledger](progress.md) includes a worked path. Seventeen general patterns have evidence gates. Three additional patterns require a [structured comparison](body.md). Use `--layer papers` to retrieve paper roles and limits. Their task results link to L4 examples, component specimens and related devices after ranking. The other L4 designs and new L5 plans need manual input checks. The legacy exact browser and `--coverage` describe operational availability. Use the layer browser to explore the wider design space.

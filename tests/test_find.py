@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +94,73 @@ class CatalogSearch(unittest.TestCase):
         audit = search("--reference", "DPCache")["records"][0]
         self.assertIsNone(audit["publication_view"])
         self.assertTrue(search("--reference", "attention")["records"])
+
+    def test_relationship_queries(self):
+        examples = {
+            4: ["How do sliding-window hit rates and interval lengths shift?",
+                "Track two diagnostics on a common time axis for each hospital",
+                "How do throughput and latency change over time at each site?",
+                "各数据集滚动覆盖率与区间宽度如何一起变化？"],
+            5: ["Overlay forecast intervals on the same trace for different lead times",
+                "Which simulators' envelopes follow the measured trace at the sensor?",
+                "At different forecast steps how do the intervals follow the observed trajectory?",
+                "不同预测步长下如何展示区间随真实值的变化",
+                "不同模型的多步预测区间能否覆盖同一段观测序列？"],
+        }
+        for figure, questions in examples.items():
+            for question in questions:
+                with self.subTest(question=question):
+                    row, = search("--query", question)
+                    self.assertEqual(row["id"], f"spci-f{figure}")
+                    self.assertTrue(row["matched"] and row["limit"])
+                    self.assertFalse(row["evidence_for_claim"])
+                    base = "learning/cases/width-at-target/spci/"
+                    self.assertEqual(row["inspection"], base + f"README.md#fig-{figure}")
+                    self.assertEqual(row["image"], base + f"fig{figure}/figure.png")
+                    self.assertTrue((ROOT / row["image"]).is_file())
+                    doc = ROOT / row["inspection"].split("#")[0]
+                    self.assertIn(f"## Fig. {figure}\n", doc.read_text())
+        paper, = search("--layer", "papers", "--query", examples[4][0])
+        self.assertEqual(paper["precedents"][0]["id"], "spci-f4")
+        self.assertIn("spci-t3", {item["id"] for item in paper["items"]})
+        self.assertIn("spci-f5", run_cli("--query", examples[5][0]).stdout)
+        self.assertEqual(search("--query", "spci-f4")[0]["matched"], [])
+
+    def test_unrelated_questions_do_not_trigger_a_precedent(self):
+        for question in ("", "Mean interval width and coverage at one target",
+                         "Plot hourly latency for one service",
+                         "Compare models by forecast horizon and average error",
+                         "How wide is the band around the mean?",
+                         "同一段观测序列在不同采样步长下的时间区间",
+                         "不同模型在固定目标下的覆盖率和区间宽度"):
+            with self.subTest(question=question):
+                self.assertEqual(search("--query", question), [])
+        self.assertEqual(run_cli("--query", "intervals", "--list", check=False).returncode, 2)
+
+    def test_metric_aliases_preserve_options_and_scope(self):
+        probe = ROOT / "learning/cases/width-at-target/probe.json"
+        task = json.loads(probe.read_text())
+        original = search("--task", str(probe))
+
+        def options(result):
+            return [(c["plan"]["option"], c["score"]) for c in result["candidates"]]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "case.json"
+            for label, expected in [("mean interval width", True), ("Average interval width", True),
+                                    ("AVG.  interval-width", True), ("Median interval width", False),
+                                    ("Mean normalized interval width", False),
+                                    ("Mean interval width ratio", False)]:
+                with self.subTest(label=label):
+                    task["comparison"]["metric"] = label
+                    path.write_text(json.dumps(task))
+                    result = search("--task", str(path))
+                    self.assertEqual(options(result), options(original))
+                    self.assertIsNone(result["comparison"]["selected"])
+                    self.assertEqual(result["task"]["comparison"]["metric"], label)
+                    marked = {c["plan"]["option"] for c in result["candidates"]
+                              if any(f["id"] == "width-comparator-switch" for f in c["feedback"])}
+                    self.assertEqual(marked, {"aligned-dots", "lookup"} if expected else set())
 
     def test_invalid_tag(self):
         result = run_cli("--evidence", "unverified", check=False)

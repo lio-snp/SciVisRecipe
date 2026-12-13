@@ -98,11 +98,18 @@ def print_task(result):
             print(" ", item["lesson"])
 
 
+def print_precedent(row):
+    print(row["id"], row["locator"], row["url"])
+    print(" ", row["relationship"])
+    print(" ", row["inspection"], row["image"])
+    print(" ", row["limit"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--layer", choices=["L1", *library.LAYERS, "atlas", "studies", "papers"])
-    parser.add_argument("--query", default="", help="Search a layer by ID, purpose or input")
+    parser.add_argument("--query", help="Find visual relationships, or search a specified layer")
     mode.add_argument("--list", action="store_true")
     mode.add_argument("--reference", metavar="TEXT")
     mode.add_argument("--coverage", action="store_true")
@@ -118,7 +125,7 @@ def main():
             parser.error("Choose one role and one perspective per layer query")
         if (args.role or args.perspective) and args.layer not in ("L4", "L5", "studies"):
             parser.error("Role and perspective coordinates apply to L4, L5 and studies")
-        rows = list(library.search(args.layer, args.query,
+        rows = list(library.search(args.layer, args.query or "",
                                   next(iter(args.role), None), next(iter(args.perspective), None)))
         if args.json:
             print(json.dumps(rows, indent=2, ensure_ascii=False))
@@ -129,6 +136,8 @@ def main():
                 print(" ", row.get("purpose") or row.get("use") or row.get("relationship") or row.get("claim"))
                 print(" ", row.get("combine") or row.get("transfer") or row.get("lesson") or row.get("math", ""))
                 print(" ", row.get("avoid") or row.get("limit", ""))
+                for match in row.get("precedents", []):
+                    print_precedent(match)
                 if args.layer == "studies":
                     print(" ", row["location"], row["inspection"], row["source"])
                 if "baseline_review" in row:
@@ -138,9 +147,20 @@ def main():
                 for study in row.get("applications", {}).values():
                     print(" ", study["lesson"], study["location"], study["inspection"])
         return
-    if args.query:
-        parser.error("--query requires --layer")
-    filters = {}
+    if args.query is not None:
+        if (args.reference is not None or args.list or args.coverage or args.task
+                or any(getattr(args, dim) for dim in VOCAB)):
+            parser.error("Use relationship search separately from tasks, tags and other modes.")
+        rows = list(library.precedents(args.query))
+        if args.json:
+            print(json.dumps(rows, indent=2, ensure_ascii=False))
+        elif not rows:
+            print("No indexed relationship found. Try --layer papers for a substring search.")
+        else:
+            for row in rows:
+                print_precedent(row)
+        return
+    filters: dict[str, list[str]] = {}
     for dim, allowed in VOCAB.items():
         for value in getattr(args, dim):
             tag = value.lower().replace("-", "_").replace(" ", "_")

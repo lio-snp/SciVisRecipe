@@ -1,0 +1,50 @@
+{
+  "id": "spci-study-v1",
+  "parent": "width-at-target-v1",
+  "state": "candidate",
+  "evidence": "synthetic",
+  "source": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+  "paper_sha256": "c9d75513be1a1c16e089cd27a9b7d35516b658c1d4ef0077c881c5d4f83bf66b",
+  "artwork": "Original numerical constructions. Source pages stay outside Git.",
+  "width_pt": 234,
+  "dpi": 432,
+  "plot_face": "DejaVu Sans",
+  "math": "dejavusans",
+  "subfigure_faces": [
+    "Nimbus Roman",
+    "Times New Roman",
+    "STIXGeneral",
+    "DejaVu Serif"
+  ],
+  "subfigure_size_pt": 8.9664,
+  "context": "Match the publication's small plot text only for this study. Check at print size before reusing.",
+  "fig4": {
+    "id": "spci-f4",
+    "profile": "empirical",
+    "layout": "matched_series",
+    "locator": "p. 8, Fig. 4",
+    "height_pt": 184,
+    "plot_size_pt": 3.64,
+    "colors": [
+      "#000000",
+      "#ffa500",
+      "#0000ff",
+      "#ff00ff"
+    ],
+    "alpha": 0.3,
+    "question": "Do local misses and changing widths coincide within each series?",
+    "caption": "Synthetic monitoring example. Rolling hit rates and mean interval widths use 50 samples for Wind and 100 for Solar and Electric. Lines average three constructed trials. Shading indicates one population SD across trials. The dashed line marks 90%. The method names identify illustrative roles only."
+  },
+  "fig5": {
+    "id": "spci-f5",
+    "profile": "empirical",
+    "layout": "case_grid",
+    "locator": "p. 9, Fig. 5",
+    "height_pt": 187,
+    "plot_size_pt": 4.12,
+    "color": "#0000ff",
+    "alpha": 0.25,
+    "question": "How tightly does the envelope follow the same observations as method and lead change?",
+    "caption": "Synthetic interval illustration. Black dots repeat the same observed series. Compare the two methods at one and four steps, then read the four adaptive envelopes in order. Each local summary uses all 151 displayed points. No model was fitted and the values are unrelated to published performance."
+  }
+}

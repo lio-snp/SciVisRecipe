@@ -31,6 +31,8 @@ For an opening or a crowded placement use [the scene decisions](docs/scenes.md).
 
 ## 2. Look at the source figures before drawing
 
+For a body figure, try a reading question such as `python3 scripts/find.py --query "How do forecast bands track the same observations at different horizons?"`. Inspect the linked source, reconstruction and limits. Ask what would disappear if you reduced a sequence to averages. The [interval study](learning/cases/width-at-target/spci/README.md) separates local conditions, TeX subcaptions and the full caption. Carry the source's choice to omit a headline when labels suffice. A relationship match suggests a precedent and supplies no missing measurements or ranking points.
+
 Choose a small set by scientific relationship. Search [the atlas](docs/atlas.md) with `python3 scripts/find.py --layer atlas --query "permutation"`. Open the listed version and inspect it yourself. Use [the resolver](docs/references.md) to locate sources such as `python3 scripts/references.py user-ref-04`. Read the [observations](knowledge/references.json) separately from [prior adaptations](knowledge/adaptations.json). Open the publication page or authorized original **as an image**. Check the locator against its caption. Record date, actual version and page, visible structure, a relationship to borrow, what would be misleading to copy, and rights status. Record an unavailable image as unseen. If possible inspect another relevant source and identify it explicitly. Never label an audit transcription, URL, text extraction or someone else's inspection as your own viewing.
 
 ## 3. Compare perspectives

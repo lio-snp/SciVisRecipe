@@ -1,5 +1,6 @@
 """Navigate rendered assets independently of the evidence-gated task selector."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,9 +113,38 @@ def placed_views(layer):
     return rows
 
 
+def precedents(query):
+    """Match complete groups of concepts, independently of eligibility and scoring."""
+    index = load("relationships")
+
+    # Keep word boundaries for English and allow unsegmented Chinese questions.
+    def tokens(text):
+        return " " + " ".join(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]", text.casefold())) + " "
+
+    text = tokens(query)
+    hits = {key for key, terms in index["concepts"].items() if any(tokens(t) in text for t in terms)}
+    for paper, source in load("paper_roles").items():
+        for item in source["items"]:
+            route = index["routes"].get(item["id"])
+            if not route:
+                continue
+            groups = [group for group in route["any_of"] if set(group) <= hits]
+            if not groups and query.strip().casefold() != item["id"]:
+                continue
+            yield dict(id=item["id"], paper=paper, locator=item["locator"], url=source["url"],
+                       matched=groups, relationship=route["relationship"], limit=item["limits"],
+                       image=route["image"], inspection=route["inspection"], evidence_for_claim=False)
+
+
 def search(layer, query, role=None, perspective=None):
+    links: dict[str, list[dict]] = {}
+    if layer == "papers" and query:
+        for match in precedents(query):
+            links.setdefault(match["paper"], []).append(match)
     for key, row in placed_views(layer).items():
-        if query.casefold() not in (key + " " + json.dumps(row, ensure_ascii=False)).casefold():
+        if key in links:
+            row["precedents"] = links[key]
+        elif query.casefold() not in (key + " " + json.dumps(row, ensure_ascii=False)).casefold():
             continue
         for dim, value in (("role", role), ("perspective", perspective)):
             tags = row.get(dim, [])

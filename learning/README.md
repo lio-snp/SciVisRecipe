@@ -2,6 +2,8 @@
 
 The first [case](cases/width-at-target/README.md) pairs interval width with the coverage attained at one target. Start at the [run ledger](runs/2026-12-13-01.md) or [resume handoff](state.md).
 
+For a time-dependent question, open the [SPCI visual study](cases/width-at-target/spci/README.md). It contrasts a paired rolling diagnostic with a repeated observation path, including a transfer to temperature measurements.
+
 ## Scope at 6d367fb
 
 Retain the [v0.1 scope and maturity ledger](../docs/progress.md) and [roadmap](../ROADMAP.md). A filled inventory, a legible proof, successful transfer and a reader's approval answer different questions.

@@ -1,4 +1,5 @@
 """Arithmetic and identity tests, independent of visual review."""
+import json
 from pathlib import Path
 import runpy
 import unittest
@@ -13,6 +14,38 @@ def load(name):
 
 
 class Constructions(unittest.TestCase):
+    def test_wind_panels_and_rolling_windows(self):
+        case = EXAMPLES.parent / "learning/cases/width-at-target/spci"
+        study = runpy.run_path(str(case / "samples.py"))
+        panels = study["wind"]()
+        report = json.loads((case / "fig5/resolved.json").read_text())
+        summaries = report["illustrative_summaries"]
+        self.assertEqual([(r["method"], r["horizon"]) for r in summaries], list(panels))
+        reference = panels["SPCI", 1]
+        for row in summaries:
+            band = panels[row["method"], row["horizon"]]
+            np.testing.assert_array_equal(band.x, reference.x)
+            np.testing.assert_array_equal(band.observed, reference.observed)
+            self.assertEqual(row["count"], band.x.size)
+            self.assertEqual(row["hits"], int(band.hit.sum()))
+            self.assertAlmostEqual(row["mean_width"], band.width.mean())
+            self.assertAlmostEqual(row["observed_coverage"], band.hit.mean())
+        self.assertLess(panels["EnbPI", 4].width.mean(), panels["EnbPI", 1].width.mean())
+        self.assertTrue(np.all(np.diff([panels["SPCI", h].width.mean() for h in range(1, 5)]) > 0))
+        for name, window in (("Wind", 50), ("Solar", 100), ("Electric", 100)):
+            data = study["rolling"](name)
+            np.testing.assert_array_equal(data.times, data.x[window-1:])
+            self.assertTrue(np.all(data.widths > 0))
+            for series in (data.hits, data.widths):
+                rolling = data.mean(series)
+                np.testing.assert_allclose(rolling[..., 0], series[..., :window].mean(-1))
+                np.testing.assert_allclose(rolling[..., -1], series[..., -window:].mean(-1))
+            if name == "Wind":
+                for method in ("SPCI", "EnbPI"):
+                    i = study["METHODS"].index(method)
+                    np.testing.assert_array_equal(data.hits[i, 0], panels[method, 1].hit)
+                    np.testing.assert_allclose(data.widths[i, 0], panels[method, 1].width)
+
     def test_membership_and_horizons(self):
         data = load("residual-shell")
         points = data["population"]()
@@ -37,7 +70,7 @@ class Constructions(unittest.TestCase):
         np.testing.assert_allclose(basis.T @ x, [.8, .6])
         np.testing.assert_allclose(basis.T @ y, [.8, .15])
         np.testing.assert_allclose(y, [.55, .6])
-        self.assertAlmostEqual(np.linalg.norm(x), 1)
+        self.assertAlmostEqual(float(np.linalg.norm(x)), 1.0)
 
     def test_dispatch_and_scatter(self):
         data = load("patch-router")

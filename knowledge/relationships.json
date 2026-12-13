@@ -1,0 +1,30 @@
+{
+  "concepts": {
+    "time": ["rolling", "sliding", "moving window", "moving average", "time window", "time windows", "successive windows", "windowed", "over time", "through time", "across time", "time series", "timeline", "time axis", "same clock", "time steps", "each day", "per day", "daily", "hourly", "weekly", "temporal", "滚动", "滑窗", "滑动", "窗口", "时间", "逐日", "每天", "每小时", "时序"],
+    "coverage": ["coverage", "hit rate", "hit rates", "miss rate", "miss rates", "fraction covered", "覆盖", "命中率", "漏报率"],
+    "width": ["width", "widths", "wider", "widen", "widens", "narrower", "interval length", "interval lengths", "length of the interval", "length of the intervals", "band size", "宽度", "区间宽", "区间长度", "变宽", "变窄"],
+    "paired_measures": ["paired monitoring", "paired metrics", "paired diagnostics", "two metrics", "two measures", "two measurements", "two diagnostics", "two signals", "both metrics", "two quantities", "two indicators", "两个指标", "两种指标", "两项指标", "双指标", "两条曲线"],
+    "quality": ["accuracy", "precision", "recall", "error rate", "success rate", "throughput", "准确率", "召回率", "错误率", "成功率", "吞吐量"],
+    "cost": ["latency", "delay", "response time", "cost", "energy", "power consumption", "memory usage", "延迟", "时延", "成本", "能耗", "功耗"],
+    "observations": ["observations", "same observation", "same sample", "same signal", "observed signal", "observed time series", "observed trace", "observed series", "observed values", "observed trajectory", "observed path", "observed curve", "observed data", "actuals", "actual trajectory", "actual trace", "actual path", "actual values", "actual series", "ground truth", "measurements", "measured values", "measured trace", "measured series", "same trace", "same series", "same trajectory", "same path", "same segment", "观测值", "观测序列", "观测曲线", "观测轨迹", "实测", "真实值", "真实轨迹", "同一条", "同一段", "同一序列", "同一观测"],
+    "bands": ["band", "bands", "prediction interval", "prediction intervals", "predictive intervals", "forecast intervals", "envelope", "envelopes", "ribbon", "ribbons", "预测区间", "预测带", "区间带", "置信带", "包络", "不确定性带"],
+    "forecast": ["forecast", "forecasting", "predictions", "prediction", "预测", "预报"],
+    "interval": ["interval", "intervals", "区间"],
+    "methods": ["methods", "models", "simulators", "forecasters", "algorithms", "predictors", "estimators", "systems", "方法", "模型", "算法"],
+    "horizons": ["horizons", "horizon", "lead times", "lead time", "forecast steps", "steps ahead", "lookahead", "multi step", "forecast lengths", "步长", "预测步", "多步", "提前量", "预测时距"]
+  },
+  "routes": {
+    "spci-f4": {
+      "any_of": [["time", "coverage", "width"], ["time", "paired_measures"], ["time", "quality", "cost"]],
+      "relationship": "Pair two measurements within each dataset. Follow the same method at matching times across the two plots. Check the window length and alignment before comparing changes.",
+      "inspection": "learning/cases/width-at-target/spci/README.md#fig-4",
+      "image": "learning/cases/width-at-target/spci/fig4/figure.png"
+    },
+    "spci-f5": {
+      "any_of": [["observations", "bands", "methods"], ["observations", "bands", "horizons"], ["observations", "forecast", "interval", "horizons"]],
+      "relationship": "Hold the observed trace fixed and compare prediction bands across methods or horizons. Match the timestamps and restrict contrasts to available combinations.",
+      "inspection": "learning/cases/width-at-target/spci/README.md#fig-5",
+      "image": "learning/cases/width-at-target/spci/fig5/figure.png"
+    }
+  }
+}

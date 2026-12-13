@@ -41,10 +41,22 @@ def ancestry(key, nodes=NODES, path=()):
     return result
 
 
+def metric_key(label):
+    """Normalize the whole label for feedback only. Keep every qualifier and unit."""
+    terms = re.split(r"[\s_-]+", label.strip().casefold())
+    if terms[0] in ("average", "avg", "avg."):
+        terms[0] = "mean"
+    return terms
+
+
 def in_scope(scope, task):
     for field, condition in scope.items():
         if isinstance(condition, list):
             if not set(condition) <= set(task.get(field, [])):
+                return False
+        elif field == "metric" and isinstance(condition, str):
+            value = task.get(field)
+            if not isinstance(value, str) or metric_key(value) != metric_key(condition):
                 return False
         elif task.get(field) != condition:
             return False

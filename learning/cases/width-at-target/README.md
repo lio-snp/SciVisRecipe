@@ -2,6 +2,8 @@
 
 13 December 2026 · Main results · One-step time series prediction · Candidate adaptation `width-at-target-v1` of [metric-profile](../../../docs/body.md). [Source reading](../../runs/2026-12-13-01.md) · [Blind design](blind/proposal.md) · [Independent readings](first-read.md) · [Exact input](blind/measurements.csv)
 
+**After the source comparison.** See the [Fig. 4 and Fig. 5 reconstructions](spci/README.md) for tracking and local reliability. Keep the table for exact comparisons. The frozen alternatives below address a separate question about the choice of comparator.
+
 ## A choice for the results paragraph
 
 On Solar the same SPCI mean width, 47.61, gives two very different reductions. EnbPI is the narrowest other method at 48.95 and averages 88% coverage. AdaptiveCI at 56.34 is the narrowest alternative whose printed mean reaches 90%. Its coverage is 96%, five percentage points above SPCI. A paragraph on sensitivity to the comparator needs **both** rows. Keep the original table if that sentence already explains enough.

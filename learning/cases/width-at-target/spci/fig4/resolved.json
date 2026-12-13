@@ -1,0 +1,217 @@
+{
+  "recipe": "spci-f4",
+  "profile": "empirical",
+  "layout": "matched_series",
+  "publication": "single",
+  "style": "auto",
+  "width_pt": 234,
+  "dpi": 432,
+  "typography": "manuscript",
+  "palette": "source study",
+  "marks": "source study",
+  "text": "local",
+  "mathtext": "dejavusans",
+  "roles": {
+    "panel_label": {
+      "size_pt": 9.5,
+      "weight": 700,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans-Bold",
+      "requested": [
+        "DejaVu Sans",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": []
+    },
+    "panel_title": {
+      "size_pt": 8.9664,
+      "weight": 400,
+      "family": "Times New Roman",
+      "postscript": "TimesNewRomanPSMT",
+      "requested": [
+        "Nimbus Roman",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": [
+        "Nimbus Roman"
+      ]
+    },
+    "axis_label": {
+      "size_pt": 3.64,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "tick": {
+      "size_pt": 3.64,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "legend": {
+      "size_pt": 3.64,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "annotation": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": []
+    },
+    "formula": {
+      "size_pt": 10,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": []
+    },
+    "symbol": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 3.64,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "DejaVu Sans",
+      "postscript": "DejaVuSans",
+      "requested": [
+        "DejaVu Sans",
+        "Times New Roman",
+        "STIXGeneral",
+        "DejaVu Serif"
+      ],
+      "unavailable": []
+    }
+  },
+  "colors": {
+    "ink": "#000000"
+  },
+  "reference_study": {
+    "id": "spci-f4",
+    "profile": "empirical",
+    "layout": "matched_series",
+    "locator": "p. 8, Fig. 4",
+    "height_pt": 184,
+    "plot_size_pt": 3.64,
+    "colors": [
+      "#000000",
+      "#ffa500",
+      "#0000ff",
+      "#ff00ff"
+    ],
+    "alpha": 0.3,
+    "question": "Do local misses and changing widths coincide within each series?",
+    "caption": "Synthetic monitoring example. Rolling hit rates and mean interval widths use 50 samples for Wind and 100 for Solar and Electric. Lines average three constructed trials. Shading indicates one population SD across trials. The dashed line marks 90%. The method names identify illustrative roles only."
+  },
+  "evidence": "synthetic",
+  "height_pt": 184.0,
+  "used": {
+    "roles": [
+      {
+        "role": "axis_label",
+        "color": "ink"
+      },
+      {
+        "role": "tick",
+        "color": "ink"
+      },
+      {
+        "role": "legend",
+        "color": "ink"
+      },
+      {
+        "role": "panel_title",
+        "color": "ink"
+      }
+    ],
+    "connectors": [],
+    "markers": [],
+    "line_overrides": []
+  },
+  "export": {
+    "pdf_faces": [
+      "DejaVuSans",
+      "TimesNewRomanPSMT"
+    ],
+    "svg_outlines": [
+      "DejaVuSans",
+      "TimesNewRomanPSMT"
+    ]
+  }
+}
