@@ -75,6 +75,13 @@ def comparison_examples():
 def placed_views(layer):
     """Expose scene applications without renumbering the archived sketch inventory."""
     rows = catalog(layer)
+    for version, item in applied_studies().items():
+        if layer in ("studies", "L5"):
+            rows[version] = item
+        elif layer in ("L2", "L3", "L4"):
+            links = {"L2": item["primitives"], "L3": item["micro"], "L4": [item["composition"]]}
+            for key in links[layer]:
+                rows[key].setdefault("applications", {})[version] = item
     if layer in ("studies", "papers"):
         return rows
     if layer == "L1":
@@ -113,6 +120,29 @@ def placed_views(layer):
     return rows
 
 
+def applied_studies():
+    """Join a reusable decision to its source, scoped comparison and actual example."""
+    index = load("relationships")
+    views = load("comparisons")
+    patterns = load("patterns")
+    figures = {item["id"]: (paper["url"], item["locator"])
+               for paper in load("paper_roles").values() for item in paper["items"]}
+    records = {}
+    for version, lesson in index["lessons"].items():
+        ref = lesson["reference"]
+        source, locator = figures[ref]
+        route = index["routes"][ref]
+        view = views[lesson["mark"]]
+        records[version] = dict(
+            lesson, version=version, references=[ref], url=source, locator=locator,
+            purpose=route["relationship"], limit=lesson["condition"], evidence_for_claim=False,
+            composition=view["pattern"], inspection=route["inspection"],
+            inputs=sorted(set(view["requires"]) | set(patterns[view["pattern"]]["requires"])),
+            graphic=view["graphic"], readings=view["shows"],
+            image=route["image"], figure=route["image"])
+    return records
+
+
 def precedents(query):
     """Match complete groups of concepts, independently of eligibility and scoring."""
     index = load("relationships")
@@ -123,6 +153,7 @@ def precedents(query):
 
     text = tokens(query)
     hits = {key for key, terms in index["concepts"].items() if any(tokens(t) in text for t in terms)}
+    bindings = applied_studies()
     for paper, source in load("paper_roles").items():
         for item in source["items"]:
             route = index["routes"].get(item["id"])
@@ -131,7 +162,10 @@ def precedents(query):
             groups = [group for group in route["any_of"] if set(group) <= hits]
             if not groups and query.strip().casefold() != item["id"]:
                 continue
+            applicable = [dict(version=key, mark=row["mark"], condition=row["condition"])
+                          for key, row in bindings.items() if row["reference"] == item["id"]]
             yield dict(id=item["id"], paper=paper, locator=item["locator"], url=source["url"],
+                       applications=applicable,
                        matched=groups, relationship=route["relationship"], limit=item["limits"],
                        image=route["image"], inspection=route["inspection"], evidence_for_claim=False)
 
@@ -243,6 +277,16 @@ def studies():
 
 def lessons(option, task):
     """Intersect a previously eligible view with the additional needs of a local example."""
+    plan = option.get("plan", {})
+    if "lesson" in plan:
+        yield dict(plan["lesson"], objects=option["fit"]["objects"])
+    elif "comparison" not in task:
+        # Brief-only advice can point to a reading. It cannot pick an encoding.
+        matches = {p["id"] for p in precedents(task["gap"])}
+        for study in applied_studies().values():
+            if (study["composition"] == option["id"] and study["reference"] in matches
+                    and set(study["inputs"]) <= set(task["inputs"])):
+                yield dict(study, objects=option["fit"]["objects"])
     for key, route in load("study_routes").items():
         overlap = sorted(set(option["fit"]["objects"]) & set(route["objects"]))
         if (option["id"] != route["pattern"] or task["relation"] not in route["relations"]

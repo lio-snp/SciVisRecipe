@@ -413,5 +413,96 @@
     "legend_lookups": 1,
     "calculation": "Read proportions at the same threshold.",
     "placement": "main"
+  },
+  "prediction-bands": {
+    "lesson": "matched-bands@1",
+    "pattern": "time-alignment",
+    "questions": [
+      "local",
+      "ordered",
+      "uncertainty"
+    ],
+    "requires": [
+      "metric_units",
+      "metric_values",
+      "paired_ids",
+      "sample_ids",
+      "values",
+      "interval_method"
+    ],
+    "placement": "main",
+    "uncertainty_kind": "prediction",
+    "shows": [
+      "identity",
+      "order",
+      "trend",
+      "local",
+      "prediction",
+      "absolute",
+      "magnitude",
+      "tracking",
+      "misses",
+      "trajectories"
+    ],
+    "graphic": "One prediction band per method over identical samples.",
+    "loss": "Local coverage duration needs a separate diagnostic.",
+    "gain": "Separates tracking, lag and interval width at each observed sample.",
+    "legend_lookups": 0,
+    "calculation": "Count covered observations and average endpoint differences.",
+    "variants": {
+      "columns": {
+        "first": "Compare shapes side by side at a shared scale.",
+        "compress": "Share the vertical scale and repeat the observation path.",
+        "support": "Points are observations. Open circles mark misses. Width is the mean upper minus lower bound.",
+        "local": [
+          "coverage",
+          "width"
+        ]
+      },
+      "rows": {
+        "first": "Follow the same time vertically through stacked method panels.",
+        "compress": "Share the clock and show the interval and observations in each row.",
+        "support": "Points are observations. Open circles mark misses. Width is the mean upper minus lower bound.",
+        "local": [
+          "coverage",
+          "width"
+        ]
+      }
+    }
+  },
+  "rolling-pair": {
+    "lesson": "rolling-pair@1",
+    "pattern": "time-alignment",
+    "questions": [
+      "local",
+      "ordered",
+      "uncertainty"
+    ],
+    "requires": [
+      "metric_units",
+      "metric_values",
+      "paired_ids",
+      "sample_ids",
+      "values",
+      "interval_method"
+    ],
+    "placement": "diagnostic",
+    "uncertainty_kind": "prediction",
+    "shows": [
+      "identity",
+      "order",
+      "trend",
+      "local",
+      "prediction",
+      "rolling_coverage",
+      "rolling_width",
+      "absolute",
+      "magnitude"
+    ],
+    "graphic": "Align trailing coverage and width over the same windows.",
+    "loss": "Window averages hide individual misses and endpoint shapes.",
+    "gain": "A reader can locate when width savings coincide with a coverage deficit.",
+    "legend_lookups": 1,
+    "calculation": "Count hits and average widths within each full trailing window."
   }
 }

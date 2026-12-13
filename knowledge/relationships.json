@@ -26,5 +26,70 @@
       "inspection": "learning/cases/width-at-target/spci/README.md#fig-5",
       "image": "learning/cases/width-at-target/spci/fig5/figure.png"
     }
+  },
+  "lessons": {
+    "matched-bands@1": {
+      "mark": "prediction-bands",
+      "example": "research/transit-forecast/full",
+      "reference": "spci-f5",
+      "role": "compare_alternatives",
+      "primitives": [
+        "trajectory",
+        "prediction-set"
+      ],
+      "micro": [
+        "time-detail",
+        "event-alignment"
+      ],
+      "lesson": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+      "hold": "Observed sample IDs, times, units, lead and axis limits.",
+      "vary": "One forecast system per panel.",
+      "location": "Observations in front of each interval with one common scale.",
+      "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+      "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
+      "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+      "drawing": {
+        "alpha": 0.25,
+        "point_pt": 1.95,
+        "miss": "open",
+        "edge_pt": 0.55
+      },
+      "source": "learning/cases/width-at-target/spci/recipe.json",
+      "perspective": "temporal",
+      "state": "candidate"
+    },
+    "rolling-pair@1": {
+      "mark": "rolling-pair",
+      "example": "research/transit-forecast/diagnostic",
+      "reference": "spci-f4",
+      "role": "expose_failure",
+      "primitives": [
+        "trajectory",
+        "calibration"
+      ],
+      "micro": [
+        "event-alignment",
+        "threshold-gate"
+      ],
+      "lesson": "Read the cost of a narrower envelope at the same time as its local misses. A pooled rate conceals shortfalls.",
+      "hold": "Sample grid, window length, inclusive right edge and method identity.",
+      "vary": "Hit rate and mean width have distinct native scales.",
+      "location": "Two aligned traces per method, with a nominal guide only on coverage.",
+      "condition": "Use complete windows over a common clock. Overlapping windows do not provide independent replications.",
+      "check": "Trace a dip across both quantities. Keep the target on coverage alone. Distinguish the window end from the time of the missed observation.",
+      "omit": "Put window alignment and denominator in the caption. Omit replicate shading without trial data.",
+      "drawing": {
+        "window_label": "Window end",
+        "line_pt": 1.18,
+        "target_pt": 0.7,
+        "secondary_dash": [
+          3.0,
+          1.35
+        ]
+      },
+      "source": "learning/cases/width-at-target/spci/recipe.json",
+      "perspective": "temporal",
+      "state": "candidate"
+    }
   }
 }

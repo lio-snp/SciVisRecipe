@@ -1,0 +1,18 @@
+{
+  "choice": "prediction-bands.rows",
+  "why": "The question asks which observations escape on each edge. The aligned minutes separate the cluster above the trough while leaving the same y limits and local counts.",
+  "previews": {
+    "prediction-bands.columns": {
+      "path": "previews/prediction-bands.columns",
+      "observation": "The two totals and depths compare quickly. The half-width clock crowds five consecutive misses near the center.",
+      "sha256": "b2b25b994399190048f2d4728248bd6109787c557bd1cab58f690d6b6624218a",
+      "proof_sha256": "a6bafa7ad59f9269016b9fe5131b32dfbe121f2c8d975696651bad122b8a99d9"
+    },
+    "prediction-bands.rows": {
+      "path": "previews/prediction-bands.rows",
+      "observation": "The shared x positions expose lower misses on the left slope, upper misses on the right and a surviving cluster near the midpoint. The extra height buys room for adjacent points.",
+      "sha256": "f92f44a05b4b5de1c150c16cdcb2bf67f55dba7fb38226372f37fd2293553803",
+      "proof_sha256": "da76e8d7122355b1802089e00498866ec58889a50788937899c3eb7c6696b1bf"
+    }
+  }
+}

@@ -1,0 +1,1456 @@
+{
+  "task": {
+    "claim": "Narrower one-minute intervals can miss different parts of a simulated transit.",
+    "gap": "During which portions of the transit does the observation leave each interval, and on which side?",
+    "prior": "One event, two systems at a nominal 90% target. Event averages cannot locate misses.",
+    "relation": "contrast",
+    "position": "experiment",
+    "role": "compare_alternatives",
+    "objects": [
+      "time_series",
+      "trajectory",
+      "uncertainty_region",
+      "metric"
+    ],
+    "inputs": [
+      "time_index",
+      "clock_alignment",
+      "ordered_states",
+      "shared_frame",
+      "paired_ids",
+      "sample_ids",
+      "metric_values",
+      "metric_units",
+      "matched_conditions",
+      "interval_method",
+      "values"
+    ],
+    "audience": "specialist",
+    "purpose": "research",
+    "evidence": "synthetic",
+    "comparison": {
+      "duty": "case",
+      "question": "local",
+      "variable": "time",
+      "axis": "Time from mid-transit (min)",
+      "pairing": "Same star, target minute and one-minute lead",
+      "metric": "Relative flux",
+      "unit": "%",
+      "direction": "target",
+      "measure": "absolute",
+      "transform": "native",
+      "method": "Phase-aware",
+      "reference": {
+        "kind": "none",
+        "name": "No reference model"
+      },
+      "eligibility": "none",
+      "uncertainty": "prediction intervals",
+      "missing": "All time points available",
+      "facets": "Forecast system",
+      "structure": "time series",
+      "subfield": "stellar photometry",
+      "precision": 3,
+      "identity": {
+        "Fixed": "#B4501A",
+        "Phase-aware": "#006657"
+      },
+      "must": [
+        "tracking",
+        "misses"
+      ],
+      "reading": {
+        "first": "Inspect both edges of the dip and the brightening on one measured path.",
+        "primary": [
+          "order",
+          "identity",
+          "trend",
+          "local",
+          "tracking",
+          "misses"
+        ],
+        "local": [
+          "coverage",
+          "width"
+        ],
+        "table": [],
+        "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+        "verify": "Check the same observation, forecast lead and limits at every target time."
+      },
+      "methods": [
+        "Fixed",
+        "Phase-aware"
+      ],
+      "horizon": "1 min",
+      "cadence": 1,
+      "target": 0.9,
+      "style": {
+        "publication": "double",
+        "typography": "serif",
+        "marks": "standard"
+      }
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "time-alignment",
+      "profile": "empirical",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Compare shapes side by side at a shared scale.",
+      "perspective": "temporal",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "time_series",
+          "trajectory"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "clock_alignment",
+          "ordered_states",
+          "shared_frame",
+          "time_index"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "states",
+          "job": "Locate a change between ordered observations.",
+          "binding": [
+            "time_series",
+            "trajectory"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+          "variants": [
+            "aligned snapshots",
+            "overlaid tracks",
+            "event strip"
+          ],
+          "output": "Aligned sequence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not interpolate an unobserved interval.",
+      "plan": {
+        "duty": "case",
+        "question": "local",
+        "variable": "time",
+        "axis": "Time from mid-transit (min)",
+        "pairing": "Same star, target minute and one-minute lead",
+        "metric": "Relative flux",
+        "unit": "%",
+        "direction": "target",
+        "measure": "absolute",
+        "transform": "native",
+        "method": "Phase-aware",
+        "reference": {
+          "kind": "none",
+          "name": "No reference model"
+        },
+        "eligibility": "none",
+        "uncertainty": "prediction intervals",
+        "missing": "All time points available",
+        "facets": "Forecast system",
+        "structure": "time series",
+        "subfield": "stellar photometry",
+        "precision": 3,
+        "identity": {
+          "Fixed": "#B4501A",
+          "Phase-aware": "#006657"
+        },
+        "must": [
+          "tracking",
+          "misses"
+        ],
+        "reading": {
+          "first": "Inspect both edges of the dip and the brightening on one measured path.",
+          "primary": [
+            "order",
+            "identity",
+            "trend",
+            "local",
+            "tracking",
+            "misses"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "verify": "Check the same observation, forecast lead and limits at every target time."
+        },
+        "methods": [
+          "Fixed",
+          "Phase-aware"
+        ],
+        "horizon": "1 min",
+        "cadence": 1,
+        "target": 0.9,
+        "style": {
+          "publication": "double",
+          "typography": "serif",
+          "marks": "standard"
+        },
+        "mark": "prediction-bands",
+        "graphic": "Compare shapes side by side at a shared scale.",
+        "x": "Time from mid-transit (min)",
+        "y": "Relative flux (%)",
+        "support": "Points are observations. Open circles mark misses. Width is the mean upper minus lower bound.",
+        "annotations": [],
+        "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
+        "binding": "Observed sample IDs, times, units, lead and axis limits.",
+        "review_checks": [
+          "Inspect escapes at transitions. A thinner band can miss more observations."
+        ],
+        "lesson": {
+          "mark": "prediction-bands",
+          "example": "research/transit-forecast/full",
+          "reference": "spci-f5",
+          "role": "compare_alternatives",
+          "primitives": [
+            "trajectory",
+            "prediction-set"
+          ],
+          "micro": [
+            "time-detail",
+            "event-alignment"
+          ],
+          "lesson": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+          "hold": "Observed sample IDs, times, units, lead and axis limits.",
+          "vary": "One forecast system per panel.",
+          "location": "Observations in front of each interval with one common scale.",
+          "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+          "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
+          "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+          "drawing": {
+            "alpha": 0.25,
+            "point_pt": 1.95,
+            "miss": "open",
+            "edge_pt": 0.55
+          },
+          "source": "learning/cases/width-at-target/spci/recipe.json",
+          "perspective": "temporal",
+          "state": "candidate",
+          "version": "matched-bands@1",
+          "references": [
+            "spci-f5"
+          ],
+          "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+          "locator": "Fig. 5, p. 9",
+          "purpose": "Hold the observed trace fixed and compare prediction bands across methods or horizons. Match the timestamps and restrict contrasts to available combinations.",
+          "limit": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+          "evidence_for_claim": false,
+          "composition": "time-alignment",
+          "inspection": "learning/cases/width-at-target/spci/README.md#fig-5",
+          "inputs": [
+            "clock_alignment",
+            "interval_method",
+            "metric_units",
+            "metric_values",
+            "paired_ids",
+            "sample_ids",
+            "time_index",
+            "values"
+          ],
+          "graphic": "One prediction band per method over identical samples.",
+          "readings": [
+            "identity",
+            "order",
+            "trend",
+            "local",
+            "prediction",
+            "absolute",
+            "magnitude",
+            "tracking",
+            "misses",
+            "trajectories"
+          ],
+          "image": "learning/cases/width-at-target/spci/fig5/figure.png",
+          "figure": "learning/cases/width-at-target/spci/fig5/figure.png"
+        },
+        "evidence": "synthetic",
+        "option": "prediction-bands.columns",
+        "variant": "columns",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "misses",
+            "order",
+            "prediction",
+            "tracking",
+            "trajectories",
+            "trend"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Compare shapes side by side at a shared scale.",
+          "binding": "Observed sample IDs, times, units, lead and axis limits.",
+          "compress": "Share the vertical scale and repeat the observation path. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/time-alignment.svg",
+        "components": {
+          "states": "stylebook/micro/states.svg"
+        },
+        "related_micro": [
+          "event-alignment",
+          "linked-event"
+        ],
+        "proposed_recipes": [
+          "restart-gap"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "mark": "prediction-bands",
+            "example": "research/transit-forecast/full",
+            "reference": "spci-f5",
+            "role": "compare_alternatives",
+            "primitives": [
+              "trajectory",
+              "prediction-set"
+            ],
+            "micro": [
+              "time-detail",
+              "event-alignment"
+            ],
+            "lesson": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+            "hold": "Observed sample IDs, times, units, lead and axis limits.",
+            "vary": "One forecast system per panel.",
+            "location": "Observations in front of each interval with one common scale.",
+            "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+            "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
+            "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+            "drawing": {
+              "alpha": 0.25,
+              "point_pt": 1.95,
+              "miss": "open",
+              "edge_pt": 0.55
+            },
+            "source": "learning/cases/width-at-target/spci/recipe.json",
+            "perspective": "temporal",
+            "state": "candidate",
+            "version": "matched-bands@1",
+            "references": [
+              "spci-f5"
+            ],
+            "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+            "locator": "Fig. 5, p. 9",
+            "purpose": "Hold the observed trace fixed and compare prediction bands across methods or horizons. Match the timestamps and restrict contrasts to available combinations.",
+            "limit": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+            "evidence_for_claim": false,
+            "composition": "time-alignment",
+            "inspection": "learning/cases/width-at-target/spci/README.md#fig-5",
+            "inputs": [
+              "clock_alignment",
+              "interval_method",
+              "metric_units",
+              "metric_values",
+              "paired_ids",
+              "sample_ids",
+              "time_index",
+              "values"
+            ],
+            "graphic": "One prediction band per method over identical samples.",
+            "readings": [
+              "identity",
+              "order",
+              "trend",
+              "local",
+              "prediction",
+              "absolute",
+              "magnitude",
+              "tracking",
+              "misses",
+              "trajectories"
+            ],
+            "image": "learning/cases/width-at-target/spci/fig5/figure.png",
+            "figure": "learning/cases/width-at-target/spci/fig5/figure.png",
+            "objects": [
+              "time_series",
+              "trajectory"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "time-alignment",
+      "profile": "empirical",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Follow the same time vertically through stacked method panels.",
+      "perspective": "temporal",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "time_series",
+          "trajectory"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "clock_alignment",
+          "ordered_states",
+          "shared_frame",
+          "time_index"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "states",
+          "job": "Locate a change between ordered observations.",
+          "binding": [
+            "time_series",
+            "trajectory"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+          "variants": [
+            "aligned snapshots",
+            "overlaid tracks",
+            "event strip"
+          ],
+          "output": "Aligned sequence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not interpolate an unobserved interval.",
+      "plan": {
+        "duty": "case",
+        "question": "local",
+        "variable": "time",
+        "axis": "Time from mid-transit (min)",
+        "pairing": "Same star, target minute and one-minute lead",
+        "metric": "Relative flux",
+        "unit": "%",
+        "direction": "target",
+        "measure": "absolute",
+        "transform": "native",
+        "method": "Phase-aware",
+        "reference": {
+          "kind": "none",
+          "name": "No reference model"
+        },
+        "eligibility": "none",
+        "uncertainty": "prediction intervals",
+        "missing": "All time points available",
+        "facets": "Forecast system",
+        "structure": "time series",
+        "subfield": "stellar photometry",
+        "precision": 3,
+        "identity": {
+          "Fixed": "#B4501A",
+          "Phase-aware": "#006657"
+        },
+        "must": [
+          "tracking",
+          "misses"
+        ],
+        "reading": {
+          "first": "Inspect both edges of the dip and the brightening on one measured path.",
+          "primary": [
+            "order",
+            "identity",
+            "trend",
+            "local",
+            "tracking",
+            "misses"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "verify": "Check the same observation, forecast lead and limits at every target time."
+        },
+        "methods": [
+          "Fixed",
+          "Phase-aware"
+        ],
+        "horizon": "1 min",
+        "cadence": 1,
+        "target": 0.9,
+        "style": {
+          "publication": "double",
+          "typography": "serif",
+          "marks": "standard"
+        },
+        "mark": "prediction-bands",
+        "graphic": "Follow the same time vertically through stacked method panels.",
+        "x": "Time from mid-transit (min)",
+        "y": "Relative flux (%)",
+        "support": "Points are observations. Open circles mark misses. Width is the mean upper minus lower bound.",
+        "annotations": [],
+        "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
+        "binding": "Observed sample IDs, times, units, lead and axis limits.",
+        "review_checks": [
+          "Inspect escapes at transitions. A thinner band can miss more observations."
+        ],
+        "lesson": {
+          "mark": "prediction-bands",
+          "example": "research/transit-forecast/full",
+          "reference": "spci-f5",
+          "role": "compare_alternatives",
+          "primitives": [
+            "trajectory",
+            "prediction-set"
+          ],
+          "micro": [
+            "time-detail",
+            "event-alignment"
+          ],
+          "lesson": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+          "hold": "Observed sample IDs, times, units, lead and axis limits.",
+          "vary": "One forecast system per panel.",
+          "location": "Observations in front of each interval with one common scale.",
+          "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+          "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
+          "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+          "drawing": {
+            "alpha": 0.25,
+            "point_pt": 1.95,
+            "miss": "open",
+            "edge_pt": 0.55
+          },
+          "source": "learning/cases/width-at-target/spci/recipe.json",
+          "perspective": "temporal",
+          "state": "candidate",
+          "version": "matched-bands@1",
+          "references": [
+            "spci-f5"
+          ],
+          "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+          "locator": "Fig. 5, p. 9",
+          "purpose": "Hold the observed trace fixed and compare prediction bands across methods or horizons. Match the timestamps and restrict contrasts to available combinations.",
+          "limit": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+          "evidence_for_claim": false,
+          "composition": "time-alignment",
+          "inspection": "learning/cases/width-at-target/spci/README.md#fig-5",
+          "inputs": [
+            "clock_alignment",
+            "interval_method",
+            "metric_units",
+            "metric_values",
+            "paired_ids",
+            "sample_ids",
+            "time_index",
+            "values"
+          ],
+          "graphic": "One prediction band per method over identical samples.",
+          "readings": [
+            "identity",
+            "order",
+            "trend",
+            "local",
+            "prediction",
+            "absolute",
+            "magnitude",
+            "tracking",
+            "misses",
+            "trajectories"
+          ],
+          "image": "learning/cases/width-at-target/spci/fig5/figure.png",
+          "figure": "learning/cases/width-at-target/spci/fig5/figure.png"
+        },
+        "evidence": "synthetic",
+        "option": "prediction-bands.rows",
+        "variant": "rows",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "misses",
+            "order",
+            "prediction",
+            "tracking",
+            "trajectories",
+            "trend"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Follow the same time vertically through stacked method panels.",
+          "binding": "Observed sample IDs, times, units, lead and axis limits.",
+          "compress": "Share the clock and show the interval and observations in each row. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/time-alignment.svg",
+        "components": {
+          "states": "stylebook/micro/states.svg"
+        },
+        "related_micro": [
+          "event-alignment",
+          "linked-event"
+        ],
+        "proposed_recipes": [
+          "restart-gap"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "mark": "prediction-bands",
+            "example": "research/transit-forecast/full",
+            "reference": "spci-f5",
+            "role": "compare_alternatives",
+            "primitives": [
+              "trajectory",
+              "prediction-set"
+            ],
+            "micro": [
+              "time-detail",
+              "event-alignment"
+            ],
+            "lesson": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+            "hold": "Observed sample IDs, times, units, lead and axis limits.",
+            "vary": "One forecast system per panel.",
+            "location": "Observations in front of each interval with one common scale.",
+            "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+            "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
+            "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+            "drawing": {
+              "alpha": 0.25,
+              "point_pt": 1.95,
+              "miss": "open",
+              "edge_pt": 0.55
+            },
+            "source": "learning/cases/width-at-target/spci/recipe.json",
+            "perspective": "temporal",
+            "state": "candidate",
+            "version": "matched-bands@1",
+            "references": [
+              "spci-f5"
+            ],
+            "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+            "locator": "Fig. 5, p. 9",
+            "purpose": "Hold the observed trace fixed and compare prediction bands across methods or horizons. Match the timestamps and restrict contrasts to available combinations.",
+            "limit": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+            "evidence_for_claim": false,
+            "composition": "time-alignment",
+            "inspection": "learning/cases/width-at-target/spci/README.md#fig-5",
+            "inputs": [
+              "clock_alignment",
+              "interval_method",
+              "metric_units",
+              "metric_values",
+              "paired_ids",
+              "sample_ids",
+              "time_index",
+              "values"
+            ],
+            "graphic": "One prediction band per method over identical samples.",
+            "readings": [
+              "identity",
+              "order",
+              "trend",
+              "local",
+              "prediction",
+              "absolute",
+              "magnitude",
+              "tracking",
+              "misses",
+              "trajectories"
+            ],
+            "image": "learning/cases/width-at-target/spci/fig5/figure.png",
+            "figure": "learning/cases/width-at-target/spci/fig5/figure.png",
+            "objects": [
+              "time_series",
+              "trajectory"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "gallery-pairs",
+      "missing": [
+        "samples",
+        "selection_rule"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "operation",
+        "ports"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "ablation-ladder",
+      "missing": [
+        "denominators"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "evidence-forest",
+      "missing": [
+        "replicate_count"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "residual-shell",
+      "source": "examples/residual-shell/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "residual-shell@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "residual-shell@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "comparison": {
+    "required": [
+      "coverage",
+      "identity",
+      "local",
+      "misses",
+      "order",
+      "prediction",
+      "tracking",
+      "trend",
+      "width"
+    ],
+    "question": "During which portions of the transit does the observation leave each interval, and on which side?",
+    "prior": null,
+    "action": "compare",
+    "selected": null,
+    "assessments": [
+      {
+        "mark": "ratio-series",
+        "pattern": "paired-effects",
+        "eligible": false,
+        "direct": [
+          "eligibility",
+          "full_support",
+          "identity",
+          "magnitude",
+          "order",
+          "ratio",
+          "reference",
+          "sign",
+          "trend"
+        ],
+        "lost": [
+          "coverage",
+          "local",
+          "misses",
+          "prediction",
+          "tracking",
+          "width"
+        ],
+        "missing": [
+          "denominators",
+          "eligibility_flags"
+        ],
+        "issues": [
+          "Specify a native ratio before requesting a ratio scale"
+        ],
+        "veto": [],
+        "feedback": [],
+        "loss": "Absolute levels move to the companion table.",
+        "gain": "The vertical distance from parity and the valid run share a condition axis.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "ratio-series",
+        "allocation": {
+          "main": [
+            "eligibility",
+            "full_support",
+            "identity",
+            "magnitude",
+            "order",
+            "ratio",
+            "reference",
+            "sign",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Inspect both edges of the dip and the brightening on one measured path.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "crossings",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "coverage",
+          "local",
+          "misses",
+          "prediction",
+          "tracking",
+          "width"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.overlay",
+        "allocation": {
+          "main": [
+            "absolute",
+            "crossings",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Follow the focal curve among all methods, then examine the crossings.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "One key. No repeated pass ranges. Link exact sampled operands to the table by facet and condition."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "coverage",
+          "local",
+          "misses",
+          "prediction",
+          "tracking",
+          "width"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.aligned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Follow each method on a separate, aligned row with shared scales.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Share ticks and the method key. Trade direct crossings for separation."
+        }
+      },
+      {
+        "mark": "event-window",
+        "pattern": "time-alignment",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "order",
+          "trend"
+        ],
+        "lost": [
+          "coverage",
+          "misses",
+          "prediction",
+          "tracking",
+          "width"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Cannot establish causation or longer-run risk.",
+        "gain": "Shows the timing of departure and return relative to the same clock.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "event-window",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "order",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Inspect both edges of the dip and the brightening on one measured path.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "prediction-bands",
+        "pattern": "time-alignment",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "misses",
+          "order",
+          "prediction",
+          "tracking",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Local coverage duration needs a separate diagnostic.",
+        "gain": "Separates tracking, lag and interval width at each observed sample.",
+        "legend_lookups": 0,
+        "calculation": "Count covered observations and average endpoint differences.",
+        "placement": "main",
+        "option": "prediction-bands.columns",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "misses",
+            "order",
+            "prediction",
+            "tracking",
+            "trajectories",
+            "trend"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Compare shapes side by side at a shared scale.",
+          "binding": "Observed sample IDs, times, units, lead and axis limits.",
+          "compress": "Share the vertical scale and repeat the observation path. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+        }
+      },
+      {
+        "mark": "prediction-bands",
+        "pattern": "time-alignment",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "misses",
+          "order",
+          "prediction",
+          "tracking",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Local coverage duration needs a separate diagnostic.",
+        "gain": "Separates tracking, lag and interval width at each observed sample.",
+        "legend_lookups": 0,
+        "calculation": "Count covered observations and average endpoint differences.",
+        "placement": "main",
+        "option": "prediction-bands.rows",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "misses",
+            "order",
+            "prediction",
+            "tracking",
+            "trajectories",
+            "trend"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Follow the same time vertically through stacked method panels.",
+          "binding": "Observed sample IDs, times, units, lead and axis limits.",
+          "compress": "Share the clock and show the interval and observations in each row. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+        }
+      },
+      {
+        "mark": "rolling-pair",
+        "pattern": "time-alignment",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "order",
+          "prediction",
+          "rolling_coverage",
+          "rolling_width",
+          "trend"
+        ],
+        "lost": [
+          "coverage",
+          "misses",
+          "tracking",
+          "width"
+        ],
+        "missing": [],
+        "issues": [
+          "A local summary needs an explicit moving-window question.",
+          "Supply the trailing window in samples."
+        ],
+        "veto": [],
+        "feedback": [
+          {
+            "id": "overlapping-local-rates",
+            "targets": [
+              "time-alignment"
+            ],
+            "encodings": [
+              "rolling-pair"
+            ],
+            "author": "local agent review",
+            "revision": "rolling-pair@1",
+            "dimension": "implementation",
+            "decision": "conditional guidance",
+            "source": "research/transit-forecast/review.md",
+            "applies": {
+              "variable": "time",
+              "measure": "absolute"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "lesson": "Where two rates coincide, check whether the solid series hides the dashed one. Draw the broken line above it and check the target tick and the tie at placement size. With more than two coincident paths, consider separate aligned panels.",
+            "via": [
+              "time-alignment"
+            ]
+          }
+        ],
+        "loss": "Window averages hide individual misses and endpoint shapes.",
+        "gain": "A reader can locate when width savings coincide with a coverage deficit.",
+        "legend_lookups": 1,
+        "calculation": "Count hits and average widths within each full trailing window.",
+        "placement": "diagnostic",
+        "option": "rolling-pair",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "order",
+            "prediction",
+            "rolling_coverage",
+            "rolling_width",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Nominal 90% prediction intervals for the same star across one transit.",
+          "validate": "Check the same observation, forecast lead and limits at every target time.",
+          "first": "Inspect both edges of the dip and the brightening on one measured path.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      }
+    ],
+    "references": [
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "duty",
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "case",
+        "questions": [
+          "local",
+          "ordered",
+          "paired"
+        ],
+        "structure": "time series",
+        "variable": "prediction index within each panel, horizon across panels",
+        "metric": "wind speed in m/s and per-panel coverage and width",
+        "identity": "EnbPI at steps 1 and 4, SPCI at steps 1 through 4",
+        "uncertainty": "colored bands are predictive intervals around the series",
+        "observation": "Small multiples overlay observations on bands and give summary values above each axis.",
+        "interpretation": "The reader can inspect adaptation at a particular time and see which horizons are comparable.",
+        "adaptation": "Use the intersection of observed conditions for direct contrasts and mark missing combinations.",
+        "limits": "Check vertical limits across panels. Predictive bands and variability across runs answer different questions.",
+        "evidence": "selected example",
+        "grouping": "forecast intervals over the same wind segment by horizon"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f4",
+        "locator": "Fig. 4, p. 8",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "ordered series index, window length 50 for wind and 100 for solar and electric",
+        "metric": "rolling coverage fraction and width in series units",
+        "identity": "four method traces repeat across the left and right panels",
+        "uncertainty": "shading describes trial variation. Exact multiplier is unspecified in the caption.",
+        "observation": "Each series has synchronized coverage and width plots. A horizontal guide appears on the coverage side.",
+        "interpretation": "The reader locates local deterioration and width changes hidden by Table 3.",
+        "adaptation": "Preserve window length, time alignment and method keys. Label exceptions on the corresponding segment.",
+        "limits": "The four methods form a subset of Table 3. Overlapping windows are dependent. Index and physical time differ across datasets.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "At column width the width traces separate more clearly than the tightly packed rolling coverage paths. The bright magenta band attracts attention.",
+          "identity": "The black path identifies the same method on both sides of each row. Repeated insets name four methods. The lines carry local dynamics without point symbols.",
+          "transfer": "Preserve the time correspondence within each row and read across at the dip. Try one shared key when inset keys compete with the data.",
+          "caution": "Windows differ by series. The marginal values in Table 3 cannot certify the coverage of a local window."
+        },
+        "grouping": "rolling windows by data index and method"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-fa1",
+        "locator": "Figs. A.1–A.2, p. 19",
+        "section": "Appendix B.1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered"
+        ],
+        "structure": "time series",
+        "variable": "test time and residual lag on separate axes",
+        "metric": "rolling coverage fraction, interval width and unitless partial correlation",
+        "identity": "SPCI before adjustment for drift and changepoint simulations",
+        "uncertainty": "rolling window of 50 per §5.1. PACF uses 300 or 200 residuals.",
+        "observation": "Vertical marks at indices 500 and 1500 line up with coverage dips and wider intervals. Separate lag panels examine residual dependence.",
+        "interpretation": "Timing distinguishes an abrupt failure and recovery from an aggregate shortfall.",
+        "adaptation": "Align event guides across local metrics when event times are known. Keep lag separate from time.",
+        "limits": "The simulation provides the changepoints. A visual dip alone does not establish a cause.",
+        "evidence": "reported results",
+        "grouping": "two simulated regimes with aligned event and lag views"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-f3",
+        "locator": "Fig. 3, p. 9",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "calendar time within each hour of day",
+        "metric": "solar readings, prediction endpoints, binary inclusion and coverage fractions",
+        "identity": "EnbPI with random forest under missingness, six selected hours",
+        "uncertainty": "one trial shown per p. 8. The two traces bound predictions.",
+        "observation": "Each top track places points between two bounds. A binary strip underneath marks hits and misses. The tracks cover April–June and April–December respectively.",
+        "interpretation": "A status row exposes concentrations of failures that an overall average conceals.",
+        "adaptation": "Use a separate strip for status when effect magnitude already needs a quantitative axis. Match extents before vertically aligning values.",
+        "limits": "An observation hit differs from qualification of two methods. State the test and denominator explicitly. Selected hours cannot estimate a population rate.",
+        "evidence": "selected examples",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "Sparse and frequent misses are easier to distinguish on separate binary rows than among the interval bounds.",
+          "identity": "Hour labels link the traces to hit records. The two rows use different date ranges.",
+          "transfer": "For a common range, align the status strip with the measured conditions and explain its test once. If ranges differ, draw distinct axes.",
+          "caution": "An apparently aligned strip can invite a false pointwise match. Compare the first and last dates before reading vertically."
+        },
+        "grouping": "selected hours by date with bounds and a status strip"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f1",
+        "locator": "Fig. 1, p. 2",
+        "section": "§1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "mechanism"
+        ],
+        "structure": "residual distribution and lag",
+        "variable": "residual magnitude and lag",
+        "metric": "residual values and unitless partial correlation",
+        "identity": "one-step random forest on Atlanta solar data",
+        "uncertainty": "no uncertainty envelope drawn",
+        "observation": "The skewed histogram and early lag peak use the same residual stream.",
+        "interpretation": "Shape and serial dependence are distinct reasons to question a simple reference.",
+        "adaptation": "Keep both plots when both properties motivate the model.",
+        "limits": "A lag plot does not localize a change in calendar time. Avoid inferring significance from height alone.",
+        "evidence": "reported results",
+        "grouping": "residual histogram beside partial autocorrelation"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-f4",
+        "locator": "Fig. 4, p. 9 and Fig. 10, p. 20",
+        "section": "§5.2 and Appendix C.4",
+        "duty": "case",
+        "questions": [
+          "paired"
+        ],
+        "structure": "matched cases",
+        "variable": "calendar day or forecast step along a route",
+        "metric": "new case counts or spatial region extent",
+        "identity": "CF-RNN and CopulaCPTS overlays share observations",
+        "uncertainty": "90% predictive regions for selected examples",
+        "observation": "Temporal envelopes and spatial footprints share a method key. Two road views recur alongside new cases in the appendix.",
+        "interpretation": "The images show what excessive size means for a particular decision.",
+        "adaptation": "Keep a decisive example in the body. Group extra cases by failure mode in the appendix.",
+        "limits": "Repeated panels supply context only. Counting them twice would inflate the evidence.",
+        "evidence": "selected examples",
+        "grouping": "two methods on one observed path per panel"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-f9",
+        "locator": "Fig. 9, p. 18 and Fig. 12, p. 22",
+        "section": "Appendices C.4 and C.6",
+        "duty": "case",
+        "questions": [
+          "paired"
+        ],
+        "structure": "matched cases",
+        "variable": "forecast positions on a common path",
+        "metric": "spatial extent in three or two coordinates",
+        "identity": "method names label individual views",
+        "uncertainty": "selected predictive sets, drone caption specifies 99%",
+        "observation": "Repeated 3D perspectives and a separate 2D particle grid let the reader follow a fixed path.",
+        "interpretation": "The geometry reveals local inflation that aggregate area hides.",
+        "adaptation": "Lock viewpoint and bounds when comparing spatial methods.",
+        "limits": "A projection cannot certify relative volume or population coverage.",
+        "evidence": "selected examples",
+        "grouping": "one trajectory across alternative methods"
+      }
+    ],
+    "rationale": "Compare the named proposals at placement size. Supply an explicit reviewed decision."
+  },
+  "reason": "Compare the named proposals at placement size. Supply an explicit reviewed decision.",
+  "hierarchy": {
+    "focal": "During which portions of the transit does the observation leave each interval, and on which side?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

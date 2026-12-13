@@ -1,0 +1,90 @@
+{
+  "claim": "An event average can hide simultaneous deficits at specific phases.",
+  "gap": "How does coverage change with width in the same last 15 observations?",
+  "prior": "One event, two systems at a nominal 90% target. Event averages cannot locate misses.",
+  "relation": "contrast",
+  "position": "experiment",
+  "role": "expose_failure",
+  "objects": [
+    "time_series",
+    "trajectory",
+    "uncertainty_region",
+    "metric"
+  ],
+  "inputs": [
+    "time_index",
+    "clock_alignment",
+    "ordered_states",
+    "shared_frame",
+    "paired_ids",
+    "sample_ids",
+    "metric_values",
+    "metric_units",
+    "matched_conditions",
+    "interval_method",
+    "values"
+  ],
+  "audience": "specialist",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "comparison": {
+    "duty": "diagnostics",
+    "question": "local",
+    "variable": "time",
+    "axis": "Time from mid-transit (min)",
+    "pairing": "Same star, target minute and one-minute lead",
+    "metric": "Relative flux",
+    "unit": "%",
+    "direction": "target",
+    "measure": "absolute",
+    "transform": "native",
+    "method": "Phase-aware",
+    "reference": {
+      "kind": "none",
+      "name": "No reference model"
+    },
+    "eligibility": "none",
+    "uncertainty": "prediction intervals",
+    "missing": "All time points available",
+    "facets": "Forecast system",
+    "structure": "time series",
+    "subfield": "stellar photometry",
+    "precision": 3,
+    "identity": {
+      "Fixed": "#B4501A",
+      "Phase-aware": "#006657"
+    },
+    "must": [
+      "rolling_coverage",
+      "rolling_width"
+    ],
+    "reading": {
+      "first": "Find local coverage losses and the corresponding width on the same clock.",
+      "primary": [
+        "order",
+        "trend",
+        "identity",
+        "local",
+        "rolling_coverage",
+        "rolling_width"
+      ],
+      "local": [],
+      "table": [],
+      "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+      "verify": "Check right endpoints, the complete windows and the fraction covered."
+    },
+    "methods": [
+      "Fixed",
+      "Phase-aware"
+    ],
+    "horizon": "1 min",
+    "cadence": 1,
+    "target": 0.9,
+    "style": {
+      "publication": "double",
+      "typography": "serif",
+      "marks": "standard"
+    },
+    "window": 15
+  }
+}

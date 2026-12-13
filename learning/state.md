@@ -11,6 +11,8 @@
 
 ## Transfer checkpoints
 
+The [same-day transit exercise](../research/transit-forecast/README.md) connected two SPCI readings to selection and rendering. Exclude the stellar transit task, the sensor replay and hydrology wording probe from independent checks. Neither the case count nor the milestone changed. Use the [integration procedure](../docs/body.md#apply-a-lesson-to-a-new-comparison) for the next source. Track any unimplemented reading and its missing evidence or adapter here.
+
 - Completed distinct case IDs: `width-at-target` (1). Count each case once when complete, even across several days.
 - Last verified milestone: 0. Pending milestones: none. Next milestone: 5 completed cases.
 - Exposed during learning: SPCI, EnbPI, Adaptive Conformal Inference, Beyond Exchangeability, CopulaCPTS, ConForME and the synthetic crop-yield probe. The case is already related to a prior coverage example. See the dated ledgers for abstract-only screening. Exclude exposed tasks and close variants from independent verification. No held-out evaluation task has been spent.

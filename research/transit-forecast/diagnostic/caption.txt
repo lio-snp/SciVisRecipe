@@ -1,0 +1,1 @@
+Synthetic example. One transit at a nominal 90% target. Width averages the upper minus lower endpoint. Forecast lead 1 min. Each time marks the end of 15 consecutive observations. Coverage counts observations within the closed bounds divided by the window size. Overlapping windows are dependent. Widths are in percentage points (pp).

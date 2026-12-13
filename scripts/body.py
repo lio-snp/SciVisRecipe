@@ -11,13 +11,14 @@ from tempfile import TemporaryDirectory
 from shutil import copytree
 
 if TYPE_CHECKING or __package__:
-    from . import render, ratio_view, traces, stages
+    from . import render, ratio_view, traces, stages, band_views
     from .planning import select
 else:
     import render
     import ratio_view
     import stages
     import traces
+    import band_views
     from planning import select
 
 from matplotlib.text import Text
@@ -87,7 +88,7 @@ def signed_steps(plan, rows, spec):
 def intervals(plan, rows, spec):
     if plan["uncertainty"] != "SD" or plan.get("repeats", 0) < 2:
         raise ValueError("This adapter requires reported SDs and at least two runs")
-    data = {}
+    data: dict[str, dict[str, tuple[float, float]]] = {}
     for row in rows:
         method = row["method"]
         series = data.setdefault(row["facet"], {})
@@ -165,6 +166,8 @@ DRAW = {
     "interval-rows": intervals,
     "absolute-series": traces.draw,
     "stage-levels": stages.draw,
+    "prediction-bands": band_views.prediction_bands,
+    "rolling-pair": band_views.rolling_pair,
 }
 
 
@@ -173,7 +176,7 @@ def companion(plan, rows):
     ref = plan["reference"]
     names = ref.get("pool", [ref["name"]])
     method = plan["method"]
-    grouped = {}
+    grouped: dict[tuple[str, float], dict[str, dict[str, str]]] = {}
     for row in rows:
         key = (row["facet"], float(row["x"]))
         grouped.setdefault(key, {})[row["method"]] = row
@@ -243,6 +246,25 @@ def reviewed(path, options, inputs):
     return record
 
 
+def previews(brief, data, out):
+    """Render eligible automatic proposals without a caller-supplied mark or ranking."""
+    result = select(json.loads(brief.read_text()))
+    if result["action"] != "propose" or "comparison" not in result:
+        raise ValueError(f"Do not draw: {result['action']} — {result['reason']}")
+    rendered = []
+    for candidate in result["candidates"]:
+        plan = candidate["plan"]
+        if plan.get("renderer") != "automatic":
+            print(plan["mark"], "requires a manual handoff or a reading brief")
+            continue
+        key = plan["option"]
+        generate(brief, data, out / key, preview=key)
+        rendered.append(key)
+    if not rendered:
+        raise ValueError("No automatic reading proposals. Follow the selection handoff.")
+    return rendered
+
+
 def generate(brief, data, out, *, preview=None, decision=None):
     result = select(json.loads(brief.read_text()))
     if result["action"] != "propose" or "comparison" not in result:
@@ -269,6 +291,20 @@ def generate(brief, data, out, *, preview=None, decision=None):
         raise ValueError("Keep the reviewed export. Use a fresh output path for a different decision.")
     render.configure()
     spec = render.resolve(render.DESIGN, selected, **plan.get("style", {}))
+    if "lesson" in plan:
+        lesson = plan["lesson"]
+        spec.update(
+            evidence=plan["evidence"],
+            visual_lesson=lesson["version"],
+            drawing=lesson["drawing"],
+            identities=plan["identity"],
+            transfer={
+                k: lesson[k]
+                for k in ("reference", "locator", "url", "hold", "vary", "omit", "location")
+            },
+            review_checks=plan["review_checks"],
+            option=choice,
+        )
     spec["width_pt"] = plan.get("width_pt", spec["width_pt"])
     if not isfinite(spec["width_pt"]) or spec["width_pt"] <= 0:
         raise ValueError("Choose a positive publication width.")
@@ -291,7 +327,10 @@ def generate(brief, data, out, *, preview=None, decision=None):
         dest = Path(tmp)
         page.save(dest)
         if "allocation" in plan:
-            (dest / "caption.txt").write_text(plan["reading"]["caption"] + " " + plan["support"] + "\n")
+            caption = plan["reading"]["caption"] + " " + plan["support"]
+            if plan["mark"] in ("prediction-bands", "rolling-pair"):
+                caption = band_views.caption(plan, page.used)
+            (dest / "caption.txt").write_text(caption + "\n")
             if plan["allocation"]["table"]:
                 table = list(companion(plan, rows))
                 with (dest / "table.csv").open("w", newline="") as f:
@@ -319,6 +358,10 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, type=Path)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--preview")
+    group.add_argument("--preview-all", action="store_true")
     group.add_argument("--decision", type=Path)
     args = parser.parse_args()
-    generate(args.brief, args.data, args.out, preview=args.preview, decision=args.decision)
+    if args.preview_all:
+        previews(args.brief, args.data, args.out)
+    else:
+        generate(args.brief, args.data, args.out, preview=args.preview, decision=args.decision)

@@ -1,0 +1,14 @@
+{
+  "option": "rolling-pair",
+  "inputs": {
+    "brief": "52cd0165d18964e63f4fdcb9f8ac4bab29ca1574e1fb403f6153305c64dc6855",
+    "data": "919b64d10cc1f052e467dd85bd0fee8e3a8acd2f57cfb8599d903751c670377e"
+  },
+  "files": {
+    "caption.txt": "58262437f9e67fa14991647090fed9b44f1719a18606ac7b00065f54ec0a89cf",
+    "figure.pdf": "4230de494bc4d3cdf4a35bd4470da4e77ec88c0e416c90ba687fa0e0fcf65501",
+    "figure.png": "393190bd93592f7fa21dcc58c2412f13709f6ca7f0a43ef02942117c2793ad12",
+    "figure.svg": "85cc5e5b7aa16cac56a482678cece268ad22ba6efca3e460de2f260b7382307f",
+    "resolved.json": "afa293b83301a4911457a0c71d77d5b578fcf64a7bbb68ae78dd4d0ed6d7b52c"
+  }
+}

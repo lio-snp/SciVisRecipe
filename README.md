@@ -12,6 +12,8 @@ Download or clone the checkout and open the [offline Stylebook](stylebook/index.
 
 [Compare two rendered proposals for one optimization problem](research/optimization-path/README.md). Follow a method through a reversal, then look up the exact endpoint effect. A named review binds the choice to the inspected files.
 
+[Follow a visual lesson into a new task](research/transit-forecast/README.md). A simulated stellar transit needs a view of individual misses and a separate view of their local cost. Run both from the same observations without naming a paper or layout. Inspect the [selection and rendering contract](docs/body.md#apply-a-lesson-to-a-new-comparison).
+
 ![Reported marginal coverage against one target](research/coverage-spread/full/figure.png)
 
 ### Choose the first thing a reader should see

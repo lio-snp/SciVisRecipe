@@ -1,0 +1,12 @@
+{
+  "choice": "rolling-pair",
+  "why": "Keep a separate diagnostic to compare the coverage and cost of the same trailing windows. Both quantities are derived from the primary figure inputs.",
+  "previews": {
+    "rolling-pair": {
+      "path": "previews/rolling-pair",
+      "observation": "The wider system gains coverage near the outer dips while the middle deficit remains. A target tick and an explicit window-end label distinguish the guide and the clock. Exact ties can still obscure identity in gray.",
+      "sha256": "393190bd93592f7fa21dcc58c2412f13709f6ca7f0a43ef02942117c2793ad12",
+      "proof_sha256": "974a2b94ec0b9540eb8d2a2f83f0312a5dccb63d2ceadb07c0afcc1aa60de550"
+    }
+  }
+}

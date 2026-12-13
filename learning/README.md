@@ -4,6 +4,8 @@ The first [case](cases/width-at-target/README.md) pairs interval width with the 
 
 For a time-dependent question, open the [SPCI visual study](cases/width-at-target/spci/README.md). It contrasts a paired rolling diagnostic with a repeated observation path, including a transfer to temperature measurements.
 
+Follow those readings into [a simulated transit](../research/transit-forecast/README.md). A daily record should identify the input, the previous decision, the new visual consequence and a case that should be refused. Include a replay command and the evidence boundary. Use [the body guide](../docs/body.md#apply-a-lesson-to-a-new-comparison) for executable comparisons. Preserve an observation that still needs an adapter in the handoff. Keep the original figure and its faithful reconstruction side by side in the local review PDF, separate from a new application.
+
 ## Scope at 6d367fb
 
 Retain the [v0.1 scope and maturity ledger](../docs/progress.md) and [roadmap](../ROADMAP.md). A filled inventory, a legible proof, successful transfer and a reader's approval answer different questions.

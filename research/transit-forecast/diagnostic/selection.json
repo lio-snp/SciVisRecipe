@@ -1,0 +1,1128 @@
+{
+  "task": {
+    "claim": "An event average can hide simultaneous deficits at specific phases.",
+    "gap": "How does coverage change with width in the same last 15 observations?",
+    "prior": "One event, two systems at a nominal 90% target. Event averages cannot locate misses.",
+    "relation": "contrast",
+    "position": "experiment",
+    "role": "expose_failure",
+    "objects": [
+      "time_series",
+      "trajectory",
+      "uncertainty_region",
+      "metric"
+    ],
+    "inputs": [
+      "time_index",
+      "clock_alignment",
+      "ordered_states",
+      "shared_frame",
+      "paired_ids",
+      "sample_ids",
+      "metric_values",
+      "metric_units",
+      "matched_conditions",
+      "interval_method",
+      "values"
+    ],
+    "audience": "specialist",
+    "purpose": "research",
+    "evidence": "synthetic",
+    "comparison": {
+      "duty": "diagnostics",
+      "question": "local",
+      "variable": "time",
+      "axis": "Time from mid-transit (min)",
+      "pairing": "Same star, target minute and one-minute lead",
+      "metric": "Relative flux",
+      "unit": "%",
+      "direction": "target",
+      "measure": "absolute",
+      "transform": "native",
+      "method": "Phase-aware",
+      "reference": {
+        "kind": "none",
+        "name": "No reference model"
+      },
+      "eligibility": "none",
+      "uncertainty": "prediction intervals",
+      "missing": "All time points available",
+      "facets": "Forecast system",
+      "structure": "time series",
+      "subfield": "stellar photometry",
+      "precision": 3,
+      "identity": {
+        "Fixed": "#B4501A",
+        "Phase-aware": "#006657"
+      },
+      "must": [
+        "rolling_coverage",
+        "rolling_width"
+      ],
+      "reading": {
+        "first": "Find local coverage losses and the corresponding width on the same clock.",
+        "primary": [
+          "order",
+          "trend",
+          "identity",
+          "local",
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "local": [],
+        "table": [],
+        "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+        "verify": "Check right endpoints, the complete windows and the fraction covered."
+      },
+      "methods": [
+        "Fixed",
+        "Phase-aware"
+      ],
+      "horizon": "1 min",
+      "cadence": 1,
+      "target": 0.9,
+      "style": {
+        "publication": "double",
+        "typography": "serif",
+        "marks": "standard"
+      },
+      "window": 15
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "time-alignment",
+      "profile": "empirical",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Align trailing coverage and width over the same windows.",
+      "perspective": "temporal",
+      "fit": {
+        "relation": "contrast",
+        "role": "expose_failure",
+        "objects": [
+          "time_series",
+          "trajectory"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "clock_alignment",
+          "ordered_states",
+          "shared_frame",
+          "time_index"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [
+        {
+          "id": "overlapping-local-rates",
+          "targets": [
+            "time-alignment"
+          ],
+          "encodings": [
+            "rolling-pair"
+          ],
+          "author": "local agent review",
+          "revision": "rolling-pair@1",
+          "dimension": "implementation",
+          "decision": "conditional guidance",
+          "source": "research/transit-forecast/review.md",
+          "applies": {
+            "variable": "time",
+            "measure": "absolute"
+          },
+          "exclude": {},
+          "inherit": false,
+          "adjustment": 0,
+          "later_evidence": null,
+          "lesson": "Where two rates coincide, check whether the solid series hides the dashed one. Draw the broken line above it and check the target tick and the tie at placement size. With more than two coincident paths, consider separate aligned panels.",
+          "via": [
+            "time-alignment"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "component": "states",
+          "job": "Locate a change between ordered observations.",
+          "binding": [
+            "time_series",
+            "trajectory"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+          "variants": [
+            "aligned snapshots",
+            "overlaid tracks",
+            "event strip"
+          ],
+          "output": "Aligned sequence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not interpolate an unobserved interval.",
+      "plan": {
+        "duty": "diagnostics",
+        "question": "local",
+        "variable": "time",
+        "axis": "Time from mid-transit (min)",
+        "pairing": "Same star, target minute and one-minute lead",
+        "metric": "Relative flux",
+        "unit": "%",
+        "direction": "target",
+        "measure": "absolute",
+        "transform": "native",
+        "method": "Phase-aware",
+        "reference": {
+          "kind": "none",
+          "name": "No reference model"
+        },
+        "eligibility": "none",
+        "uncertainty": "prediction intervals",
+        "missing": "All time points available",
+        "facets": "Forecast system",
+        "structure": "time series",
+        "subfield": "stellar photometry",
+        "precision": 3,
+        "identity": {
+          "Fixed": "#B4501A",
+          "Phase-aware": "#006657"
+        },
+        "must": [
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "reading": {
+          "first": "Find local coverage losses and the corresponding width on the same clock.",
+          "primary": [
+            "order",
+            "trend",
+            "identity",
+            "local",
+            "rolling_coverage",
+            "rolling_width"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "verify": "Check right endpoints, the complete windows and the fraction covered."
+        },
+        "methods": [
+          "Fixed",
+          "Phase-aware"
+        ],
+        "horizon": "1 min",
+        "cadence": 1,
+        "target": 0.9,
+        "style": {
+          "publication": "double",
+          "typography": "serif",
+          "marks": "standard"
+        },
+        "window": 15,
+        "mark": "rolling-pair",
+        "graphic": "Align trailing coverage and width over the same windows.",
+        "x": "Time from mid-transit (min)",
+        "y": "Relative flux (%)",
+        "support": "Use complete windows over a common clock. Overlapping windows do not provide independent replications.",
+        "annotations": [],
+        "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
+        "binding": "Sample grid, window length, inclusive right edge and method identity.",
+        "review_checks": [
+          "Where two rates coincide, check whether the solid series hides the dashed one. Draw the broken line above it and check the target tick and the tie at placement size. With more than two coincident paths, consider separate aligned panels.",
+          "Trace a dip across both quantities. Keep the target on coverage alone. Distinguish the window end from the time of the missed observation."
+        ],
+        "lesson": {
+          "mark": "rolling-pair",
+          "example": "research/transit-forecast/diagnostic",
+          "reference": "spci-f4",
+          "role": "expose_failure",
+          "primitives": [
+            "trajectory",
+            "calibration"
+          ],
+          "micro": [
+            "event-alignment",
+            "threshold-gate"
+          ],
+          "lesson": "Read the cost of a narrower envelope at the same time as its local misses. A pooled rate conceals shortfalls.",
+          "hold": "Sample grid, window length, inclusive right edge and method identity.",
+          "vary": "Hit rate and mean width have distinct native scales.",
+          "location": "Two aligned traces per method, with a nominal guide only on coverage.",
+          "condition": "Use complete windows over a common clock. Overlapping windows do not provide independent replications.",
+          "check": "Trace a dip across both quantities. Keep the target on coverage alone. Distinguish the window end from the time of the missed observation.",
+          "omit": "Put window alignment and denominator in the caption. Omit replicate shading without trial data.",
+          "drawing": {
+            "window_label": "Window end",
+            "line_pt": 1.18,
+            "target_pt": 0.7,
+            "secondary_dash": [
+              3.0,
+              1.35
+            ]
+          },
+          "source": "learning/cases/width-at-target/spci/recipe.json",
+          "perspective": "temporal",
+          "state": "candidate",
+          "version": "rolling-pair@1",
+          "references": [
+            "spci-f4"
+          ],
+          "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+          "locator": "Fig. 4, p. 8",
+          "purpose": "Pair two measurements within each dataset. Follow the same method at matching times across the two plots. Check the window length and alignment before comparing changes.",
+          "limit": "Use complete windows over a common clock. Overlapping windows do not provide independent replications.",
+          "evidence_for_claim": false,
+          "composition": "time-alignment",
+          "inspection": "learning/cases/width-at-target/spci/README.md#fig-4",
+          "inputs": [
+            "clock_alignment",
+            "interval_method",
+            "metric_units",
+            "metric_values",
+            "paired_ids",
+            "sample_ids",
+            "time_index",
+            "values"
+          ],
+          "graphic": "Align trailing coverage and width over the same windows.",
+          "readings": [
+            "identity",
+            "order",
+            "trend",
+            "local",
+            "prediction",
+            "rolling_coverage",
+            "rolling_width",
+            "absolute",
+            "magnitude"
+          ],
+          "image": "learning/cases/width-at-target/spci/fig4/figure.png",
+          "figure": "learning/cases/width-at-target/spci/fig4/figure.png"
+        },
+        "evidence": "synthetic",
+        "option": "rolling-pair",
+        "variant": "",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "order",
+            "prediction",
+            "rolling_coverage",
+            "rolling_width",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Find local coverage losses and the corresponding width on the same clock.",
+          "binding": "Sample grid, window length, inclusive right edge and method identity.",
+          "compress": "Put window alignment and denominator in the caption. Omit replicate shading without trial data."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/time-alignment.svg",
+        "components": {
+          "states": "stylebook/micro/states.svg"
+        },
+        "related_micro": [
+          "event-alignment",
+          "linked-event"
+        ],
+        "proposed_recipes": [
+          "restart-gap"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "mark": "rolling-pair",
+            "example": "research/transit-forecast/diagnostic",
+            "reference": "spci-f4",
+            "role": "expose_failure",
+            "primitives": [
+              "trajectory",
+              "calibration"
+            ],
+            "micro": [
+              "event-alignment",
+              "threshold-gate"
+            ],
+            "lesson": "Read the cost of a narrower envelope at the same time as its local misses. A pooled rate conceals shortfalls.",
+            "hold": "Sample grid, window length, inclusive right edge and method identity.",
+            "vary": "Hit rate and mean width have distinct native scales.",
+            "location": "Two aligned traces per method, with a nominal guide only on coverage.",
+            "condition": "Use complete windows over a common clock. Overlapping windows do not provide independent replications.",
+            "check": "Trace a dip across both quantities. Keep the target on coverage alone. Distinguish the window end from the time of the missed observation.",
+            "omit": "Put window alignment and denominator in the caption. Omit replicate shading without trial data.",
+            "drawing": {
+              "window_label": "Window end",
+              "line_pt": 1.18,
+              "target_pt": 0.7,
+              "secondary_dash": [
+                3.0,
+                1.35
+              ]
+            },
+            "source": "learning/cases/width-at-target/spci/recipe.json",
+            "perspective": "temporal",
+            "state": "candidate",
+            "version": "rolling-pair@1",
+            "references": [
+              "spci-f4"
+            ],
+            "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+            "locator": "Fig. 4, p. 8",
+            "purpose": "Pair two measurements within each dataset. Follow the same method at matching times across the two plots. Check the window length and alignment before comparing changes.",
+            "limit": "Use complete windows over a common clock. Overlapping windows do not provide independent replications.",
+            "evidence_for_claim": false,
+            "composition": "time-alignment",
+            "inspection": "learning/cases/width-at-target/spci/README.md#fig-4",
+            "inputs": [
+              "clock_alignment",
+              "interval_method",
+              "metric_units",
+              "metric_values",
+              "paired_ids",
+              "sample_ids",
+              "time_index",
+              "values"
+            ],
+            "graphic": "Align trailing coverage and width over the same windows.",
+            "readings": [
+              "identity",
+              "order",
+              "trend",
+              "local",
+              "prediction",
+              "rolling_coverage",
+              "rolling_width",
+              "absolute",
+              "magnitude"
+            ],
+            "image": "learning/cases/width-at-target/spci/fig4/figure.png",
+            "figure": "learning/cases/width-at-target/spci/fig4/figure.png",
+            "objects": [
+              "time_series",
+              "trajectory"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "gallery-pairs",
+      "missing": [
+        "samples",
+        "selection_rule"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "metric-profile",
+      "missing": [],
+      "reasons": [
+        "different rhetorical job"
+      ]
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "operation",
+        "ports"
+      ],
+      "reasons": [
+        "no shared scientific object",
+        "different rhetorical job"
+      ]
+    },
+    {
+      "id": "ablation-ladder",
+      "missing": [
+        "denominators"
+      ],
+      "reasons": [
+        "different rhetorical job"
+      ]
+    },
+    {
+      "id": "paired-effects",
+      "missing": [],
+      "reasons": [
+        "different rhetorical job"
+      ]
+    },
+    {
+      "id": "evidence-forest",
+      "missing": [
+        "replicate_count"
+      ],
+      "reasons": [
+        "different rhetorical job"
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "residual-shell",
+      "source": "examples/residual-shell/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "residual-shell@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "residual-shell@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "comparison": {
+    "required": [
+      "identity",
+      "local",
+      "order",
+      "prediction",
+      "rolling_coverage",
+      "rolling_width",
+      "trend"
+    ],
+    "question": "How does coverage change with width in the same last 15 observations?",
+    "prior": null,
+    "action": "reviewed",
+    "selected": "rolling-pair",
+    "assessments": [
+      {
+        "mark": "ratio-series",
+        "pattern": "paired-effects",
+        "eligible": false,
+        "direct": [
+          "eligibility",
+          "full_support",
+          "identity",
+          "magnitude",
+          "order",
+          "ratio",
+          "reference",
+          "sign",
+          "trend"
+        ],
+        "lost": [
+          "local",
+          "prediction",
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "missing": [
+          "denominators",
+          "eligibility_flags"
+        ],
+        "issues": [
+          "different rhetorical job",
+          "Specify a native ratio before requesting a ratio scale"
+        ],
+        "veto": [],
+        "feedback": [],
+        "loss": "Absolute levels move to the companion table.",
+        "gain": "The vertical distance from parity and the valid run share a condition axis.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "ratio-series",
+        "allocation": {
+          "main": [
+            "eligibility",
+            "full_support",
+            "identity",
+            "magnitude",
+            "order",
+            "ratio",
+            "reference",
+            "sign",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Find local coverage losses and the corresponding width on the same clock.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "crossings",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "local",
+          "prediction",
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "missing": [],
+        "issues": [
+          "different rhetorical job"
+        ],
+        "veto": [],
+        "feedback": [],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.overlay",
+        "allocation": {
+          "main": [
+            "absolute",
+            "crossings",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Follow the focal curve among all methods, then examine the crossings.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "One key. No repeated pass ranges. Link exact sampled operands to the table by facet and condition."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "local",
+          "prediction",
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "missing": [],
+        "issues": [
+          "different rhetorical job"
+        ],
+        "veto": [],
+        "feedback": [],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.aligned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Follow each method on a separate, aligned row with shared scales.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Share ticks and the method key. Trade direct crossings for separation."
+        }
+      },
+      {
+        "mark": "event-window",
+        "pattern": "time-alignment",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "order",
+          "trend"
+        ],
+        "lost": [
+          "prediction",
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Cannot establish causation or longer-run risk.",
+        "gain": "Shows the timing of departure and return relative to the same clock.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "event-window",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "order",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Find local coverage losses and the corresponding width on the same clock.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "prediction-bands",
+        "pattern": "time-alignment",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "misses",
+          "order",
+          "prediction",
+          "tracking",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Local coverage duration needs a separate diagnostic.",
+        "gain": "Separates tracking, lag and interval width at each observed sample.",
+        "legend_lookups": 0,
+        "calculation": "Count covered observations and average endpoint differences.",
+        "placement": "main",
+        "option": "prediction-bands.columns",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "misses",
+            "order",
+            "prediction",
+            "tracking",
+            "trajectories",
+            "trend"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Compare shapes side by side at a shared scale.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Share the vertical scale and repeat the observation path."
+        }
+      },
+      {
+        "mark": "prediction-bands",
+        "pattern": "time-alignment",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "misses",
+          "order",
+          "prediction",
+          "tracking",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "rolling_coverage",
+          "rolling_width"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Local coverage duration needs a separate diagnostic.",
+        "gain": "Separates tracking, lag and interval width at each observed sample.",
+        "legend_lookups": 0,
+        "calculation": "Count covered observations and average endpoint differences.",
+        "placement": "main",
+        "option": "prediction-bands.rows",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "misses",
+            "order",
+            "prediction",
+            "tracking",
+            "trajectories",
+            "trend"
+          ],
+          "local": [
+            "coverage",
+            "width"
+          ],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Follow the same time vertically through stacked method panels.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Share the clock and show the interval and observations in each row."
+        }
+      },
+      {
+        "mark": "rolling-pair",
+        "pattern": "time-alignment",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "order",
+          "prediction",
+          "rolling_coverage",
+          "rolling_width",
+          "trend"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [
+          {
+            "id": "overlapping-local-rates",
+            "targets": [
+              "time-alignment"
+            ],
+            "encodings": [
+              "rolling-pair"
+            ],
+            "author": "local agent review",
+            "revision": "rolling-pair@1",
+            "dimension": "implementation",
+            "decision": "conditional guidance",
+            "source": "research/transit-forecast/review.md",
+            "applies": {
+              "variable": "time",
+              "measure": "absolute"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "lesson": "Where two rates coincide, check whether the solid series hides the dashed one. Draw the broken line above it and check the target tick and the tie at placement size. With more than two coincident paths, consider separate aligned panels.",
+            "via": [
+              "time-alignment"
+            ]
+          }
+        ],
+        "loss": "Window averages hide individual misses and endpoint shapes.",
+        "gain": "A reader can locate when width savings coincide with a coverage deficit.",
+        "legend_lookups": 1,
+        "calculation": "Count hits and average widths within each full trailing window.",
+        "placement": "diagnostic",
+        "option": "rolling-pair",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "order",
+            "prediction",
+            "rolling_coverage",
+            "rolling_width",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "One transit at a nominal 90% target. Width averages the upper minus lower endpoint.",
+          "validate": "Check right endpoints, the complete windows and the fraction covered.",
+          "first": "Find local coverage losses and the corresponding width on the same clock.",
+          "binding": "Sample grid, window length, inclusive right edge and method identity.",
+          "compress": "Put window alignment and denominator in the caption. Omit replicate shading without trial data."
+        }
+      }
+    ],
+    "references": [
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "duty",
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f4",
+        "locator": "Fig. 4, p. 8",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "ordered series index, window length 50 for wind and 100 for solar and electric",
+        "metric": "rolling coverage fraction and width in series units",
+        "identity": "four method traces repeat across the left and right panels",
+        "uncertainty": "shading describes trial variation. Exact multiplier is unspecified in the caption.",
+        "observation": "Each series has synchronized coverage and width plots. A horizontal guide appears on the coverage side.",
+        "interpretation": "The reader locates local deterioration and width changes hidden by Table 3.",
+        "adaptation": "Preserve window length, time alignment and method keys. Label exceptions on the corresponding segment.",
+        "limits": "The four methods form a subset of Table 3. Overlapping windows are dependent. Index and physical time differ across datasets.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "At column width the width traces separate more clearly than the tightly packed rolling coverage paths. The bright magenta band attracts attention.",
+          "identity": "The black path identifies the same method on both sides of each row. Repeated insets name four methods. The lines carry local dynamics without point symbols.",
+          "transfer": "Preserve the time correspondence within each row and read across at the dip. Try one shared key when inset keys compete with the data.",
+          "caution": "Windows differ by series. The marginal values in Table 3 cannot certify the coverage of a local window."
+        },
+        "grouping": "rolling windows by data index and method"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "duty",
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-fa1",
+        "locator": "Figs. A.1–A.2, p. 19",
+        "section": "Appendix B.1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered"
+        ],
+        "structure": "time series",
+        "variable": "test time and residual lag on separate axes",
+        "metric": "rolling coverage fraction, interval width and unitless partial correlation",
+        "identity": "SPCI before adjustment for drift and changepoint simulations",
+        "uncertainty": "rolling window of 50 per §5.1. PACF uses 300 or 200 residuals.",
+        "observation": "Vertical marks at indices 500 and 1500 line up with coverage dips and wider intervals. Separate lag panels examine residual dependence.",
+        "interpretation": "Timing distinguishes an abrupt failure and recovery from an aggregate shortfall.",
+        "adaptation": "Align event guides across local metrics when event times are known. Keep lag separate from time.",
+        "limits": "The simulation provides the changepoints. A visual dip alone does not establish a cause.",
+        "evidence": "reported results",
+        "grouping": "two simulated regimes with aligned event and lag views"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "duty",
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-f3",
+        "locator": "Fig. 3, p. 9",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "calendar time within each hour of day",
+        "metric": "solar readings, prediction endpoints, binary inclusion and coverage fractions",
+        "identity": "EnbPI with random forest under missingness, six selected hours",
+        "uncertainty": "one trial shown per p. 8. The two traces bound predictions.",
+        "observation": "Each top track places points between two bounds. A binary strip underneath marks hits and misses. The tracks cover April–June and April–December respectively.",
+        "interpretation": "A status row exposes concentrations of failures that an overall average conceals.",
+        "adaptation": "Use a separate strip for status when effect magnitude already needs a quantitative axis. Match extents before vertically aligning values.",
+        "limits": "An observation hit differs from qualification of two methods. State the test and denominator explicitly. Selected hours cannot estimate a population rate.",
+        "evidence": "selected examples",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "Sparse and frequent misses are easier to distinguish on separate binary rows than among the interval bounds.",
+          "identity": "Hour labels link the traces to hit records. The two rows use different date ranges.",
+          "transfer": "For a common range, align the status strip with the measured conditions and explain its test once. If ranges differ, draw distinct axes.",
+          "caution": "An apparently aligned strip can invite a false pointwise match. Compare the first and last dates before reading vertically."
+        },
+        "grouping": "selected hours by date with bounds and a status strip"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f1",
+        "locator": "Fig. 1, p. 2",
+        "section": "§1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "mechanism"
+        ],
+        "structure": "residual distribution and lag",
+        "variable": "residual magnitude and lag",
+        "metric": "residual values and unitless partial correlation",
+        "identity": "one-step random forest on Atlanta solar data",
+        "uncertainty": "no uncertainty envelope drawn",
+        "observation": "The skewed histogram and early lag peak use the same residual stream.",
+        "interpretation": "Shape and serial dependence are distinct reasons to question a simple reference.",
+        "adaptation": "Keep both plots when both properties motivate the model.",
+        "limits": "A lag plot does not localize a change in calendar time. Avoid inferring significance from height alone.",
+        "evidence": "reported results",
+        "grouping": "residual histogram beside partial autocorrelation"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "case",
+        "questions": [
+          "local",
+          "ordered",
+          "paired"
+        ],
+        "structure": "time series",
+        "variable": "prediction index within each panel, horizon across panels",
+        "metric": "wind speed in m/s and per-panel coverage and width",
+        "identity": "EnbPI at steps 1 and 4, SPCI at steps 1 through 4",
+        "uncertainty": "colored bands are predictive intervals around the series",
+        "observation": "Small multiples overlay observations on bands and give summary values above each axis.",
+        "interpretation": "The reader can inspect adaptation at a particular time and see which horizons are comparable.",
+        "adaptation": "Use the intersection of observed conditions for direct contrasts and mark missing combinations.",
+        "limits": "Check vertical limits across panels. Predictive bands and variability across runs answer different questions.",
+        "evidence": "selected example",
+        "grouping": "forecast intervals over the same wind segment by horizon"
+      }
+    ],
+    "rationale": "Keep a separate diagnostic to compare the coverage and cost of the same trailing windows. Both quantities are derived from the primary figure inputs."
+  },
+  "reason": "Keep a separate diagnostic to compare the coverage and cost of the same trailing windows. Both quantities are derived from the primary figure inputs.",
+  "hierarchy": {
+    "focal": "How does coverage change with width in the same last 15 observations?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

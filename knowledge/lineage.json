@@ -283,5 +283,29 @@
     ],
     "reason": "Expose the reversal between two published configurations before comparing all four.",
     "artifact": "scenes/paired-runs/recipe.json"
+  },
+  {
+    "ref": "matched-bands@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "sample-trace@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Repeat the observations. Readers can distinguish tracking from a wide band by looking for the same bends and escaped points."
+  },
+  {
+    "ref": "rolling-pair@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "controlled-contrast@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Read the cost of a narrower envelope at the same time as its local misses. A pooled rate conceals shortfalls."
   }
 ]

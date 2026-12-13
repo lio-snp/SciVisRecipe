@@ -733,6 +733,22 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "At one target, pair each interval width with its achieved coverage if available. If the narrowest rival falls short, keep that contrast and identify the narrowest alternative meeting the stated rule, if any. Mark the shortfall on the method that missed. Check the focal method too. A rounded mean cannot certify coverage. A short table may suffice."
+    },
+    {
+      "id": "overlapping-local-rates",
+      "targets": ["time-alignment"],
+      "encodings": ["rolling-pair"],
+      "author": "local agent review",
+      "revision": "rolling-pair@1",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "research/transit-forecast/review.md",
+      "applies": {"variable": "time", "measure": "absolute"},
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Where two rates coincide, check whether the solid series hides the dashed one. Draw the broken line above it and check the target tick and the tie at placement size. With more than two coincident paths, consider separate aligned panels."
     }
   ]
 }

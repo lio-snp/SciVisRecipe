@@ -81,6 +81,8 @@ def print_task(result):
             print("  Placed example", study["version"], "via", *study["objects"], "using", *study["inputs"])
             print("   ", study["lesson"], study["location"])
             print("   ", study["condition"], study["inspection"], study["figure"])
+            if "example" in study:
+                print("    Applied", study["example"], "· check", study["check"])
         for part in c["components"]:
             print(f"  {part['component']} [{part['source']}]  {part['job']}  {part['preserve']}")
         for item in c["omit"]:
@@ -103,6 +105,8 @@ def print_precedent(row):
     print(" ", row["relationship"])
     print(" ", row["inspection"], row["image"])
     print(" ", row["limit"])
+    for item in row["applications"]:
+        print(" ", item["version"], "→", item["mark"], item["condition"])
 
 
 def main():

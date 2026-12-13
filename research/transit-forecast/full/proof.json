@@ -1,0 +1,14 @@
+{
+  "option": "prediction-bands.rows",
+  "inputs": {
+    "brief": "56a11f8137b10b7ef221dcc261329d9ca000eaf5c3064702717a67e8c8bd562b",
+    "data": "919b64d10cc1f052e467dd85bd0fee8e3a8acd2f57cfb8599d903751c670377e"
+  },
+  "files": {
+    "caption.txt": "e9ac200ccd9361257a69dc0eb94033297bd9b33af767c6558776c14315527e19",
+    "figure.pdf": "15709b66ae2430554df9daa5999be52aebf0b9264be6ea3aff110de97473f3ce",
+    "figure.png": "f92f44a05b4b5de1c150c16cdcb2bf67f55dba7fb38226372f37fd2293553803",
+    "figure.svg": "206ce9b49a2823393a4348ebbffba4603f1d2fe3e77d35a94b8714ca8f00db78",
+    "resolved.json": "a7824bd24be587370b52ba07963d46d77e06ceab3c3485da79e3feecfb30c25e"
+  }
+}

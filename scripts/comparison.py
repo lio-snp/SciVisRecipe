@@ -4,14 +4,15 @@ import re
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
-    from .library import load
+    from .library import applied_studies, load
     from .lineage import feedback_for
 else:
-    from library import load
+    from library import applied_studies, load
     from lineage import feedback_for
 
 VIEWS = load("comparisons")
-AUTOMATIC = {"absolute-series", "stage-levels", "signed-steps", "ratio-series", "interval-rows"}
+AUTOMATIC = {"absolute-series", "stage-levels", "signed-steps", "ratio-series", "interval-rows",
+             "prediction-bands", "rolling-pair"}
 INPUTS = {"eligibility_flags", "reference_ids", "native_values"}
 READS = {
     "fixed": {"identity", "absolute", "magnitude"},
@@ -53,9 +54,19 @@ def examples(c):
     return sorted(rows, key=lambda row: ("question" not in row["matches"], -len(row["matches"])))
 
 
+def predictive(c):
+    """A set of possible observations at a time is distinct from dispersion over runs."""
+    label = " ".join(c["uncertainty"].casefold().replace("-", " ").replace("_", " ").split())
+    return label in {"预测带", "预测区间"} or bool(
+        re.fullmatch(r"(prediction|predictive|forecast) (band|interval)s?", label)
+    )
+
+
 def required(c):
     if not isinstance(c, dict):
         raise ValueError("Supply a structured comparison")
+    if "lesson" in c:
+        raise ValueError("The library binds a lesson after checking the comparison.")
     for name in (
         "duty question variable axis pairing metric unit direction measure transform "
         "method eligibility uncertainty missing facets structure subfield"
@@ -93,7 +104,10 @@ def required(c):
         raise ValueError("List the information a reader must recover")
     if c.get("current") and c["current"] not in VIEWS:
         raise ValueError("Unknown prior encoding")
-    needs = READS[q] | set(must)
+    base = READS[q]
+    if q == "uncertainty" and predictive(c):
+        base = base - {"spread"}
+    needs = base | set(must)
     if "reading" in c:
         r = c["reading"]
         if not isinstance(r, dict) or any(
@@ -118,7 +132,11 @@ def required(c):
             needs.add(c["measure"])
     if c["eligibility"] != "none":
         needs.add("eligibility")
-    if c["uncertainty"] != "none":
+    if predictive(c):
+        needs.add("prediction")
+        if "window" in c:
+            needs.update({"rolling_coverage", "rolling_width"})
+    elif c["uncertainty"] != "none":
         needs.add("spread")
     if ref["kind"] == "changing":
         needs.add("reference")
@@ -274,6 +292,30 @@ def allocate(c, mark, variant, view, shown, needed, issues):
     return lost, allocation, support
 
 
+def prediction_issues(c, mark, needed):
+    issues = []
+    if c["variable"] != "time" or c["pairing"] == "none":
+        issues.append("Match one event, clock and lead across methods.")
+    if (c["transform"] != "native" or c["measure"] != "absolute"
+            or c["reference"]["kind"] != "none" or c["eligibility"] != "none"):
+        issues.append("Use native prediction endpoints without a comparator or support filter.")
+    methods = c.get("methods", list(c["identity"]))
+    if (not isinstance(methods, list) or not all(isinstance(m, str) and m.strip() for m in methods)
+            or not 2 <= len(methods) <= 4 or len(methods) != len(set(methods))
+            or set(methods) != set(c["identity"])):
+        issues.append("Name two to four methods in the shared identity key.")
+    if "reading" not in c:
+        issues.append("Provide the primary reading, external caption and verification duty.")
+    if mark == "rolling-pair":
+        if not needed.intersection({"rolling_coverage", "rolling_width"}):
+            issues.append("A local summary needs an explicit moving-window question.")
+        if type(c.get("window")) is not int or c["window"] < 2:
+            issues.append("Supply the trailing window in samples.")
+        if type(c.get("target")) not in (int, float) or not 0 < c["target"] < 1:
+            issues.append("Supply the nominal coverage as a fraction in (0, 1).")
+    return issues
+
+
 def decide(task, candidates, blocked, use_feedback):
     c = task["comparison"]
     needed = required(c)
@@ -283,13 +325,18 @@ def decide(task, candidates, blocked, use_feedback):
     records, options = [], []
     prior = c.get("current")
     layouts = "reading" in c
+    studies = applied_studies()
     for mark, row in VIEWS.items():
         if c["question"] not in row["questions"] and mark != prior:
+            continue
+        if row.get("uncertainty_kind") == "prediction" and not predictive(c):
             continue
         pattern = row["pattern"]
         avail = patterns.get(pattern)
         gate = unavailable.get(pattern, {})
         issues = list(gate.get("reasons", []))
+        if row.get("uncertainty_kind") == "prediction":
+            issues.extend(prediction_issues(c, mark, needed))
         if not avail and not gate:
             issues.append("Pattern cannot serve this relation")
         needs = set(row["requires"])
@@ -356,12 +403,23 @@ def decide(task, candidates, blocked, use_feedback):
         variants = row.get("variants", {}) if layouts else {}
         for variant, view in (variants or {"": {}}).items():
             faults = list(issues)
+            version = view.get("lesson", row.get("lesson"))
+            lesson = studies.get(version)
+            if (version or row.get("uncertainty_kind") == "prediction") and (
+                not lesson or lesson["mark"] != mark
+            ):
+                faults.append("Missing executable visual lesson")
+            if mark == "prediction-bands" and variant == "columns":
+                placement = c.get("style", {}).get("publication", "double")
+                default_width = load("design")["publication_profiles"][placement]["width_pt"]
+                if c.get("width_pt", default_width) < 420:
+                    faults.append("Use stacked intervals at a narrow placement.")
             primary = set(shown)
             name = f"{mark}.{variant}" if variant else mark
             loss = needed - primary
             if layouts:
                 loss, allocation, support = allocate(c, mark, variant, view, primary, needed, faults)
-            ok = not (loss or missing or veto or faults)
+            ok = avail is not None and not (loss or missing or veto or faults)
             assessment = dict(
                 mark=mark,
                 pattern=pattern,
@@ -377,9 +435,14 @@ def decide(task, candidates, blocked, use_feedback):
             if layouts:
                 assessment.update(option=name, allocation=allocation)
             records.append(assessment)
-            if ok:
+            if ok and avail is not None:
                 plan = recipe(c, mark, row)
                 plan["review_checks"] = [f["lesson"] for f in feedback]
+                if lesson:
+                    plan["lesson"] = lesson
+                    plan["review_checks"].append(lesson["check"])
+                    plan["evidence"] = task["evidence"]
+                    plan["binding"] = lesson["hold"]
                 if layouts:
                     plan.update(
                         option=name,
@@ -395,6 +458,12 @@ def decide(task, candidates, blocked, use_feedback):
                         )
                     if variant:
                         plan["graphic"] = view["first"]
+                    if lesson:
+                        allocation["binding"] = lesson["hold"]
+                        allocation["compress"] = " ".join(
+                            part for part in (view.get("compress"), lesson["omit"]) if part
+                        )
+                        plan["support"] = view.get("support", lesson["condition"])
                 options.append(
                     dict(avail, plan=plan, focus=plan["graphic"], feedback=avail["feedback"] + feedback)
                 )

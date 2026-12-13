@@ -164,10 +164,42 @@ def check_studies(design):
         check((studies.BOOK / page).read_text() == content, f"Rebuild {page} with scripts/studies.py")
 
 
+def check_applied_studies():
+    """A lesson is a traceable candidate. A source link alone supplies no measurement."""
+    rows = library.applied_studies()
+    active = set()
+    for mark, view in comparison.VIEWS.items():
+        for proposal in [view, *view.get("variants", {}).values()]:
+            if "lesson" in proposal:
+                version = proposal["lesson"]
+                check(rows.get(version, {}).get("mark") == mark, f"Lesson binding: {mark}")
+                active.add(version)
+    for key, row in rows.items():
+        require(row, "hold vary lesson location condition check omit drawing reference source "
+                "inspection image primitives micro role perspective", key)
+        check(key in active and row["mark"] in comparison.AUTOMATIC, key)
+        check(row["state"] == lineage.NODES[key]["state"] and not row["evidence_for_claim"], key)
+        check(set(row["primitives"]) <= library.load("primitives").keys(), key)
+        check(set(row["micro"]) <= library.load("micro").keys(), key)
+        check(all(row[k] in vocab for k, vocab in library.load("coordinates").items()), key)
+        for attr in ("inspection", "image", "source"):
+            check((ROOT / row[attr].split("#")[0]).is_file(), f"Missing {attr} for {key}")
+        if row.get("example"):
+            folder = ROOT / row["example"]
+            proof = json.loads((folder / "proof.json").read_text())
+            resolved = json.loads((folder / "resolved.json").read_text())
+            check(resolved["visual_lesson"] == key and resolved["drawing"] == row["drawing"], key)
+            check(resolved["option"] == proof["option"] and resolved["used"]["mark"] == row["mark"], key)
+            for name in ("figure.png", "figure.pdf", "figure.svg", "resolved.json", "caption.txt"):
+                digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
+                check(proof["files"][name] == digest, f"Stale lesson proof: {key}/{name}")
+
+
 def main():
     library.check_library()
     comparison.validate(planning.PATTERNS, planning.INPUTS)
     lineage.validate()
+    check_applied_studies()
     references.validate()
     seeds = records(read("recipes.json"))
     for key, seed in seeds.items():
@@ -260,7 +292,8 @@ def main():
     check_studies(design)
     print("Visual library", {name: len(library.catalog(name)) for name in [*library.LAYERS, "atlas"]})
     print(f"Structure verified: {len(seeds)} seeds, {len(refs)} audit observations, "
-          f"{len(examples)} original bundles, {len(library.studies())} studies, one transfer exercise and scene placements. "
+          f"{len(examples)} original bundles, {len(library.studies())} studies, "
+          f"{len(library.applied_studies())} linked lessons, one transfer exercise and scene placements. "
           "No visual or efficacy score.")
 
 
