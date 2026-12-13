@@ -132,6 +132,10 @@ class VisualLessonTests(unittest.TestCase):
             self.assertEqual(len(keys), 2)
             decision = read(CASE / "decision.json")
             for key in keys:
+                spec = read(root / key / "resolved.json")
+                titles = [r["color"] for r in spec["used"]["roles"] if r["role"] == "panel_title"]
+                self.assertEqual(set(titles), {"ink"})
+                self.assertEqual(spec["identities"], read(brief)["comparison"]["identity"])
                 proof = root / key / "proof.json"
                 entry = decision["previews"][key]
                 entry.update(

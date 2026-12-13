@@ -36,3 +36,9 @@ The screen proofs use 504 × 263 pt for K and 504 × 150 pt for Q and M. PDF and
 ## Selection checks
 
 The same two briefs at `6693478` both deferred with a replicate-spread requirement. The revised entry point returns two prediction-band layouts and one rolling diagnostic, with review still required. Removing `clock_alignment` withholds both band proposals. Replacing predictive bounds with SD cannot supply a tracking task. The [existing SD example](../coverage-spread/README.md) keeps its own route. The [regression](../../tests/test_visual_lessons.py) verifies the effect of a changed lesson on image pixels and stale-review rejection. Hashes and tests establish implementation behavior alone.
+
+## Panel identifiers
+
+On 13 December 2026 the owner objected to the colored method names above the panels in `459c18b`. The earlier blind reading concerns that version. The two panels lack a separate key, so each keeps its direct method name in the same ink as the axis text. The bands still carry method color. A subcaption that already names a method can make the label redundant.
+
+Local review covered both arrangements in color and grayscale, PNG, PDF and SVG. The changed PNG pixels were confined to the identifiers. The rolling diagnostic's drawing and input data were unchanged. The preference applies to the lettering. Acceptance of the revised figure remains open.

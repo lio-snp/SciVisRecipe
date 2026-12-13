@@ -134,7 +134,33 @@
         "audience": 0,
         "feedback": 0
       },
-      "feedback": [],
+      "feedback": [
+        {
+          "id": "neutral-panel-identifiers",
+          "targets": [
+            "time-alignment"
+          ],
+          "encodings": [
+            "prediction-bands"
+          ],
+          "author": "owner",
+          "revision": "459c18b",
+          "dimension": "typography",
+          "decision": "conditional guidance",
+          "source": "research/transit-forecast/review.md#panel-identifiers",
+          "applies": {
+            "variable": "time"
+          },
+          "exclude": {},
+          "inherit": false,
+          "adjustment": 0,
+          "later_evidence": null,
+          "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+          "via": [
+            "time-alignment"
+          ]
+        }
+      ],
       "components": [
         {
           "component": "states",
@@ -225,6 +251,7 @@
         "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
         "binding": "Observed sample IDs, times, units, lead and axis limits.",
         "review_checks": [
+          "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
           "Inspect escapes at transitions. A thinner band can miss more observations."
         ],
         "lesson": {
@@ -449,7 +476,33 @@
         "audience": 0,
         "feedback": 0
       },
-      "feedback": [],
+      "feedback": [
+        {
+          "id": "neutral-panel-identifiers",
+          "targets": [
+            "time-alignment"
+          ],
+          "encodings": [
+            "prediction-bands"
+          ],
+          "author": "owner",
+          "revision": "459c18b",
+          "dimension": "typography",
+          "decision": "conditional guidance",
+          "source": "research/transit-forecast/review.md#panel-identifiers",
+          "applies": {
+            "variable": "time"
+          },
+          "exclude": {},
+          "inherit": false,
+          "adjustment": 0,
+          "later_evidence": null,
+          "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+          "via": [
+            "time-alignment"
+          ]
+        }
+      ],
       "components": [
         {
           "component": "states",
@@ -540,6 +593,7 @@
         "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
         "binding": "Observed sample IDs, times, units, lead and axis limits.",
         "review_checks": [
+          "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
           "Inspect escapes at transitions. A thinner band can miss more observations."
         ],
         "lesson": {
@@ -1068,7 +1122,33 @@
         "missing": [],
         "issues": [],
         "veto": [],
-        "feedback": [],
+        "feedback": [
+          {
+            "id": "neutral-panel-identifiers",
+            "targets": [
+              "time-alignment"
+            ],
+            "encodings": [
+              "prediction-bands"
+            ],
+            "author": "owner",
+            "revision": "459c18b",
+            "dimension": "typography",
+            "decision": "conditional guidance",
+            "source": "research/transit-forecast/review.md#panel-identifiers",
+            "applies": {
+              "variable": "time"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+            "via": [
+              "time-alignment"
+            ]
+          }
+        ],
         "loss": "Local coverage duration needs a separate diagnostic.",
         "gain": "Separates tracking, lag and interval width at each observed sample.",
         "legend_lookups": 0,
@@ -1120,7 +1200,33 @@
         "missing": [],
         "issues": [],
         "veto": [],
-        "feedback": [],
+        "feedback": [
+          {
+            "id": "neutral-panel-identifiers",
+            "targets": [
+              "time-alignment"
+            ],
+            "encodings": [
+              "prediction-bands"
+            ],
+            "author": "owner",
+            "revision": "459c18b",
+            "dimension": "typography",
+            "decision": "conditional guidance",
+            "source": "research/transit-forecast/review.md#panel-identifiers",
+            "applies": {
+              "variable": "time"
+            },
+            "exclude": {},
+            "inherit": false,
+            "adjustment": 0,
+            "later_evidence": null,
+            "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+            "via": [
+              "time-alignment"
+            ]
+          }
+        ],
         "loss": "Local coverage duration needs a separate diagnostic.",
         "gain": "Separates tracking, lag and interval width at each observed sample.",
         "legend_lookups": 0,

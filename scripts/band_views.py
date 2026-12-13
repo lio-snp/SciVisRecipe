@@ -140,8 +140,7 @@ def prediction_bands(plan, rows, spec):
         row, col = divmod(i, columns)
         x, y = 43 + col * (w + gutter), 19 + row * stride
         rgb = plan["identity"][method]
-        page.colors[method + "_key"] = rgb
-        label = page.text(x, y - 12, method, "panel_title", method + "_key")
+        label = page.text(x, y - 12, method, "panel_title")
         stats = (
             f"{band.hit.sum()}/{len(band.x)} covered   ·   "
             f"width {band.width.mean():.{plan['precision']}f} {_width_unit(plan)}"

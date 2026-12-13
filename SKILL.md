@@ -55,6 +55,8 @@ Decide separately whether the reader needs an identifier, condition, object name
 
 Identify each text owner before choosing a boundary. Compare an open treatment with the proposed group in a dense scene. Trace modules through their ports, distinguish a function from its surrounding operation and keep explanatory groups out of the computation. Check the reference’s material, visual weight, empty space and lettering against the actual location in the new drawing.
 
+Use normal text ink for method names above comparison panels. Keep identity colors on the data marks. Omit a repeated label if a nearby key or subcaption already identifies the panel unambiguously.
+
 ## 4. Draw and render
 
 Create an editable source and a recipe alongside it. Use the same input throughout linked views. Compute counts, transforms, equations and mappings where possible. Preserve measured observations exactly. Identify synthetic data in the artwork or caption. For a local rehearsal use a fresh destination, for example

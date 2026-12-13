@@ -749,6 +749,22 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "Where two rates coincide, check whether the solid series hides the dashed one. Draw the broken line above it and check the target tick and the tie at placement size. With more than two coincident paths, consider separate aligned panels."
+    },
+    {
+      "id": "neutral-panel-identifiers",
+      "targets": ["time-alignment"],
+      "encodings": ["prediction-bands"],
+      "author": "owner",
+      "revision": "459c18b",
+      "dimension": "typography",
+      "decision": "conditional guidance",
+      "source": "research/transit-forecast/review.md#panel-identifiers",
+      "applies": {"variable": "time"},
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping."
     }
   ]
 }

@@ -180,9 +180,7 @@
     "violet": "#806FA3",
     "grid": "#D9DDE0",
     "paper": "#FAFAF8",
-    "white": "#FFFFFF",
-    "Fixed_key": "#B4501A",
-    "Phase-aware_key": "#006657"
+    "white": "#FFFFFF"
   },
   "entities": {},
   "strokes": {
@@ -389,6 +387,7 @@
     "location": "Observations in front of each interval with one common scale."
   },
   "review_checks": [
+    "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
     "Inspect escapes at transitions. A thinner band can miss more observations."
   ],
   "option": "prediction-bands.rows",
@@ -397,7 +396,7 @@
     "roles": [
       {
         "role": "panel_title",
-        "color": "Fixed_key"
+        "color": "ink"
       },
       {
         "role": "annotation",
@@ -410,10 +409,6 @@
       {
         "role": "axis_label",
         "color": "ink"
-      },
-      {
-        "role": "panel_title",
-        "color": "Phase-aware_key"
       }
     ],
     "connectors": [],
