@@ -797,5 +797,76 @@
     "status": "publisher pages inspected",
     "transfer": "Separate effect size, repeated measurements and local status into different readings.",
     "limit": "Align time extents before reading an event strip against the value above it."
+  },
+  "selectivenet": {
+    "title": "SelectiveNet: A Deep Neural Network with an Integrated Reject Option",
+    "authors": "Yonatan Geifman and Ran El-Yaniv",
+    "community": "machine learning / uncertainty",
+    "subfield": "selective classification",
+    "paper_type": "method and experiments",
+    "url": "https://proceedings.mlr.press/v97/geifman19a/geifman19a.pdf",
+    "version": "ICML 2019, PMLR 97, pp. 2151–2159",
+    "inspection": {
+      "date": "2026-12-14",
+      "pdf_pages": 9,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sha256": "121c044e3fc396f0b274a1bdbbddd1f73f016814ee76a7aed8a6898fb51388f9",
+      "method": "Rendered all nine proceedings pages. Located the two image objects and checked the paper lettering separately."
+    },
+    "rights": "Link only. No redistribution permission established.",
+    "division": "Fig. 1 locates three heads. Table 1 checks coverage attainment. Tables 2–5 carry risk, alternatives and exceptions. Fig. 2 focuses on two named methods. Table 6 separates training coverage from calibration coverage. Fig. 3 explores the representation.",
+    "items": [
+      {
+        "id": "selectivenet-f2",
+        "locator": "Fig. 2 (a,b), PDF p. 7",
+        "section": "`7.1, text on p. 6",
+        "duty": "main_results",
+        "questions": [
+          "ordered"
+        ],
+        "structure": "matched operating points",
+        "variable": "fraction accepted",
+        "metric": "percent misclassified among accepted inputs",
+        "identity": "SelectiveNet and SR within each dataset",
+        "uncertainty": "points and guides only, dispersion in Tables 2 and 4",
+        "observation": "Blue squares and red circles occupy seven and five settings in separate panels. The final symbols coincide. TeX names each dataset below.",
+        "interpretation": "Compare vertically at one setting and trace each method through convergence. Each dataset spends the full height on its own scale.",
+        "adaptation": "Place a mark at every tested setting. Keep method identities when the order changes. Check ties against the table.",
+        "limits": "Local scales do not support visual comparison of slopes across panels. The paper also reports SVHN and MC-dropout. Neither appears in this figure.",
+        "evidence": "reported results",
+        "grouping": "two local scales and repeated keys"
+      },
+      {
+        "id": "selectivenet-t3",
+        "locator": "Table 3, PDF p. 6",
+        "section": "`7.1",
+        "duty": "main_results",
+        "questions": [
+          "exact",
+          "fixed"
+        ],
+        "structure": "reported operating points",
+        "variable": "coverage",
+        "metric": "selective risk (%)",
+        "identity": "SVHN, SelectiveNet, MC-dropout and SR",
+        "uncertainty": "printed plus/minus entries",
+        "observation": "At 0.95, the SR column reads 1.39 and SelectiveNet reads 1.40.",
+        "interpretation": "The two plotted populations cannot support a universal lead.",
+        "adaptation": "Name the omitted population and report the exception next to a focused sweep.",
+        "limits": "The authors call the methods indistinguishable here. Rounded means cannot establish significance.",
+        "evidence": "reported results",
+        "grouping": "one row per setting"
+      }
+    ]
   }
 }

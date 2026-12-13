@@ -1,6 +1,7 @@
 """Evidence and reading gates for structured body comparisons, after ordinary eligibility."""
 
 import re
+from math import isfinite
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
@@ -192,6 +193,17 @@ def recipe(c, mark, row):
     )
 
 
+def valid_settings(settings):
+    """Check each population's declared measurements before accepting a complete grid."""
+    return isinstance(settings, dict) and bool(settings) and all(
+        isinstance(facet, str) and facet.strip()
+        and isinstance(xs, list) and len(xs) >= 2
+        and all(type(x) in (float, int) and isfinite(x) for x in xs)
+        and all(a < b for a, b in zip(xs, xs[1:]))
+        for facet, xs in settings.items()
+    )
+
+
 def allocate(c, mark, variant, view, shown, needed, issues):
     """Assign readings only to implemented components with a specific join."""
     r = c["reading"]
@@ -211,6 +223,21 @@ def allocate(c, mark, variant, view, shown, needed, issues):
             issues.append("Declare the complete ordered method key")
             methods = []
         shown |= {"trajectories", "crossings"}
+        if "settings" in c or variant == "sampled":
+            settings = c.get("settings")
+            if not valid_settings(settings):
+                issues.append("Declare increasing measured settings for each population.")
+            elif variant == "sampled":
+                if not all(3 <= len(xs) <= 9 for xs in settings.values()):
+                    issues.append("Use a short sweep of three to nine settings per population.")
+                if (len(methods) != 2 or c["measure"] != "absolute" or c["transform"] != "native"
+                        or c["reference"]["kind"] != "none" or c["eligibility"] != "none"
+                        or c["uncertainty"] != "none" or c["pairing"] == "none"
+                        or c["question"] != "ordered" or c.get("annotations")):
+                    issues.append("Use two matched native series without a filter or reference.")
+                shown.update(local)
+            elif len({tuple(xs) for xs in settings.values()}) > 1:
+                issues.append("This arrangement needs the same settings in every population.")
         if (
             c["measure"] in ("ratio", "difference")
             and c["reference"]["kind"] == "fixed"
@@ -410,6 +437,8 @@ def decide(task, candidates, blocked, use_feedback):
             faults = list(issues)
             version = view.get("lesson", row.get("lesson"))
             lesson = studies.get(version)
+            extra = set(lesson.get("requires", [])) if lesson else set()
+            missing_here = sorted(set(missing) | (extra - set(task["inputs"])))
             if (version or row.get("uncertainty_kind") == "prediction") and (
                 not lesson or lesson["mark"] != mark
             ):
@@ -424,14 +453,14 @@ def decide(task, candidates, blocked, use_feedback):
             loss = needed - primary
             if layouts:
                 loss, allocation, support = allocate(c, mark, variant, view, primary, needed, faults)
-            ok = avail is not None and not (loss or missing or veto or faults)
+            ok = avail is not None and not (loss or missing_here or veto or faults)
             assessment = dict(
                 mark=mark,
                 pattern=pattern,
                 eligible=ok,
                 direct=sorted(primary),
                 lost=sorted(loss),
-                missing=missing,
+                missing=missing_here,
                 issues=faults,
                 veto=veto,
                 feedback=feedback,

@@ -330,6 +330,8 @@ def generate(brief, data, out, *, preview=None, decision=None):
             caption = plan["reading"]["caption"] + " " + plan["support"]
             if plan["mark"] in ("prediction-bands", "rolling-pair"):
                 caption = band_views.caption(plan, page.used)
+            elif plan["mark"] == "absolute-series" and plan.get("variant") == "sampled":
+                caption = traces.sampled_caption(plan, page.used)
             (dest / "caption.txt").write_text(caption + "\n")
             if plan["allocation"]["table"]:
                 table = list(companion(plan, rows))

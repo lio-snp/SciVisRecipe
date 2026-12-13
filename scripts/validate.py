@@ -178,6 +178,7 @@ def check_applied_studies():
         require(row, "hold vary lesson location condition check omit drawing reference source "
                 "inspection image primitives micro role perspective", key)
         check(key in active and row["mark"] in comparison.AUTOMATIC, key)
+        check(set(row.get("requires", [])) <= set(planning.INPUTS), key)
         check(row["state"] == lineage.NODES[key]["state"] and not row["evidence_for_claim"], key)
         check(set(row["primitives"]) <= library.load("primitives").keys(), key)
         check(set(row["micro"]) <= library.load("micro").keys(), key)

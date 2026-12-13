@@ -307,5 +307,17 @@
       }
     ],
     "reason": "Read the cost of a narrower envelope at the same time as its local misses. A pooled rate conceals shortfalls."
+  },
+  {
+    "ref": "sampled-pair@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "geometry-sweep@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "See each observed pair, including coincident endpoints, without converting methods into a sequence of winners."
   }
 ]

@@ -1,0 +1,24 @@
+{
+  "choice": "absolute-series.sampled",
+  "why": "The reader needs the last sampled Scout lead and the first Grid lead. Only this proposal labels both budgets and marks all observations. Keep the caption with the plot to identify the two panels.",
+  "previews": {
+    "absolute-series.aligned": {
+      "path": "previews/absolute-series.aligned",
+      "observation": "Each decline is traceable but locating the switch requires comparing heights on separate axes.",
+      "sha256": "c6cc8bdf7ba000119d034e28e189908b28100dcd6db87b362eb071dbb72bd6f2",
+      "proof_sha256": "17c9cd4e24c6317bd0a7a923dba62a61a6d1e04a06d229111b13f4852ddb981c"
+    },
+    "absolute-series.overlay": {
+      "path": "previews/absolute-series.overlay",
+      "observation": "Both methods can be compared and the panel labels are self-contained. The bends at 35 and 65 lack markers. The endpoint star hides the other symbol.",
+      "sha256": "6432ed44e63914ac3a81ce3df8aed7d13c3b59611d946e25ac33ba1a84e67b8a",
+      "proof_sha256": "2bd5495e3d7ba7a1cefe1edd2d578b130f9331594238acc797c81251fe4aca6e"
+    },
+    "absolute-series.sampled": {
+      "path": "previews/absolute-series.sampled",
+      "observation": "The seven measured settings and the composite terminal symbol survive. The caption identifies the panels. The vertical scales differ.",
+      "sha256": "5994b3e6d22a4a305eb7e95d87a6abd8da8ee350cdab2614482d05f7ed31ac18",
+      "proof_sha256": "1061f27931bd225b3c01cf56c14b4ced97d3102ea0842af70e20e3f33b427550"
+    }
+  }
+}

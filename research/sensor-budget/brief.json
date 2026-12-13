@@ -1,0 +1,98 @@
+{
+  "claim": "The lower reconstruction error can change with the sampling budget.",
+  "prior": "A sampler that leads on a sparse record will keep its lead at every budget.",
+  "gap": "Do the two samplers exchange places on a burst, and what happens when every sensor is read?",
+  "position": "experiment",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "objects": [
+    "metric"
+  ],
+  "audience": "specialist",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "inputs": [
+    "matched_conditions",
+    "metric_values",
+    "metric_units",
+    "ordered_states",
+    "paired_ids"
+  ],
+  "comparison": {
+    "duty": "main_results",
+    "question": "ordered",
+    "subfield": "spatial sensing",
+    "structure": "matched operating points",
+    "variable": "sampling fraction",
+    "axis": "Sensors read (%)",
+    "facets": "Signal family",
+    "metric": "Reconstruction RMSE",
+    "unit": "mV",
+    "direction": "lower",
+    "measure": "absolute",
+    "reference": {
+      "kind": "none",
+      "name": "No denominator"
+    },
+    "pairing": "Same complete field and acquisition budget within each family.",
+    "transform": "native",
+    "method": "Scout",
+    "methods": [
+      "Scout",
+      "Grid"
+    ],
+    "identity": {
+      "Scout": "#125981",
+      "Grid": "#BC4A16"
+    },
+    "eligibility": "none",
+    "uncertainty": "none",
+    "precision": 3,
+    "missing": "All scheduled fractions supplied for both samplers. No extrapolation.",
+    "must": [
+      "order",
+      "trend",
+      "identity",
+      "magnitude"
+    ],
+    "reading": {
+      "first": "At the same sensor budget, see when the smaller error changes hands.",
+      "primary": [
+        "trajectories",
+        "identity",
+        "order",
+        "absolute",
+        "trend"
+      ],
+      "caption": "Synthetic sensor fields. Both samplers use the same number of readings. Error is measured across the full field. All sensors are observed at 100%.",
+      "verify": "Match test fields within budget, check both complete schedules and the full-information limit. No replicate inference."
+    },
+    "settings": {
+      "Smooth": [
+        10,
+        20,
+        35,
+        50,
+        65,
+        80,
+        100
+      ],
+      "Burst": [
+        10,
+        20,
+        35,
+        50,
+        65,
+        80,
+        100
+      ]
+    },
+    "style": {
+      "publication": "double",
+      "typography": "scientific",
+      "palette": "mineral",
+      "marks": "light"
+    },
+    "width_pt": 440
+  }
+}

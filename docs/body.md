@@ -68,6 +68,14 @@ The [transit example](../research/transit-forecast/README.md) asks two questions
 * To relate local loss to cost, ask for `rolling_coverage` and `rolling_width`. Supply `window` in samples and `target` as a fraction. Use at least two complete windows. Match the inclusive last observation on both axes. A window minimum and the rate for a prespecified event can differ.
 * Use `facet,x,pair_id,method,observed,lower,upper,unit,horizon`. Each method must have exactly one row per timestamp on the same regular grid, the same measured value and ID, one facet, one lead and one unit. Declare `cadence` and `horizon` to check them against the study. Without these the adapter checks internal consistency only. It cannot detect shared missing endpoints or certify a nominal level. Separate unmatched leads and irregular sampling for a different design.
 
+### Compare methods at tested settings
+
+Ask `python3 scripts/find.py --query "How do two models compare across budgets?"`. A [source study](../learning/cases/operating-points/README.md) separates a fixed pair on a short sweep from the best eligible member of a pool. Decide whether a vertical gap or its exact magnitude belongs in the main reading. Do not discard a table's unplotted exception.
+
+For a [worked example](../research/sensor-budget/README.md), declare `question=ordered`, the two named `methods`, an absolute native metric, a real `pairing`, no filter, reference, uncertainty or anchors, and `comparison.settings` as a mapping from facet names to increasing numerical settings. Supply `paired_ids`, `matched_conditions` and `ordered_states` alongside the metric evidence. This adapter handles three to nine settings per facet. It allows different grids across populations and requires both methods at every scheduled point within each. Use the existing absolute-series CSV. The renderer checks keys and values, not the provenance of a claimed pair.
+
+The new proposal marks every observation. Request `sampled` in `reading.primary` only if that reading is essential. Otherwise compare the available alternatives first. Within-population scales can exaggerate between-population differences. Take the caption with the plot or explicitly request `reading.panel_header` for a standalone graphic. If labels collide, adjust placement or use another proposal. Avoid this treatment for aggregates, sparse eligibility, changing comparators or unknown settings. The pre-existing ratio and table options retain their own evidence requirements.
+
 ### How to connect the next source
 
 1. Preserve the inspected source in [paper roles](../knowledge/paper_roles.json) and point the relationship route to the local observation and original reconstruction. Record the visible reading, interpretation and limits. Keep restricted artwork out of the repository.

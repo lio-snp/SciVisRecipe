@@ -1,0 +1,90 @@
+{
+  "baseline": "adaa65d0a90c0a31b99ae285e66f435495a2fbbc",
+  "inputs": {
+    "brief": "ec95523a3972b84d91b5632471293254114ec60d4a1118714fc76c3f91f33c9f",
+    "data": "859a0a1784c44545590f8bfb31fd5441c401f23de9cab950a53a95876b450298"
+  },
+  "before": {
+    "absolute-series.aligned": "c6cc8bdf7ba000119d034e28e189908b28100dcd6db87b362eb071dbb72bd6f2",
+    "absolute-series.overlay": "6432ed44e63914ac3a81ce3df8aed7d13c3b59611d946e25ac33ba1a84e67b8a"
+  },
+  "after": {
+    "absolute-series.aligned": "c6cc8bdf7ba000119d034e28e189908b28100dcd6db87b362eb071dbb72bd6f2",
+    "absolute-series.overlay": "6432ed44e63914ac3a81ce3df8aed7d13c3b59611d946e25ac33ba1a84e67b8a",
+    "absolute-series.sampled": "5994b3e6d22a4a305eb7e95d87a6abd8da8ee350cdab2614482d05f7ed31ac18"
+  },
+  "queries": {
+    "Compare MODELS across budgets": [
+      [],
+      [
+        "selectivenet-f2"
+      ]
+    ],
+    "How do algorithms differ at different budgets?": [
+      [],
+      [
+        "selectivenet-f2"
+      ]
+    ],
+    "How does selective risk vary with coverage?": [
+      [],
+      [
+        "selectivenet-f2"
+      ]
+    ],
+    "不同采样比例下两种算法的误差如何变化？": [
+      [],
+      [
+        "selectivenet-f2"
+      ]
+    ],
+    "Mean error for one budget": [
+      [],
+      []
+    ],
+    "How did classifiers trade error for abstention?": [
+      [],
+      []
+    ]
+  },
+  "omit": {
+    "action": "defer",
+    "offers": []
+  },
+  "other-domain": {
+    "action": "propose",
+    "offers": [
+      "absolute-series.sampled"
+    ]
+  },
+  "standalone": {
+    "action": "propose",
+    "offers": [
+      "absolute-series.aligned",
+      "absolute-series.overlay",
+      "absolute-series.sampled"
+    ]
+  },
+  "partial": {
+    "action": "propose",
+    "offers": [
+      "absolute-series.aligned",
+      "absolute-series.overlay",
+      "absolute-series.sampled"
+    ],
+    "refused": "ValueError: Require a complete grid and constant dimension per facet."
+  },
+  "unpaired": {
+    "action": "propose",
+    "offers": [
+      "absolute-series.aligned",
+      "absolute-series.overlay"
+    ]
+  },
+  "different": {
+    "action": "propose",
+    "offers": [
+      "absolute-series.sampled"
+    ]
+  }
+}

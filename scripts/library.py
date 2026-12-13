@@ -137,7 +137,8 @@ def applied_studies():
             lesson, version=version, references=[ref], url=source, locator=locator,
             purpose=route["relationship"], limit=lesson["condition"], evidence_for_claim=False,
             composition=view["pattern"], inspection=route["inspection"],
-            inputs=sorted(set(view["requires"]) | set(patterns[view["pattern"]]["requires"])),
+            inputs=sorted(set(view["requires"]) | set(patterns[view["pattern"]]["requires"])
+                          | set(lesson.get("requires", []))),
             graphic=view["graphic"], readings=view["shows"],
             image=route["image"], figure=route["image"])
     return records

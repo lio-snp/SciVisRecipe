@@ -1,0 +1,31 @@
+{
+  "id": "operating-points",
+  "state": "candidate",
+  "reference": "selectivenet-f2",
+  "version": 1,
+  "source": "https://proceedings.mlr.press/v97/geifman19a/geifman19a.pdf#page=7",
+  "locator": "PMLR 97, PDF p. 7, Fig. 2 (a,b)",
+  "paper_sha256": "121c044e3fc396f0b274a1bdbbddd1f73f016814ee76a7aed8a6898fb51388f9",
+  "evidence": "synthetic",
+  "artwork": "Original numerical illustration. Publisher artwork stays outside Git.",
+  "width_pt": 440,
+  "height_pt": 143,
+  "plot_face": "DejaVu Sans",
+  "plot_size_pt": 6.45,
+  "dpi": 360,
+  "series": [
+    [
+      "Joint",
+      "SelectiveNet",
+      "s",
+      "#0000ff"
+    ],
+    [
+      "Score",
+      "SR",
+      "o",
+      "#ff0000"
+    ]
+  ],
+  "caption": "Synthetic selective classification. Left A, right B. Selective risk is the percent misclassified among accepted inputs. Points represent constructed operating settings. Curves guide the eye only. Method labels identify roles in the source. Neither training nor evaluation was performed."
+}

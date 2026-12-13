@@ -1,5 +1,8 @@
 {
   "concepts": {
+    "operating_points": ["across budgets", "budget levels", "different budgets", "sampling fractions", "sampling rates", "operating points", "settings", "acceptance rates", "coverage levels", "不同预算", "预算变化", "采样比例", "不同采样率", "覆盖率变化", "不同覆盖率", "工作点"],
+    "risk": ["selective risk", "selective error", "error among accepted", "risk coverage", "选择性风险", "已接受样本的错误率", "拒识风险"],
+    "retention": ["coverage", "fraction accepted", "acceptance rate", "覆盖率", "接受率"],
     "time": ["rolling", "sliding", "moving window", "moving average", "time window", "time windows", "successive windows", "windowed", "over time", "through time", "across time", "time series", "timeline", "time axis", "same clock", "time steps", "each day", "per day", "daily", "hourly", "weekly", "temporal", "滚动", "滑窗", "滑动", "窗口", "时间", "逐日", "每天", "每小时", "时序"],
     "coverage": ["coverage", "hit rate", "hit rates", "miss rate", "miss rates", "fraction covered", "覆盖", "命中率", "漏报率"],
     "width": ["width", "widths", "wider", "widen", "widens", "narrower", "interval length", "interval lengths", "length of the interval", "length of the intervals", "band size", "宽度", "区间宽", "区间长度", "变宽", "变窄"],
@@ -14,6 +17,21 @@
     "horizons": ["horizons", "horizon", "lead times", "lead time", "forecast steps", "steps ahead", "lookahead", "multi step", "forecast lengths", "步长", "预测步", "多步", "提前量", "预测时距"]
   },
   "routes": {
+    "selectivenet-f2": {
+      "any_of": [
+        [
+          "methods",
+          "operating_points"
+        ],
+        [
+          "risk",
+          "retention"
+        ]
+      ],
+      "relationship": "Compare two named methods at each measured setting. Follow each across settings and check convergence using the native values.",
+      "inspection": "learning/cases/operating-points/README.md#reading",
+      "image": "learning/cases/operating-points/full/figure.png"
+    },
     "spci-f4": {
       "any_of": [["time", "coverage", "width"], ["time", "paired_measures"], ["time", "quality", "cost"]],
       "relationship": "Pair two measurements within each dataset. Follow the same method at matching times across the two plots. Check the window length and alignment before comparing changes.",
@@ -28,6 +46,40 @@
     }
   },
   "lessons": {
+    "sampled-pair@1": {
+      "mark": "absolute-series",
+      "example": "research/sensor-budget/full",
+      "reference": "selectivenet-f2",
+      "role": "compare_alternatives",
+      "perspective": "resource",
+      "state": "candidate",
+      "primitives": [
+        "sample",
+        "trajectory"
+      ],
+      "micro": [
+        "budget-match",
+        "contrast"
+      ],
+      "requires": [
+        "matched_conditions",
+        "paired_ids"
+      ],
+      "source": "learning/cases/operating-points/recipe.json",
+      "lesson": "Keep two method identities through a change of order or a tie. Every symbol corresponds to a measured setting.",
+      "hold": "Within each population match the input cohort, setting and metric definition. The methods can act on different subsets.",
+      "vary": "Change the operating setting. Allow populations to have different measured domains.",
+      "location": "At each sampled x compare both markers within one panel. Put an inset circle on the square at an exact tie.",
+      "condition": "Two named methods and a short, complete schedule per population. Compare only within a population. No changing denominators or eligibility filters.",
+      "check": "Check every tick against measured x. Verify apparent ties from the underlying pairs. Name unplotted exceptions and avoid comparing pixel gaps across local scales.",
+      "omit": "Put panel order, endpoint ties and measurement scope in the caption. Send precision, uncertainty and additional comparisons to the table when appropriate.",
+      "drawing": {
+        "line_pt": 0.82,
+        "square_pt": 4.2,
+        "circle_pt": 3.25,
+        "tie_pt": 2.35
+      }
+    },
     "matched-bands@1": {
       "mark": "prediction-bands",
       "example": "research/transit-forecast/full",

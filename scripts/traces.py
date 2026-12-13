@@ -26,8 +26,8 @@ def _series(plan, rows):
         raise ValueError("Provide two to six unique, named methods with a common focal identity.")
     if plan["transform"] not in ("native", "root"):
         raise ValueError("Unsupported display transform")
-    facets = {}
-    keys = {}
+    facets: dict[str, dict[tuple[float, str], tuple[float, bool]]] = {}
+    keys: dict[tuple[str, float], tuple[str, int]] = {}
     for row in rows:
         facet, method = row["facet"], row["method"]
         x, value, d = float(row["x"]), float(row["value"]), int(row["d"])
@@ -39,7 +39,7 @@ def _series(plan, rows):
         ):
             raise ValueError("Check finite data, positive dimensions and positive root operands.")
         pair = row["pair_id"]
-        if not pair or keys.setdefault((facet, x), (pair, d)) != (pair, d):
+        if not pair or not pair.strip() or keys.setdefault((facet, x), (pair, d)) != (pair, d):
             raise ValueError("Match samples and units before comparing methods.")
         if row["ok"] not in ("1", "0") or (row["ok"] == "0" and plan["eligibility"] == "none"):
             raise ValueError("Provide explicit pass flags consistent with the declared test.")
@@ -50,10 +50,15 @@ def _series(plan, rows):
     xs = sorted({x for f, x in keys})
     if len(xs) < 2 or not set(plan.get("annotations", [])) <= set(xs):
         raise ValueError("Use at least two measured conditions and only measured anchors.")
+    settings = plan.get("settings", dict.fromkeys(facets, xs))
+    if set(settings) != set(facets):
+        raise ValueError("Match the declared populations.")
     for facet, panel in facets.items():
-        if len(panel) != len(xs) * len(methods) or len({keys[facet, x][1] for x in xs}) != 1:
+        grid = settings[facet]
+        if ({x for x, _ in panel} != set(grid) or len(panel) != len(grid) * len(methods)
+                or len({keys[facet, x][1] for x in grid}) != 1):
             raise ValueError("Require a complete grid and constant dimension per facet.")
-    return facets, xs
+    return {name: facets[name] for name in settings}, xs
 
 
 def _ranges(panel, names, xs):
@@ -82,21 +87,25 @@ def draw(plan, rows, spec):
     methods, focal = plan["methods"], plan["method"]
     qualified = plan["eligibility"] != "none"
     variant = plan.get("variant", "overlay")
-    if variant not in ("overlay", "aligned"):
-        raise ValueError("Choose an overlay or aligned layout.")
+    if variant not in ("overlay", "aligned", "sampled"):
+        raise ValueError("Unknown series layout.")
+    sampled = variant == "sampled"
+    caption_only = sampled and not plan["reading"].get("panel_header", False)
     strip = variant == "aligned" and qualified
     split = variant == "aligned" and not qualified
     width = spec["width_pt"]
     colors, strokes = spec["colors"], spec["strokes"]
     ink, grid = colors["ink"], colors["grid"]
     cols = min(len(panels), 3 if width >= 430 else 2 if width >= 310 else 1)
-    if split:
+    if split or sampled:
         cols = min(cols, 2)
+    if sampled and width < 400:
+        cols = 1
     nrows = ceil(len(panels) / cols)
     inset = len(panels) < cols * nrows and not split
     status_h = 4 * len(methods) + 5 if strip else 0
-    plot_h = 86 if not split else 50 * len(methods)
-    stride = plot_h + status_h + 39
+    plot_h = 108 if sampled else (86 if not split else 50 * len(methods))
+    stride = plot_h + status_h + (26 if caption_only else 39)
     legend_rows = ceil((len(methods) + 2 * qualified) / (4 if width >= 430 else 2))
     header = 0 if inset else 15 * legend_rows + 6
     height = header + nrows * stride + 10
@@ -125,8 +134,15 @@ def draw(plan, rows, spec):
     shapes[focal] = "*"
     lines = dict(zip(baselines, ["--", ":", (0, (4, 1.5, 1, 1.5)), (0, (6, 2)), (0, (2, 1, 2, 2))]))
     lines[focal] = "-"
+    if sampled:
+        drawing = spec["drawing"]
+        shapes = dict(zip(methods, "so"))
+        page.used.update(settings=plan["settings"], ties={}, panel_order=list(panels))
+        del page.used["marked_conditions"]
 
     def style(name):
+        if sampled:
+            return dict(color=plan["identity"][name], ls="-", lw=drawing["line_pt"])
         return dict(
             color=plan["identity"][name],
             ls=lines[name],
@@ -134,6 +150,9 @@ def draw(plan, rows, spec):
         )
 
     def point(name):
+        if sampled:
+            size = drawing["square_pt" if shapes[name] == "s" else "circle_pt"]
+            return dict(marker=shapes[name], ms=size, mew=0)
         return dict(marker=shapes[name], ms=5.5 if name == focal else 3.2, mew=0.55)
 
     def frame(names, x, top, h, bottom, cut=None):
@@ -159,6 +178,8 @@ def draw(plan, rows, spec):
             ax.yaxis.set_major_formatter(lambda v, p: _num(v))
         ax.set_xticks(ticks if bottom else [])
         ax.xaxis.set_major_formatter(lambda v, p: f"{v:g}")
+        if sampled:
+            ax.set_xticks(ticks, [str(v) for v in ticks])
         ax.spines[["top", "right"]].set_visible(False)
         ax.spines["bottom"].set_visible(bottom)
         if bottom:
@@ -168,7 +189,7 @@ def draw(plan, rows, spec):
         ax.tick_params(direction="out", colors=ink, length=2, width=0.45, pad=2)
         for label in ax.get_xticklabels() + ax.get_yticklabels():
             label.set(**font("tick"))
-        ax.grid(axis="y", lw=strokes["grid"]["width_pt"], color=grid)
+        ax.grid(axis="both" if sampled else "y", lw=strokes["grid"]["width_pt"], color=grid)
         if strip:
             for anchor in anchors:
                 ax.axvline(anchor, color=colors["slate"], lw=0.5, ls=(0, (2, 2)), zorder=0)
@@ -186,7 +207,14 @@ def draw(plan, rows, spec):
     for i, (facet, panel) in enumerate(panels.items()):
         x = 16 + cell * (i % cols) + 28
         top = header + (i // cols) * stride + 17
-        page.text(x, top - 10, facet, "panel_label")
+        if sampled:
+            xs = ticks = marks = plan["settings"][facet]
+            margin = (xs[-1] - xs[0]) * 0.055
+            limits = xs[0] - margin, xs[-1] + margin
+        if caption_only:
+            top -= 13
+        else:
+            page.text(x, top - 10, facet, "panel_label")
         ranges = _ranges(panel, methods, xs)
         if split:
             groups = [
@@ -202,6 +230,19 @@ def draw(plan, rows, spec):
         else:
             groups = [(frame(methods, x, top, plot_h, True), methods)]
         for ax, names in groups:
+            if sampled:
+                square, circle = methods
+                ties = [t for t in xs if panel[t, square][0] == panel[t, circle][0]]
+                page.used["ties"][facet] = ties
+                for name in methods:
+                    ax.plot(xs, [panel[t, name][0] for t in xs], **style(name))
+                    visible = [t for t in xs if name == square or t not in ties]
+                    ax.plot(visible, [panel[t, name][0] for t in visible], ls="none",
+                            color=plan["identity"][name], zorder=3, **point(name))
+                ax.plot(ties, [panel[t, circle][0] for t in ties], ls="none", marker="o",
+                        color=plan["identity"][circle], ms=drawing["tie_pt"], mec="white",
+                        mew=0.42, zorder=4)
+                continue
             for name in reversed([focal, *baselines]):
                 if name not in names:
                     continue
@@ -277,4 +318,19 @@ def draw(plan, rows, spec):
     )
     page.text(9, height / 2, ytitle, "axis_label", align="center", rotation=90)
     page.text(width / 2, height - 7, plan["axis"], "axis_label", align="center")
+    if sampled:
+        fig.canvas.draw()
+        for panel_ax in fig.axes[1:]:
+            boxes = [tick.get_window_extent() for tick in panel_ax.get_xticklabels()]
+            if any(a.x1 + 2 > b.x0 for a, b in zip(boxes, boxes[1:])):
+                raise ValueError("Measured ticks collide. Widen the placement or use another view.")
     return page
+
+
+def sampled_caption(plan, used):
+    panels = []
+    for facet in used["panel_order"]:
+        tied = ", ".join(str(x) for x in used["ties"][facet])
+        panels.append(f"{facet} (equal at {tied})" if tied else facet)
+    return (f'{plan["reading"]["caption"]} Read {" then ".join(panels)}. '
+            f'Compare within panels. Scales may differ. {plan["support"]}')

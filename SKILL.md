@@ -33,6 +33,8 @@ When writing back a new lesson, run the same unnamed brief before and after the 
 
 For an opening or a crowded placement use [the scene decisions](docs/scenes.md). Record the concrete entry, visible tension and basis, dominant scene, available materials, expansion and compression, and expected visual transfer. Add `presentation` to the brief as in [the rim comparison](scenes/rim/brief.json). Inspect the returned views and lettering after checking the evidence decision. A lookup, an existing figure or a missing measurement may end the drawing task here.
 
+For an operating sweep, distinguish the two methods you want to follow from a comparator that changes with eligibility. Recover the planned settings by population before joining observations. Compare the [sampled-pair study](learning/cases/operating-points/README.md) with its [use on sensor budgets](research/sensor-budget/README.md). Check which exceptions the table preserves and whether a reported crossover is merely an interpolated crossing.
+
 ## 2. Look at the source figures before drawing
 
 For a body figure, try a reading question such as `python3 scripts/find.py --query "How do forecast bands track the same observations at different horizons?"`. Inspect the linked source, reconstruction and limits. Ask what would disappear if you reduced a sequence to averages. The [interval study](learning/cases/width-at-target/spci/README.md) separates local conditions, TeX subcaptions and the full caption. Carry the source's choice to omit a headline when labels suffice. A relationship match suggests a precedent and supplies no missing measurements or ranking points.

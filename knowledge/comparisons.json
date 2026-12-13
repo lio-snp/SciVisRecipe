@@ -68,6 +68,15 @@
           "anchor_status",
           "full_support"
         ]
+      },
+      "sampled": {
+        "lesson": "sampled-pair@1",
+        "first": "Compare the two values at each measured setting, then follow each method across settings.",
+        "support": "Only symbols denote observations. Segments are guides.",
+        "compress": "Use local scales for within-panel comparisons. Keep one shared method key.",
+        "local": [
+          "sampled"
+        ]
       }
     },
     "example": {
