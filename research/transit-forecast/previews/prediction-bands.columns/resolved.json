@@ -383,25 +383,17 @@
     "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
     "hold": "Observed sample IDs, times, units, lead and axis limits.",
     "vary": "One forecast system per panel.",
-    "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+    "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
     "location": "Observations in front of each interval with one common scale."
   },
   "review_checks": [
-    "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+    "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
     "Inspect escapes at transitions. A thinner band can miss more observations."
   ],
   "option": "prediction-bands.columns",
-  "height_pt": 150.0,
+  "height_pt": 137.0,
   "used": {
     "roles": [
-      {
-        "role": "panel_title",
-        "color": "ink"
-      },
-      {
-        "role": "annotation",
-        "color": "ink"
-      },
       {
         "role": "tick",
         "color": "ink"
@@ -433,6 +425,7 @@
         "above": 8
       }
     },
+    "summary_location": "caption",
     "min_text_pt": 7.5,
     "source_sha256": "919b64d10cc1f052e467dd85bd0fee8e3a8acd2f57cfb8599d903751c670377e",
     "mark": "prediction-bands"

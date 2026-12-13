@@ -114,6 +114,8 @@ def required(c):
             not isinstance(r.get(k), str) or not r[k].strip() for k in ("first", "caption", "verify")
         ):
             raise ValueError("State the first reading, neighboring caption and verification duty")
+        if not isinstance(r.get("panel_header", False), bool):
+            raise ValueError("Set reading.panel_header to true or false.")
         for channel in ("primary", "local", "table"):
             if not isinstance(r.get(channel, []), list) or not all(
                 isinstance(v, str) for v in r.get(channel, [])
@@ -289,6 +291,9 @@ def allocate(c, mark, variant, view, shown, needed, issues):
         ),
         compress=view.get("compress", "Use one explanation per distinct reading."),
     )
+    if mark == "prediction-bands":
+        allocation["panel_header"] = r.get("panel_header", False)
+        allocation["summary_location"] = "panel" if allocation["panel_header"] else "caption"
     return lost, allocation, support
 
 

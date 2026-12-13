@@ -133,8 +133,12 @@ class VisualLessonTests(unittest.TestCase):
             decision = read(CASE / "decision.json")
             for key in keys:
                 spec = read(root / key / "resolved.json")
-                titles = [r["color"] for r in spec["used"]["roles"] if r["role"] == "panel_title"]
-                self.assertEqual(set(titles), {"ink"})
+                roles = {r["role"] for r in spec["used"]["roles"]}
+                self.assertFalse(roles & {"panel_title", "annotation"})
+                caption = (root / key / "caption.txt").read_text()
+                self.assertIn("Top to bottom" if key.endswith("rows") else "Left to right", caption)
+                self.assertIn("Fixed (114/141 covered, mean width 0.180 pp)", caption)
+                self.assertIn("Phase-aware (131/141 covered, mean width 0.251 pp)", caption)
                 self.assertEqual(spec["identities"], read(brief)["comparison"]["identity"])
                 proof = root / key / "proof.json"
                 entry = decision["previews"][key]
@@ -156,3 +160,19 @@ class VisualLessonTests(unittest.TestCase):
                 self.assertEqual(read(root / "variant" / "resolved.json")["drawing"]["alpha"], 0.63)
                 with self.assertRaisesRegex(ValueError, "changed since review"):
                     body.generate(brief, csv, root / "final", decision=root / "decision.json")
+
+    def test_panel_heading_requires_an_explicit_request(self):
+        task = read(CASE / "brief.json")
+        reading = task["comparison"]["reading"]
+        reading["panel_header"] = "false"
+        with self.assertRaisesRegex(ValueError, "panel_header"):
+            planning.select(task)
+        reading["panel_header"] = True
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            body.save(root / "brief.json", task)
+            body.generate(root / "brief.json", CASE / "observations.csv", root / "proof",
+                          preview="prediction-bands.rows")
+            spec = read(root / "proof/resolved.json")
+            self.assertIn({"role": "panel_title", "color": "ink"}, spec["used"]["roles"])
+            self.assertNotIn("114/141", (root / "proof/caption.txt").read_text())

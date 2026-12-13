@@ -42,3 +42,9 @@ The same two briefs at `6693478` both deferred with a replicate-spread requireme
 On 13 December 2026 the owner objected to the colored method names above the panels in `459c18b`. The earlier blind reading concerns that version. The two panels lack a separate key, so each keeps its direct method name in the same ink as the axis text. The bands still carry method color. A subcaption that already names a method can make the label redundant.
 
 Local review covered both arrangements in color and grayscale, PNG, PDF and SVG. The changed PNG pixels were confined to the identifiers. The rolling diagnostic's drawing and input data were unchanged. The preference applies to the lettering. Acceptance of the revised figure remains open.
+
+### Default after 71a2970
+
+The owner subsequently asked to remove the entire header by default. The two current proofs omit the method and numeric row above each panel and reclaim the space. Keep the accompanying caption with the artwork. It names the methods in panel order with their covered counts and mean widths, including in grayscale. For a standalone comparison where the caption cannot travel with the plot, `comparison.reading.panel_header=true` restores the neutral row from `71a2970`.
+
+On 13 December 2026 the coordinator reviewed the 504 × 235 pt stack and 504 × 137 pt compact alternative in PDF, grayscale, SVG and PNG, and a 252 pt single-column stack. The earlier first reading predates this change. The optional stacked header reproduced the previous PNG exactly. The rolling diagnostic retained its original proof.

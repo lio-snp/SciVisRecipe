@@ -47,7 +47,7 @@
       "location": "Observations in front of each interval with one common scale.",
       "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
       "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
-      "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+      "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
       "drawing": {
         "alpha": 0.25,
         "point_pt": 1.95,

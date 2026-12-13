@@ -804,7 +804,7 @@
               "prediction-bands"
             ],
             "author": "owner",
-            "revision": "459c18b",
+            "revision": "71a2970",
             "dimension": "typography",
             "decision": "conditional guidance",
             "source": "research/transit-forecast/review.md#panel-identifiers",
@@ -815,7 +815,7 @@
             "inherit": false,
             "adjustment": 0,
             "later_evidence": null,
-            "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+            "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
             "via": [
               "time-alignment"
             ]
@@ -849,7 +849,9 @@
           "validate": "Check right endpoints, the complete windows and the fraction covered.",
           "first": "Compare shapes side by side at a shared scale.",
           "binding": "Match facet, condition, method, native unit and paired observations.",
-          "compress": "Share the vertical scale and repeat the observation path."
+          "compress": "Share the vertical scale and repeat the observation path.",
+          "panel_header": false,
+          "summary_location": "caption"
         }
       },
       {
@@ -885,7 +887,7 @@
               "prediction-bands"
             ],
             "author": "owner",
-            "revision": "459c18b",
+            "revision": "71a2970",
             "dimension": "typography",
             "decision": "conditional guidance",
             "source": "research/transit-forecast/review.md#panel-identifiers",
@@ -896,7 +898,7 @@
             "inherit": false,
             "adjustment": 0,
             "later_evidence": null,
-            "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+            "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
             "via": [
               "time-alignment"
             ]
@@ -930,7 +932,9 @@
           "validate": "Check right endpoints, the complete windows and the fraction covered.",
           "first": "Follow the same time vertically through stacked method panels.",
           "binding": "Match facet, condition, method, native unit and paired observations.",
-          "compress": "Share the clock and show the interval and observations in each row."
+          "compress": "Share the clock and show the interval and observations in each row.",
+          "panel_header": false,
+          "summary_location": "caption"
         }
       },
       {

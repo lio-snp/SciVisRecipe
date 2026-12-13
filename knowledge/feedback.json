@@ -755,7 +755,7 @@
       "targets": ["time-alignment"],
       "encodings": ["prediction-bands"],
       "author": "owner",
-      "revision": "459c18b",
+      "revision": "71a2970",
       "dimension": "typography",
       "decision": "conditional guidance",
       "source": "research/transit-forecast/review.md#panel-identifiers",
@@ -764,7 +764,7 @@
       "inherit": false,
       "adjustment": 0,
       "later_evidence": null,
-      "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping."
+      "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors."
     }
   ]
 }

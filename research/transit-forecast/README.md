@@ -4,7 +4,7 @@ The [question](question.md) specifies one simulated star and 141 successive one-
 
 ![Same synthetic light curve with two one-minute forecast intervals](full/figure.png)
 
-**One event, nominal 90% intervals.** Points are the same observations in both panels. Open circles fall outside the bounds. Fixed saves 28.18% in mean width relative to Phase-aware. It misses low observations around ingress and high observations around egress. Both systems miss above the upper bound at minutes +1 through +5. [PDF](full/figure.pdf) · [SVG](full/figure.svg) · [Caption](full/caption.txt) · [Compact alternative](previews/prediction-bands.columns/figure.png)
+**One event, nominal 90% intervals.** Top, Fixed covers 114/141 observations at a mean width of 0.180 percentage points. Bottom, Phase-aware covers 131/141 at 0.251. Open circles fall outside the bounds. Fixed saves 28.18% in mean width relative to Phase-aware. Both systems miss above the upper bound at minutes +1 through +5. The compact arrangement follows the same order from left to right. [PDF](full/figure.pdf) · [SVG](full/figure.svg) · [Caption](full/caption.txt) · [Compact alternative](previews/prediction-bands.columns/figure.png)
 
 ![Rolling coverage and width of the same paired forecasts](diagnostic/figure.png)
 
@@ -36,6 +36,6 @@ The final commands replay a review bound to the archived previews. If a font or 
 | --- | --- | --- | --- |
 | Where did a forecast miss? | Repeat the observations and scale. Change the band. | [Fig. 5 reading](../../learning/cases/width-at-target/spci/README.md#fig-5) → `matched-bands@1` → [selection](full/selection.json) → [drawing](full/resolved.json). | Different measurements, leads or sample grids need reconciliation. |
 | Did saving width cost coverage at that time? | Keep the method, clock and window. Change the measured quantity. | [Fig. 4 reading](../../learning/cases/width-at-target/spci/README.md#fig-4) → `rolling-pair@1` → [selection](diagnostic/selection.json) → [drawing](diagnostic/resolved.json). | Aggregate rates cannot recover the trial path. No window, no local rate. |
-| How much narrower on average? | Compare endpoint differences on the same 141 times. | One sentence and the two local values suffice. | This comparison cannot attribute an effect to a phase rule. |
+| How much narrower on average? | Compare endpoint differences on the same 141 times. | The caption pairs both means with their methods. | This comparison cannot attribute an effect to a phase rule. |
 
 Use the [integration guide](../../docs/body.md#apply-a-lesson-to-a-new-comparison) to add a different reading. This exercise uses invented measurements and a known design precedent. It gives no evidence of forecast calibration or independent transfer to new research.

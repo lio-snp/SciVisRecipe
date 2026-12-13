@@ -144,7 +144,7 @@
             "prediction-bands"
           ],
           "author": "owner",
-          "revision": "459c18b",
+          "revision": "71a2970",
           "dimension": "typography",
           "decision": "conditional guidance",
           "source": "research/transit-forecast/review.md#panel-identifiers",
@@ -155,7 +155,7 @@
           "inherit": false,
           "adjustment": 0,
           "later_evidence": null,
-          "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+          "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
           "via": [
             "time-alignment"
           ]
@@ -251,7 +251,7 @@
         "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
         "binding": "Observed sample IDs, times, units, lead and axis limits.",
         "review_checks": [
-          "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+          "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
           "Inspect escapes at transitions. A thinner band can miss more observations."
         ],
         "lesson": {
@@ -273,7 +273,7 @@
           "location": "Observations in front of each interval with one common scale.",
           "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
           "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
-          "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+          "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
           "drawing": {
             "alpha": 0.25,
             "point_pt": 1.95,
@@ -345,7 +345,9 @@
           "validate": "Check the same observation, forecast lead and limits at every target time.",
           "first": "Compare shapes side by side at a shared scale.",
           "binding": "Observed sample IDs, times, units, lead and axis limits.",
-          "compress": "Share the vertical scale and repeat the observation path. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+          "compress": "Share the vertical scale and repeat the observation path. Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
+          "panel_header": false,
+          "summary_location": "caption"
         },
         "renderer": "automatic"
       },
@@ -382,7 +384,7 @@
             "location": "Observations in front of each interval with one common scale.",
             "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
             "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
-            "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+            "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
             "drawing": {
               "alpha": 0.25,
               "point_pt": 1.95,
@@ -486,7 +488,7 @@
             "prediction-bands"
           ],
           "author": "owner",
-          "revision": "459c18b",
+          "revision": "71a2970",
           "dimension": "typography",
           "decision": "conditional guidance",
           "source": "research/transit-forecast/review.md#panel-identifiers",
@@ -497,7 +499,7 @@
           "inherit": false,
           "adjustment": 0,
           "later_evidence": null,
-          "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+          "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
           "via": [
             "time-alignment"
           ]
@@ -593,7 +595,7 @@
         "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
         "binding": "Observed sample IDs, times, units, lead and axis limits.",
         "review_checks": [
-          "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+          "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
           "Inspect escapes at transitions. A thinner band can miss more observations."
         ],
         "lesson": {
@@ -615,7 +617,7 @@
           "location": "Observations in front of each interval with one common scale.",
           "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
           "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
-          "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+          "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
           "drawing": {
             "alpha": 0.25,
             "point_pt": 1.95,
@@ -687,7 +689,9 @@
           "validate": "Check the same observation, forecast lead and limits at every target time.",
           "first": "Follow the same time vertically through stacked method panels.",
           "binding": "Observed sample IDs, times, units, lead and axis limits.",
-          "compress": "Share the clock and show the interval and observations in each row. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+          "compress": "Share the clock and show the interval and observations in each row. Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
+          "panel_header": false,
+          "summary_location": "caption"
         },
         "renderer": "automatic"
       },
@@ -724,7 +728,7 @@
             "location": "Observations in front of each interval with one common scale.",
             "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
             "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
-            "omit": "Keep the shared conclusion in the caption. Print the method and local values next to their own panel.",
+            "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
             "drawing": {
               "alpha": 0.25,
               "point_pt": 1.95,
@@ -1132,7 +1136,7 @@
               "prediction-bands"
             ],
             "author": "owner",
-            "revision": "459c18b",
+            "revision": "71a2970",
             "dimension": "typography",
             "decision": "conditional guidance",
             "source": "research/transit-forecast/review.md#panel-identifiers",
@@ -1143,7 +1147,7 @@
             "inherit": false,
             "adjustment": 0,
             "later_evidence": null,
-            "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+            "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
             "via": [
               "time-alignment"
             ]
@@ -1177,7 +1181,9 @@
           "validate": "Check the same observation, forecast lead and limits at every target time.",
           "first": "Compare shapes side by side at a shared scale.",
           "binding": "Observed sample IDs, times, units, lead and axis limits.",
-          "compress": "Share the vertical scale and repeat the observation path. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+          "compress": "Share the vertical scale and repeat the observation path. Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
+          "panel_header": false,
+          "summary_location": "caption"
         }
       },
       {
@@ -1210,7 +1216,7 @@
               "prediction-bands"
             ],
             "author": "owner",
-            "revision": "459c18b",
+            "revision": "71a2970",
             "dimension": "typography",
             "decision": "conditional guidance",
             "source": "research/transit-forecast/review.md#panel-identifiers",
@@ -1221,7 +1227,7 @@
             "inherit": false,
             "adjustment": 0,
             "later_evidence": null,
-            "lesson": "Keep necessary panel identifiers in normal text ink. Let the bands carry the method colors. Drop redundant identifiers when a subcaption or key provides the same mapping.",
+            "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
             "via": [
               "time-alignment"
             ]
@@ -1255,7 +1261,9 @@
           "validate": "Check the same observation, forecast lead and limits at every target time.",
           "first": "Follow the same time vertically through stacked method panels.",
           "binding": "Observed sample IDs, times, units, lead and axis limits.",
-          "compress": "Share the clock and show the interval and observations in each row. Keep the shared conclusion in the caption. Print the method and local values next to their own panel."
+          "compress": "Share the clock and show the interval and observations in each row. Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
+          "panel_header": false,
+          "summary_location": "caption"
         }
       },
       {
@@ -1551,9 +1559,9 @@
         "grouping": "one trajectory across alternative methods"
       }
     ],
-    "rationale": "The question asks which observations escape on each edge. The aligned minutes separate the cluster above the trough while leaving the same y limits and local counts."
+    "rationale": "Vertical alignment lets the reader follow a single minute across both intervals and distinguish adjacent misses. The caption supplies the method order and summary values."
   },
-  "reason": "The question asks which observations escape on each edge. The aligned minutes separate the cluster above the trough while leaving the same y limits and local counts.",
+  "reason": "Vertical alignment lets the reader follow a single minute across both intervals and distinguish adjacent misses. The caption supplies the method order and summary values.",
   "hierarchy": {
     "focal": "During which portions of the transit does the observation leave each interval, and on which side?",
     "compress": [],

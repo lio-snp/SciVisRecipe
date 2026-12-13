@@ -55,7 +55,7 @@ Decide separately whether the reader needs an identifier, condition, object name
 
 Identify each text owner before choosing a boundary. Compare an open treatment with the proposed group in a dense scene. Trace modules through their ports, distinguish a function from its surrounding operation and keep explanatory groups out of the computation. Check the reference’s material, visual weight, empty space and lettering against the actual location in the new drawing.
 
-Use normal text ink for method names above comparison panels. Keep identity colors on the data marks. Omit a repeated label if a nearby key or subcaption already identifies the panel unambiguously.
+Leave panel headers off by default. Use the paper caption, subcaptions or a shared key for method order and summary statistics. Add a neutral header only when the specific comparison would otherwise be ambiguous, for example in a standalone figure. Preserve axis labels, units and essential scientific annotations.
 
 ## 4. Draw and render
 

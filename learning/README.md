@@ -20,7 +20,7 @@ Retain the [v0.1 scope and maturity ledger](../docs/progress.md) and [roadmap](.
 
 An opening scene can introduce an object and a conflict. A method view should expose operations. A results view can preserve identifiable methods through a sweep or retain cumulative states in an ablation. A diagnostic needs the context of a failure. Figure number alone determines none of these. Share the evidence with a keyed table, a caption and prose.
 
-Use the existing UT Austin and HKU families as starting points. Inspect the actual exported faces and avoid treating any previously tried face as a universal preference. Match text boundaries to ownership. Let panel names or local labels lead when a repeated headline would compete with the data.
+Use the existing UT Austin and HKU families as starting points. Inspect the actual exported faces and avoid treating any previously tried face as a universal preference. Leave panel headers off by default. Check the caption and panel order together before adding any essential identifier. Preserve the source's actual lettering when the task is a faithful reconstruction.
 
 At intake the [habitat](../stylebook/auto/habitat-links/figure.png) places a numerical condition beside the bridge. The [type proof](../stylebook/type/mixed/figure.png) keeps a coefficient adjacent to its vector. The [optimization example](../research/optimization-path/README.md) makes a reversal visible and delegates exact effects to lookup. The [coverage proof](../research/coverage-spread/README.md) answers a dispersion question. Its means do not reveal interval widths. This last gap motivates the first exercise.
 

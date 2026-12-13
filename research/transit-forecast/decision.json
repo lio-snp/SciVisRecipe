@@ -1,18 +1,18 @@
 {
   "choice": "prediction-bands.rows",
-  "why": "The question asks which observations escape on each edge. The aligned minutes separate the cluster above the trough while leaving the same y limits and local counts.",
+  "why": "Vertical alignment lets the reader follow a single minute across both intervals and distinguish adjacent misses. The caption supplies the method order and summary values.",
   "previews": {
     "prediction-bands.columns": {
       "path": "previews/prediction-bands.columns",
-      "observation": "The two totals and depths compare quickly. The half-width clock crowds five consecutive misses near the center.",
-      "sha256": "478667dc3f47758b4e9937c334d774b690e03f452f7790bd5204301fedf34154",
-      "proof_sha256": "c5d2e81e42433630c55917cda7e1e4540290426036651a6358aa47e402fc41d8"
+      "observation": "The two depths are easy to compare. The caption maps methods left to right, but five neighboring misses are crowded near the center.",
+      "sha256": "ca59c86c10012828421c23b05d1a94b7a3131a13a818dae949af2869259fcd4d",
+      "proof_sha256": "a654b11b904e8619d766842d13d0e7198fe1c1ff21cb45c23e466f1fb0bc41ee"
     },
     "prediction-bands.rows": {
       "path": "previews/prediction-bands.rows",
-      "observation": "The shared x positions expose lower misses on the left slope, upper misses on the right and a surviving cluster near the midpoint. The extra height buys room for adjacent points.",
-      "sha256": "e01a977bb8c7197bb502803214a9dd1296498339602833b1ae5afa4f45823376",
-      "proof_sha256": "9fc0cc48ccce3a52ef4c1b471f3759fabea5d7335bcdca182e457eddc2872fe5"
+      "observation": "The common time alignment separates the five consecutive misses near the middle. The caption identifies each row and its summary without interrupting the comparison.",
+      "sha256": "ccb3ec695450f75a9d26fac6ca6323ec1f134b3166991f1bd84029b2a3ae85cd",
+      "proof_sha256": "1d416acb83b313a578a42f220a2b8b5a256efe1657bdc6d667f5cbc55a7db5a7"
     }
   }
 }

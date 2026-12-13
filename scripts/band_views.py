@@ -30,6 +30,17 @@ def caption(plan, used):
         )
     else:
         parts.append(plan["support"])
+        if not plan["allocation"]["panel_header"]:
+            summaries = used["summaries"]
+            order = "Top to bottom" if plan["variant"] == "rows" else (
+                "Left to right" if len(summaries) == 2 else "Left to right by row"
+            )
+            details = [
+                f"{name} ({s['covered']}/{used['count']} covered, "
+                f"mean width {s['mean_width']:.{plan['precision']}f} {used['width_unit']})"
+                for name, s in summaries.items()
+            ]
+            parts.append(f"{order}, " + ", ".join(details) + ".")
     if plan["unit"] == "%":
         parts.append("Widths are in percentage points (pp).")
     return " ".join(parts)
@@ -126,8 +137,11 @@ def prediction_bands(plan, rows, spec):
         raise ValueError("Place the stacked proposal at single-column width.")
     levels = ceil(n / columns)
     plot_h = 103 if columns > 1 or width < 360 else 94
-    stride = plot_h + 28
-    series, page = _start(plan, rows, spec, levels * stride + 19)
+    header = plan["allocation"]["panel_header"]
+    top, gap = (19, 28) if header else (6, 13)
+    stride = plot_h + gap
+    series, page = _start(plan, rows, spec, top + (levels - 1) * stride + plot_h + 28)
+    page.used["summary_location"] = plan["allocation"]["summary_location"]
     drawing = spec["drawing"]
     first = next(iter(series.values()))
     low = min(first.observed.min(), min(b.lower.min() for b in series.values()))
@@ -138,18 +152,17 @@ def prediction_bands(plan, rows, spec):
     ink = page.colors["ink"]
     for i, (method, band) in enumerate(series.items()):
         row, col = divmod(i, columns)
-        x, y = 43 + col * (w + gutter), 19 + row * stride
+        x, y = 43 + col * (w + gutter), top + row * stride
         rgb = plan["identity"][method]
-        label = page.text(x, y - 12, method, "panel_title")
-        stats = (
-            f"{band.hit.sum()}/{len(band.x)} covered   ·   "
-            f"width {band.width.mean():.{plan['precision']}f} {_width_unit(plan)}"
-        )
-        note = page.text(x + w, y - 12, stats, "annotation", align="right")
-        if label.get_window_extent().x1 + 5 >= note.get_window_extent().x0:
-            raise ValueError(
-                "Use stacked panels or a wider placement for the method and local values."
+        if header:
+            label = page.text(x, y - 12, method, "panel_title")
+            stats = (
+                f"{band.hit.sum()}/{len(band.x)} covered   ·   "
+                f"width {band.width.mean():.{plan['precision']}f} {_width_unit(plan)}"
             )
+            note = page.text(x + w, y - 12, stats, "annotation", align="right")
+            if label.get_window_extent().x1 + 5 >= note.get_window_extent().x0:
+                raise ValueError("Use the caption or a wider placement for the method and values.")
         bottom = row == levels - 1 or i + columns >= n
         ax = _axes(page, x, y, w, plot_h, plan["x"] if bottom else "", "" if col else plan["y"])
         if col:
