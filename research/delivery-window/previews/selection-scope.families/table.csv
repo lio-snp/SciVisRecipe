@@ -1,0 +1,19 @@
+facet,x,pair_id,method,unit,best,winners,fixed,fixed_value,failed,eligible,tested
+Route,1.0,stop-1,Pine,USD,4.0,Local,Rush,8.0,,3,3
+Route,1.0,stop-1,Bay,USD,6.0,Base,Express,7.0,,2,2
+Route,2.0,stop-2,Pine,USD,5.0,Local,Rush,9.0,,3,3
+Route,2.0,stop-2,Bay,USD,7.0,Base,Express,8.0,,2,2
+Route,3.0,stop-3,Pine,USD,6.0,Local,Rush,10.0,,3,3
+Route,3.0,stop-3,Bay,USD,8.0,Base,Express,9.0,,2,2
+Route,4.0,stop-4,Pine,USD,8.0,Local,Rush,11.0,,3,3
+Route,4.0,stop-4,Bay,USD,9.0,Base,Express,10.0,,2,2
+Route,5.0,stop-5,Pine,USD,10.0,Local | Link,Rush,12.0,,3,3
+Route,5.0,stop-5,Bay,USD,10.0,Base,Express,11.0,,2,2
+Route,6.0,stop-6,Pine,USD,,,Rush,,Local | Rush | Link,0,3
+Route,6.0,stop-6,Bay,USD,12.0,Express,Express,12.0,Base,1,2
+Route,7.0,stop-7,Pine,USD,11.0,Link,Rush,14.0,Local,2,3
+Route,7.0,stop-7,Bay,USD,12.0,Base,Express,13.0,,2,2
+Route,8.0,stop-8,Pine,USD,12.0,Link,Rush,15.0,Local,2,3
+Route,8.0,stop-8,Bay,USD,13.0,Base,Express,14.0,,2,2
+Route,9.0,stop-9,Pine,USD,13.0,Link,Rush,16.0,Local,2,3
+Route,9.0,stop-9,Bay,USD,15.0,Express,Express,15.0,Base,1,2

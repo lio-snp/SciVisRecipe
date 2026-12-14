@@ -1,0 +1,15 @@
+{
+  "option": "selection-scope.families",
+  "inputs": {
+    "brief": "9620c1ab0180cbf631c0102a20060a4b2219690c1f2b69399cf3c8ca04701c4d",
+    "data": "ba64b776bc1c4419f698f9188a651b0e01e96a439d1ae7e12e0c668234d873ae"
+  },
+  "files": {
+    "caption.txt": "a8b1e182058b2cfde185d30ee273370847330840e261ae030ece761e134b3961",
+    "figure.pdf": "03f9c8e745ad24a121968be19afb3a51bf9dfe1b10d8ee565832fd9ad18e688b",
+    "figure.png": "9ee5fbb6a38a3c76949a1b98ed61f6310602f6effda1ab1bc608d4abd59d3eec",
+    "figure.svg": "ab7ecf5d496fa5b33700744e9d74239dadbaf54b525323d8089bb6c47399df15",
+    "resolved.json": "f2df143b2f349bb8b8f53ab27787a8ea1a790aac134914957292b79b5e5e62f1",
+    "table.csv": "a6702a9dee04bae7ffe426ceaf1274b857e625dbefcfc3a16796d28acc599454"
+  }
+}

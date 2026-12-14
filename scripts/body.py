@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from shutil import copytree
 
 if TYPE_CHECKING or __package__:
-    from . import render, ratio_view, traces, stages, band_views
+    from . import render, ratio_view, traces, stages, band_views, selection_scope
     from .planning import select
 else:
     import render
@@ -19,6 +19,7 @@ else:
     import stages
     import traces
     import band_views
+    import selection_scope
     from planning import select
 
 from matplotlib.text import Text
@@ -161,6 +162,7 @@ def intervals(plan, rows, spec):
 
 
 DRAW = {
+    "selection-scope": selection_scope.draw,
     "ratio-series": ratio_view.draw,
     "signed-steps": signed_steps,
     "interval-rows": intervals,
@@ -173,6 +175,9 @@ DRAW = {
 
 def companion(plan, rows):
     """Join the exact readout at the same conditions as the plotted methods, before any transform."""
+    if plan.get("mark") == "selection-scope":
+        yield from selection_scope.summarize(plan, rows)
+        return
     ref = plan["reference"]
     names = ref.get("pool", [ref["name"]])
     method = plan["method"]
@@ -330,6 +335,8 @@ def generate(brief, data, out, *, preview=None, decision=None):
             caption = plan["reading"]["caption"] + " " + plan["support"]
             if plan["mark"] in ("prediction-bands", "rolling-pair"):
                 caption = band_views.caption(plan, page.used)
+            elif plan["mark"] == "selection-scope":
+                caption = selection_scope.caption(plan, page.used)
             elif plan["mark"] == "absolute-series" and plan.get("variant") == "sampled":
                 caption = traces.sampled_caption(plan, page.used)
             (dest / "caption.txt").write_text(caption + "\n")

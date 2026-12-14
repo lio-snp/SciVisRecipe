@@ -191,7 +191,10 @@ def check_applied_studies():
             resolved = json.loads((folder / "resolved.json").read_text())
             check(resolved["visual_lesson"] == key and resolved["drawing"] == row["drawing"], key)
             check(resolved["option"] == proof["option"] and resolved["used"]["mark"] == row["mark"], key)
-            for name in ("figure.png", "figure.pdf", "figure.svg", "resolved.json", "caption.txt"):
+            expected = {"figure.png", "figure.pdf", "figure.svg", "resolved.json", "caption.txt"}
+            if row["mark"] == "selection-scope":
+                expected.add("table.csv")
+            for name in expected:
                 digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
                 check(proof["files"][name] == digest, f"Stale lesson proof: {key}/{name}")
 

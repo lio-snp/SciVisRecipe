@@ -868,5 +868,58 @@
         "grouping": "one row per setting"
       }
     ]
+  },
+  "smoothadv": {
+    "title": "Provably Robust Deep Learning via Adversarially Trained Smoothed Classifiers",
+    "authors": "Hadi Salman, Greg Yang, Jerry Li, Pengchuan Zhang, Huan Zhang, Ilya Razenshteyn and Sébastien Bubeck",
+    "community": "machine learning / uncertainty",
+    "subfield": "certified classification",
+    "paper_type": "method with robustness experiments",
+    "url": "https://proceedings.neurips.cc/paper/2019/file/3a24b25a7b092a252166a1641ae953e7-Paper.pdf",
+    "version": "NeurIPS 2019 proceedings",
+    "inspection": {
+      "date": "2026-12-15",
+      "pdf_pages": 12,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "sha256": "e19317752bf5c9a0195c52e7ecdffb53f6a469a36924438706172686126ae5d7",
+      "method": "Read all main pages. Inspected Fig. 2, the inherited Fig. 1 caption, glyphs and paths, Table 1 and the separate supplement's Tables 6 and 16."
+    },
+    "rights": "Source link only. No artwork redistribution rights established.",
+    "division": "Tables 1–2 give best percentages. Pseudocode 1 fixes the training setting. Figs. 1–2 narrow the comparison to fixed runs. Fig. 3 changes to an empirical diagnostic. Appendix G lists configurations.",
+    "items": [
+      {
+        "id": "smoothadv-f2",
+        "locator": "Fig. 2, PDF p. 7, read with Fig. 1 caption on p. 6",
+        "section": "4.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered"
+        ],
+        "structure": "nested choices",
+        "variable": "Euclidean radius",
+        "metric": "certified correct as a fraction of the full test sample",
+        "identity": "Family colors on the left. Scale colors and family stroke patterns on the right.",
+        "uncertainty": "Approximate certificates, no uncertainty intervals on the plotted fractions.",
+        "observation": "A blue and a red curve precede two panels of six traces with paired solid and dashed strokes. The blue dashes start higher on the right. The left axis ends at 3.5 and the others at 4.",
+        "interpretation": "Narrowing the choice set exposes a reversal hidden by taking maxima. The caption supplies the rules.",
+        "adaptation": "Hold cohorts and axes fixed. Compare pointwise best eligible values to the named configuration and retain a lookup of winners.",
+        "limits": "A curve selected after evaluation describes a family. Its points can use different runs. Zero certified correct is an observed value. An empty eligible set in another study needs a gap instead.",
+        "evidence": "reported results",
+        "grouping": "overall optimum, conditional optimum, fixed configuration"
+      }
+    ]
   }
 }

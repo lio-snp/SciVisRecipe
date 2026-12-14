@@ -319,5 +319,17 @@
       }
     ],
     "reason": "See each observed pair, including coincident endpoints, without converting methods into a sequence of winners."
+  },
+  {
+    "ref": "choice-scope@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "sampled-pair@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Keep paired observations while separating the best member at each setting from the one chosen in advance."
   }
 ]

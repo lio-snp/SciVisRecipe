@@ -1,5 +1,7 @@
 {
   "concepts": {
+    "reselect": ["pointwise best", "best at each", "best per", "per budget", "per setting", "per condition", "choose anew", "retune", "retuning", "reselect", "tune separately", "upper envelope", "lower envelope", "逐点择优", "逐档选", "每档最优", "每个预算", "每个条件", "分别调参", "包络线"],
+    "commit": ["fixed", "fixed run", "single model", "single configuration", "one model", "one configuration", "one contract", "preselected", "precommitted", "lock in", "固定", "单一配置", "同一模型", "同一个模型", "只选一次", "预先指定"],
     "operating_points": ["across budgets", "budget levels", "different budgets", "sampling fractions", "sampling rates", "operating points", "settings", "acceptance rates", "coverage levels", "不同预算", "预算变化", "采样比例", "不同采样率", "覆盖率变化", "不同覆盖率", "工作点"],
     "risk": ["selective risk", "selective error", "error among accepted", "risk coverage", "选择性风险", "已接受样本的错误率", "拒识风险"],
     "retention": ["coverage", "fraction accepted", "acceptance rate", "覆盖率", "接受率"],
@@ -17,6 +19,17 @@
     "horizons": ["horizons", "horizon", "lead times", "lead time", "forecast steps", "steps ahead", "lookahead", "multi step", "forecast lengths", "步长", "预测步", "多步", "提前量", "预测时距"]
   },
   "routes": {
+    "smoothadv-f2": {
+      "any_of": [
+        [
+          "reselect",
+          "commit"
+        ]
+      ],
+      "relationship": "Does an advantage require choosing a new configuration at each setting? Compare the best eligible value and a named fixed alternative on the same scale.",
+      "inspection": "learning/cases/selection-scope/README.md#reading",
+      "image": "learning/cases/selection-scope/full/figure.png"
+    },
     "selectivenet-f2": {
       "any_of": [
         [
@@ -46,6 +59,40 @@
     }
   },
   "lessons": {
+    "choice-scope@1": {
+      "mark": "selection-scope",
+      "example": "research/delivery-window/full",
+      "reference": "smoothadv-f2",
+      "role": "compare_alternatives",
+      "perspective": "resource",
+      "state": "candidate",
+      "primitives": [
+        "sample",
+        "trajectory"
+      ],
+      "micro": [
+        "budget-match",
+        "contrast"
+      ],
+      "requires": [
+        "paired_ids",
+        "reference_ids"
+      ],
+      "source": "learning/cases/selection-scope/recipe.json",
+      "lesson": "Reveal how the lead changes when a family has to keep one member for the entire sweep.",
+      "hold": "Keep the cohort, setting, unit, eligibility rule and direction fixed within each comparison.",
+      "vary": "At each measured setting compare the best passing member against a single predeclared member. Keep family identity across rules.",
+      "location": "The optimum panel corresponds to the left plot of Fig. 2. Fixed runs use its right-hand logic. Keep the conditional middle view only when the question includes a third choice level.",
+      "condition": "Two families on a complete common schedule. The fixed comparator is specified in advance. No ratios, missing cells, per-case optimization or uncertainty estimates.",
+      "check": "Disclose the selection split and pool sizes. Check every switch, tie and empty set against the table. An observed zero must survive.",
+      "omit": "Delegate exact configurations and failures to the companion table. Leave the rule order and evidence scope in the caption.",
+      "drawing": {
+        "line_pt": 1.05,
+        "marker_pt": 5.3,
+        "inner_pt": 2.25,
+        "plot_height_pt": 109
+      }
+    },
     "sampled-pair@1": {
       "mark": "absolute-series",
       "example": "research/sensor-budget/full",

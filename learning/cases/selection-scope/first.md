@@ -1,0 +1,9 @@
+# First read at the supplied magnification
+
+**1.** I first see blue pulling ahead of red as accuracy falls. I can name the two methods and read their absolute levels. In the next panels blue changes meaning to a scale. I have to match solid and dotted lines of one color at a time. The abrupt cutoffs make the handoff to larger scales obvious. In the right panel the dotted blue and orange start above their solid partners, an exception easy to miss. I cannot tell what changed between the middle and right panels or how the left curve was selected.
+
+**2.** I first see the two scale strips switching at different radii. Looking down from them, I can see a generally positive best-A gap and a designated-A loss near zero, especially at 0.50. The zero-tail notes help distinguish total failure from a competitive tie. I cannot name A or B, tell what designates A, or be sure which B is subtracted in each row. The tint looks like the separation between the two A choices, so “Gain in A” needs a definition. I lose absolute accuracy and cannot tell how useful a positive gap is late in the range.
+
+**3.** The left separation is striking earlier here. I can again follow the named methods, the short reach of blue and the long green tail. The rightmost low-radius reversals are visible once I check the dotted lines. The two large repeated keys draw my eye before the differences between panels. I still cannot identify those conditions or connect the left summary to the individual curves. The levels differ from 1, so I would not treat them as interchangeable runs.
+
+**Choice.** I would keep 2 for a claim about where an advantage holds and where it reverses, with a caption identifying the methods, selection rules, comparator and fill. Its common zero line makes the exceptions much easier to check. For a claim about achieved accuracy I would need the absolute curves as well. None tells me the dataset or how much uncertainty surrounds a small difference.

@@ -35,6 +35,8 @@ For an opening or a crowded placement use [the scene decisions](docs/scenes.md).
 
 For an operating sweep, distinguish the two methods you want to follow from a comparator that changes with eligibility. Recover the planned settings by population before joining observations. Compare the [sampled-pair study](learning/cases/operating-points/README.md) with its [use on sensor budgets](research/sensor-budget/README.md). Check which exceptions the table preserves and whether a reported crossover is merely an interpolated crossing.
 
+Ask which configuration actually supplied each point. A family can lead by choosing anew at each setting even when a fixed member trails. Check what information was available at selection time. Compare [the published three levels of choice](learning/cases/selection-scope/README.md) with the [two-rule application](research/delivery-window/README.md). Preserve observed zeros, leave unavailable choices blank and keep ties in the table.
+
 ## 2. Look at the source figures before drawing
 
 For a body figure, try a reading question such as `python3 scripts/find.py --query "How do forecast bands track the same observations at different horizons?"`. Inspect the linked source, reconstruction and limits. Ask what would disappear if you reduced a sequence to averages. The [interval study](learning/cases/width-at-target/spci/README.md) separates local conditions, TeX subcaptions and the full caption. Carry the source's choice to omit a headline when labels suffice. A relationship match suggests a precedent and supplies no missing measurements or ranking points.

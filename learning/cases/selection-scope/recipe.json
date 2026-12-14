@@ -1,0 +1,79 @@
+{
+  "id": "selection-scope",
+  "state": "candidate",
+  "version": 1,
+  "reference": "smoothadv-f2",
+  "source": "https://proceedings.neurips.cc/paper/2019/file/3a24b25a7b092a252166a1641ae953e7-Paper.pdf#page=7",
+  "locator": "NeurIPS 2019, Fig. 2, PDF p. 7 with Fig. 1 caption on p. 6 and Table 1 on p. 2",
+  "paper_sha256": "e19317752bf5c9a0195c52e7ecdffb53f6a469a36924438706172686126ae5d7",
+  "supplement": "https://proceedings.neurips.cc/paper/2019/file/3a24b25a7b092a252166a1641ae953e7-Supplemental.zip",
+  "appendix_pdf_sha256": "c488bbddaea468d4ab51281c237d7c81b5a3658ae7196fb3581f7c3cfd695f74",
+  "evidence": "synthetic",
+  "seed": 151226,
+  "data": "blind/packet/synthetic.csv",
+  "artwork": "Original code and constructed counts. Source labels identify visual roles only. No third-party figure is included.",
+  "duty": "main_results",
+  "question": "How much does the achieved level depend on the freedom to change configurations?",
+  "hold": [
+    "all 500 cases as denominator",
+    "radius within each comparison",
+    "method families",
+    "metric and y range"
+  ],
+  "reading_order": [
+    "best over all experiments at each radius",
+    "best within each scale at each radius",
+    "one designated run within each scale"
+  ],
+  "binding": "First aggregate successes per configuration. Maximize the aggregate separately for each family, never across individuals. Keep measured zero and retain the exact pool in the data.",
+  "width_pt": 385.15,
+  "height_pt": 95.04,
+  "plot_pt": [
+    102.74,
+    74.08
+  ],
+  "x_upper": [
+    3.5,
+    4,
+    4
+  ],
+  "y_range": [
+    0,
+    1
+  ],
+  "dpi": 432,
+  "typography": {
+    "family": "DejaVu Sans",
+    "mathtext": "dejavusans",
+    "tick_pt": 3.85,
+    "label_pt": 4.4,
+    "legend_pt": 4.4
+  },
+  "encoding": {
+    "face": "#eaeaf2",
+    "grid": "#ffffff",
+    "line_pt": 0.41,
+    "families": [
+      "#4c72b0",
+      "#c44e52"
+    ],
+    "scale_colors": [
+      "#4c72b0",
+      "#ffa500",
+      "#55a868"
+    ],
+    "within_scale": [
+      "solid",
+      "dotted"
+    ]
+  },
+  "caption": "Synthetic certified fractions across 500 constructed trials. Ours denotes A and Cohen et al. denotes B as visual placeholders. Left shows the best run at each radius, middle the best within each scale, right the designated run within each scale. There are six runs in A and three in B. No ImageNet outcomes are reproduced.",
+  "alternative": "Use signed gaps for reversal detection with absolute levels in an adjacent table.",
+  "limit": "The source calls the right-hand models representative. Their exact choice is unresolved. The two-rule adapter requires declared fixed IDs and a small discrete schedule.",
+  "application": "choice-scope@1",
+  "review": [
+    "first.md",
+    "second.md"
+  ],
+  "owner_approval": false
+}

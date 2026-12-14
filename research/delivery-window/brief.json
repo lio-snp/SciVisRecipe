@@ -1,0 +1,115 @@
+{
+  "claim": "The cheaper courier can change when dispatch must commit to one service plan.",
+  "prior": "The company with the lowest available price at each distance can offer that performance with one contract.",
+  "gap": "Which delivery company costs less along the route if dispatch can choose anew at each stop, and what changes under a fixed contract?",
+  "position": "experiment",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "objects": [
+    "metric"
+  ],
+  "audience": "specialist",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "inputs": [
+    "matched_conditions",
+    "metric_values",
+    "metric_units",
+    "ordered_states",
+    "paired_ids",
+    "eligibility_flags",
+    "reference_ids"
+  ],
+  "comparison": {
+    "duty": "main_results",
+    "question": "ordered",
+    "subfield": "transport",
+    "structure": "nested choices",
+    "variable": "distance",
+    "axis": "Route distance (km)",
+    "facets": "One route",
+    "metric": "Delivery fee",
+    "unit": "USD",
+    "direction": "lower",
+    "measure": "absolute",
+    "reference": {
+      "kind": "none",
+      "name": "No denominator"
+    },
+    "pairing": "Same order, service window and stop for both carriers at each distance.",
+    "transform": "native",
+    "method": "Pine",
+    "methods": [
+      "Pine",
+      "Bay"
+    ],
+    "identity": {
+      "Pine": "#145D83",
+      "Bay": "#B6501C"
+    },
+    "eligibility": "Arrival within 30 minutes of pickup, inclusive.",
+    "uncertainty": "none",
+    "precision": 3,
+    "missing": "Reject incomplete schedules. No service is different from a free delivery.",
+    "must": [
+      "identity",
+      "order",
+      "magnitude",
+      "pointwise_best",
+      "fixed_runs"
+    ],
+    "reading": {
+      "first": "Compare carriers at the same stop when a plan can be chosen for each stop and when it must be fixed in advance.",
+      "primary": [
+        "pointwise_best",
+        "fixed_runs",
+        "trend",
+        "identity",
+        "order",
+        "absolute"
+      ],
+      "table": [
+        "winner_ids",
+        "exact"
+      ],
+      "locator": "Service audit, keyed by stop and carrier",
+      "caption": "Synthetic courier quotes. Only arrivals within 30 min qualify. Consecutive stops share a route, with a local delay at km 6.",
+      "verify": "Check each stop against the common order ID. Keep all ties and leave an empty set unpriced. The quoted fees include the service charge."
+    },
+    "settings": {
+      "Route": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "style": {
+      "publication": "double",
+      "typography": "scientific",
+      "palette": "mineral",
+      "marks": "light"
+    },
+    "width_pt": 440,
+    "configurations": {
+      "Pine": [
+        "Local",
+        "Rush",
+        "Link"
+      ],
+      "Bay": [
+        "Base",
+        "Express"
+      ]
+    },
+    "fixed": {
+      "Pine": "Rush",
+      "Bay": "Express"
+    }
+  }
+}

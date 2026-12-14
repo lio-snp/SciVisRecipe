@@ -1,0 +1,18 @@
+{
+  "choice": "selection-scope.rules",
+  "why": "Compare two carriers at one stop under the same rule. The matched panels show the change of order directly. Print the rule order and the gate with the plot.",
+  "previews": {
+    "selection-scope.families": {
+      "path": "previews/selection-scope.families",
+      "observation": "The reader can see the flexibility discount within one carrier. The competing price requires a jump across panels.",
+      "sha256": "9ee5fbb6a38a3c76949a1b98ed61f6310602f6effda1ab1bc608d4abd59d3eec",
+      "proof_sha256": "67eac30464ccaeb6d9a5393cb07fea422421259a78ab523740e29fce0892baa7"
+    },
+    "selection-scope.rules": {
+      "path": "previews/selection-scope.rules",
+      "observation": "Carrier identity holds through both rules. The tie at 5 km and the gap at 6 km need the caption and table. The line resumes at 7 km.",
+      "sha256": "3959222dc63e12b417bdb2ec8b65b677833adcdce355f8134c83fe9f94e50935",
+      "proof_sha256": "26eb0ba73038058d2252559612e29548494a2f848a42ec953b39267954a354d2"
+    }
+  }
+}

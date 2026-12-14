@@ -13,7 +13,7 @@ else:
 
 VIEWS = load("comparisons")
 AUTOMATIC = {"absolute-series", "stage-levels", "signed-steps", "ratio-series", "interval-rows",
-             "prediction-bands", "rolling-pair"}
+             "prediction-bands", "rolling-pair", "selection-scope"}
 INPUTS = {"eligibility_flags", "reference_ids", "native_values"}
 READS = {
     "fixed": {"identity", "absolute", "magnitude"},
@@ -204,12 +204,45 @@ def valid_settings(settings):
     )
 
 
+def scope_issues(c):
+    """Bind every fixed run to a declared pool before looking at its scores."""
+    methods, pools, fixed = c.get("methods"), c.get("configurations"), c.get("fixed")
+    if (not isinstance(methods, list) or len(methods) != 2
+            or not all(isinstance(m, str) and m.strip() for m in methods)
+            or len(set(methods)) != 2 or c["method"] not in methods
+            or not set(methods) <= c["identity"].keys()
+            or not isinstance(pools, dict) or not isinstance(fixed, dict)
+            or set(methods) != pools.keys() or pools.keys() != fixed.keys()):
+        return ["Declare two named families with their pools and preselected members."]
+    if any(not isinstance(group, list) or not 1 <= len(group) <= 3
+           or not all(isinstance(k, str) and k.strip() and "|" not in k for k in group)
+           or len(group) != len(set(group)) or fixed[m] not in group
+           for m, group in pools.items()) or all(len(group) == 1 for group in pools.values()):
+        return ["List one to three distinct choices per family, including the fixed member and at least one alternative overall."]
+    settings = c.get("settings")
+    if (not valid_settings(settings) or len(settings) != 1
+            or not 3 <= len(next(iter(settings.values()))) <= 10):
+        return ["Declare one matched schedule of three to ten measured settings."]
+    if (c["measure"] != "absolute" or c["direction"] == "target" or c["transform"] != "native"
+            or c["reference"]["kind"] != "none" or c["pairing"] == "none"
+            or c["uncertainty"] != "none" or c.get("annotations")):
+        return ["Use paired native values with an explicit higher or lower direction."]
+    reading = c["reading"]
+    if not ({"pointwise_best", "fixed_runs"} <= set(reading["primary"])
+            and "winner_ids" in reading.get("table", []) and reading.get("locator")):
+        return ["Specify both choice rules and a keyed lookup of the winning configurations."]
+    return []
+
+
 def allocate(c, mark, variant, view, shown, needed, issues):
     """Assign readings only to implemented components with a specific join."""
     r = c["reading"]
     local = set(view.get("local", []))
     table = set()
     support = view.get("support", "")
+    if mark == "selection-scope":
+        issues.extend(scope_issues(c))
+        table = {"winner_ids", "exact"}
     if mark == "absolute-series":
         methods = c.get("methods", [])
         if (
@@ -359,6 +392,8 @@ def decide(task, candidates, blocked, use_feedback):
     layouts = "reading" in c
     studies = applied_studies()
     for mark, row in VIEWS.items():
+        if mark == "selection-scope" and (not layouts or "pointwise_best" not in needed):
+            continue
         if c["question"] not in row["questions"] and mark != prior:
             continue
         if row.get("uncertainty_kind") == "prediction" and not predictive(c):
@@ -367,6 +402,8 @@ def decide(task, candidates, blocked, use_feedback):
         avail = patterns.get(pattern)
         gate = unavailable.get(pattern, {})
         issues = list(gate.get("reasons", []))
+        if "configurations" in c and mark != "selection-scope":
+            issues.append("Separate repeated configurations before tracing a method.")
         if row.get("uncertainty_kind") == "prediction":
             issues.extend(prediction_issues(c, mark, needed))
         if not avail and not gate:
@@ -487,9 +524,10 @@ def decide(task, candidates, blocked, use_feedback):
                     if support:
                         plan["support"] = support
                     if allocation["table"]:
-                        plan["table"] = (
-                            f"{c['reading']['locator']} — native ratio and named comparator at marked conditions."
-                        )
+                        description = ("eligible optimum, tied IDs and fixed member at each setting"
+                                       if mark == "selection-scope"
+                                       else "native ratio and named comparator at marked conditions")
+                        plan["table"] = f"{c['reading']['locator']} — {description}."
                     if variant:
                         plan["graphic"] = view["first"]
                     if lesson:

@@ -513,5 +513,52 @@
     "gain": "A reader can locate when width savings coincide with a coverage deficit.",
     "legend_lookups": 1,
     "calculation": "Count hits and average widths within each full trailing window."
+  },
+  "selection-scope": {
+    "pattern": "metric-profile",
+    "questions": [
+      "ordered"
+    ],
+    "lesson": "choice-scope@1",
+    "shows": [
+      "order",
+      "identity",
+      "trend",
+      "absolute",
+      "magnitude",
+      "eligibility",
+      "pointwise_best",
+      "fixed_runs"
+    ],
+    "requires": [
+      "ordered_states",
+      "matched_conditions",
+      "paired_ids",
+      "reference_ids"
+    ],
+    "graphic": "Compare each family's best eligible value at each setting with one predeclared run per family.",
+    "gain": "Expose how much of an apparent lead depends on changing the choice.",
+    "loss": "The exact winning IDs need the adjacent table. A descriptive optimum is not a selection policy.",
+    "legend_lookups": 1,
+    "calculation": "Take an extremum within each family and setting over eligible members only.",
+    "placement": "main",
+    "variants": {
+      "rules": {
+        "first": "Compare the two families under each rule.",
+        "support": "Symbols denote measured settings. Lines join neighbors only. A gap means no qualifying value. The table identifies all tied choices.",
+        "compress": "Share scales and a single family key. Explain the rules below.",
+        "local": [
+          "empty_pool"
+        ]
+      },
+      "families": {
+        "first": "Check the cost of commitment inside each family.",
+        "support": "Symbols denote measured settings. Lines join neighbors only. A gap means no qualifying value. The table identifies all tied choices.",
+        "compress": "Compare fixed and flexible choices at the same x. Use the caption for family order.",
+        "local": [
+          "empty_pool"
+        ]
+      }
+    }
   }
 }

@@ -1,0 +1,48 @@
+{
+  "baseline": "6833e5fda4848d752e0c82d3f4e5f77ecddc38d5",
+  "sha256": {
+    "brief.json": "9620c1ab0180cbf631c0102a20060a4b2219690c1f2b69399cf3c8ca04701c4d",
+    "synthetic.csv": "ba64b776bc1c4419f698f9188a651b0e01e96a439d1ae7e12e0c668234d873ae"
+  },
+  "before": {
+    "action": "defer",
+    "options": [],
+    "reason": "No eligible primary. Find more evidence or register a different composition."
+  },
+  "after": {
+    "action": "propose",
+    "options": [
+      "selection-scope.rules",
+      "selection-scope.families"
+    ],
+    "reason": "Compare the named proposals at placement size. Supply an explicit reviewed decision."
+  },
+  "retrieval": {
+    "逐点择优和固定方案，结果相差多少？": [
+      "smoothadv-f2"
+    ],
+    "Is a FIXED model as good as picking the best at each budget?": [
+      "smoothadv-f2"
+    ],
+    "is a fixed model as good as picking the best at each budget?": [
+      "smoothadv-f2"
+    ],
+    "Can a single configuration follow the upper envelope?": [
+      "smoothadv-f2"
+    ],
+    "Can we use one contract or choose anew at each stop?": [
+      "smoothadv-f2"
+    ],
+    "one fixed model": [],
+    "Can the same setup repeat the winning run everywhere?": []
+  },
+  "without_reference_ids": {
+    "action": "defer",
+    "options": [],
+    "reason": "No eligible primary. Find more evidence or register a different composition.",
+    "missing": [
+      "reference_ids"
+    ]
+  },
+  "without_first_quote": "ValueError: Require a complete grid and constant dimension per facet."
+}

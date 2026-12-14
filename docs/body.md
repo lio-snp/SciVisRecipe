@@ -76,6 +76,25 @@ For a [worked example](../research/sensor-budget/README.md), declare `question=o
 
 The new proposal marks every observation. Request `sampled` in `reading.primary` only if that reading is essential. Otherwise compare the available alternatives first. Within-population scales can exaggerate between-population differences. Take the caption with the plot or explicitly request `reading.panel_header` for a standalone graphic. If labels collide, adjust placement or use another proposal. Avoid this treatment for aggregates, sparse eligibility, changing comparators or unknown settings. The pre-existing ratio and table options retain their own evidence requirements.
 
+### Separate pointwise selection from commitment
+
+Ask whether a single configuration can match the best at each budget. Inspect the [three nested comparisons](../learning/cases/selection-scope/README.md). The [courier example](../research/delivery-window/README.md) has two meaningful levels of choice. A deployment claim also needs evidence about the selection data and when the choice was locked. A test-set envelope alone cannot establish that claim.
+
+```sh
+p=research/delivery-window
+out=$(mktemp -d)
+python3 scripts/find.py --query "Can a fixed model match the best at each budget?" --json
+python3 scripts/find.py --task "$p/brief.json" --json
+python3 scripts/body.py "$p/brief.json" "$p/synthetic.csv" --preview-all --out "$out/previews"
+python3 scripts/body.py "$p/brief.json" "$p/synthetic.csv" --decision "$p/decision.json" --out "$out/full"
+```
+
+Use an ordered, paired comparison of native absolute values with a higher or lower direction. Include `pointwise_best` and `fixed_runs` in the primary reading. Assign `winner_ids` and any `exact` lookup to the table and supply its locator. Declare one complete schedule in `settings`, two family IDs in `methods`, lists of members in `configurations` and a member per family in `fixed` before reading off the values. This layout covers three to ten settings and one to three members per family with at least one alternative overall. Use the existing metric, ordered, matched and paired inputs plus `reference_ids` for the pool and `eligibility_flags` for a filter. Keep `reference.kind` at `none` because neither family is a denominator.
+
+Supply `facet,x,pair_id,method,config,value,d,ok` for every scheduled member, even a disqualified one. Use the same cohort ID within a setting and the same positive dimension throughout. Verify units and the upstream pass flags from the evidence. The renderer checks flag format and schedule completeness. It cannot infer the qualification rule from prose. A failing row still needs a recorded finite value. If a cell was never observed, defer the comparison. The table records all tied IDs, failed members, pool counts and unrounded eligible values. A family with no eligible fixed point anywhere calls for a feasibility table first.
+
+Compare families within each rule or rules within each family. Keep the panel order and eligibility definition in the caption. If removing the caption creates ambiguity in a standalone graphic, set `reading.panel_header` to `true`. A sweep of already fixed methods without member-level choices belongs to the preceding example.
+
 ### How to connect the next source
 
 1. Preserve the inspected source in [paper roles](../knowledge/paper_roles.json) and point the relationship route to the local observation and original reconstruction. Record the visible reading, interpretation and limits. Keep restricted artwork out of the repository.
