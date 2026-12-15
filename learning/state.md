@@ -2,6 +2,8 @@
 
 ## Resume here
 
+- Use [A, B and C](three-stages.md) from the next study. Milestone 5 requires A, B-old and B frozen independently before C. No retroactive B labels for earlier designs. A replay of an exposed study does not change the counts.
+
 - **Next run first** — milestone 5 is due. Freeze a previously unseen question before inspecting outcomes. Compare the preceding and updated libraries on identical data, placement and access. Freeze an independent first read before disclosure, then check the science and record a win, tie or loss. No checkpoint credit until that comparison is complete.
 - [15 December extension](runs/2026-12-15-01.md#same-day-extension) added two openers and a method diagram. [cycle-fold](cases/cycle-fold/review.md), [posed-views](cases/posed-views/review.md) and [crop-join](cases/crop-join/review.md) are wired candidates. Their [three exercises](../research/scene-transfer/README.md) are exposed. Earlier result-plot questions remain open after the checkpoint.
 - Keep FPN's line weight and addition, Argoverse's lane registration, PatchTST's shared operator and iTransformer's token cuts as observations. Verify comparable geometry and operation semantics before promoting them. Test a denser phase record, angular lookup and tiny copy widths before broadening the three drawing adapters. Keep the three unrecognized paraphrases in the search log for the next vocabulary review.

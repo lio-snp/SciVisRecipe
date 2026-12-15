@@ -7,6 +7,8 @@ description: Plan a scientific figure portfolio, select and combine evidence-com
 
 Use paths relative to this file. Work in the paper's authorized output directory. Keep personal drafts, source screenshots, credentials and unlicensed art outside this repository. A digest helps find files. It cannot establish that you saw a reference or completed the figure.
 
+For a learning study, follow [the three stages](learning/three-stages.md) **before** giving material to a designer. The coordinator reads the paper. Separate fresh designers make A from the scientific problem alone and B from the same problem plus filtered earlier examples. Lock B's choices before drawing and freeze both proofs before C sees the target. At checkpoints also freeze a designer using the prior library. The ordinary manuscript workflow below remains available without a control experiment.
+
 ## 1. Read the paper and decide whether a figure is needed
 
 Read the surrounding text, experiment plan, available outputs, captions and existing figures. For each claim, state the reader's prior belief, one missing visible relationship, what the section needs to establish and what can be assumed familiar. Check sample IDs, units, transformations, denominators, available inputs and evidence class. Record placement and physical width. Separate calculations, measurements, illustrations and hypotheses.
@@ -44,6 +46,8 @@ Ask which configuration actually supplied each point. A family can lead by choos
 For a body figure, try a reading question such as `python3 scripts/find.py --query "How do forecast bands track the same observations at different horizons?"`. Inspect the linked source, reconstruction and limits. Ask what would disappear if you reduced a sequence to averages. The [interval study](learning/cases/width-at-target/spci/README.md) separates local conditions, TeX subcaptions and the full caption. Carry the source's choice to omit a headline when labels suffice. A relationship match suggests a precedent and supplies no missing measurements or ranking points.
 
 Choose a small set by scientific relationship. Search [the atlas](docs/atlas.md) with `python3 scripts/find.py --layer atlas --query "permutation"`. Open the listed version and inspect it yourself. Use [the resolver](docs/references.md) to locate sources such as `python3 scripts/references.py user-ref-04`. Read the [observations](knowledge/references.json) separately from [prior adaptations](knowledge/adaptations.json). Open the publication page or authorized original **as an image**. Check the locator against its caption. Record date, actual version and page, visible structure, a relationship to borrow, what would be misleading to copy, and rights status. Record an unavailable image as unseen. If possible inspect another relevant source and identify it explicitly. Never label an audit transcription, URL, text extraction or someone else's inspection as your own viewing.
+
+If a query returns nothing, preserve the miss. Look for a different field with the same reader task, inspect the actual example and name the feature, its intended location and a reason to decline it. Distinguish direct retrieval, such an analogy and a later structured eligibility check. Do not infer that a designer used an example from a post hoc match.
 
 ## 3. Compare perspectives
 

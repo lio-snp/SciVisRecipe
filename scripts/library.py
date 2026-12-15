@@ -144,26 +144,34 @@ def applied_studies():
     return records
 
 
-def precedents(query):
-    """Match complete groups of concepts, independently of eligibility and scoring."""
-    index = load("relationships")
-
+def relationship_matches(query, index):
+    """Return the matched groups using only the supplied vocabulary and routes."""
     # Keep word boundaries for English and allow unsegmented Chinese questions.
     def tokens(text):
         return " " + " ".join(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]", text.casefold())) + " "
 
     text = tokens(query)
     hits = {key for key, terms in index["concepts"].items() if any(tokens(t) in text for t in terms)}
+    matches = {}
+    for key, route in index["routes"].items():
+        groups = [group for group in route["any_of"] if set(group) <= hits]
+        if groups or query.strip().casefold() == key:
+            matches[key] = groups
+    return matches
+
+
+def precedents(query):
+    """Match complete groups of concepts, independently of eligibility and scoring."""
+    index = load("relationships")
+    matches = relationship_matches(query, index)
     bindings = applied_studies()
     scenes = load("views")
     for paper, source in load("paper_roles").items():
         for item in source["items"]:
             route = index["routes"].get(item["id"])
-            if not route:
+            if item["id"] not in matches:
                 continue
-            groups = [group for group in route["any_of"] if set(group) <= hits]
-            if not groups and query.strip().casefold() != item["id"]:
-                continue
+            groups = matches[item["id"]]
             applicable = [dict(version=key, mark=row["mark"], condition=row["condition"])
                           for key, row in bindings.items() if row["reference"] == item["id"]]
             applicable.extend(dict(version=view["version"], mark=name, condition=view["avoid"])

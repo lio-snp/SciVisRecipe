@@ -1,5 +1,7 @@
 # From a claim to a composition
 
+Keep three kinds of evidence distinct. `--query` uses the curated vocabulary and complete alternative concept groups in [relationships](../knowledge/relationships.json), with an explicit ID shortcut. An unfamiliar paraphrase can miss. `--task` checks structured evidence, inputs and components. A placed view can therefore appear even when the short question matched no precedent. Neither path measures whether an earlier example changed the first drawing. For that question inspect the [pre-drawing record and blind controls](../learning/three-stages.md).
+
 Run from the repository root. Use the exact browser when exploring the catalog. Every supplied tag must match. Results are alphabetical. For a seed or pattern, evidence describes compatibility. For an illustration it describes the actual construction.
 
 ```sh
