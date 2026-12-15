@@ -113,7 +113,9 @@ def browse(question, inspect=(), atlas=False):
             inspect={key: pool[key] for key in inspect},
             next_step="Open each local image or follow the cited paper page. Map the invariant and operation. "
             "Reject incompatible readings. "
-            "Compare a different organizing principle before drawing. Check evidence separately.",
+            "Compare a different organizing principle. For an explanation, reopen the strongest fitting image "
+            "and draw its visible operation with the new objects first. Protect exact lookup when that is "
+            "the primary task. Check evidence separately.",
         )
     return dict(
         question=question,

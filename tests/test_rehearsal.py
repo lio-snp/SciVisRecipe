@@ -23,13 +23,15 @@ class RehearsalTest(unittest.TestCase):
         rehearse.prepare(self.root, self.brief, list(exclude))
         return rehearse.checked(self.root)["B"]["history"]
 
-    def intent(self):
+    def intent(self, priority="explain"):
         research = dict(
             reader_task="trace two relationships",
             invariant="membership",
             change="the grouping",
             false_reading="similarity by amplitude",
             evidence="indexed values",
+            priority=priority,
+            secondary="individual values",
         )
         rehearse.save(self.root / "B/intent.json", research)
         rehearse.intent(self.root, "B")
@@ -39,7 +41,7 @@ class RehearsalTest(unittest.TestCase):
         rehearse.save(self.root / f"B/request-{number}.json", {key: reason})
         rehearse.inspect(self.root, "B")
 
-    def choose(self, key):
+    def choose(self, key, transfer=False):
         move = dict(
             decision="reject",
             scope="composition",
@@ -49,14 +51,28 @@ class RehearsalTest(unittest.TestCase):
             where="an aligned axis would hide membership",
             limit="not a time lookup",
         )
-        design = dict(
+        design: dict = dict(
             first_read="A point changes groups",
             tradeoff="preserve groups over time lookup",
             alternative="follow one lag",
             preference=None,
             preference_reason="no relevant condition",
             consulted={key: move},
+            no_scene_reason="The prior needs a measurement absent here.",
         )
+        if transfer:
+            move["decision"] = "use"
+            del design["no_scene_reason"]
+            design["scene"] = dict(
+                lead=key,
+                entry=dict(source="point", target="sample"),
+                operation=dict(source="reorder", target="regroup"),
+                consequence=dict(source="two paths", target="two neighborhoods"),
+                without_labels="a common origin and two directions",
+                secondary_home="caption",
+                source_box=[0.1, 0.2, 0.8, 0.9],
+                target_box=[0.25, 0, 0.75, 1],
+            )
         rehearse.save(self.root / "B/plan.json", design)
 
     def draw(self, arm):
@@ -167,3 +183,55 @@ class RehearsalTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown example"):
             self.request("cycle-fold")
         self.assertFalse((self.root / "B/history").exists())
+
+    def test_lead_drives_the_drawing_handoff_and_the_frozen_check(self):
+        pack = self.prepare("example-holdout")
+        key = next(iter(pack["examples"]))
+        self.intent()
+        self.request(key)
+        self.choose(key, transfer=True)
+        folder = self.root / "B"
+        rehearse.plan(self.root, "B")
+        handoff = json.loads((folder / "compose.json").read_text())
+        self.assertEqual(handoff["reference"], f"history/{key}.png")
+        self.assertIn("operation", handoff["action"])
+        self.assertEqual(handoff["check_before_drawing"]["guard_against"], "similarity by amplitude")
+        self.assertTrue((folder / "source-focus.png").is_file())
+        self.draw("B")
+        rehearse.freeze(self.root, "B")
+        focus = self.root / "B.focus.png"
+        with Image.open(focus) as image:
+            self.assertEqual(image.size, (20, 20))
+        rehearse.checked(self.root)
+        focus.write_bytes(b"replacement")
+        with self.assertRaisesRegex(ValueError, "Changed focus"):
+            rehearse.checked(self.root)
+
+    def test_rejected_or_unmapped_lead_cannot_claim_transfer(self):
+        key = next(iter(self.prepare("example-holdout")["examples"]))
+        self.intent("lookup")
+        self.request(key)
+        self.choose(key, transfer=True)
+        path = self.root / "B/plan.json"
+        design = json.loads(path.read_text())
+        scene = design["scene"]
+        invalid: list[tuple[dict, str]] = [
+            (dict(lead="unseen"), "used composition"),
+            (dict(operation={}), "Explain source"),
+            (dict(target_box=[0, 1, 0, 1]), "positive"),
+        ]
+        for change, error in invalid:
+            path.write_text(json.dumps(dict(design, scene={**scene, **change})))
+            with self.assertRaisesRegex(ValueError, error):
+                rehearse.plan(self.root, "B")
+        path.write_text(json.dumps(dict(design, scene=None)))
+        with self.assertRaisesRegex(ValueError, "used composition"):
+            rehearse.plan(self.root, "B")
+        design["consulted"][key]["decision"] = "reject"
+        path.write_text(json.dumps(design))
+        with self.assertRaisesRegex(ValueError, "rejected"):
+            rehearse.plan(self.root, "B")
+        design["consulted"][key]["decision"] = "use"
+        path.write_text(json.dumps(design))
+        rehearse.plan(self.root, "B")
+        self.assertIn("exact lookup", (self.root / "B/compose.json").read_text())

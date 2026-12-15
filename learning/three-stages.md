@@ -25,7 +25,7 @@ Review `manifest.json` against the exposure ledger and inspect the actual packet
 
 Match model, data, budget, tools and size. A and B initially receive exactly the same files. The coordinator holds the filtered examples in a private sibling directory. Neither designer sees the other design. Use the same B context across these steps. For a checkpoint repeat each B command independently with `B-old`.
 
-1. **Infer the reader's task first.** Before seeing the catalog, B writes `intent.json` with five free-text fields. Use `reader_task` for what the reader must be able to infer, `invariant` for what must stay identifiable, `change` for the operation or comparison, `false_reading` for the tempting mistake, and `evidence` for what the data can establish. Avoid a recipe name or proposed layout.
+1. **Set the priority before search.** B writes `intent.json`. Use `reader_task` for what the reader must infer, `invariant` for what stays identifiable, `change` for the operation or comparison, `false_reading` for the tempting mistake and `evidence` for what the data establish. Set `priority` to `explain` when readers must see why something works or `lookup` when recovering a value or identity is the purpose. Use `secondary` to name a useful reading that can yield space. Keep the manuscript's purpose even if the example includes checkable numbers. Avoid naming a layout.
 2. The coordinator runs `python3 scripts/rehearse.py intent "$run" B`. This locks the intent and releases `questions.json`, a list of reader problems with anonymous IDs. There is no keyword gate, match badge or popularity order. Older revisions can have less abstract descriptions. Compare the inferential work across fields. Consider a rival organizing idea or a near miss with a different scientific premise.
 3. B writes `request-1.json` mapping chosen IDs to a proposed correspondence and a test that could rule it out. The coordinator runs `python3 scripts/rehearse.py inspect "$run" B`. Only requested PNGs and their associated records are released, together with scoped preferences. Review the actual images. Widen the search with `request-2.json` and another `inspect` if necessary. Do not repeat an ID. A genuinely empty pool allows an empty request. Never force adoption.
 
@@ -38,7 +38,7 @@ Match model, data, budget, tools and size. A and B initially receive exactly the
 }
 ```
 
-For each serious candidate, follow the reader's eye from the first object through the visible operation to its consequence. Identify what would disappear if you kept only the labels or matches. Test a composition that preserves that viewing sequence against a simpler lookup. If the scene requires invented evidence or obscures the claim, reject it. A useful detail alone need not control the composition.
+**Start the first drawing from the strongest applicable visual argument.** With the prior image open, mentally replace its scientific objects with the new ones. Follow one of them through the arrangement. Preserve the perceptual work of the original, including the transition, the relative prominence of the parts and what the reader can see before checking numbers. Remove features that would misstate the science. Compare a simpler alternative. If lookup is secondary, move it to a key, a local mark, a caption or a table before sacrificing the operation. If lookup is primary, protect the scale and identities first. Reject an attractive precedent if it implies data or structure the new task lacks.
 
 Before drawing, B returns `plan.json`. The following is a schema example, never a suggested answer. Use actual image keys. Use `null` when no scoped preference applies. Explain a missing or empty library in the plan.
 
@@ -49,9 +49,19 @@ Before drawing, B returns `plan.json`. The following is a schema example, never 
   "tradeoff": "Which reading wins the space and which becomes harder?",
   "preference": null,
   "preference_reason": "Explain the relevant scope or the reason to abstain.",
+  "scene": {
+    "lead": "E01",
+    "entry": {"source": "Visible starting object", "target": "Its counterpart and position"},
+    "operation": {"source": "Marks that reveal what happens", "target": "How the new objects visibly change or compare"},
+    "consequence": {"source": "What becomes visible", "target": "Where that reading emerges in the new work"},
+    "source_box": [0.18, 0.19, 0.64, 0.92],
+    "target_box": [0.12, 0.24, 0.55, 0.94],
+    "without_labels": "What could an unprompted reader follow before reading numbers?",
+    "secondary_home": "Where will the secondary reading go?"
+  },
   "consulted": {
     "E01": {
-      "decision": "reject",
+      "decision": "use",
       "scope": "composition",
       "observation": "Describe a detail actually visible in this prior image.",
       "principle": "What task does that arrangement solve?",
@@ -63,7 +73,9 @@ Before drawing, B returns `plan.json`. The following is a schema example, never 
 }
 ```
 
-Run `python3 scripts/rehearse.py plan "$run" B` before resuming the same B designer. Each decision is `use` or `reject`. Account for every requested image in `consulted`. The receipt distinguishes `composition` from `detail`. No prior figure guarantees a better choice. Repeat for B-old if present.
+Account for each requested image with `use` or `reject` and `composition` or `detail`. Choose the lead among compositions actually used. If none fit, set `scene` to `null` and supply `no_scene_reason`. Detail-only borrowing and rejecting every example remain valid. The three roles can share a single coordinate system or occupy different parts of one object. They never prescribe a panel count or perspective. For each box mark the region that carries the operation as `[left, top, right, bottom]` in fractions of the full image, measured from its upper left. Choose bounds from this drawing. The sample bounds above have no special meaning.
+
+Run `python3 scripts/rehearse.py plan "$run" B`. When a scene transfers, the same designer now opens `compose.json`, the named full image and `source-focus.png`. Before rendering, follow one real item through the planned marks. Apply only the operation on each arrow. Does it land at the stated position with the same units and origin? If another change of reference is needed, show it or retain the old axis. Start the actual drawing with this mapped relationship at the intended scale. Then fit the secondary reading. Preserve the first successful render, even if the operation did not survive. Repeat for B-old when present.
 
 Each designer saves `choice.md` with the need for a figure, alternative, tradeoff, external caption, limitations and possible recognition, plus an editable source and `figure.png`. Keep a justified table or prose recommendation if the figure adds nothing. Render the proposed placement for comparison or leave the visual exercise incomplete. Freeze each arm independently. Never repair the initial designs in place.
 
@@ -78,7 +90,7 @@ python3 scripts/rehearse.py reveal "$run" --original "$local_page" --locator "$p
 
 Only after every freeze, disclose the original to the reconstruction designer. Inspect the artwork and its page, reproduce the viewing order with editable sources and the same data, then inspect the export at paper size. Preserve drafts and explain differences. Keep the original outside Git. The reveal receipt records the file hash and locator.
 
-Give a fresh reader randomized anonymous proofs including the paper, A, B, C and B-old when present. Lock their spontaneous first read before providing the caption, source or numerical checks. Compare the planned moves to visible regions. Identify the choices A also made unaided, B's gains or regressions, and what C still needed to learn. Never require B to win. A single pair cannot separate library effects from designer variability.
+Give a fresh reader randomized anonymous proofs including the paper, A, B, C and B-old when present. Lock their spontaneous first read before providing the caption, source or numerical checks. Keep the focus crops out of that reading. Then compare the declared `source-focus.png` with `B.focus.png`, extracted automatically at freeze from the previously declared target region. Inspect both full images as well. Did the reader see the operation, just its result, or something else? Record a missing or misplaced operation without moving the box. Matching pixels, a plan or an attractive crop cannot establish understanding. Identify the choices A also made unaided, B's gains or regressions, and what C still needed to learn. Never require B to win. A single pair cannot separate library effects from designer variability.
 
 If the drafts converge, report the convergence. If the chosen analogy promised a spatial operation that disappeared from B, preserve both freezes and consider an explicitly labeled diagnostic variant. Do not count that extra pass in the A/B comparison.
 
@@ -105,3 +117,15 @@ B requested [two neighborhoods](cases/cycle-fold/review.md) for the arrangement,
 An extra designer later traced the same sample through staggered copies of the waveform into strips, one per scan. That exercise shows the regrouping more explicitly and makes individual indices harder to read. When a paper motivates a transformation, compare a view of the operation itself with a view of the resulting coordinates. For exact predecessor lookup prefer legible indices. Verify sender IDs after dropped readings or a change of wiring.
 
 This exposed synthetic exercise has no target paper, C, independent reader verdict or checkpoint credit. The extra design was commissioned after both freezes and cannot replace B.
+
+## Same library, different first drawing
+
+On 15 December 2026, three independent contexts received one synthetic spectrum at 440 × 185 pt. Each drew once. Order `n = 0,…,6` has two Gaussian lines of unit height and standard deviation 0.19 GHz at `102 + 10.4n` and `108 + 9.6n` GHz. The question asks how accounting for a nominal step of 10 GHz explains the shrinking gap. All three used 0.01 GHz samples. The prior and revised procedures both used the same catalog at `1256f6a`. This comparison changes the design instructions. It is separate from B-old, which varies the library snapshot.
+
+- A aligned the spectrum with a graph of two offsets. The gap was easy to spot.
+- The prior B independently chose the [fold](cases/cycle-fold/review.md). Each row of aligned peaks retained its absolute origin. Readers could add it back.
+- The revised B chose the same precedent. Before rendering, the designer framed the displaced traces in the historical example and allocated a region to moving one pair of peaks. The first drawing showed the two positive advances, a backward shift and the two small residuals. A [channel study](../studies/channel-sum/recipe.json) contributed repeated identifiers. The spectrum requires no subtraction of intensities.
+
+Two independent model readers saw anonymized PNGs in opposite orders without code, captions or the brief. Their copies matched the frozen drawings. Both chose A spontaneously and the prior B after receiving the question. Both saw the shift in the revised B and questioned the unexplained change to a zero origin.
+
+The [single-item check](../docs/selection.md#carry-the-operation-into-the-first-drawing) was added **after** that failure. A separate proof kept the shifted pair on the 120–130 GHz scale. A fresh model reader recovered the shift and residuals, but needed the caption for the meaning of the order and nominal step. Keep the earlier display for direct verification. Reserve the expanded transition for teaching the alignment. No target paper, human preference, comparative verdict on the correction or milestone credit.

@@ -35,6 +35,16 @@ The local inventory joins scene readings, applied comparison lessons and complet
 
 **Compatibility.** The old list returned by standalone `--query --json` is available with `--lexical --query ... --json` for audits. The exact layer browser, including `--layer papers --query`, remains available. Do not present keyword hits as evidence that an agent chose or used an analogy.
 
+### Carry the operation into the first drawing
+
+Decide which question gets the main scene before browsing. An example with exact indices can still be asking why a new representation helps. For an explanation, locate where the chosen precedent makes the change visible. Keep it open and design that part first with the new data. Preserve the relationship among the parts even if you replace the material or projection. A path through one shared scene can do this. A familiar pair of input and output plots can leave the critical transition to the reader.
+
+For example, the [sensor exercise](../learning/three-stages.md#what-the-agent-led-replay-caught) showed both neighbors but left the act of regrouping implicit. Keep a traceable sample in the portion being rearranged, show the alignment, then follow the two emerging directions. A short index key can handle verification. When the reader actually needs an address, an indexed map may already do the job.
+
+Before rendering, test a single item on the planned axes. If a peak starts at 133.2 GHz and an arrow subtracts 10 GHz, the arrow should land at 123.2 GHz. Showing 3.2 GHz would require a second operation, subtracting the 120 GHz origin. A correct final formula cannot repair an unexplained intermediate axis.
+
+On the first proof, compare what a reader sees unaided with the planned operation. Report which region carries it or where it disappeared. Use [the rehearsal](../learning/three-stages.md) for independent controls. Ordinary manuscript work can use this visual check without a rehearsal directory.
+
 These routes supply reading material only. For a structured task, feedback compares the whole metric name after folding case, spacing, hyphens and underscores. A leading `average`, `avg` or `avg.` reads as `mean`. Extra qualifiers remain significant. The supplied label, comparison gates and scores are unchanged.
 
 ## Navigate the five levels

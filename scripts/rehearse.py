@@ -89,6 +89,8 @@ def checked(root):
                 record = json.loads(lock.read_text())
                 current = digest(folder / "plan.json") if label == "plan" else snapshot(folder)
                 require(current == record["sha256"], f"Changed {label} in {arm}")
+                if "focus" in record:
+                    require(digest(root / f"{arm}.focus.png") == record["focus"], "Changed focus proof")
     return arms
 
 
@@ -113,7 +115,8 @@ def intent(root, arm):
     """Record the inference before showing any candidate, style or example."""
     folder, _, packet = search_step(root, arm, "intent")
     reasoning = json.loads((folder / "intent.json").read_text())
-    nonempty(reasoning, ["reader_task", "invariant", "change", "false_reading", "evidence"])
+    nonempty(reasoning, ["reader_task", "invariant", "change", "false_reading", "evidence", "secondary"])
+    require(reasoning.get("priority") in ("explain", "lookup"), "Name the primary reading before search")
     prompts = {key: item["reading"] for key, item in packet["examples"].items()}
     save(folder / "questions.json", prompts)
     save(root / f"{arm}.step-intent.json", dict(files=snapshot(folder)))
@@ -144,6 +147,66 @@ def inspect(root, arm):
     save(root / f"{arm}.step-{name}.json", dict(files=snapshot(folder), requested=list(requests)))
 
 
+def region(box):
+    require(
+        isinstance(box, list) and len(box) == 4
+        and all(type(v) in (int, float) for v in box)
+        and 0 <= box[0] < box[2] <= 1 and 0 <= box[1] < box[3] <= 1,
+        "Use a positive [left, top, right, bottom] region in unit coordinates",
+    )
+    return box
+
+
+def crop(source, box, destination):
+    """Keep the original pixels of the declared region for local review."""
+    with Image.open(source) as image:
+        left, top, right, bottom = region(box)
+        bounds = (left * image.width, top * image.height, right * image.width, bottom * image.height)
+        proof_image = image.crop(bounds)
+        require(min(proof_image.size) > 0, "Focus is smaller than one pixel")
+        with destination.open("xb") as out:
+            proof_image.save(out, format="PNG")
+
+
+def compose(folder, design, routes):
+    """Give the designer one visual starting point before any new drawing."""
+    leads = {key for key, route in routes.items()
+             if route["scope"] == "composition" and route["decision"] == "use"}
+    scene = design.get("scene")
+    if not leads:
+        require(scene is None, "A detail or rejected case cannot lead a scene")
+        nonempty(design, ["no_scene_reason"])
+        return {}
+    require(isinstance(scene, dict) and isinstance(scene.get("lead"), str) and scene["lead"] in leads,
+            "Map a used composition to the scene")
+    nonempty(scene, ["without_labels", "secondary_home"])
+    for role in ("entry", "operation", "consequence"):
+        require(isinstance(scene.get(role), dict), f"Map the {role} in both drawings")
+        nonempty(scene[role], ["source", "target"])
+    region(scene.get("target_box"))
+    lead = scene["lead"]
+    crop(folder / "history" / f"{lead}.png", scene.get("source_box"), folder / "source-focus.png")
+    intent_record = json.loads((folder / "intent.json").read_text())
+    action = (
+        "Draw the mapped operation with its actual objects first. Preserve the transition "
+        "from the source, then add secondary readings without displacing it."
+        if intent_record["priority"] == "explain"
+        else "Start with the exact lookup and its key. Retain only the context needed to check it."
+    )
+    save(folder / "compose.json", dict(
+        action=action, reference=f"history/{lead}.png", focus="source-focus.png",
+        goal=intent_record["reader_task"], secondary=intent_record["secondary"], scene=scene,
+        check_before_drawing=dict(
+            trace="Follow one actual example through every arrow. Apply only the operation shown. "
+                  "Check identities, units, scale and origin against the destination. "
+                  "Show any extra change of reference explicitly or keep the original scale.",
+            preserve=intent_record["invariant"],
+            guard_against=intent_record["false_reading"],
+        ),
+    ))
+    return {name: digest(folder / name) for name in ("source-focus.png", "compose.json")}
+
+
 def plan(root, arm):
     require((root / f"{arm}.step-request-1.json").exists(), "Inspect the requested examples first")
     folder, _, packet = search_step(root, arm, "plan")
@@ -164,6 +227,9 @@ def plan(root, arm):
         nonempty(choice, ["observation", "principle", "where", "limit", "without"])
         require(choice["scope"] in ("composition", "detail"), "Distinguish layout from local reuse")
         routes[key] = dict(decision=choice["decision"], scope=choice["scope"])
+    files = compose(folder, design, routes)
+    if files:
+        save(root / f"{arm}.step-scene.json", dict(files=files))
     save(root / f"{arm}.plan.json", dict(sha256=digest(path), routes=routes))
 
 
@@ -190,7 +256,13 @@ def freeze(root, arm):
     folder = root / arm
     if arm == "A":
         require(not (folder / "history").exists(), "The baseline cannot take a history packet")
-    save(root / f"{arm}.frozen.json", dict(sha256=proof(folder)))
+    record: dict = {"sha256": proof(folder)}
+    if (root / f"{arm}.step-scene.json").exists():
+        scene = json.loads((folder / "compose.json").read_text())["scene"]
+        focus = root / f"{arm}.focus.png"
+        crop(folder / "figure.png", scene["target_box"], focus)
+        record["focus"] = digest(focus)
+    save(root / f"{arm}.frozen.json", record)
 
 
 def reveal(root, original, locator):

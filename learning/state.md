@@ -2,7 +2,7 @@
 
 ## Resume here
 
-- For B and B-old, lock the reader problem first, then request cases before committing a plan. See [the staged search](three-stages.md#a-and-b-before-disclosure). The multiplexed receiver, irrigation decision and aggregate-only probes are exposed diagnostics. Preserve the six prior cases and the pending checkpoint.
+- For B and B-old, lock the reading priority, request examples and [transfer a visible operation into the first drawing](three-stages.md#a-and-b-before-disclosure). Check an actual item through every arrow before rendering. The [resonator exercise](three-stages.md#same-library-different-first-drawing) is exposed, as are the multiplexed receiver, irrigation decision and aggregate-only probes. Preserve the six prior cases and pending checkpoint.
 
 - Use [A, B and C](three-stages.md) from the next study. Milestone 5 requires A, B-old and B frozen independently before C. No retroactive B labels for earlier designs. A replay of an exposed study does not change the counts.
 
