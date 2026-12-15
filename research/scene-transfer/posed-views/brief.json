@@ -1,0 +1,18 @@
+{
+  "claim": "A virtual museum visitor can request a view of the same exhibit from a camera orientation absent from the supplied images.",
+  "prior": "Selecting a nearby catalog photograph might be enough to answer a visitor's request.",
+  "gap": "Which views of the telescope are supplied with known camera poses and which new poses must the system render?",
+  "position": "introduction", "role": "define_task", "relation": "identity",
+  "audience": "general", "purpose": "research", "objects": ["image", "sample"],
+  "inputs": ["samples", "sample_ids", "id_map", "representation", "coordinates", "shared_frame", "target"],
+  "evidence": "synthetic",
+  "known": ["The method section explains how to estimate a shared scene representation and render a camera ray."],
+  "presentation": {
+    "entry": "Recognize one brass telescope across the museum's catalog images.",
+    "tension": "Many camera orientations are available, but none matches the visitor's requested viewpoints.",
+    "basis": "All views use one fixed synthetic telescope and coordinate frame. The requested poses are distinct from the known poses. Simulated targets illustrate the task without evaluating a model.",
+    "materials": ["illustration", "vector"], "observables": ["source_orientations", "requested_orientations"],
+    "background": "plain", "density": "sparse", "ownership": ["callout", "explanation"],
+    "placement": "double"
+  }
+}

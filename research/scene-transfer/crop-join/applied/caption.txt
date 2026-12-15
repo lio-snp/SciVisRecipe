@@ -1,0 +1,1 @@
+Calculated shapes for a synthetic 444-pixel square tile. From top to bottom, trim 88, 40, 16, 4 pixels per edge. White and blue halves concatenate copied and upsampled channels. The centered output spans 260 pixels per side with 3 class scores per pixel. Its 92-pixel margin includes later convolutions.

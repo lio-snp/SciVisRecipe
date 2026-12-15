@@ -1,0 +1,6 @@
+{
+  "side": 444,
+  "channels": 32,
+  "classes": 3,
+  "merge": "center_crop_then_concat"
+}

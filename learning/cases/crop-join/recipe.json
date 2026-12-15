@@ -1,0 +1,35 @@
+{
+  "id": "crop-join",
+  "version": 1,
+  "parents": [],
+  "state": "candidate",
+  "purpose": "Let two dimensions explain a crop and a channel join at the same time.",
+  "when": "A valid two-convolution block at each level and a symmetric skip have known tensor shapes.",
+  "avoid": "Show explicit per-edge trims and a lookup if arithmetic matters. Addition and padded paths need another encoding.",
+  "reference": "unet-1",
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "axis_indices",
+    "extent",
+    "id_map"
+  ],
+  "observables": [
+    "spatial_extents",
+    "skip_connections",
+    "channel_counts"
+  ],
+  "drawing": "draw.py",
+  "review": "review.md",
+  "font": "ArialMT",
+  "width_pt": 348,
+  "height_pt": 228,
+  "dpi": 360,
+  "sha256": {
+    "draw.py": "7c11375b18a86f4b7858b263641af7c9776e7634836dbdfde18f57fa85c8c67c",
+    "figure.pdf": "068a747aecaa1bee3d0d4626d9d32009aae2c58740f5d496c2d699613ba26ab5",
+    "figure.png": "1b82cf3eed68770ad1ba0f2da9a0850d0a5356fd15fd9e96df75a557ee198b73",
+    "figure.svg": "7aa6a133cf513cb614f3004b5bce5517e35919fb399878557a64956f3ade54c0"
+  }
+}

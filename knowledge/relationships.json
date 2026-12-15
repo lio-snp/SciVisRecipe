@@ -1,5 +1,11 @@
 {
   "concepts": {
+    "fold_period": ["different periods", "different cycles", "multiple periods", "fold a signal", "cycle length", "cycle lengths", "periods", "周期", "折叠序列"],
+    "fold_phase": ["same phase", "phase aligned", "corresponding samples", "same position in each cycle", "matched phase", "phase neighbors", "同相位", "相同相位", "同一相位", "同一时刻的读数"],
+    "skip_path": ["skip connection", "skip connections", "skip path", "encoder", "saved features", "lateral features", "跳连", "跳跃连接", "编码器", "跨层连接"],
+    "crop_map": ["crop", "crop and concatenate", "cropped", "cropping", "center trim", "spatial alignment", "trim per edge", "裁剪", "裁切", "对齐尺寸"],
+    "pose_input": ["known poses", "camera poses", "posed images", "calibrated images", "posed photos", "camera orientations", "已知位姿", "相机位姿", "相机姿态", "带位姿"],
+    "pose_output": ["new view", "new views", "novel view", "novel views", "unseen viewpoint", "unseen angles", "requested views", "new camera angle", "新视角", "未见角度", "未见视角", "新角度"],
     "reselect": ["pointwise best", "best at each", "best per", "per budget", "per setting", "per condition", "choose anew", "retune", "retuning", "reselect", "tune separately", "upper envelope", "lower envelope", "逐点择优", "逐档选", "每档最优", "每个预算", "每个条件", "分别调参", "包络线"],
     "commit": ["fixed", "fixed run", "single model", "single configuration", "one model", "one configuration", "one contract", "preselected", "precommitted", "lock in", "固定", "单一配置", "同一模型", "同一个模型", "只选一次", "预先指定"],
     "operating_points": ["across budgets", "budget levels", "different budgets", "sampling fractions", "sampling rates", "operating points", "settings", "acceptance rates", "coverage levels", "不同预算", "预算变化", "采样比例", "不同采样率", "覆盖率变化", "不同覆盖率", "工作点"],
@@ -19,6 +25,9 @@
     "horizons": ["horizons", "horizon", "lead times", "lead time", "forecast steps", "steps ahead", "lookahead", "multi step", "forecast lengths", "步长", "预测步", "多步", "提前量", "预测时距"]
   },
   "routes": {
+    "timesnet-fold": {"any_of": [["fold_period", "fold_phase"]], "relationship": "How does the same sample acquire two neighborhoods when a trace is folded?", "inspection": "learning/cases/cycle-fold/review.md", "image": "learning/cases/cycle-fold/full/figure.png"},
+    "unet-1": {"any_of": [["skip_path", "crop_map"]], "relationship": "What is retained when a saved feature map rejoins a smaller decoder map?", "inspection": "learning/cases/crop-join/review.md", "image": "learning/cases/crop-join/full/figure.png"},
+    "nerf-1": {"any_of": [["pose_input", "pose_output"]], "relationship": "Which orientations are observed and which views of the same object must be generated?", "inspection": "learning/cases/posed-views/review.md", "image": "learning/cases/posed-views/full/figure.png"},
     "smoothadv-f2": {
       "any_of": [
         [

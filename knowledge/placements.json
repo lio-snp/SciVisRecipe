@@ -382,11 +382,11 @@
     "scenes/rim/sample.py": "fc4283b688bd70d4b90b720fcd602532e3b2d0f4e961cd55aeb1fb536a3f95d3",
     "scenes/rim/selection.json": "0b966e95b146d50204eb7b28ef94d19da1707604b02d7107833840aa34e97105",
     "scripts/groups.py": "c602988807bce88f200f8c9836c443b3759556687d5439b208b647c84b05aa99",
-    "scripts/presentation.py": "8fcdae793a5ce9e77b0416437a21ec06daf1fa83bb7c6be456453091211046bb",
+    "scripts/presentation.py": "26028017445e39ef00c51b1bb83484daf9fc552959bd014f5ce95a74620c07a8",
     "scripts/windows.py": "29e5d71f3e5041d29b59e385cf1bdda94263eecfe0c68ab0f935de42d9ac787b",
     "scripts/relief.py": "d953ca2ddd552313c8dcb22d8a3d777b9808c9cce8957e6663fa04a710056192",
     "knowledge/groups.json": "980b7ab12acfa61c9ec4157dd731067777d8b2293a0dc223e77e9022a9bdd427",
-    "knowledge/views.json": "ff38dac06f7ab63000d908c2f87329406a26484b07514077466bea4d22fb5d61",
+    "knowledge/views.json": "d0ad1eadb7abc907b4dfef3ed966d57c6cad537e71da05aba71166b76d04fa17",
     "research/seed-sensitivity/data.csv": "0b75f25a66d6ec22255a38cc2a36d58d6f5f81760413a42aa33a8e096b9722d3"
   }
 }

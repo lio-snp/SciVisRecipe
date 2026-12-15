@@ -1,0 +1,15 @@
+{
+  "version": "cycle-fold@1",
+  "evidence": "synthetic",
+  "source": {
+    "draw.py": "f8f517fbe0dbb4d3f50fff3ab0189dbf8af15d233ce278b33cc95d201097eb58"
+  },
+  "files": {
+    "figure.pdf": "d23c5a17d5323bdb850fd6a37e466b7fde25e43840da2b7c621e59223707016f",
+    "figure.svg": "dbd9a5f286e7c179fd45ee75f168706ab11c5f7065bd9490939b0b8515211342",
+    "figure.png": "e9ff1ae31e4329fda3fd6166fffa4e26cb429a8b46725f7d30dc8f68196c45f7",
+    "caption.txt": "d9d294eb5279ce3e086ea801b39a748bf0bf899d356c35bee48490ddc9dbd44d",
+    "selection.json": "428ef62733aacb6eb6aba572c045bb41f47986e789d9f873e2e857f9c48c4032",
+    "resolved.json": "e4f9373d9035e8cb2af838d391f4d64b37c383d5b60189329c3291ce6a8c09e0"
+  }
+}

@@ -542,7 +542,15 @@
     "inputs": "Input frames, camera poses and novel-view renders",
     "transfer": "Give the test result enough area for viewpoint comparison while compressing acquisition.",
     "limit": "Distinguish held-out cameras from reconstructions of training frames.",
-    "survey_seed": true
+    "survey_seed": true,
+    "reinspection": {
+      "date": "2026-12-15",
+      "method": "Read the paper layout, surrounding argument, caption and enlarged original before reconstruction. Rendered pages listed explicitly.",
+      "font_family": "CMUSerif-Roman",
+      "font_size_pt": "approximately 7.8",
+      "transfer": "Hold material and geometry fixed. Use distinct poses and recognizable landmarks. Give the outputs room.",
+      "limit": "Image count and viewing angles alone do not demonstrate novelty, reconstruction fidelity or generalization."
+    }
   },
   "nerf-2": {
     "paper": "NeRF",
@@ -2045,7 +2053,15 @@
     "text": "Channel counts appear above blocks and spatial sizes run vertically beside them. A five-entry arrow key sits inside the lower-right opening.",
     "inputs": "Layer order, spatial dimensions, channel counts, skip endpoints, crop sizes and operation types",
     "transfer": "Align paired scale levels to expose the skip paths. Separate spatial extent from channel count and give copied features their own visual treatment at concatenation.",
-    "limit": "Equal vertical position does not imply equal tensor shape. A crop-and-copy link must not silently become elementwise addition."
+    "limit": "Equal vertical position does not imply equal tensor shape. A crop-and-copy link must not silently become elementwise addition.",
+    "reinspection": {
+      "date": "2026-12-15",
+      "method": "Read the paper layout, surrounding argument, caption and enlarged original before reconstruction. Rendered pages listed explicitly.",
+      "font_family": "LiberationSans",
+      "font_size_pt": "approximately 7.5 and 5.3 with smaller details",
+      "transfer": "Draw saved and joined extents on a common centerline. Use a split stack for concatenation.",
+      "limit": "An addition or a padded path changes the geometry. Supply numbers separately for an exact crop audit."
+    }
   },
   "unet-2": {
     "paper": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
@@ -2532,5 +2548,27 @@
     "limit": "The repeated path has computational meaning. A bracket cannot express that loop. A single compact function may need only one boundary.",
     "interpretation": "Stable endpoints and pale interiors let the eye scan the change of operator. Saturated detail collects in the two plots. Without the local boundary a reader must infer which term is evaluated.",
     "adaptation": "Readout, lower left and right plot. Rim, paired axes in the analysis view. See scenes/rim/reference.md and scenes/readout/review.md."
+  },
+  "timesnet-fold": {
+    "paper": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis",
+    "source": "https://arxiv.org/pdf/2210.02186v3",
+    "locator": "arXiv:2210.02186v3, PDF p. 2, Fig. 1",
+    "pdf_page": 2,
+    "figure": 1,
+    "pdf_sha256": "a45cb3d35c7b4db7091439ee714fd43dd6cd9e8f2fb1867f5463ae0433aebbd1",
+    "viewed": "2026-12-15",
+    "evidence": "source-inspected",
+    "method": "Read the paper layout, surrounding argument, caption and enlarged original before reconstruction. Rendered pages listed explicitly.",
+    "artwork": "Source link only. Artwork redistribution rights unverified.",
+    "font_family": "Futura-Bold and Futura-Medium",
+    "font_size_pt": "approximately 4.9 and 2.8 in source glyphs",
+    "role": "Introduction",
+    "relationship": "How does the same sample acquire two neighborhoods when a trace is folded?",
+    "composition": "Three dashed paths leave a common trace for staggered, translucent trace pairs. Sloping strips on the right get longer as their count falls.",
+    "local_detail": "A red walk stays within one cycle. A blue walk joins repeated phases.",
+    "text": "A compact key sits below the signal. Direction names sit on the last planes.",
+    "inputs": "Uniform time, phase origin, trial periods and a map back to sample IDs.",
+    "transfer": "Follow one point from the trace through both walks into the plane. Save implementation and estimation for Methods.",
+    "limit": "Use aligned indices to audit values. A chosen length cannot establish a period."
   }
 }

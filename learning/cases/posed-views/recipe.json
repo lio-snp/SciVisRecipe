@@ -1,0 +1,36 @@
+{
+  "id": "posed-views",
+  "version": 1,
+  "parents": [],
+  "state": "candidate",
+  "purpose": "Make unseen orientations legible by giving the two outputs the most area.",
+  "when": "One asymmetric object stays fixed under known observation and request poses.",
+  "avoid": "Put the ray equation in Methods. Use paired, held-out evidence to discuss quality.",
+  "reference": "nerf-1",
+  "inputs": [
+    "samples",
+    "sample_ids",
+    "id_map",
+    "representation",
+    "coordinates",
+    "shared_frame",
+    "target"
+  ],
+  "observables": [
+    "source_orientations",
+    "requested_orientations"
+  ],
+  "drawing": "draw.py",
+  "review": "review.md",
+  "font": "Cmr10",
+  "width_pt": 349,
+  "height_pt": 91,
+  "dpi": 360,
+  "sha256": {
+    "draw.py": "cea747354e33c7063a9965a9654104b7bd0711daedf31a420614c87d92d7fcf3",
+    "mesh.py": "3617328ec669f8c0f575f58e86210e3a1425cda928be45f09804150c74a7dfd1",
+    "figure.pdf": "aeef65c470f49a65d49929b1572fb006924a43b867423ef6bc7bf5672b339ec1",
+    "figure.png": "6b9654806bcb12abdd8b78afbcb6753a421df87efce4b9636384939da0702993",
+    "figure.svg": "32f5889d20cf18b2a485c9cd282fd175eb7d8a932a4205eb873a2cd089b5cf36"
+  }
+}

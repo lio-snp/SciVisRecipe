@@ -2,6 +2,10 @@
 
 ## Resume here
 
+- **Next run first** — milestone 5 is due. Freeze a previously unseen question before inspecting outcomes. Compare the preceding and updated libraries on identical data, placement and access. Freeze an independent first read before disclosure, then check the science and record a win, tie or loss. No checkpoint credit until that comparison is complete.
+- [15 December extension](runs/2026-12-15-01.md#same-day-extension) added two openers and a method diagram. [cycle-fold](cases/cycle-fold/review.md), [posed-views](cases/posed-views/review.md) and [crop-join](cases/crop-join/review.md) are wired candidates. Their [three exercises](../research/scene-transfer/README.md) are exposed. Earlier result-plot questions remain open after the checkpoint.
+- Keep FPN's line weight and addition, Argoverse's lane registration, PatchTST's shared operator and iTransformer's token cuts as observations. Verify comparable geometry and operation semantics before promoting them. Test a denser phase record, angular lookup and tiny copy widths before broadening the three drawing adapters. Keep the three unrecognized paraphrases in the search log for the next vocabulary review.
+
 - On 15 December 2026 (Hong Kong), the [daily run](runs/2026-12-15-01.md) closed [selection-scope](cases/selection-scope/README.md). The [risk](runs/2026-12-15-risk.md) and [anytime](runs/2026-12-15-anytime.md) readings belong to this run. Consolidate same-day retries there.
 - On 14 December 2026 (Hong Kong), the [daily run](runs/2026-12-14-01.md) closed [operating-points](cases/operating-points/README.md). The [calibration](runs/2026-12-14-calibration.md) and [prediction-set](runs/2026-12-14-sets.md) portfolios support the same run. Consolidate any retries for 14 December in that record.
 - On 13 December 2026 (Hong Kong), the [first manual run](runs/2026-12-13-01.md) was completed. Its [adaptive](runs/2026-12-13-adaptive.md) and [horizon](runs/2026-12-13-horizon.md) notes are supporting ledgers for that one run.
@@ -17,8 +21,9 @@
 
 The [13 December transit exercise](../research/transit-forecast/README.md) connected two SPCI readings to selection and rendering. Exclude the stellar transit task, the sensor replay and hydrology wording probe from independent checks. Neither the case count nor the milestone changed. Use the [integration procedure](../docs/body.md#apply-a-lesson-to-a-new-comparison) for the next source. Track any unimplemented reading and its missing evidence or adapter here.
 
-- Completed distinct case IDs: `width-at-target`, `operating-points`, `selection-scope` (3). Count each case once when complete, even across several days.
-- Last verified milestone: 0. Pending milestones: none. Next milestone: 5 completed cases.
+- Six completed distinct cases — `width-at-target`, `operating-points`, `selection-scope`, `cycle-fold`, `posed-views`, `crop-join`. Count each once even across days.
+- Last verified milestone remains 0. **Pending milestone 5** was crossed at 3 → 6. The next accumulation threshold is 10. A checkpoint does not add a case.
+- Also exclude every paper in the [scale](runs/2026-12-15-scale.md) and [sequence](runs/2026-12-15-sequence.md) ledgers, the three Fig. 1 sources, blind materials, vibration trace, biplane, telescope, land map and related search or negative probes from held-out use.
 - Exposed during learning: SPCI, EnbPI, Adaptive Conformal Inference, Beyond Exchangeability, CopulaCPTS, ConForME and the synthetic crop-yield probe. The case is already related to a prior coverage example. See the dated ledgers for abstract-only screening. Exclude exposed tasks and close variants from independent verification. No held-out evaluation task has been spent.
 - Also exposed on 14 December were SelectiveNet, the 2017 selective classifier, one-sided prediction, all sources in the two supporting portfolios, and the sensor-budget and graph-search exercises. These were learning materials. No held-out test or owner approval has been recorded.
 - Exposed on 15 December were the certification sources, all papers in both supporting ledgers and the courier task, including its search and missing-evidence probes. No independent transfer claim or owner decision.

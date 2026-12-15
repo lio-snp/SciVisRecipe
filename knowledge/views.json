@@ -53,5 +53,38 @@
     "expand": "Follow one pair across the same conditions. Give a rank exchange and the resource mismatch different visual weight.",
     "avoid": "Two conditions cannot establish a distribution of outcomes. Do not interpolate categorical runs.",
     "links": {"L1": ["manuscript", "evergreen"], "L2": ["rank", "resource-budget"], "L3": ["contrast", "paired-subjects"], "L4": ["metric-profile"], "L5": ["metric-reversal"]}
+  },
+  "cycle-fold": {
+    "version": "cycle-fold@1", "image": "learning/cases/cycle-fold/full/figure.svg",
+    "positions": ["introduction", "problem_setup", "preliminaries"], "placements": ["double"],
+    "materials": ["vector"], "objects": ["time_series"], "evidence": ["synthetic"],
+    "requires": ["time_index", "shared_frame", "axis_indices", "values", "links", "id_map"],
+    "observables": ["period_lengths", "phase_origin"],
+    "components": ["matrix", "mapping"], "references": ["timesnet-fold"],
+    "expand": "Keep the selected time visible on the trace. For each period, align successive cycles and mark both the containing cycle and the same phase across cycles.",
+    "avoid": "Assumed periods determine the alignment. A fold cannot establish periodicity. For exact lag lookup retain a common time axis and list the sample IDs.",
+    "links": {"L1": ["scientific"], "L2": ["trajectory", "seasonal-cycle", "matrix"], "L3": ["mapping", "index-permutation"], "L4": ["indexed-coupling"], "L5": ["cycle-fold@1"]}
+  },
+  "crop-join": {
+    "version": "crop-join@1", "image": "learning/cases/crop-join/full/figure.svg",
+    "positions": ["method"], "placements": ["double"],
+    "materials": ["vector"], "objects": ["tensor"], "evidence": ["synthetic"],
+    "requires": ["operation", "ports", "edge_types", "axis_indices", "extent", "id_map"],
+    "observables": ["spatial_extents", "skip_connections", "channel_counts"],
+    "components": ["operation", "edges"], "references": ["unet-1"],
+    "expand": "Align each saved tensor with its decoder partner. Mark the retained spatial support at the source and distinguish the two channel contributions at the join.",
+    "avoid": "Check the operation and extents at each scale. A split stack means concatenation. For arithmetic show per-edge trims separately from the final margin.",
+    "links": {"L1": ["scientific"], "L2": ["tensor-slice", "operation", "edges"], "L3": ["slice-registration", "tensor-address"], "L4": ["typed-flow", "scale-expansion"], "L5": ["crop-join@1"]}
+  },
+  "posed-views": {
+    "version": "posed-views@1", "image": "learning/cases/posed-views/full/figure.svg",
+    "positions": ["teaser", "introduction", "problem_setup"], "placements": ["double"],
+    "materials": ["illustration", "vector"], "objects": ["image"], "evidence": ["synthetic"],
+    "requires": ["samples", "sample_ids", "id_map", "representation", "coordinates", "shared_frame", "target"],
+    "observables": ["source_orientations", "requested_orientations"],
+    "components": ["sample", "mapping"], "references": ["nerf-1"],
+    "expand": "Show many supplied orientations around a single object. Tie the requested views to distinct camera poses and keep an asymmetric landmark identifiable across views.",
+    "avoid": "Call simulated targets requests and reserve ray equations for a methods view. Report angular separation in the caption. The rendering cannot demonstrate reconstruction quality.",
+    "links": {"L1": ["scientific"], "L2": ["sample", "projection", "mesh"], "L3": ["mapping", "contrast"], "L4": ["sample-correspondence"], "L5": ["posed-views@1"]}
   }
 }

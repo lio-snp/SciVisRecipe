@@ -1,0 +1,77 @@
+{
+  "cycle-fold": {
+    "before": [],
+    "after": "cycle-fold@1",
+    "via": "indexed-coupling",
+    "candidates_and_scores_unchanged": true,
+    "removed": "time_index",
+    "remaining_views": [],
+    "render_rejected": true,
+    "queries": {
+      "Same phase across different periods": [
+        "timesnet-fold"
+      ],
+      "SAME PHASE across DIFFERENT PERIODS": [
+        "timesnet-fold"
+      ],
+      "Find corresponding samples in different cycles": [
+        "timesnet-fold"
+      ],
+      "同一条序列在不同周期下，哪些点处在同一相位？": [
+        "timesnet-fold"
+      ],
+      "How do periods change the average error?": [],
+      "Which readings line up at successive revolutions?": []
+    }
+  },
+  "posed-views": {
+    "before": [],
+    "after": "posed-views@1",
+    "via": "sample-correspondence",
+    "candidates_and_scores_unchanged": true,
+    "removed": "target",
+    "remaining_views": [],
+    "render_rejected": true,
+    "queries": {
+      "Render a new view from known poses": [
+        "nerf-1"
+      ],
+      "RENDER A NEW VIEW FROM KNOWN POSES": [
+        "nerf-1"
+      ],
+      "From calibrated images show unseen angles": [
+        "nerf-1"
+      ],
+      "给定相机位姿，怎样展示新视角？": [
+        "nerf-1"
+      ],
+      "How many camera poses are there?": [],
+      "Show a statue from the other side using gallery photos": []
+    }
+  },
+  "crop-join": {
+    "before": [],
+    "after": "crop-join@1",
+    "via": "typed-flow",
+    "candidates_and_scores_unchanged": true,
+    "removed": "extent",
+    "remaining_views": [],
+    "render_rejected": true,
+    "queries": {
+      "Crop saved features before a skip connection": [
+        "unet-1"
+      ],
+      "CROP SAVED FEATURES BEFORE A SKIP CONNECTION": [
+        "unet-1"
+      ],
+      "Show spatial alignment of the encoder and decoder": [
+        "unet-1"
+      ],
+      "跳连时如何裁剪保留的特征？": [
+        "unet-1"
+      ],
+      "Skip connections with equal support and addition": [],
+      "How much border vanishes before the two streams meet?": []
+    }
+  }
+}

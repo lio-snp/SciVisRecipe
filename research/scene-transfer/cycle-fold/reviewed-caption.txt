@@ -1,0 +1,1 @@
+One synthetic record of 96 samples, indexed from zero. The filled dot identifies sample 52. Open circles follow the same phase across cycles. Assumed lengths [8, 16, 32] are not estimates.

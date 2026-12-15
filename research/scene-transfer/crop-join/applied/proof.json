@@ -1,0 +1,15 @@
+{
+  "version": "crop-join@1",
+  "evidence": "synthetic",
+  "source": {
+    "draw.py": "7c11375b18a86f4b7858b263641af7c9776e7634836dbdfde18f57fa85c8c67c"
+  },
+  "files": {
+    "figure.pdf": "574a545c7a65170c92ade61e7b0c8993e8383d4cd18a031462c31a5a61cb7779",
+    "figure.svg": "75f697aa5bbbc81245e4375433523cf82bf476b90364da1d77fee125467655d0",
+    "figure.png": "dad28e951a2a237474d3d0b0004171bf816fafe256eb5b555a24eab8c073d10f",
+    "caption.txt": "bbd780baa359760bf074a4d29d5109729ee7bc60a2d8ced750f5250dc0c830a1",
+    "selection.json": "7a3efa111ba999dc4ba42b42dd2cc520b9bd23d74ba45b1e3ef79e93adc4e5a5",
+    "resolved.json": "00967c02aa52faed4e214b4b3a3ffd798a3289cdf8d97dd7779a55c4db1662d6"
+  }
+}

@@ -1,4 +1,6 @@
-# What should a result figure let a reader check?
+# What should a figure let a reader check?
+
+For an opening, compare [one observation in different coordinates](cases/cycle-fold/review.md) and [one object from different cameras](cases/posed-views/review.md). For an architecture, [follow a crop into a join](cases/crop-join/review.md). Each study links a blind alternative, source, revisions and reader disagreement. Start with the [three application commands](../research/scene-transfer/README.md) to reproduce the effect of the candidate lessons.
 
 The first [case](cases/width-at-target/README.md) pairs interval width with the coverage attained at one target. Start at the [run ledger](runs/2026-12-13-01.md) or [resume handoff](state.md).
 

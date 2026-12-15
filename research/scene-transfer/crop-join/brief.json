@@ -1,0 +1,18 @@
+{
+  "claim": "A land-cover model can reuse local detail at four scales only after aligning saved features with the decoder's smaller spatial support.",
+  "prior": "Tensor channels can be concatenated directly when they come from the same resolution level.",
+  "gap": "What spatial extent survives each center crop, how many channels meet at each join and why does the final prediction cover only the center of the map?",
+  "position": "method", "role": "explain_mechanism", "relation": "dependence",
+  "audience": "specialist", "purpose": "research", "objects": ["tensor", "model_module"],
+  "inputs": ["operation", "ports", "edge_types", "axis_indices", "extent", "id_map"],
+  "evidence": "synthetic",
+  "known": ["How a pixel classifier assigns each output location to one of three land-cover classes."],
+  "presentation": {
+    "entry": "Follow a 444 × 444 land map into a network starting with 32 feature channels.",
+    "tension": "Pooling and upscaling reverse each other's scale change. Valid convolutions still remove the border before each skip connection can be joined.",
+    "basis": "Four downsampling levels, a bottleneck and four matching decoder levels. Each uses two valid 3 × 3 convolutions. Channels double after each 2 × 2 pool and halve on 2 × 2 upscaling. Center-crop the corresponding saved features, concatenate channels, then convolve. A 1 × 1 projection yields three classes. No accuracy measurements.",
+    "materials": ["vector"], "observables": ["spatial_extents", "skip_connections", "channel_counts"],
+    "background": "plain", "density": "dense", "ownership": ["module", "callout"],
+    "placement": "double"
+  }
+}

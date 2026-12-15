@@ -1,0 +1,237 @@
+{
+  "task": {
+    "claim": "A virtual museum visitor can request a view of the same exhibit from a camera orientation absent from the supplied images.",
+    "prior": "Selecting a nearby catalog photograph might be enough to answer a visitor's request.",
+    "gap": "Which views of the telescope are supplied with known camera poses and which new poses must the system render?",
+    "position": "introduction",
+    "role": "define_task",
+    "relation": "identity",
+    "audience": "general",
+    "purpose": "research",
+    "objects": [
+      "image",
+      "sample"
+    ],
+    "inputs": [
+      "samples",
+      "sample_ids",
+      "id_map",
+      "representation",
+      "coordinates",
+      "shared_frame",
+      "target"
+    ],
+    "evidence": "synthetic",
+    "known": [
+      "The method section explains how to estimate a shared scene representation and render a camera ray."
+    ],
+    "presentation": {
+      "entry": "Recognize one brass telescope across the museum's catalog images.",
+      "tension": "Many camera orientations are available, but none matches the visitor's requested viewpoints.",
+      "basis": "All views use one fixed synthetic telescope and coordinate frame. The requested poses are distinct from the known poses. Simulated targets illustrate the task without evaluating a model.",
+      "materials": [
+        "illustration",
+        "vector"
+      ],
+      "observables": [
+        "source_orientations",
+        "requested_orientations"
+      ],
+      "background": "plain",
+      "density": "sparse",
+      "ownership": [
+        "callout",
+        "explanation"
+      ],
+      "placement": "double"
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "sample-correspondence",
+      "profile": "motivation",
+      "layout": "sample_trace",
+      "reading": {
+        "order": [
+          "sample",
+          "representation",
+          "decision"
+        ],
+        "gate": "Reuse identifiers and preserve indexing, orientation and crop through each transformation."
+      },
+      "focus": "Trace one instance through the point where its representation changes. Preserve its source appearance.",
+      "perspective": "semantic",
+      "fit": {
+        "relation": "identity",
+        "role": "define_task",
+        "objects": [
+          "image",
+          "sample"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "id_map",
+          "representation",
+          "sample_ids",
+          "samples"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "sample",
+          "job": "Anchor an abstract claim in an identifiable case.",
+          "binding": [
+            "image",
+            "sample"
+          ],
+          "source": "user-ref-11",
+          "preserve": "Retain IDs, native colors, orientation and the same crop in every paired view. Disclose selection and any resampling.",
+          "variants": [
+            "full sample",
+            "matched crop with extent",
+            "aligned event excerpt"
+          ],
+          "output": "Identified sample view"
+        },
+        {
+          "component": "mapping",
+          "job": "Recover a source object after a change of representation.",
+          "binding": [
+            "image",
+            "sample"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+          "variants": [
+            "matching keyed marks",
+            "paired guides",
+            "lookup strip"
+          ],
+          "output": "Cross-view correspondence"
+        }
+      ],
+      "omit": [],
+      "avoid": "A single instance cannot support a frequency claim.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/sample-correspondence.svg",
+        "components": {
+          "sample": "stylebook/primitives/sample.svg",
+          "mapping": "stylebook/micro/mapping.svg"
+        },
+        "related_micro": [
+          "threshold-gate",
+          "mapping"
+        ],
+        "proposed_recipes": [],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "indexed-coupling",
+      "missing": [
+        "axis_indices",
+        "links",
+        "values"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "patch-router",
+      "source": "examples/patch-router/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "patch-router@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "patch-router@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which views of the telescope are supplied with known camera poses and which new poses must the system render?",
+    "compress": [
+      "The method section explains how to estimate a shared scene representation and render a camera ray."
+    ],
+    "context": "Selecting a nearby catalog photograph might be enough to answer a visitor's request."
+  },
+  "presentation": {
+    "entry": "Recognize one brass telescope across the museum's catalog images.",
+    "tension": "Many camera orientations are available, but none matches the visitor's requested viewpoints.",
+    "basis": "All views use one fixed synthetic telescope and coordinate frame. The requested poses are distinct from the known poses. Simulated targets illustrate the task without evaluating a model.",
+    "compress": [
+      "The method section explains how to estimate a shared scene representation and render a camera ray."
+    ],
+    "lettering": {
+      "callout": "open",
+      "explanation": "open"
+    },
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  }
+}

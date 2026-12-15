@@ -1,0 +1,34 @@
+{
+  "id": "cycle-fold",
+  "version": 1,
+  "parents": [],
+  "state": "candidate",
+  "purpose": "Preserve one reading while changing its two neighborhoods.",
+  "when": "A regular series can be partitioned into complete cycles sharing a phase origin.",
+  "avoid": "Use an aligned time axis for exact lookup. Mark missing or padded data explicitly before any extension.",
+  "reference": "timesnet-fold",
+  "inputs": [
+    "time_index",
+    "shared_frame",
+    "axis_indices",
+    "values",
+    "links",
+    "id_map"
+  ],
+  "observables": [
+    "period_lengths",
+    "phase_origin"
+  ],
+  "drawing": "draw.py",
+  "review": "review.md",
+  "font": "Futura-Bold",
+  "width_pt": 399,
+  "height_pt": 126,
+  "dpi": 360,
+  "sha256": {
+    "draw.py": "f8f517fbe0dbb4d3f50fff3ab0189dbf8af15d233ce278b33cc95d201097eb58",
+    "figure.pdf": "2e476e26f3ef4188d0a951fb8ea5522423e476472df304006e0becfb4f235bfe",
+    "figure.png": "da80f1145e3da4e1c4c805c98b611c1828892436d53be5e1e5c0bca2dc3e78e7",
+    "figure.svg": "5cfb816597a2015e58b33940ca4b6d51e785b9b39819ac9c1874385f4c3952b7"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "posed-views@1",
+  "evidence": "synthetic",
+  "source": {
+    "draw.py": "cea747354e33c7063a9965a9654104b7bd0711daedf31a420614c87d92d7fcf3",
+    "mesh.py": "3617328ec669f8c0f575f58e86210e3a1425cda928be45f09804150c74a7dfd1"
+  },
+  "files": {
+    "figure.pdf": "215e88f84f047f4648a9322f3c4462c8ef2da6d027739f4e92c29ce8baa7288d",
+    "figure.svg": "ffa8ac018b68a2e4f6083285d4fb67e47dbcfeef6dc38513e0762cb7558631e1",
+    "figure.png": "c9d503878dc1e772c92e7d84cd7b825bc9678e8ea2cccce89faaf1150ee58120",
+    "caption.txt": "e27670f81056a783faabc2c818445005c400bc60cb648b4020ea804f4e0ad6c3",
+    "selection.json": "7652972f1cc5b771122fb2287b20f134a91d584bc581da7f7c618ac5d3bee002",
+    "resolved.json": "cee604448dfc8de8088bd1ec137f04e78159b77560f16147acefb3a2f38ea7ae"
+  }
+}

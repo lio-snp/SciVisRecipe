@@ -1,0 +1,174 @@
+{
+  "task": {
+    "claim": "A vibration reading can have different counterparts in successive machine cycles even though its immediate time neighbors stay fixed.",
+    "prior": "Comparing a reading with the previous and next sample might capture all the nearby structure.",
+    "gap": "For sample 52, which values are adjacent in time and which recur at the same phase under each proposed period?",
+    "position": "introduction",
+    "role": "explain_mechanism",
+    "relation": "identity",
+    "audience": "general",
+    "purpose": "research",
+    "objects": [
+      "time_series",
+      "matrix"
+    ],
+    "inputs": [
+      "time_index",
+      "values",
+      "axis_indices",
+      "links",
+      "id_map",
+      "shared_frame"
+    ],
+    "evidence": "synthetic",
+    "known": [
+      "Readings are equally spaced.",
+      "Model training and period estimation come later."
+    ],
+    "presentation": {
+      "entry": "Locate reading 52 in one industrial machine's 96-sample vibration record.",
+      "tension": "The neighboring observations are always 51 and 53. The preceding reading at the same phase could be 44, 36 or 20.",
+      "basis": "One synthetic trace indexed from zero. The three assumed cycles of 8, 16 and 32 samples share the same origin. No period is estimated.",
+      "materials": [
+        "vector"
+      ],
+      "observables": [
+        "period_lengths",
+        "phase_origin"
+      ],
+      "background": "plain",
+      "density": "sparse",
+      "ownership": [
+        "callout",
+        "emphasis"
+      ],
+      "placement": "double"
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "indexed-coupling",
+      "profile": "motivation",
+      "layout": "indexed_pair",
+      "reading": {
+        "order": [
+          "named rows and columns",
+          "selected entries",
+          "corresponding links"
+        ],
+        "gate": "Check both indices and every nonzero contribution. Keep any changes of order visible."
+      },
+      "focus": "Highlight an indexed entry and follow its two indices into the corresponding link or observable pattern.",
+      "perspective": "relational",
+      "fit": {
+        "relation": "identity",
+        "role": "explain_mechanism",
+        "objects": [
+          "matrix"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "axis_indices",
+          "id_map",
+          "links",
+          "values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "matrix",
+          "job": "Expose a selected relation inside an indexed array.",
+          "binding": [
+            "matrix"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Name axis order, shape, units and slice. Preserve signed versus unsigned scales. Distinguish masked entries from zero.",
+          "variants": [
+            "sparse cell map",
+            "aligned tensor slices",
+            "matrix with dimension braces"
+          ],
+          "output": "Indexed cell or tensor slice"
+        },
+        {
+          "component": "mapping",
+          "job": "Recover a source object after a change of representation.",
+          "binding": [
+            "matrix"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+          "variants": [
+            "matching keyed marks",
+            "paired guides",
+            "lookup strip"
+          ],
+          "output": "Cross-view correspondence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Show index permutations explicitly. A nonzero entry alone does not establish influence.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/indexed-coupling.svg",
+        "components": {
+          "matrix": "stylebook/primitives/matrix.svg",
+          "mapping": "stylebook/micro/mapping.svg"
+        },
+        "related_micro": [
+          "node-to-cell"
+        ],
+        "proposed_recipes": [
+          "port-direction"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "sample-correspondence",
+      "missing": [
+        "representation",
+        "sample_ids",
+        "samples"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "For sample 52, which values are adjacent in time and which recur at the same phase under each proposed period?",
+    "compress": [
+      "Readings are equally spaced.",
+      "Model training and period estimation come later."
+    ],
+    "context": "Comparing a reading with the previous and next sample might capture all the nearby structure."
+  },
+  "presentation": {
+    "entry": "Locate reading 52 in one industrial machine's 96-sample vibration record.",
+    "tension": "The neighboring observations are always 51 and 53. The preceding reading at the same phase could be 44, 36 or 20.",
+    "basis": "One synthetic trace indexed from zero. The three assumed cycles of 8, 16 and 32 samples share the same origin. No period is estimated.",
+    "compress": [
+      "Readings are equally spaced.",
+      "Model training and period estimation come later."
+    ],
+    "lettering": {
+      "callout": "open",
+      "emphasis": "side"
+    },
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  }
+}

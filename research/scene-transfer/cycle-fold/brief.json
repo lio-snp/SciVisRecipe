@@ -1,0 +1,18 @@
+{
+  "claim": "A vibration reading can have different counterparts in successive machine cycles even though its immediate time neighbors stay fixed.",
+  "prior": "Comparing a reading with the previous and next sample might capture all the nearby structure.",
+  "gap": "For sample 52, which values are adjacent in time and which recur at the same phase under each proposed period?",
+  "position": "introduction", "role": "explain_mechanism", "relation": "identity",
+  "audience": "general", "purpose": "research", "objects": ["time_series", "matrix"],
+  "inputs": ["time_index", "values", "axis_indices", "links", "id_map", "shared_frame"],
+  "evidence": "synthetic",
+  "known": ["Readings are equally spaced.", "Model training and period estimation come later."],
+  "presentation": {
+    "entry": "Locate reading 52 in one industrial machine's 96-sample vibration record.",
+    "tension": "The neighboring observations are always 51 and 53. The preceding reading at the same phase could be 44, 36 or 20.",
+    "basis": "One synthetic trace indexed from zero. The three assumed cycles of 8, 16 and 32 samples share the same origin. No period is estimated.",
+    "materials": ["vector"], "observables": ["period_lengths", "phase_origin"],
+    "background": "plain", "density": "sparse", "ownership": ["callout", "emphasis"],
+    "placement": "double"
+  }
+}

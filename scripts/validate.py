@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import struct
+from typing import TYPE_CHECKING
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
@@ -12,8 +13,12 @@ import lineage
 import library
 import planning
 import references
-import studies
 from style import resolve
+
+if TYPE_CHECKING:
+    from . import studies
+else:
+    import studies
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -82,6 +87,23 @@ def archived_face(names, weight):
                 postscript="DejaVuSans-Bold" if weight == 700 else "DejaVuSans")
 
 
+def check_case_proof(folder, recipe):
+    """Check each reproduction at its own recorded size, independent of paper profiles."""
+    require(recipe, "width_pt height_pt dpi sha256", folder)
+    size = [recipe[k] for k in ("width_pt", "height_pt", "dpi")]
+    check(all(type(v) in (int, float) and v > 0 for v in size), folder)
+    dimensions(folder / "full", *size)
+    files = {p.name: p for p in folder.glob("*.py")}
+    check("draw.py" in files, folder)
+    for name in ("figure.pdf", "figure.svg", "figure.png"):
+        files[name] = folder / "full" / name
+    check(isinstance(recipe["sha256"], dict) and files.keys() == recipe["sha256"].keys(),
+          f"Incomplete study proof: {folder}")
+    for name, path in files.items():
+        check(hashlib.sha256(path.read_bytes()).hexdigest() == recipe["sha256"][name],
+              f"Changed study material: {path}. Reinspect the proof before updating its checksum.")
+
+
 def check_scenes(manifest):
     """Check new routes against inspected references and placed artifacts."""
     layers = {k: library.placed_views(k) for k in ("L1", *library.LAYERS, "atlas")}
@@ -90,7 +112,13 @@ def check_scenes(manifest):
         check(node["kind"] == "scene", key)
         folder = Path(node["artifact"]).parent
         proof = Path(view["image"])
-        check(proof.parent.parent == folder and str(proof.parent) in manifest["proofs"], key)
+        if folder.parent == Path("learning/cases"):
+            check(key == folder.name and proof == folder / "full/figure.svg", key)
+            check((ROOT / folder / "review.md").read_text().strip(), key)
+            check_case_proof(ROOT / folder, json.loads((ROOT / node["artifact"]).read_text()))
+        else:
+            check(proof.parent.parent == folder and str(proof.parent) in manifest["proofs"], key)
+        check(set(view.get("objects", [])) <= set(planning.VOCAB["object"]), key)
         check(set(view["components"]) <= planning.COMPONENTS.keys(), key)
         check(set(view["requires"]) <= set(planning.INPUTS), key)
         check(set(view["references"]) <= layers["atlas"].keys(), key)

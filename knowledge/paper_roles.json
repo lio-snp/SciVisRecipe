@@ -921,5 +921,165 @@
         "grouping": "overall optimum, conditional optimum, fixed configuration"
       }
     ]
+  },
+  "timesnet": {
+    "title": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis",
+    "authors": "Haixu Wu, Tengge Hu, Yong Liu, Hang Zhou, Jianmin Wang and Mingsheng Long",
+    "community": "machine learning",
+    "subfield": "time series",
+    "paper_type": "method with experiments",
+    "url": "https://arxiv.org/pdf/2210.02186v3",
+    "version": "arXiv:2210.02186v3",
+    "inspection": {
+      "date": "2026-12-15",
+      "pdf_pages": 23,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        16,
+        17,
+        18
+      ],
+      "sha256": "a45cb3d35c7b4db7091439ee714fd43dd6cd9e8f2fb1867f5463ae0433aebbd1",
+      "method": "Read the paper layout, surrounding argument, caption and enlarged original before reconstruction. Rendered pages listed explicitly."
+    },
+    "rights": "Source link only. Artwork redistribution rights unverified.",
+    "division": "Fig. 1 motivates new coordinates. Figs. 2 and 3 specify period selection and branch mixing. Tables 1–5 give task results. Later examples locate errors and inspect representations.",
+    "items": [
+      {
+        "id": "timesnet-fold",
+        "locator": "arXiv:2210.02186v3, PDF p. 2, Fig. 1",
+        "section": "Introduction",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "How does the same sample acquire two neighborhoods when a trace is folded?",
+        "variable": "Assumed cycle length",
+        "metric": "Structural correspondence only",
+        "identity": "Phase and cycle indices refer back to a single ordered record.",
+        "uncertainty": "No performance or uncertainty estimate in this illustration.",
+        "observation": "Three dashed paths leave a common trace for staggered, translucent trace pairs. Sloping strips on the right get longer as their count falls.",
+        "interpretation": "Repetition gives the new axes a meaning before the convolution is introduced. Without it two physical channels might be inferred.",
+        "adaptation": "Follow one point from the trace through both walks into the plane. Save implementation and estimation for Methods.",
+        "limits": "Use aligned indices to audit values. A chosen length cannot establish a period.",
+        "evidence": "published illustration",
+        "grouping": "A red walk stays within one cycle. A blue walk joins repeated phases."
+      }
+    ]
+  },
+  "unet": {
+    "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "authors": "Olaf Ronneberger, Philipp Fischer and Thomas Brox",
+    "community": "machine learning",
+    "subfield": "image segmentation",
+    "paper_type": "method with experiments",
+    "url": "https://arxiv.org/pdf/1505.04597v1",
+    "version": "arXiv:1505.04597v1",
+    "inspection": {
+      "date": "2026-12-15",
+      "pdf_pages": 8,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sha256": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44",
+      "method": "Read the paper layout, surrounding argument, caption and enlarged original before reconstruction. Rendered pages listed explicitly."
+    },
+    "rights": "Source link only. Artwork redistribution rights unverified.",
+    "division": "Fig. 1 traces the model. Fig. 2 turns border loss into a tiling requirement. Fig. 3 motivates weighted supervision. Tables 1–2 give comparative results and Fig. 4 shows example segmentations.",
+    "items": [
+      {
+        "id": "unet-1",
+        "locator": "arXiv:1505.04597v1, PDF p. 2, Fig. 1",
+        "section": "Architecture",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "What is retained when a saved feature map rejoins a smaller decoder map?",
+        "variable": "Support and number of channels",
+        "metric": "Structural correspondence only",
+        "identity": "White carries cropped features. Blue carries computed features.",
+        "uncertainty": "No performance or uncertainty estimate in this illustration.",
+        "observation": "The U narrows toward the bottom. Gray arrows cross the center between pairs of stacks. Red arrows descend and green arrows climb.",
+        "interpretation": "A long lateral correspondence is visible before a reader decodes a single shape. Equal boxes lose the spatial cost.",
+        "adaptation": "Draw saved and joined extents on a common centerline. Use a split stack for concatenation.",
+        "limits": "An addition or a padded path changes the geometry. Supply numbers separately for an exact crop audit.",
+        "evidence": "published illustration",
+        "grouping": "A dashed interior matches the height of the white half of a joined stack."
+      }
+    ]
+  },
+  "nerf": {
+    "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+    "authors": "Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi and Ren Ng",
+    "community": "machine learning",
+    "subfield": "novel view synthesis",
+    "paper_type": "method with experiments",
+    "url": "https://arxiv.org/pdf/2003.08934v2",
+    "version": "arXiv:2003.08934v2",
+    "inspection": {
+      "date": "2026-12-15",
+      "pdf_pages": 25,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        18,
+        22
+      ],
+      "sha256": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727",
+      "method": "Read the paper layout, surrounding argument, caption and enlarged original before reconstruction. Rendered pages listed explicitly."
+    },
+    "rights": "Source link only. Artwork redistribution rights unverified.",
+    "division": "Fig. 1 poses a request. Fig. 2 explains ray integration and training. Figs. 3–4 isolate directional appearance and detail. Tables 1 and 2 measure performance and ablations. Figs. 5–6 compare renderings. The supplement separates network structure from further comparisons.",
+    "items": [
+      {
+        "id": "nerf-1",
+        "locator": "arXiv:2003.08934v2, PDF p. 2, Fig. 1",
+        "section": "Teaser",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "Which orientations are observed and which views of the same object must be generated?",
+        "variable": "Camera direction",
+        "metric": "Structural correspondence only",
+        "identity": "One recognizable asymmetric subject stays fixed.",
+        "uncertainty": "No performance or uncertainty estimate in this illustration.",
+        "observation": "A dense contact sheet gives way to a pale hemisphere of camera frusta around a drum kit and two much larger renderings.",
+        "interpretation": "Fading the central object separates acquisition geometry from the requested images. A single output hides the viewpoint change.",
+        "adaptation": "Hold material and geometry fixed. Use distinct poses and recognizable landmarks. Give the outputs room.",
+        "limits": "Image count and viewing angles alone do not demonstrate novelty, reconstruction fidelity or generalization.",
+        "evidence": "published illustration",
+        "grouping": "The small inputs establish multiplicity. The change of visible parts in the last two views is the payoff."
+      }
+    ]
   }
 }

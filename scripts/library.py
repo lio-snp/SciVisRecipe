@@ -155,6 +155,7 @@ def precedents(query):
     text = tokens(query)
     hits = {key for key, terms in index["concepts"].items() if any(tokens(t) in text for t in terms)}
     bindings = applied_studies()
+    scenes = load("views")
     for paper, source in load("paper_roles").items():
         for item in source["items"]:
             route = index["routes"].get(item["id"])
@@ -165,6 +166,8 @@ def precedents(query):
                 continue
             applicable = [dict(version=key, mark=row["mark"], condition=row["condition"])
                           for key, row in bindings.items() if row["reference"] == item["id"]]
+            applicable.extend(dict(version=view["version"], mark=name, condition=view["avoid"])
+                              for name, view in scenes.items() if item["id"] in view["references"])
             yield dict(id=item["id"], paper=paper, locator=item["locator"], url=source["url"],
                        applications=applicable,
                        matched=groups, relationship=route["relationship"], limit=item["limits"],

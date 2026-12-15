@@ -1,0 +1,1 @@
+One synthetic telescope observed from 64 known orientations. The two requested views come from the same mesh at distinct, unused poses. The closest inputs lie 7.725 and 3.122 degrees away. The grid is a contact sheet. No model was trained or evaluated.

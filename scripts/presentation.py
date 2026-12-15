@@ -38,6 +38,10 @@ def validate(spec):
         if not isinstance(items, list) or not items or any(
                 not isinstance(i, str) or i not in values for i in items):
             raise ValueError(f"Choose presentation {key} from {sorted(values)}")
+    observables = spec.get("observables", [])
+    if not isinstance(observables, list) or any(
+            not isinstance(item, str) or not item.strip() for item in observables):
+        raise ValueError("Supply presentation observables as a list of available quantities")
     if (spec.get("background") not in ("plain", "textured")
             or spec.get("density") not in ("sparse", "dense")
             or not isinstance(spec.get("placement"), str) or spec["placement"] not in GROUPS["placement"]):
@@ -54,6 +58,8 @@ def choose(task, candidates, use_feedback=True):
                 or ("evidence" in view and task["evidence"] not in view["evidence"])
                 or spec["placement"] not in view["placements"]
                 or not set(view["materials"]) <= set(spec["materials"])
+                or not set(view.get("objects", [])) <= set(task["objects"])
+                or not set(view.get("observables", [])) <= set(spec.get("observables", []))
                 or not set(view["requires"]) <= set(task["inputs"])):
             continue
         for candidate in candidates:

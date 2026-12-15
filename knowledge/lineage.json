@@ -331,5 +331,29 @@
       }
     ],
     "reason": "Keep paired observations while separating the best member at each setting from the one chosen in advance."
+  },
+  {
+    "ref": "cycle-fold@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Follow the same reading through different periods to distinguish adjacent times from equal phases.",
+    "artifact": "learning/cases/cycle-fold/recipe.json"
+  },
+  {
+    "ref": "crop-join@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Expose how much of each saved tensor can join the upscaled features and where its channels go.",
+    "artifact": "learning/cases/crop-join/recipe.json"
+  },
+  {
+    "ref": "posed-views@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Separate the known views of one fixed object from the new camera poses a reader can request.",
+    "artifact": "learning/cases/posed-views/recipe.json"
   }
 ]

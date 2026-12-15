@@ -2,6 +2,18 @@
 
 [Compare the proofs](../stylebook/index.html#scenes) · [Machine-readable views](../knowledge/views.json) · [Group tokens](../knowledge/groups.json)
 
+## Which relationship earns the space?
+
+An opening can introduce an unfamiliar coordinate system, show the task's missing observation, or do neither. A method overview can use the first figure number too. Base the decision on the reader's question. These [three exposed exercises](../research/scene-transfer/README.md) are candidates for wide synthetic figures.
+
+| Hold fixed | What changes | Declare in `presentation.observables` | Choice and limit |
+| --- | --- | --- | --- |
+| One ordered sample stream | Cycle length and same-phase membership | `period_lengths`, `phase_origin` | [Follow a point into the fold](../learning/cases/cycle-fold/review.md). Keep an aligned trace for exact lag lookup. |
+| Geometry, appearance and coordinate frame | Supplied and requested directions | `source_orientations`, `requested_orientations` | [Enlarge two requests](../learning/cases/posed-views/review.md). A method explanation may instead follow one ray. |
+| Saved and returned feature identities | Spatial support and channel count | `spatial_extents`, `skip_connections`, `channel_counts` | [Compare the retained strip with the decoder stack](../learning/cases/crop-join/review.md). Put per-edge arithmetic in a caption or ledger. Addition requires another representation. |
+
+These declarations describe available quantities. The existing inputs, material, role, placement, evidence and component checks still apply. Free-text search supplies precedents only. The drawing command accepts a single supported view and its matching data. Use a separate output directory. Check the rendering, application limits and external caption before use. Document substitutions for small type, irregular time samples, a changing scene or a different network. Do not carry over a method label that implies training when only a target was simulated.
+
 ## Decide whether the opening earns space
 
 Read the inventory first. A table can answer a lookup. A diagram that already reveals the missing relation can be cited. If the photograph or paired observation is absent, ask what can still be defended. Use a separate conceptual brief for a limiting case. Never turn an illustrative value into a result.

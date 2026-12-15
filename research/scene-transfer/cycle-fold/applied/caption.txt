@@ -1,0 +1,1 @@
+One synthetic record of 96 samples, indexed from zero. Both tints repeat it. The filled dot marks sample 52, adjacent to [51, 53]. Open rings follow the same phase. For assumed lengths [8, 16, 32], the preceding matches are 44, 36, 20, respectively.
