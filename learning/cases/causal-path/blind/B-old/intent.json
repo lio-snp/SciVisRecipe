@@ -1,0 +1,9 @@
+{
+  "reader_task": "Trace the possible causes of output 10 through the three individual filters, then independently follow how an equal-channel residual block updates the value at 10.",
+  "invariant": "Each layer preserves sequence length. No tap reads a later index. The shortcut carries the block input at the very same index as the transformed output.",
+  "change": "Increasing dilation from 1 to 2 to 4 expands the set of possible input indices. In the separate two-stage block, both stages keep dilation 1 and their result is added to the unchanged input at 10.",
+  "false_reading": "The three filters could be mistaken for three two-stage blocks, or a possible dependency for evidence of learned memory. The identity shortcut must not be mistaken for a temporal shift.",
+  "evidence": "Offsets a + 2b + 4c with a, b, c each in {0, 1, 2} cover 0 through 14. At time 10 all eleven observations can contribute and the four earlier positions are padding. Separately, stage two at 10 reads stage one at 8, 9 and 10, which together can use block inputs 6 through 10. The shortcut adds the input at 10 directly.",
+  "priority": "explain",
+  "secondary": "A complete lookup of every path for other outputs and details of the unequal-channel projection can give way to verifying the two distinct computations at time 10."
+}

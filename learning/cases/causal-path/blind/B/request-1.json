@@ -1,0 +1,14 @@
+{
+  "E07": {
+    "correspondence": "An observation keeps its time identity even when a different neighborhood relation becomes relevant. At time 10, the immediately preceding layer contributes 2, 6 and 10, yet tracing through the other layers recovers every observed time. Check whether the same index can be followed across changes in neighborhood.",
+    "test": "If the transformation makes the neighborhoods look simultaneous or interchangeable, a reader could take 9 as a direct input to the dilation-4 stage or count one observation twice. Either reading would defeat the correspondence."
+  },
+  "E08": {
+    "correspondence": "The time-10 block input contributes both directly to the sum and indirectly through two transformations. The reader should be able to identify the unchanged term before addition and understand that the sum alone does not separate the two terms.",
+    "test": "If reunion preserves individually retrievable pieces, as concatenation would, or the surviving piece comes from a different index, its account of what survives cannot be transferred to the residual sum."
+  },
+  "E17": {
+    "correspondence": "A shared object feeding two destinations offers a superficially similar branching pattern with a different dependency test. An auxiliary training head can be removed at inference. The identity path in the equal-channel block must still contribute even when the projection is absent.",
+    "test": "Check what reaches the requested output after removing one branch. If the output remains fully specified, using that branch as a model for the shortcut could falsely suggest that equal channels permit dropping the shortcut along with the projection."
+  }
+}

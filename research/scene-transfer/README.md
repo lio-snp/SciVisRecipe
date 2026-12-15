@@ -1,5 +1,7 @@
 # Opening and method scenes from unnamed briefs
 
+The [line scanner](causal-path/README.md) extends these examples to a separate method question. Can the last output miss its neighbor even when it has a wide nominal span? Follow the three traces and try the missing-boundary control.
+
 Each row below has a fixed [before and after search log](checks.json). In each folder, `before.json` came from the previous selector on the same `brief.json`. The names of the files and folders do not enter planning. No brief names a paper, recipe or composition. The three exercises are synthetic and were available during integration. Keep them out of future independent evaluations.
 
 | Reader question | Prior proposal and missing alternative | Observable difference in the applied figure |

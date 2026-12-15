@@ -1,0 +1,41 @@
+{
+  "action": "Draw the mapped operation with its actual objects first. Preserve the transition from the source, then add secondary readings without displacing it.",
+  "reference": "history/E12.png",
+  "focus": "source-focus.png",
+  "goal": "Trace the possible causes of output 10 through the three individual filters, then independently follow how an equal-channel residual block updates the value at 10.",
+  "secondary": "A complete lookup of every path for other outputs and details of the unequal-channel projection can give way to verifying the two distinct computations at time 10.",
+  "scene": {
+    "lead": "E12",
+    "entry": {
+      "source": "The left pair of outlined source rows contains a highlighted column 6 in both frames.",
+      "target": "Across the top of the main field, eleven indexed observation marks terminate at an accented rightmost address 10. A different mark to the left of zero identifies padding."
+    },
+    "operation": {
+      "source": "The center matrix stacks the two rows under a common column index. Row weights beside the matrix lead to a rule and an aligned output strip.",
+      "target": "The main field stacks equal-length indexed rows vertically. Three-tap links across each interval spread to the left by the indicated dilation. The last time column stays fixed, and missing prior-layer positions terminate at padding."
+    },
+    "consequence": {
+      "source": "Purple +6 sits under the selected pair, with its address preserved in the map at right.",
+      "target": "At the foot of the main field the paths meet at the emphatic final position 10. Following them upward reaches every observed input. In the independent block the same last-column convention makes the shortcut return to the plus at 10 checkable."
+    },
+    "source_box": [
+      0.265,
+      0.29,
+      0.625,
+      0.608
+    ],
+    "target_box": [
+      0.016,
+      0.19,
+      0.547,
+      0.852
+    ],
+    "without_labels": "Look for the widening leftward fans above a single endpoint, identical column counts in the wide example, and the smaller example's two narrow fans with a continuous bypass into the sum. No connector should imply the two computations are successive.",
+    "secondary_home": "A short key beside or beneath the smaller block names the operations within each stage and the equal-channel identity. The manuscript can state the projection condition for other widths, post-sum activation and distinction between possible reach and learned behavior."
+  },
+  "check_before_drawing": {
+    "trace": "Follow one actual example through every arrow. Apply only the operation shown. Check identities, units, scale and origin against the destination. Show any extra change of reference explicitly or keep the original scale.",
+    "preserve": "Each layer preserves sequence length. No tap reads a later index. The shortcut carries the block input at the very same index as the transformed output.",
+    "guard_against": "The three filters could be mistaken for three two-stage blocks, or a possible dependency for evidence of learned memory. The identity shortcut must not be mistaken for a temporal shift."
+  }
+}

@@ -14,6 +14,7 @@ from scripts.scene import render
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "research/scene-transfer"
 ROUTES = {
+    "causal-path": ("typed-flow", "tcn-elements", "extent"),
     "cycle-fold": ("indexed-coupling", "timesnet-fold", "time_index"),
     "crop-join": ("typed-flow", "unet-1", "extent"),
     "posed-views": ("sample-correspondence", "nerf-1", "target"),
@@ -71,6 +72,30 @@ class OpeningTests(unittest.TestCase):
             spec["observables"] = spec["entry"]
             with self.assertRaisesRegex(ValueError, "observables"):
                 select(task)
+
+    def test_causal_reach_preserves_gaps_and_stops_at_padding(self):
+        from importlib import import_module
+
+        trace = import_module("learning.cases.causal-path.draw").trace
+
+        params = read(CASES / "causal-path/data.json")
+        graph = trace(**params)
+        self.assertEqual(graph["nominal_span"], 25)
+        self.assertEqual(graph["active"][0], list(range(0, 13, 2)))
+        self.assertEqual(graph["missed"], [1, 3, 5, 7, 9, 11])
+        self.assertEqual(graph["block"][0], [8, 9, 10, 11, 12])
+        self.assertEqual(graph["identity"], 12)
+        self.assertTrue(all(0 <= b and a <= b for stage in graph["links"] for a, b in stage))
+        dense = trace(**dict(params, length=11, dilations=[1, 2, 4]))
+        self.assertEqual(dense["active"][0], list(range(11)))
+        self.assertEqual(dense["nominal_span"], 15)
+        bad_inputs: list[dict[str, object]] = [
+            {"padding": "wrap"}, {"merge": "concat"}, {"channels": [3, 4]},
+            {"dilations": [1, 0, 4]}, {"length": 20},
+        ]
+        for invalid in bad_inputs:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                trace(**{**params, **invalid})
 
     def test_ordinary_scene_decisions_do_not_acquire_study_views(self):
         for path in (ROOT / "scenes").glob("*/*brief.json"):

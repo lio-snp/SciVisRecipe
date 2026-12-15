@@ -1,0 +1,19 @@
+{
+  "E01": "Two disturbances are equally large. At one physical landmark, why does one change the sampled appearance much more?",
+  "E02": "How can two equal moves from the same starting point give very different responses, and where else does that sensitivity occur?",
+  "E03": "Which change should leave an ideal boundary unchanged, and what symmetry would make that possible?",
+  "E04": "Which components of two displacements account for their different costs? The reader needs to check the values.",
+  "E05": "Which part of an operation makes two distinct signed errors indistinguishable at the final readout?",
+  "E06": "Does an apparent winner keep its lead when the same rivals are paired again under changed conditions?",
+  "E07": "A single ordered record hides two different neighborhoods. How can a new choice of coordinates make both relations visible while preserving the identity of each item?",
+  "E08": "When two branches reunite, which part of an earlier object survives, and which contributions are still distinguishable after the operation?",
+  "E09": "Which observations of one object are supplied and which must be inferred? How can a reader tell that the object persists despite a change of vantage point?",
+  "E10": "Reveal how the lead changes when a family has to keep one member for the entire sweep.",
+  "E11": "Keep two method identities through a change of order or a tie. Every symbol corresponds to a measured setting.",
+  "E12": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+  "E13": "Read the cost of a narrower envelope at the same time as its local misses. A pooled rate conceals shortfalls.",
+  "E14": "A directional tolerance can separate sensor traces that tie under a Euclidean distance rule.",
+  "E15": "A shared signed channel reduction cancels a stationary stripe while retaining the locations of a decrease and an increase.",
+  "E16": "Two releases can share the entire potential history and still approach opposite minima. The signed state retains the basin identity.",
+  "E17": "A shared count vector suffices for the class logits. Only the training objective needs the depth head and both labels."
+}

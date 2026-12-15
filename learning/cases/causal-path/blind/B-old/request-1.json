@@ -1,0 +1,18 @@
+{
+  "E05": {
+    "correspondence": "The residual update has two operands with different histories. The reader must trace the untouched input at 10 and the second-stage result at 10 into the same addition.",
+    "test": "If removing the operand names leaves no way to identify which value reaches the addition directly, the operation is legible but its inputs are not."
+  },
+  "E12": {
+    "correspondence": "A computation can change values while preserving their addresses. The analogous check here is whether a transformed value that depends on several earlier positions is still registered at index 10 for addition.",
+    "test": "If the correspondence implies pointwise operations only, it will fail to account for input 6 influencing the transformed value at 10 through two stages."
+  },
+  "E14": {
+    "correspondence": "Trace which quantities are necessary for a specific output. The analogous distinction here is between the active dependencies of output 10 and other computations a full sequence network could perform.",
+    "test": "If the distinction only separates entire optional branches, it cannot distinguish a reachable position from an unreachable one within a necessary layer. The identity shortcut is required in the example."
+  },
+  "E13": {
+    "correspondence": "This is a potential counterexample. A shared history can coexist with different outputs, which tests whether the reader distinguishes access to earlier observations from the information actually retained.",
+    "test": "If the inference requires measured trajectories or endpoint values, it cannot transfer to an example that supplies connectivity alone."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "reader_task": "Check why the output at time 10 can depend on every observed input without accessing the future, then trace how the separate residual block adds a transformed history to its input at time 10.",
+  "invariant": "Every stage preserves the time indices. Each dependency stays at the same time or moves into the past. The shortcut and transformed branch must meet at the same index with matching channel counts.",
+  "change": "Across the three individual filters, increasing dilation expands the available history. In the separate equal-channel block, two stages at fixed dilation 1 transform the history while the shortcut carries the original time-10 input unchanged to the sum.",
+  "false_reading": "A reader might count three two-stage blocks instead of three filters, count padded indices as observations, infer learned memory from structural reach, or add the shortcut from a different time.",
+  "evidence": "Tracing backward from 10 through dilations 4, 2, 1 gives indices {2,6,10}, then {−2,0,2,4,6,8,10}, then all indices −4 through 10 in the nominal receptive field. Four positions are zero padding and all 11 observations are reachable. Separately, the block's second stage at 10 uses first-stage outputs at 8, 9, 10, whose inputs span 6 through 10. Its result is added to the unchanged block input at 10. A 1×1 projection is needed only when channel counts differ.",
+  "priority": "explain",
+  "secondary": "Exhaustive lookup of every intermediate dependency at other output times can give way. Preserve the time-10 trace, the distinction between individual filters and a two-stage block, and the order of operations within each stage."
+}

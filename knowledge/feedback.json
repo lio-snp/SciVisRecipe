@@ -765,6 +765,25 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors."
+    },
+    {
+      "id": "trace-membership-before-span",
+      "targets": [
+        "causal-path@1"
+      ],
+      "author": "local agent review",
+      "revision": "causal-path@1",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "learning/cases/causal-path/review.md",
+      "applies": {
+        "view": "causal-path"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Trace a distant and a deliberately skipped index before filling the strip. Separate observed gaps from padded taps. At the sum, check that both inputs end at the same address. If exact lookup dominates, compare an indexed graph and move the block definition to the text."
     }
   ]
 }

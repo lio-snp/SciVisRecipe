@@ -355,5 +355,13 @@
     "parents": [],
     "reason": "Separate the known views of one fixed object from the new camera poses a reader can request.",
     "artifact": "learning/cases/posed-views/recipe.json"
+  },
+  {
+    "ref": "causal-path@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Check the actual predecessor set separately from the span, then trace the bypass into a sum at one address.",
+    "artifact": "learning/cases/causal-path/recipe.json"
   }
 ]

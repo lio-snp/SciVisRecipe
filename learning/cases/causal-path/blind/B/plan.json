@@ -1,0 +1,55 @@
+{
+  "first_read": "Follow the marked time 10 up a shared time axis through three increasingly wide tap spacings. Trace its highest node back through 2, 6 and 10 to the entire row of eleven observations. A separate, smaller trace shows the same time index taking a direct route and a two-stage route into one sum.",
+  "alternative": "Use a single interval bracket over the eleven observations and list the three dilations in text, leaving the rest of the width for an ordinary residual flow diagram.",
+  "tradeoff": "The bracket saves ink but hides whether the dilated taps leave holes inside the interval. Spend the larger share of the width on reachable nodes and their links. Show the ancestors of one output and keep other positions quiet. Retain enough space for the fixed-dilation example to show exactly where both incoming terms meet.",
+  "preference": "direct-paper-labels",
+  "preference_reason": "This is a methods figure for a paper. Give the tap spacings, padding, time indices and addition local identifiers. A single operation key can serve both repeated stages, leaving equations and explanations to the manuscript.",
+  "consulted": {
+    "E07": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "A black sample at t = 38 on the gray trace reappears among open circles on each staggered pair of traces. Blue paths jump between spaced samples while red paths follow short stretches. Each folded sheet at right retains a black point.",
+      "principle": "Keep a distinctive time marker while exposing how the neighborhood changes. Give the construction more space than the final readout.",
+      "where": "Use a bottom row of indexed inputs and an aligned stack of three successive dependency rows above it. A recurring accent singles out time 10. The highest fan spans from time 2 to time 10, with shorter overlapping fans below.",
+      "limit": "The source shows alternate period choices and measured-looking traces. Here the filters are successive, the horizontal time scale never folds, and no amplitudes are supplied. The accent preserves an index, not a numerical value.",
+      "without": "Without the repeated marker and aligned time positions a reader could confuse one stage's intervening samples with direct taps of the next."
+    },
+    "E08": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "Long gray arrows span the empty center at matching heights. The blue route descends through smaller feature maps and rises to meet the gray route at a visibly split white-and-blue stack.",
+      "principle": "A direct path and a longer transformed path can be followed separately up to their precise meeting point. The join mark must specify the actual operation.",
+      "where": "On the right, take the bypass from the very same time-10 input dot around the two stage rows into a circled plus above the transformed time-10 dot. Use one outgoing mark.",
+      "limit": "No pooling, crop, split channels or concatenation. An equal-channel shortcut carries the input unchanged. Mention projection only as a condition for different channel counts.",
+      "without": "Without a visible bypass starting at the actual input, a plus beside the second stage would leave the other operand unspecified."
+    },
+    "E17": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "The outlined second tile becomes count 5 between a green coefficient matrix above and an orange row below. Dashed orange arrows continue toward two losses while solid green arrows lead to the returned logits.",
+      "principle": "A distinction between optional and required branches is useful only when their downstream consumers differ.",
+      "where": "Reject the independent upper and lower destination paths for the residual example. Both terms must enter the same sum at time 10.",
+      "limit": "There is no auxiliary objective, training-only route or measured contribution. Only the channel projection is conditional.",
+      "without": "Omitting the two-destination layout prevents a reader from treating the identity contribution as disposable during inference."
+    }
+  },
+  "scene": {
+    "lead": "E07",
+    "entry": {
+      "source": "The filled black point labelled t = 38 on the left gray time trace.",
+      "target": "The accented rightmost point at 10 on the bottom input row of the larger left scene, after eleven indexed observations and a separate padded margin."
+    },
+    "operation": {
+      "source": "The large middle staircase of trace pairs with repeated black points, open samples and blue walks spanning increasingly wide gaps.",
+      "target": "The larger left scene's stack of three connected tap fans. The spacing doubles from one to two to four input pitches toward the top while the marked time-10 column stays fixed. Hollow marks distinguish padded taps and stop further propagation there."
+    },
+    "consequence": {
+      "source": "The black point remains visible on the separated sheets at right after the two walks have been made explicit.",
+      "target": "A single emphasized time-10 output at the top of the stack can be traced to every filled observation below. A common span mark under 0 through 10 separates the eleven reachable observations from the four nominal positions before zero."
+    },
+    "source_box": [0.244, 0.092, 0.714, 0.96],
+    "target_box": [0.088, 0.115, 0.533, 0.79],
+    "without_labels": "A repeated endpoint stays on the same vertical while a nested web widens toward earlier positions, ending in a continuous run of solid input marks with hollow marks beyond the boundary. In the smaller example a direct detour and two successive local fans enter one plus.",
+    "secondary_home": "Use the right-hand space for a separate two-stage block at d = 1, with input indices 6 through 10, intermediate indices 8 through 10 and one transformed term at 10. Place the shared stage order next to the repeated stages. Keep the conditional projection note away from the equal-channel path and leave the post-sum activation to the text."
+  }
+}

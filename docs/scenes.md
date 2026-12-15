@@ -4,13 +4,14 @@
 
 ## Which relationship earns the space?
 
-An opening can introduce an unfamiliar coordinate system, show the task's missing observation, or do neither. A method overview can use the first figure number too. Base the decision on the reader's question. These [three exposed exercises](../research/scene-transfer/README.md) are candidates for wide synthetic figures.
+An opening can introduce an unfamiliar coordinate system, show the task's missing observation, or do neither. A method overview can use the first figure number too. Base the decision on the reader's question. These [exposed exercises](../research/scene-transfer/README.md) are candidates for wide synthetic figures.
 
 | Hold fixed | What changes | Declare in `presentation.observables` | Choice and limit |
 | --- | --- | --- | --- |
 | One ordered sample stream | Cycle length and same-phase membership | `period_lengths`, `phase_origin` | [Follow a point into the fold](../learning/cases/cycle-fold/review.md). Keep an aligned trace for exact lag lookup. |
 | Geometry, appearance and coordinate frame | Supplied and requested directions | `source_orientations`, `requested_orientations` | [Enlarge two requests](../learning/cases/posed-views/review.md). A method explanation may instead follow one ray. |
 | Saved and returned feature identities | Spatial support and channel count | `spatial_extents`, `skip_connections`, `channel_counts` | [Compare the retained strip with the decoder stack](../learning/cases/crop-join/review.md). Put per-edge arithmetic in a caption or ledger. Addition requires another representation. |
+| A terminal address and the acquisition order | Which positions can reach it, and which route preserves the input | `tap_offsets`, `boundary_rule`, `residual_addition`, `channel_counts` | [Trace a sparse support and a separate worked sum](../research/scene-transfer/causal-path/README.md). Show the repeated module if implementation matters. For a path lookup label individual addresses. |
 
 These declarations describe available quantities. The existing inputs, material, role, placement, evidence and component checks still apply. Free-text search supplies precedents only. The drawing command accepts a single supported view and its matching data. Use a separate output directory. Check the rendering, application limits and external caption before use. Document substitutions for small type, irregular time samples, a changing scene or a different network. Do not carry over a method label that implies training when only a target was simulated.
 

@@ -1,0 +1,22 @@
+{
+  "1": {
+    "code": "B-old",
+    "sha": "a39a408c08dc60f2d910ba1f4905be88b322bb35c8fc7af1ac45db4528b61d8f"
+  },
+  "2": {
+    "code": "B",
+    "sha": "aa3efab1f8e09f1ce443972c057f5c4971cc0a4bf9df714c56eee9a4aac31297"
+  },
+  "3": {
+    "code": "A",
+    "sha": "15265fb0cef5e915bfb9a4cca852910a332d6b81c18f3e7dc05c5159fb44dbce"
+  },
+  "4": {
+    "code": "C",
+    "sha": "38abae36ca031b71b1e706d60d04b25c407b01b6b11256c309fbb6b38ae5836a"
+  },
+  "5": {
+    "code": "source",
+    "sha": "e352ab7f652bb666734ba4e9e4b33b4be487d7d28c791a33351ade54b7e5e927"
+  }
+}

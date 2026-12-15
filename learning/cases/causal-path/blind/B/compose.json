@@ -1,0 +1,41 @@
+{
+  "action": "Draw the mapped operation with its actual objects first. Preserve the transition from the source, then add secondary readings without displacing it.",
+  "reference": "history/E07.png",
+  "focus": "source-focus.png",
+  "goal": "Check why the output at time 10 can depend on every observed input without accessing the future, then trace how the separate residual block adds a transformed history to its input at time 10.",
+  "secondary": "Exhaustive lookup of every intermediate dependency at other output times can give way. Preserve the time-10 trace, the distinction between individual filters and a two-stage block, and the order of operations within each stage.",
+  "scene": {
+    "lead": "E07",
+    "entry": {
+      "source": "The filled black point labelled t = 38 on the left gray time trace.",
+      "target": "The accented rightmost point at 10 on the bottom input row of the larger left scene, after eleven indexed observations and a separate padded margin."
+    },
+    "operation": {
+      "source": "The large middle staircase of trace pairs with repeated black points, open samples and blue walks spanning increasingly wide gaps.",
+      "target": "The larger left scene's stack of three connected tap fans. The spacing doubles from one to two to four input pitches toward the top while the marked time-10 column stays fixed. Hollow marks distinguish padded taps and stop further propagation there."
+    },
+    "consequence": {
+      "source": "The black point remains visible on the separated sheets at right after the two walks have been made explicit.",
+      "target": "A single emphasized time-10 output at the top of the stack can be traced to every filled observation below. A common span mark under 0 through 10 separates the eleven reachable observations from the four nominal positions before zero."
+    },
+    "source_box": [
+      0.244,
+      0.092,
+      0.714,
+      0.96
+    ],
+    "target_box": [
+      0.088,
+      0.115,
+      0.533,
+      0.79
+    ],
+    "without_labels": "A repeated endpoint stays on the same vertical while a nested web widens toward earlier positions, ending in a continuous run of solid input marks with hollow marks beyond the boundary. In the smaller example a direct detour and two successive local fans enter one plus.",
+    "secondary_home": "Use the right-hand space for a separate two-stage block at d = 1, with input indices 6 through 10, intermediate indices 8 through 10 and one transformed term at 10. Place the shared stage order next to the repeated stages. Keep the conditional projection note away from the equal-channel path and leave the post-sum activation to the text."
+  },
+  "check_before_drawing": {
+    "trace": "Follow one actual example through every arrow. Apply only the operation shown. Check identities, units, scale and origin against the destination. Show any extra change of reference explicitly or keep the original scale.",
+    "preserve": "Every stage preserves the time indices. Each dependency stays at the same time or moves into the past. The shortcut and transformed branch must meet at the same index with matching channel counts.",
+    "guard_against": "A reader might count three two-stage blocks instead of three filters, count padded indices as observations, infer learned memory from structural reach, or add the shortcut from a different time."
+  }
+}

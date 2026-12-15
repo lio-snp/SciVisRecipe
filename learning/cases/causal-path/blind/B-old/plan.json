@@ -1,0 +1,64 @@
+{
+  "first_read": "Start with the eleven indexed observations, follow the widening tap spacing down equal-length rows and end at the singled-out output 10. The parallel small example isolates a different operation at that address, where the untouched input joins the result of two fixed-dilation stages.",
+  "alternative": "A bracket for the entire 15-position theoretical span above a single row, plus a generic two-stage box with a skip arrow, would consume less space.",
+  "tradeoff": "The bracket alone obscures the missing intermediate positions, padding and the possibility of gaps between taps. The explicit rows let a reader check reach by following edges. To control crossings, draw only dependencies of output 10, retain other outputs as quiet reference marks and show one expansion clearly. The separate block shows only its relevant suffix.",
+  "preference": "direct-paper-labels",
+  "preference_reason": "Direct labels for each dilation, the padding boundary and the addition are useful at paper size. Two short local identifiers distinguish the three filters from the separate two-stage block. The caption can carry the general interpretation.",
+  "consulted": {
+    "E12": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "Two outlined input rows emphasize column 6. Leaders take the rows to a matrix whose aligned column has a purple outline. Below its rule the highlighted +6 returns to the same address in the result map.",
+      "principle": "Keep coordinates registered through the operation so the selected output can be traced to its inputs. Expand the support when the operator reaches adjacent positions.",
+      "where": "The main scene puts all input addresses across the top. The aligned middle rows open out the actual tap neighborhoods down to the emphasized final address. The smaller block repeats this alignment and preserves the index on the bypass.",
+      "limit": "The source is a pointwise channel reduction. Here, only the identity path is pointwise. The filters need all causal neighbors and the left padding rule. The two examples share a coordinate convention, with no computed value passed between them.",
+      "without": "With independent stage boxes, the reader cannot check which earlier columns contribute to the selected output or whether an operation shifts the index."
+    },
+    "E05": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "The evaluated classification term has a short direct arrow into the loss and the answer is directly below. The adjacent bracket of trial values lacks an output port.",
+      "principle": "Use an explicit operation with distinct incoming paths for genuine operands. Keep explanatory text away from the data path.",
+      "where": "In the right example, the untouched input and the second-stage output converge at a circled plus at index 10. The ordered description of each stage has no connecting arrow into the sum.",
+      "limit": "The trial pair and equality of losses have no analogue. Both branches here are mandatory, and no numerical loss or post-sum activation belongs in the drawing.",
+      "without": "The shortcut may look like a label leader or a third processing stage if its join has no explicit operator."
+    },
+    "E14": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "The same blue outline identifies tile 2, its enlarged view, the count 5 and the corresponding columns above and below the vector.",
+      "principle": "Keep the shared address identifiable at a fork and follow both paths from a single visible origin.",
+      "where": "The rightmost input of the small block starts the transformed path and its direct return. The same spatial accent identifies the last time column at every stage.",
+      "limit": "No branch in the block disappears at deployment. Do not reuse the training-only dashed route, output heads or coefficient matrix.",
+      "without": "A detached bypass can look like an external tensor arriving from an unspecified index."
+    },
+    "E13": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "A shared time guide meets distinct signed states on the upper plot and a single overlapping potential value on the lower plot. The field at left supplies actual trajectories.",
+      "principle": "Use synchronized quantitative views only when the states and the reduction are known.",
+      "where": "Considered for connecting an input trajectory to a scalar output at 10. Neither scene has a numerical time trace to plot.",
+      "limit": "Structural connectivity supplies no values, symmetry or memory measurement. A shared time axis cannot justify merging sampled trajectories.",
+      "without": "Omitting the state plots keeps the claim at the level of causal support and leaves room for the tap paths."
+    }
+  },
+  "scene": {
+    "lead": "E12",
+    "entry": {
+      "source": "The left pair of outlined source rows contains a highlighted column 6 in both frames.",
+      "target": "Across the top of the main field, eleven indexed observation marks terminate at an accented rightmost address 10. A different mark to the left of zero identifies padding."
+    },
+    "operation": {
+      "source": "The center matrix stacks the two rows under a common column index. Row weights beside the matrix lead to a rule and an aligned output strip.",
+      "target": "The main field stacks equal-length indexed rows vertically. Three-tap links across each interval spread to the left by the indicated dilation. The last time column stays fixed, and missing prior-layer positions terminate at padding."
+    },
+    "consequence": {
+      "source": "Purple +6 sits under the selected pair, with its address preserved in the map at right.",
+      "target": "At the foot of the main field the paths meet at the emphatic final position 10. Following them upward reaches every observed input. In the independent block the same last-column convention makes the shortcut return to the plus at 10 checkable."
+    },
+    "source_box": [0.265, 0.29, 0.625, 0.608],
+    "target_box": [0.016, 0.19, 0.547, 0.852],
+    "without_labels": "Look for the widening leftward fans above a single endpoint, identical column counts in the wide example, and the smaller example's two narrow fans with a continuous bypass into the sum. No connector should imply the two computations are successive.",
+    "secondary_home": "A short key beside or beneath the smaller block names the operations within each stage and the equal-channel identity. The manuscript can state the projection condition for other widths, post-sum activation and distinction between possible reach and learned behavior."
+  }
+}

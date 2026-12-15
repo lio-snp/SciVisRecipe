@@ -1,0 +1,17 @@
+{
+  "sha256": "7bba8460aaed03a1a958a71a00d8f06d7e68105f05448a8899316b1b53d88053",
+  "routes": {
+    "E07": {
+      "decision": "use",
+      "scope": "composition"
+    },
+    "E08": {
+      "decision": "use",
+      "scope": "detail"
+    },
+    "E17": {
+      "decision": "reject",
+      "scope": "composition"
+    }
+  }
+}

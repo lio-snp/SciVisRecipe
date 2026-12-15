@@ -19,6 +19,7 @@ else:
 
 # Keep code dispatch closed even if the catalog or submitted brief changes.
 FIELDS = {
+    "causal-path": {"length", "dilations", "padding", "merge", "channels"},
     "cycle-fold": {"values", "periods", "probe"},
     "crop-join": {"side", "channels", "classes", "merge"},
     "posed-views": {"object_id", "count", "targets"},
@@ -27,6 +28,22 @@ FIELDS = {
 
 def explain(key, module, data):
     """Derive the external caption from the same coordinates as the figure."""
+    if key == "causal-path":
+        binding = module.trace(**data)
+        end = binding["identity"]
+        gaps = ("Gray crosses mark skipped observations. " if binding["missed"] else "")
+        return (
+            f"Synthetic strip indexed from 0 through T = {end}. "
+            f"(a) Three individual three-tap filters with spacings {data['dilations']}. "
+            f"The nominal span is {binding['nominal_span']} sites. Reachable observations "
+            f"are {binding['active'][0]}. Blue ends each row. {gaps}"
+            "Gray dotted links stop at left zero padding. "
+            "(b) The generic block repeats its operations twice. Only unequal channels "
+            "need projection. (c) A separate unit-spacing block adds the unchanged last "
+            f"input to a local term from sites {end-4}–{end}. The pale paths repeat at "
+            "the preceding site. Paths indicate possible dependence, without measured effect.",
+            binding,
+        )
     if key == "cycle-fold":
         n, t, periods = len(data["values"]), data["probe"], data["periods"]
         if type(t) is not int or not 0 <= t < n:

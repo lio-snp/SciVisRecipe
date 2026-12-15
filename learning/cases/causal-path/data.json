@@ -1,0 +1,1 @@
+{"length": 11, "dilations": [1, 2, 4], "padding": "left_zero", "merge": "same_index_add", "channels": [4, 4]}

@@ -1,0 +1,36 @@
+{
+  "id": "causal-path",
+  "version": 1,
+  "parents": [],
+  "state": "candidate",
+  "purpose": "Which earlier positions can actually contribute to one output, and how does the unchanged item return to the same address?",
+  "when": "A finite strip with three causal three-tap filters and a separate equal-width, two-stage unit-spacing residual block. Supply 9–13 positions and three integer dilations in 1–6.",
+  "avoid": "A span can have holes. A possible path does not measure memory. Unknown padding, changing resolution or a concatenation require a different trace.",
+  "reference": "tcn-elements",
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "axis_indices",
+    "extent",
+    "id_map"
+  ],
+  "observables": [
+    "tap_offsets",
+    "boundary_rule",
+    "residual_addition",
+    "channel_counts"
+  ],
+  "drawing": "draw.py",
+  "review": "review.md",
+  "font": "Helvetica Neue with Arial for module names, STIXGeneral for labels and Computer Modern math",
+  "width_pt": 486,
+  "height_pt": 140,
+  "dpi": 216,
+  "sha256": {
+    "draw.py": "c8125f3b558f51cfff7367fe017e0a3533b72a153bcc104cfa8e4cc1534c810a",
+    "figure.pdf": "edf41ed5894136d2abe5fcc935e4f572743e9115c989a148390a54a9b08efdb1",
+    "figure.png": "ac0430690e5149b061ae84c5dd0e7592e448aab3c79a9a0ec23767bcda5a71d4",
+    "figure.svg": "692ab671c089519d03d793676884b81cd36d6f2e91ff567645667d4828b4c121"
+  }
+}

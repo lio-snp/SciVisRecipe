@@ -1,0 +1,17 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=612bp,paperheight=792bp,textwidth=486bp,textheight=672bp,centering]{geometry}
+\usepackage{graphicx}
+\usepackage{times}
+\begin{document}
+\noindent\textbf{Methods.} Each output depends on three positions per layer. Trace the connections backwards, stopping at the first zero supplied outside the domain. The sum in the separate residual block precedes the activation. The values below describe structural dependence only.
+\begin{figure}[h!]
+\centering\includegraphics[width=\linewidth]{learning/cases/causal-path/full/figure.pdf}
+\caption{Synthetic sequence, $T=10$. (a) Three filters with steps 1, 2 and 4 can reach all eleven inputs. (b) The generic block projects the shortcut only for unequal channel counts. (c) A separate block with unit spacing adds the unchanged input at $T$ to a term from $T-4$ through $T$.}
+\end{figure}
+
+\noindent\textbf{Spatial scan.} A long span need not imply dense access to intervening sites. In the following construction, each filter steps by an even number. Compare the last two sites in the stacked filters with the operands of the separate unit-spacing block.
+\begin{figure}[h!]
+\centering\includegraphics[width=\linewidth]{research/scene-transfer/causal-path/applied/figure.pdf}
+\caption{Synthetic scan, $T=12$. (a) A span of 25 sites reaches seven observed positions. Crosses denote skipped samples. Dotted links terminate at zero padding. (b) The repeated stages retain their order. (c) In the separate block site 11 contributes to the local term, and site 12 returns along the shortcut. No trained weights or measured responses are used.}
+\end{figure}
+\end{document}

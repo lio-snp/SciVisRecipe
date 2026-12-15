@@ -1,0 +1,18 @@
+{
+  "claim": "A line scanner's final correction can depend on widely separated sites yet miss immediate neighbors. A separate local correction retains the value at the very same site.",
+  "prior": "Every location within the span of a spatial filter cascade contributes.",
+  "gap": "Which sites of the strip can actually affect its last output, and how does the separate correction preserve registration?",
+  "position": "method", "role": "explain_mechanism", "relation": "dependence",
+  "audience": "specialist", "purpose": "research", "objects": ["tensor", "model_module"],
+  "inputs": ["operation", "ports", "edge_types", "axis_indices", "extent", "id_map"],
+  "evidence": "synthetic",
+  "known": ["Index zero is the first site scanned. No measured influence or accuracy is available."],
+  "presentation": {
+    "entry": "A sensor scans a strip of thirteen sites in acquisition order.",
+    "tension": "A large footprint can still have holes. A second process preserves the current site through a local correction.",
+    "basis": "Three separate three-tap filters use the current position and two earlier sites at spacings 2, 4 and 6, with zero extension on the left. Independently, each of two consecutive local stages uses the same rule with unit spacing, weight normalization, ReLU and dropout. Add the equal-channel input at the matching site before final activation.",
+    "materials": ["vector"], "observables": ["tap_offsets", "boundary_rule", "residual_addition", "channel_counts"],
+    "background": "plain", "density": "dense", "ownership": ["module", "node"],
+    "placement": "double"
+  }
+}

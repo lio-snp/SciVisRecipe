@@ -1081,5 +1081,60 @@
         "grouping": "The small inputs establish multiplicity. The change of visible parts in the last two views is the payoff."
       }
     ]
+  },
+  "tcn-elements": {
+    "title": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+    "authors": "Shaojie Bai, J. Zico Kolter and Vladlen Koltun",
+    "community": "machine learning",
+    "subfield": "sequence modeling",
+    "paper_type": "architecture comparison",
+    "url": "https://arxiv.org/pdf/1803.01271v2",
+    "version": "arXiv:1803.01271v2",
+    "inspection": {
+      "date": "2026-12-16",
+      "pdf_pages": 14,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "sha256": "f7e5df08b234f1c395ff4f7b3597b28f170fc9d70af388be5b645bfc4456f42b",
+      "method": "Read rendered pages 1–14 for allocation. Inspected pp. 3–4 at larger scale and the Fig. 1 crop at 216 dpi. Checked form resources separately."
+    },
+    "rights": "Link only. Redistribution of source artwork unverified.",
+    "division": "Fig. 1 explains possible dependencies. Table 1 compares endpoints across tasks. Figs. 2–4 give training behavior, Fig. 5 tests memory by length. Tables 2–4 supply settings and comparison context. Fig. 6 and Table 5 probe components.",
+    "items": [
+      {
+        "id": "tcn-elements",
+        "locator": "arXiv:1803.01271v2, PDF p. 4, Fig. 1(a–c)",
+        "section": "Architecture",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "Which earlier positions can actually contribute to one output, and how does the unchanged item return to the same address?",
+        "variable": "Tap spacing and depth",
+        "metric": "Index connectivity",
+        "identity": "The last position stays aligned. Blue denotes filtering and green the bypass in (c).",
+        "uncertainty": "Illustrative paths without a learned influence estimate.",
+        "observation": "A blue endpoint recurs on slanted strips. The central branch runs past eight operations. The right example bends one green route to a red plus while blue links cross between strips.",
+        "interpretation": "Separating block definition from a concrete instance preserves both the order of transformations and the registration at addition.",
+        "adaptation": "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus.",
+        "limits": "A span can have holes. A possible path does not measure memory. Unknown padding, changing resolution or a concatenation require a different trace.",
+        "evidence": "paper schematic",
+        "grouping": "Dashed bounds distinguish the generic module and its example. They do not connect the views in series."
+      }
+    ]
   }
 }

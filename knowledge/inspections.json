@@ -2570,5 +2570,26 @@
     "inputs": "Uniform time, phase origin, trial periods and a map back to sample IDs.",
     "transfer": "Follow one point from the trace through both walks into the plane. Save implementation and estimation for Methods.",
     "limit": "Use aligned indices to audit values. A chosen length cannot establish a period."
+  },
+  "tcn-elements": {
+    "paper": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+    "source": "https://arxiv.org/pdf/1803.01271v2",
+    "locator": "arXiv:1803.01271v2, PDF p. 4, Fig. 1(a–c)",
+    "pdf_page": 4,
+    "figure": 1,
+    "pdf_sha256": "f7e5df08b234f1c395ff4f7b3597b28f170fc9d70af388be5b645bfc4456f42b",
+    "viewed": "2026-12-16",
+    "evidence": "source-inspected",
+    "method": "Read rendered pages 1–14 for allocation. Inspected pp. 3–4 at larger scale and the Fig. 1 crop at 216 dpi. Checked form resources separately.",
+    "artwork": "Link only. Redistribution of source artwork unverified.",
+    "font_family": "Computer Modern math and bold Roman in the first form. Helvetica Neue and Computer Modern in the other two forms.",
+    "font_size_pt": "Unmeasured in source. Panel letters outside the three forms.",
+    "role": "Architecture",
+    "relationship": "Which earlier positions can actually contribute to one output, and how does the unchanged item return to the same address?",
+    "composition": "A blue endpoint recurs on slanted strips. The central branch runs past eight operations. The right example bends one green route to a red plus while blue links cross between strips.",
+    "local_detail": "Fainter neighbors show the same rule translating one position. A green identity arc stays outside the local fan of filters.",
+    "text": "Layer names share a margin. Names belong inside the two module boundaries. The page caption defines colors and the conditional projection.",
+    "transfer": "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus.",
+    "limit": "A span can have holes. A possible path does not measure memory. Unknown padding, changing resolution or a concatenation require a different trace."
   }
 }

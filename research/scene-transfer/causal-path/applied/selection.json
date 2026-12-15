@@ -1,0 +1,394 @@
+{
+  "task": {
+    "claim": "A line scanner's final correction can depend on widely separated sites yet miss immediate neighbors. A separate local correction retains the value at the very same site.",
+    "prior": "Every location within the span of a spatial filter cascade contributes.",
+    "gap": "Which sites of the strip can actually affect its last output, and how does the separate correction preserve registration?",
+    "position": "method",
+    "role": "explain_mechanism",
+    "relation": "dependence",
+    "audience": "specialist",
+    "purpose": "research",
+    "objects": [
+      "tensor",
+      "model_module"
+    ],
+    "inputs": [
+      "operation",
+      "ports",
+      "edge_types",
+      "axis_indices",
+      "extent",
+      "id_map"
+    ],
+    "evidence": "synthetic",
+    "known": [
+      "Index zero is the first site scanned. No measured influence or accuracy is available."
+    ],
+    "presentation": {
+      "entry": "A sensor scans a strip of thirteen sites in acquisition order.",
+      "tension": "A large footprint can still have holes. A second process preserves the current site through a local correction.",
+      "basis": "Three separate three-tap filters use the current position and two earlier sites at spacings 2, 4 and 6, with zero extension on the left. Independently, each of two consecutive local stages uses the same rule with unit spacing, weight normalization, ReLU and dropout. Add the equal-channel input at the matching site before final activation.",
+      "materials": [
+        "vector"
+      ],
+      "observables": [
+        "tap_offsets",
+        "boundary_rule",
+        "residual_addition",
+        "channel_counts"
+      ],
+      "background": "plain",
+      "density": "dense",
+      "ownership": [
+        "module",
+        "node"
+      ],
+      "placement": "double"
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "typed-flow",
+      "profile": "architecture",
+      "layout": "dependency_path",
+      "reading": {
+        "order": [
+          "required input",
+          "decisive link",
+          "dependent output"
+        ],
+        "gate": "Resolve edge meanings and check port dimensions. Separate any supervision path."
+      },
+      "focus": "Trace directed dependencies between ports. Distinguish supervision if present.",
+      "perspective": "information_flow",
+      "fit": {
+        "relation": "dependence",
+        "role": "explain_mechanism",
+        "objects": [
+          "model_module",
+          "tensor"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "edge_types",
+          "operation",
+          "ports"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "operation",
+          "job": "Make the transformation visible at its interface.",
+          "binding": [
+            "model_module",
+            "tensor"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Match dimensions and units at each port. Draw shared parameters once or key every reuse. Distinguish repeated calls from independent weights.",
+          "variants": [
+            "branch and merge",
+            "shared operator with multiple calls",
+            "direct input-output pair"
+          ],
+          "output": "Named operation with directed input and output ports"
+        },
+        {
+          "component": "edges",
+          "job": "Distinguish what flows from what constrains the computation.",
+          "binding": [
+            "model_module",
+            "tensor"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Resolve each edge as transform, dependency, supervision, projection, correspondence or magnification. Separate any training-only loss path.",
+          "variants": [
+            "directed flow",
+            "open dependency",
+            "side loss branch",
+            "unheaded leader"
+          ],
+          "output": "Typed links between named ports"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not include a loss route in inference.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/typed-flow.svg",
+        "components": {
+          "operation": "stylebook/primitives/operation.svg",
+          "edges": "stylebook/primitives/edges.svg"
+        },
+        "related_micro": [
+          "term",
+          "contrast"
+        ],
+        "proposed_recipes": [
+          "dual-head-loss"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "version": "dual-head-loss@2",
+            "objects": [
+              "model_module"
+            ],
+            "inputs": [
+              "edge_types",
+              "ports",
+              "operation"
+            ],
+            "lesson": "Expand the last shared feature where its uses diverge. Align both operators with the same index and put each target beside the only loss that consumes it.",
+            "location": "Tile 2 at left becomes the boxed second count. The aligned coefficient column crosses the three class rows above and the auxiliary row below. The class and depth targets enter their losses at upper and lower right.",
+            "condition": "Expand a shared representation at a fork. Mark targets and losses only if the task supplies those ports and their deployment status.",
+            "references": [
+              "vit-1",
+              "nestor-1"
+            ],
+            "inspection": "studies/dual-head-loss/reference.md",
+            "recipe": "studies/dual-head-loss/recipe.json",
+            "figure": "studies/dual-head-loss/full/figure.svg",
+            "evidence_for_claim": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale-expansion",
+      "profile": "architecture",
+      "layout": "operator_zoom",
+      "reading": {
+        "overview_area_fraction": [
+          0.45,
+          0.6
+        ],
+        "expanded_operations": 1,
+        "order": [
+          "overview",
+          "selected block",
+          "local operation"
+        ],
+        "gate": "Link the same block at both scales. Keep input, output and tensor dimensions consistent."
+      },
+      "focus": "Expand the selected transformation at its parent location. Return each output to its named destination.",
+      "perspective": "multiscale",
+      "fit": {
+        "relation": "dependence",
+        "role": "explain_mechanism",
+        "objects": [
+          "model_module",
+          "tensor"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "extent",
+          "id_map",
+          "operation",
+          "ports"
+        ]
+      },
+      "score": {
+        "objects": 4,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "operation",
+          "job": "Make the transformation visible at its interface.",
+          "binding": [
+            "model_module",
+            "tensor"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Match dimensions and units at each port. Draw shared parameters once or key every reuse. Distinguish repeated calls from independent weights.",
+          "variants": [
+            "branch and merge",
+            "shared operator with multiple calls",
+            "direct input-output pair"
+          ],
+          "output": "Named operation with directed input and output ports"
+        },
+        {
+          "component": "zoom",
+          "job": "Reveal a hidden operation without losing its location.",
+          "binding": [
+            "model_module",
+            "tensor"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Key the same object at both scales and preserve boundary ports. A zoom connector has no data-flow arrowhead.",
+          "variants": [
+            "nested enlargement",
+            "cutaway",
+            "detail within an aligned row"
+          ],
+          "output": "Focus and context at linked scales"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not equate drawing size with computational cost.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/scale-expansion.svg",
+        "components": {
+          "operation": "stylebook/primitives/operation.svg",
+          "zoom": "stylebook/micro/zoom.svg"
+        },
+        "related_micro": [
+          "zoom",
+          "pixel-neighborhood",
+          "sum-window"
+        ],
+        "proposed_recipes": [],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "indexed-coupling",
+      "missing": [
+        "links",
+        "values"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "matched_conditions"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "patch-router",
+      "source": "examples/patch-router/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "patch-router@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "patch-router@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which sites of the strip can actually affect its last output, and how does the separate correction preserve registration?",
+    "compress": [
+      "Index zero is the first site scanned. No measured influence or accuracy is available."
+    ],
+    "context": "Assume the stated prior. Label only what changes."
+  },
+  "presentation": {
+    "entry": "A sensor scans a strip of thirteen sites in acquisition order.",
+    "tension": "A large footprint can still have holes. A second process preserves the current site through a local correction.",
+    "basis": "Three separate three-tap filters use the current position and two earlier sites at spacings 2, 4 and 6, with zero extension on the left. Independently, each of two consecutive local stages uses the same rule with unit spacing, weight normalization, ReLU and dropout. Add the equal-channel input at the matching site before final activation.",
+    "compress": [
+      "Index zero is the first site scanned. No measured influence or accuracy is available."
+    ],
+    "lettering": {
+      "module": "panel",
+      "node": "node"
+    },
+    "views": [
+      {
+        "view": "causal-path",
+        "via": "typed-flow",
+        "expand": "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus.",
+        "loss": "A span can have holes. A possible path does not measure memory. Unknown padding, changing resolution or a concatenation require a different trace.",
+        "references": [
+          "tcn-elements"
+        ],
+        "layers": {
+          "L1": [
+            "scientific"
+          ],
+          "L2": [
+            "operation",
+            "edges",
+            "node"
+          ],
+          "L3": [
+            "tensor-address"
+          ],
+          "L4": [
+            "typed-flow"
+          ],
+          "L5": [
+            "causal-path@1"
+          ]
+        },
+        "version": "causal-path@1",
+        "example": "learning/cases/causal-path/full/figure.svg",
+        "checks": [
+          "Trace a distant and a deliberately skipped index before filling the strip. Separate observed gaps from padded taps. At the sum, check that both inputs end at the same address. If exact lookup dominates, compare an indexed graph and move the block definition to the text."
+        ]
+      }
+    ],
+    "scope": "Unranked precedents. Inspect sources and verify rights, values and object identities."
+  }
+}

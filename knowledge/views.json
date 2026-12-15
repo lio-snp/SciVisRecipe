@@ -95,5 +95,67 @@
     "expand": "Show many supplied orientations around a single object. Tie the requested views to distinct camera poses and keep an asymmetric landmark identifiable across views.",
     "avoid": "Call simulated targets requests and reserve ray equations for a methods view. Report angular separation in the caption. The rendering cannot demonstrate reconstruction quality.",
     "links": {"L1": ["scientific"], "L2": ["sample", "projection", "mesh"], "L3": ["mapping", "contrast"], "L4": ["sample-correspondence"], "L5": ["posed-views@1"]}
+  },
+  "causal-path": {
+    "reading": "Which earlier positions can actually contribute to one output, and how does the unchanged item return to the same address?",
+    "version": "causal-path@1",
+    "image": "learning/cases/causal-path/full/figure.svg",
+    "positions": [
+      "method"
+    ],
+    "placements": [
+      "double"
+    ],
+    "materials": [
+      "vector"
+    ],
+    "objects": [
+      "tensor"
+    ],
+    "evidence": [
+      "synthetic"
+    ],
+    "requires": [
+      "operation",
+      "ports",
+      "edge_types",
+      "axis_indices",
+      "extent",
+      "id_map"
+    ],
+    "observables": [
+      "tap_offsets",
+      "boundary_rule",
+      "residual_addition",
+      "channel_counts"
+    ],
+    "components": [
+      "operation",
+      "edges"
+    ],
+    "references": [
+      "tcn-elements"
+    ],
+    "expand": "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus.",
+    "avoid": "A span can have holes. A possible path does not measure memory. Unknown padding, changing resolution or a concatenation require a different trace.",
+    "links": {
+      "L1": [
+        "scientific"
+      ],
+      "L2": [
+        "operation",
+        "edges",
+        "node"
+      ],
+      "L3": [
+        "tensor-address"
+      ],
+      "L4": [
+        "typed-flow"
+      ],
+      "L5": [
+        "causal-path@1"
+      ]
+    }
   }
 }

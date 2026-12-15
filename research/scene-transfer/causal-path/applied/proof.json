@@ -1,0 +1,15 @@
+{
+  "version": "causal-path@1",
+  "evidence": "synthetic",
+  "source": {
+    "draw.py": "c8125f3b558f51cfff7367fe017e0a3533b72a153bcc104cfa8e4cc1534c810a"
+  },
+  "files": {
+    "figure.pdf": "42cfceaef7064d37d18e348c9cbcfc083ae8cf91682deb4f55037af679ca3064",
+    "figure.svg": "295c38f4cb068667e18badb53c2fb85e0b5bc7c4e79a7123628902f5f68635e0",
+    "figure.png": "c4d09a563f5eca1571724a9859baaa9d20fa305fdbcac46ba93ee38e876dad2c",
+    "caption.txt": "87c0857155e96a51c132c8ea449c4d73a8b42502438343daaddfe981eb92c76c",
+    "selection.json": "90ac64bc0e90fc05ee86aeed23f8943f11df1b3340c7c3399d177fac54bfc8e7",
+    "resolved.json": "fd635e2e493936204fc56beca29356c6d04708632d0a650e8aa824fd25094ecb"
+  }
+}

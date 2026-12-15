@@ -1,5 +1,7 @@
 # What should a figure let a reader check?
 
+At [checkpoint 5](runs/2026-12-16-01.md), compare a [generic block and a worked position](cases/causal-path/review.md) with three frozen dependency graphs. [Try a spatial scan](../research/scene-transfer/causal-path/README.md) whose footprint contains holes.
+
 For new studies use the [three-stage protocol](three-stages.md). Keep the unaided draft, the independently designed history-informed draft and the reference reconstruction separate. Older two-way comparisons retain their original exposure labels.
 
 For an opening, compare [one observation in different coordinates](cases/cycle-fold/review.md) and [one object from different cameras](cases/posed-views/review.md). For an architecture, [follow a crop into a join](cases/crop-join/review.md). Each study links a blind alternative, source, revisions and reader disagreement. Start with the [three application commands](../research/scene-transfer/README.md) to reproduce the effect of the candidate lessons.
