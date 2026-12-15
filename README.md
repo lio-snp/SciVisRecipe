@@ -2,6 +2,8 @@
 
 Use [the skill](SKILL.md) to find a relationship missing from a paper, choose how a reader can verify it and produce an editable figure. A section supplies a question. The available objects and evidence determine what can be shown.
 
+Use [agent-led search](docs/selection.md#find-a-precedent-by-the-readers-question) to compare prior work across fields. The agent requests images by the relationship it needs to explain. The [learning workflow](learning/three-stages.md) locks that inference before exposing candidates. For older scripts that expect keyword results, add `--lexical` to standalone `--query`.
+
 ## Open the working edition
 
 Download or clone the checkout and open the [offline Stylebook](stylebook/index.html) in a browser. Switch the four habitat proofs in place, inspect the [typography evidence](docs/typography.md), or browse [objects](stylebook/primitives/index.html), [local relationships](stylebook/micro/index.html), [whole compositions](stylebook/compositions/index.html) and [adaptive recipes](stylebook/recipes/index.html).

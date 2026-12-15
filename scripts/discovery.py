@@ -1,0 +1,126 @@
+"""Open the same prior work for a live agent and for a filtered historical replay.
+
+The agent compares scientific relationships. No tokenizer, relevance score or
+closed vocabulary decides which examples can be requested.
+"""
+
+import json
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING or __package__:
+    from .library import ROOT
+else:
+    from library import ROOT
+
+
+def collect(read):
+    """Read a working tree or an immutable snapshot. Never import example code."""
+    views = read("knowledge/views.json")
+    atlas = read("knowledge/inspections.json")
+    papers = read("knowledge/paper_roles.json")
+    index = read("knowledge/relationships.json") or {"routes": {}, "lessons": {}}
+    sources = {
+        item["id"]: dict(family=name, locator=item["locator"], url=paper["url"])
+        for name, paper in papers.items()
+        for item in paper["items"]
+    }
+    rows = {}
+
+    def add(name, refs, image, reading, **details):
+        if name in rows:
+            raise ValueError(f"Duplicate precedent {name}")
+        path = Path(image).with_suffix(".png")
+        if path.parts[0] not in ("scenes", "learning", "studies") or ".." in path.parts:
+            raise ValueError(f"Check image provenance for {name}")
+        references = {}
+        for ref in refs:
+            source = atlas.get(ref, {})
+            references[ref] = sources.get(ref) or dict(
+                family=source["paper"], locator=source["locator"], url=source["source"]
+            )
+        rows[name] = dict(
+            reading=reading,
+            image=str(path),
+            references=references,
+            details=details,
+            evidence_for_claim=False,
+        )
+
+    for name, view in views.items():
+        refs = view["references"]
+        route = index["routes"].get(refs[0], {})
+        add(
+            name,
+            refs,
+            view["image"],
+            view.get("reading") or route.get("relationship") or view["expand"],
+            move=view["expand"],
+            needs=view["requires"],
+            limit=view["avoid"],
+            roles=view["positions"],
+            principles=[atlas[r]["transfer"] for r in refs if r in atlas],
+        )
+    for lesson in index["lessons"].values():
+        ref = lesson["reference"]
+        route = index["routes"][ref]
+        add(
+            lesson["mark"],
+            [ref],
+            route["image"],
+            lesson["lesson"],
+            **{
+                k: lesson[k]
+                for k in ("role", "hold", "vary", "location", "condition", "check", "omit", "drawing")
+            },
+        )
+    for key, route in read("knowledge/study_routes.json").items():
+        study = read(f"studies/{key}/recipe.json")
+        add(
+            key,
+            study["references"],
+            f"studies/{key}/full/figure.png",
+            study["claim"],
+            move=study["lesson"],
+            invariant=study["invariant"],
+            location=study["location"],
+            condition=route["transfer"],
+            limit=study["limit"],
+        )
+    return rows
+
+
+def browse(question, inspect=(), atlas=False):
+    """The first call offers reader problems. Later calls resolve the agent's choices."""
+
+    def read(path):
+        return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+    if atlas:
+        # Open manuscript work only. An inspection is not redistributed artwork.
+        pool = {
+            key: dict(reading=row["relationship"], notes=row, evidence_for_claim=False)
+            for key, row in read("knowledge/inspections.json").items()
+        }
+    else:
+        pool = collect(read)
+    if inspect:
+        missing = set(inspect) - pool.keys()
+        if missing:
+            raise ValueError(f"Unknown precedents {sorted(missing)}")
+        return dict(
+            question=question,
+            inspect={key: pool[key] for key in inspect},
+            next_step="Open each local image or follow the cited paper page. Map the invariant and operation. "
+            "Reject incompatible readings. "
+            "Compare a different organizing principle before drawing. Check evidence separately.",
+        )
+    return dict(
+        question=question,
+        next_step="Agent: identify the reader's inference, what persists and what changes. "
+        "Compare the unranked cases by that logic, including a competing explanation. "
+        "Request candidates with --inspect ID (repeatable). "
+        "Use --source-notes to explore inspected papers separately. Abstain when none apply.",
+        collection="paper observations" if atlas else "rendered examples",
+        unranked={key: record["reading"] for key, record in pool.items()},
+    )

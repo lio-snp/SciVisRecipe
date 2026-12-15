@@ -4,11 +4,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
 from scripts import rehearse
-from scripts.library import precedents
 
 
 class RehearsalTest(unittest.TestCase):
@@ -23,9 +23,27 @@ class RehearsalTest(unittest.TestCase):
         rehearse.prepare(self.root, self.brief, list(exclude))
         return rehearse.checked(self.root)["B"]["history"]
 
+    def intent(self):
+        research = dict(
+            reader_task="trace two relationships",
+            invariant="membership",
+            change="the grouping",
+            false_reading="similarity by amplitude",
+            evidence="indexed values",
+        )
+        rehearse.save(self.root / "B/intent.json", research)
+        rehearse.intent(self.root, "B")
+
+    def request(self, key, number=1):
+        reason = dict(correspondence="same element across views", test="can we trace it?")
+        rehearse.save(self.root / f"B/request-{number}.json", {key: reason})
+        rehearse.inspect(self.root, "B")
+
     def choose(self, key):
         move = dict(
             decision="reject",
+            scope="composition",
+            without="membership is easier to read",
             observation="linked samples",
             principle="stable identity",
             where="an aligned axis would hide membership",
@@ -33,6 +51,7 @@ class RehearsalTest(unittest.TestCase):
         )
         design = dict(
             first_read="A point changes groups",
+            tradeoff="preserve groups over time lookup",
             alternative="follow one lag",
             preference=None,
             preference_reason="no relevant condition",
@@ -48,29 +67,32 @@ class RehearsalTest(unittest.TestCase):
 
     def test_paper_siblings_and_visual_aliases_are_withheld(self):
         pack = self.prepare("spci-f5", "posed-views", "U-Net")
-        self.assertEqual(set(pack["excluded_families"]), {"nerf", "unet", "spci"})
+        self.assertTrue({"nerf", "unet", "spci"} <= set(pack["excluded_families"]))
         self.assertEqual([p.name for p in (self.root / "A").iterdir()], ["problem.md"])
         self.assertEqual(
             (self.root / "A/problem.md").read_bytes(), (self.root / "B/problem.md").read_bytes()
         )
-        refs = [pack["examples"][key]["references"][0] for key in pack["direct"]]
-        self.assertEqual(refs, [row["id"] for row in precedents(self.brief.read_text())])
-        self.assertTrue(refs)
+        self.assertEqual([p.name for p in (self.root / "B").iterdir()], ["problem.md"])
+        self.assertNotIn("direct", pack)
+        self.intent()
+        self.assertFalse((self.root / "B/history").exists())
+        self.assertNotIn("nerf", (self.root / "B/questions.json").read_text().lower())
         for row in pack["examples"].values():
             self.assertTrue(
-                set(row["references"]).isdisjoint({"nerf-1", "unet-1", "spci-f4", "spci-f5"})
+                set(row["references"]).isdisjoint({"nerf-1", "nerf-2", "unet-1", "spci-f4", "spci-f5"})
             )
         with self.assertRaises(ValueError):
             rehearse.reveal(self.root, self.brief, "fixture")
 
     def test_zero_match_does_not_preclude_rejection_or_analogy(self):
         pack = self.prepare("TimesNet")
-        self.assertFalse(pack["direct"])
+        self.intent()
         key = next(iter(pack["examples"]))
+        self.request(key)
         self.choose(key)
         rehearse.plan(self.root, "B")
         lock = json.loads((self.root / "B.plan.json").read_text())
-        self.assertEqual(lock["routes"], {key: "analogy"})
+        self.assertEqual(lock["routes"], {key: dict(decision="reject", scope="composition")})
         self.draw("A")
         rehearse.freeze(self.root, "A")
         original = self.root.parent / "paper.png"
@@ -104,8 +126,10 @@ class RehearsalTest(unittest.TestCase):
 
     def test_commitment_must_precede_art_and_survive_edits(self):
         pack = self.prepare("timesnet")
+        self.intent()
+        self.request(next(iter(pack["examples"])))
         self.choose("unseen")
-        with self.assertRaisesRegex(ValueError, "Unknown example"):
+        with self.assertRaisesRegex(ValueError, "Account for every"):
             rehearse.plan(self.root, "B")
         (self.root / "B/plan.json").unlink()
         self.choose(next(iter(pack["examples"])))
@@ -117,3 +141,29 @@ class RehearsalTest(unittest.TestCase):
         (self.root / "B/problem.md").write_text("changed")
         with self.assertRaisesRegex(ValueError, "Changed input"):
             rehearse.checked(self.root)
+
+    def test_no_lexical_fallback_and_no_unrequested_history(self):
+        with patch("scripts.library.relationship_matches", side_effect=AssertionError):
+            pack = self.prepare("wire-test")
+            one, two, *rest = list(pack["examples"])
+            with self.assertRaisesRegex(ValueError, "Lock intent"):
+                rehearse.inspect(self.root, "B")
+            self.intent()
+            self.request(one)
+            self.request(two, 2)
+            history = self.root / "B/history"
+            self.assertEqual({p.stem for p in history.glob("*.png")}, {one, two})
+            self.assertTrue(rest)
+            self.choose(one)
+            with self.assertRaisesRegex(ValueError, "Account for every"):
+                rehearse.plan(self.root, "B")
+            (self.root / "B/request-1.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "Changed input"):
+                rehearse.checked(self.root)
+
+    def test_unavailable_reference_never_unlocks_artwork(self):
+        self.prepare("TimesNet")
+        self.intent()
+        with self.assertRaisesRegex(ValueError, "Unknown example"):
+            self.request("cycle-fold")
+        self.assertFalse((self.root / "B/history").exists())

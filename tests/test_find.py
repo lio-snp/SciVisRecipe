@@ -95,7 +95,33 @@ class CatalogSearch(unittest.TestCase):
         self.assertIsNone(audit["publication_view"])
         self.assertTrue(search("--reference", "attention")["records"])
 
-    def test_relationship_queries(self):
+    def test_agent_requests_are_not_keyword_rankings(self):
+        unrelated = "There is only one scalar. No identities survive."
+        question = "An item travels on a shared wire. Which two addresses must be distinguishable?"
+        self.assertFalse(search("--lexical", "--query", question))
+        pool = search("--query", question)
+        self.assertEqual(pool["unranked"], search("--query", unrelated)["unranked"])
+        self.assertIn("channel-sum", pool["unranked"])
+        self.assertNotIn("inspect", pool)
+        picks = search("--query", question, "--inspect", "cycle-fold", "--inspect", "channel-sum")
+        self.assertEqual(list(picks["inspect"]), ["cycle-fold", "channel-sum"])
+        for case in picks["inspect"].values():
+            self.assertTrue((ROOT / case["image"]).is_file())
+            self.assertTrue(case["references"])
+            self.assertFalse(case["evidence_for_claim"])
+        source = search("--query", question, "--source-notes", "--inspect", "timesnet-fold")
+        self.assertIn("Fig. 1", source["inspect"]["timesnet-fold"]["notes"]["locator"])
+        self.assertEqual(run_cli("--query", question, "--inspect", "unknown", check=False).returncode, 2)
+
+    def test_discovery_is_separate_from_evidence_and_task_scoring(self):
+        task = str(ROOT / "research/scene-transfer/cycle-fold/brief.json")
+        baseline = search("--task", task)
+        result = search("--task", task, "--inspect", "crop-join")
+        self.assertIn("crop-join", result.pop("discovery")["inspect"])
+        self.assertEqual(baseline, result)
+        self.assertNotIn("crop-join", [v["view"] for v in result["presentation"]["views"]])
+
+    def test_legacy_relationship_queries(self):
         examples = {
             4: ["How do sliding-window hit rates and interval lengths shift?",
                 "Track two diagnostics on a common time axis for each hospital",
@@ -110,7 +136,7 @@ class CatalogSearch(unittest.TestCase):
         for figure, questions in examples.items():
             for question in questions:
                 with self.subTest(question=question):
-                    row, = search("--query", question)
+                    row, = search("--lexical", "--query", question)
                     self.assertEqual(row["id"], f"spci-f{figure}")
                     self.assertTrue(row["matched"] and row["limit"])
                     self.assertFalse(row["evidence_for_claim"])
@@ -123,10 +149,10 @@ class CatalogSearch(unittest.TestCase):
         paper, = search("--layer", "papers", "--query", examples[4][0])
         self.assertEqual(paper["precedents"][0]["id"], "spci-f4")
         self.assertIn("spci-t3", {item["id"] for item in paper["items"]})
-        self.assertIn("spci-f5", run_cli("--query", examples[5][0]).stdout)
-        self.assertEqual(search("--query", "spci-f4")[0]["matched"], [])
+        self.assertIn("spci-f5", run_cli("--lexical", "--query", examples[5][0]).stdout)
+        self.assertEqual(search("--lexical", "--query", "spci-f4")[0]["matched"], [])
 
-    def test_unrelated_questions_do_not_trigger_a_precedent(self):
+    def test_unrelated_questions_do_not_trigger_a_lexical_precedent(self):
         for question in ("", "Mean interval width and coverage at one target",
                          "Plot hourly latency for one service",
                          "Compare models by forecast horizon and average error",
@@ -134,7 +160,7 @@ class CatalogSearch(unittest.TestCase):
                          "同一段观测序列在不同采样步长下的时间区间",
                          "不同模型在固定目标下的覆盖率和区间宽度"):
             with self.subTest(question=question):
-                self.assertEqual(search("--query", question), [])
+                self.assertEqual(search("--lexical", "--query", question), [])
         self.assertEqual(run_cli("--query", "intervals", "--list", check=False).returncode, 2)
 
     def test_metric_aliases_preserve_options_and_scope(self):

@@ -1,6 +1,6 @@
 # From a claim to a composition
 
-Keep three kinds of evidence distinct. `--query` uses the curated vocabulary and complete alternative concept groups in [relationships](../knowledge/relationships.json), with an explicit ID shortcut. An unfamiliar paraphrase can miss. `--task` checks structured evidence, inputs and components. A placed view can therefore appear even when the short question matched no precedent. Neither path measures whether an earlier example changed the first drawing. For that question inspect the [pre-drawing record and blind controls](../learning/three-stages.md).
+Start with the inference. The agent selects precedents, the structured planner checks eligibility, and the pre-drawing record preserves what was actually used. See the [blind controls](../learning/three-stages.md) for learning studies.
 
 Run from the repository root. Use the exact browser when exploring the catalog. Every supplied tag must match. Results are alphabetical. For a seed or pattern, evidence describes compatibility. For an illustration it describes the actual construction.
 
@@ -14,15 +14,26 @@ python3 scripts/references.py user-ref-04
 python3 scripts/lineage.py sensor-pooling@1
 ```
 
-## Find a precedent by the relationship
+## Find a precedent by the reader's question
+
+**Ordinary manuscript work.** Before browsing, describe the inference in language independent of chart type. Name the object that should remain identifiable, the operation or contrast, the likely misreading and the available evidence. Use the original wording, even if it contains no technical terminology.
 
 ```sh
-python3 scripts/find.py --query "When coverage falls in a rolling window, does the interval widen?"
-python3 scripts/find.py --query "Compare several models' forecast bands over the same trace" --json
-python3 scripts/find.py --layer papers --query "How do latency and throughput change over time?"
+q="Why does the apparent benefit shrink if we must commit before seeing demand?"
+python3 scripts/find.py --query "$q" --json
+# After comparing reader problems the agent can request more than one case.
+python3 scripts/find.py --query "$q" --inspect selection-scope --inspect absolute-series
+python3 scripts/find.py --query "$q" --source-notes
+python3 scripts/find.py --task research/scene-transfer/cycle-fold/brief.json --discover --json
 ```
 
-A direct query returns individual figures, matched concepts, a local illustration, a link to the inspection and a transfer limit. Use the paper layer to keep surrounding figures and tables. It also retains literal substring search. The [relationship index](../knowledge/relationships.json) requires every concept in at least one group. For example, monitoring two quantities on the same clock can transfer to server performance. A single average cannot supply that clock. Search uses a small English and Chinese vocabulary. It can miss paraphrases or match a negated phrase. Inspect the source and confirm the relationship before borrowing it.
+The first response is deliberately an **unranked inventory**, identical across phrasings. The agent running this skill performs the comparison. Python reads the catalog and resolves requests without calling an external model. There is no semantic ranking in the shell alone. Compare one explanation of the whole phenomenon with a genuine competitor. Inspect the actual examples, state which relationship is preserved and what would falsify the analogy. A case can contribute only a detail. Repeat the lookup or choose none if the first group fails. Report only the relevant findings to the author.
+
+For example, an irrigation authority may choose a gate configuration before or after learning the river flow. The central distinction is which decisions can use that information. A study of choosing a model configuration at each budget can transfer. Two named trajectories alone would conceal the switch. Conversely, if the paper reports one grand mean and standard deviation, the phrase “same phase across different periods” supplies no sample identities. The order cannot be recovered. Do not draw pointwise correspondences.
+
+The local inventory joins scene readings, applied comparison lessons and complete studies from their source records. Add the scientific question to a new view’s `reading`. Write the condition for transfer alongside the actual asset. No synonym groups are required. For wider reference research, `--source-notes` uses the inspection register as a separate inventory. Keep the flag when resolving a paper ID with `--inspect`. Follow its source URL before claiming a fresh observation. For a structured brief, `--discover` and `--inspect` add an independent reading aid. They cannot make an ineligible renderer run.
+
+**Compatibility.** The old list returned by standalone `--query --json` is available with `--lexical --query ... --json` for audits. The exact layer browser, including `--layer papers --query`, remains available. Do not present keyword hits as evidence that an agent chose or used an analogy.
 
 These routes supply reading material only. For a structured task, feedback compares the whole metric name after folding case, spacing, hyphens and underscores. A leading `average`, `avg` or `avg.` reads as `mean`. Extra qualifiers remain significant. The supplied label, comparison gates and scores are unchanged.
 

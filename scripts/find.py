@@ -6,6 +6,7 @@ from pathlib import Path
 from lineage import feedback_for
 import library
 import comparison
+import discovery
 from planning import (COMPONENTS, INDEX, INPUTS, PATTERNS, PROOFS, RELATIONS, VOCAB, coverage,
                       read, requirements, select, tags)
 
@@ -113,7 +114,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--layer", choices=["L1", *library.LAYERS, "atlas", "studies", "papers"])
-    parser.add_argument("--query", help="Find visual relationships, or search a specified layer")
+    parser.add_argument("--query", help="Start agent-led precedent discovery or search a specified layer")
+    parser.add_argument("--lexical", action="store_true", help="Replay the old concept-group search")
+    parser.add_argument("--inspect", action="append", default=[], metavar="CASE",
+                        help="Open a precedent selected by the agent. Repeat to compare cases.")
+    parser.add_argument("--discover", action="store_true", help="Also browse precedents for a structured task")
+    parser.add_argument("--source-notes", action="store_true", help="Explore paper observations instead of local renders")
     mode.add_argument("--list", action="store_true")
     mode.add_argument("--reference", metavar="TEXT")
     mode.add_argument("--coverage", action="store_true")
@@ -122,6 +128,12 @@ def main():
     for dim in VOCAB:
         parser.add_argument(f"--{dim}", action="append", default=[], metavar="TAG")
     args = parser.parse_args()
+    if args.lexical and (args.query is None or args.layer or args.inspect or args.discover or args.source_notes):
+        parser.error("Use --lexical with a standalone --query")
+    if args.discover and not args.task:
+        parser.error("Use --discover with --task")
+    if (args.inspect or args.source_notes) and (args.layer or (not args.task and args.query is None)):
+        parser.error("Use --inspect and --source-notes with --query or --task")
     if args.layer:
         if any(getattr(args, dim) for dim in VOCAB if dim not in ("role", "perspective")):
             parser.error("Layer mode supports --query, --role and --perspective")
@@ -155,11 +167,18 @@ def main():
         if (args.reference is not None or args.list or args.coverage or args.task
                 or any(getattr(args, dim) for dim in VOCAB)):
             parser.error("Use relationship search separately from tasks, tags and other modes.")
+        if not args.lexical:
+            try:
+                result = discovery.browse(args.query, args.inspect, args.source_notes)
+            except ValueError as exc:
+                parser.error(str(exc))
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return
         rows = list(library.precedents(args.query))
         if args.json:
             print(json.dumps(rows, indent=2, ensure_ascii=False))
         elif not rows:
-            print("No indexed relationship found. Try --layer papers for a substring search.")
+            print("No lexical match. Drop --lexical to compare reader problems.")
         else:
             for row in rows:
                 print_precedent(row)
@@ -181,6 +200,13 @@ def main():
             parser.error(str(exc))
         if "comparison" not in result:
             library.attach_examples(result["candidates"], result["task"])
+        if args.discover or args.inspect or args.source_notes:
+            try:
+                result["discovery"] = discovery.browse(result["task"]["gap"], args.inspect, args.source_notes)
+            except ValueError as exc:
+                parser.error(str(exc))
+            if not args.json:
+                print(json.dumps(result["discovery"], indent=2, ensure_ascii=False))
         if not args.json:
             return print_task(result)
     elif args.reference is not None:

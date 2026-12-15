@@ -161,7 +161,7 @@ def relationship_matches(query, index):
 
 
 def precedents(query):
-    """Match complete groups of concepts, independently of eligibility and scoring."""
+    """Legacy lexical audit only. Agent discovery does not call this matcher."""
     index = load("relationships")
     matches = relationship_matches(query, index)
     bindings = applied_studies()
@@ -292,13 +292,6 @@ def lessons(option, task):
     plan = option.get("plan", {})
     if "lesson" in plan:
         yield dict(plan["lesson"], objects=option["fit"]["objects"])
-    elif "comparison" not in task:
-        # Brief-only advice can point to a reading. It cannot pick an encoding.
-        matches = {p["id"] for p in precedents(task["gap"])}
-        for study in applied_studies().values():
-            if (study["composition"] == option["id"] and study["reference"] in matches
-                    and set(study["inputs"]) <= set(task["inputs"])):
-                yield dict(study, objects=option["fit"]["objects"])
     for key, route in load("study_routes").items():
         overlap = sorted(set(option["fit"]["objects"]) & set(route["objects"]))
         if (option["id"] != route["pattern"] or task["relation"] not in route["relations"]

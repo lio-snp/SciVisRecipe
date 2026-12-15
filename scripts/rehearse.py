@@ -61,11 +61,11 @@ def prepare(root, brief, exclude, at="HEAD", old=None, data=None):
         folder.mkdir()
         for name, payload in inputs.items():
             (folder / name).write_bytes(payload)
-        history = (
-            export_history(folder / "history", revision, exclude, inputs["problem.md"].decode())
-            if revision
-            else None
-        )
+        history = None
+        if revision:
+            pool = root / f"{arm}.pool"
+            history = export_history(pool, revision, exclude)
+            history["sha256"] = snapshot(pool)
         manifest[arm] = dict(inputs=snapshot(folder), history=history)
     save(root / "manifest.json", dict(exclude=exclude, arms=manifest))
 
@@ -79,6 +79,8 @@ def checked(root):
         if arm != "A" and (root / f"{arm}.frozen.json").exists():
             require((root / f"{arm}.plan.json").exists(), f"Missing history plan for {arm}")
         expected = spec["inputs"]
+        for receipt in root.glob(f"{arm}.step-*.json"):
+            expected.update(json.loads(receipt.read_text())["files"])
         for path, sha in expected.items():
             require(digest(folder / path) == sha, f"Changed input in {arm}: {path}")
         for label in ("plan", "frozen"):
@@ -95,29 +97,73 @@ def nonempty(row, keys):
         require(isinstance(row.get(key), str) and row[key].strip(), f"Explain {key}")
 
 
-def plan(root, arm):
+def search_step(root, arm, stage):
     arms = checked(root)
-    require(arm in arms and arm != "A", "Only historical designers use a history plan")
+    require(arm in arms and arm != "A", "Only historical designers use precedents")
+    require(not (root / f"{arm}.plan.json").exists(), "Cannot revise a locked search")
     folder = root / arm
-    allowed = set(arms[arm]["inputs"]) | {"plan.json"}
+    pool = root / f"{arm}.pool"
+    require(snapshot(pool) == arms[arm]["history"]["sha256"], "Historical pool changed")
+    allowed = set(arms[arm]["inputs"]) | {stage + ".json"}
     require(set(snapshot(folder)) <= allowed, "Lock the plan before producing artwork")
-    packet = json.loads((folder / "history/index.json").read_text())
+    return folder, pool, json.loads((pool / "index.json").read_text())
+
+
+def intent(root, arm):
+    """Record the inference before showing any candidate, style or example."""
+    folder, _, packet = search_step(root, arm, "intent")
+    reasoning = json.loads((folder / "intent.json").read_text())
+    nonempty(reasoning, ["reader_task", "invariant", "change", "false_reading", "evidence"])
+    prompts = {key: item["reading"] for key, item in packet["examples"].items()}
+    save(folder / "questions.json", prompts)
+    save(root / f"{arm}.step-intent.json", dict(files=snapshot(folder)))
+
+
+def inspect(root, arm):
+    """Resolve only the examples requested by the designer, in as many rounds as needed."""
+    require((root / f"{arm}.step-intent.json").exists(), "Lock intent first")
+    number = len(list(root.glob(f"{arm}.step-request-*.json"))) + 1
+    name = f"request-{number}"
+    folder, pool, packet = search_step(root, arm, name)
+    requests = json.loads((folder / f"{name}.json").read_text())
+    require(
+        isinstance(requests, dict) and (requests or not packet["examples"]),
+        "Request a candidate or a useful counterexample",
+    )
+    for key, reason in requests.items():
+        require(key in packet["examples"], f"Unknown example {key}")
+        require(not (folder / "history" / f"{key}.png").exists(), f"Already opened {key}")
+        nonempty(reason, ["correspondence", "test"])
+    history = folder / "history"
+    if number == 1:
+        history.mkdir()
+        save(history / "preferences.json", packet["preferences"])
+    for key in requests:
+        save(history / f"{key}.json", packet["examples"][key])
+        (history / f"{key}.png").write_bytes((pool / f"{key}.png").read_bytes())
+    save(root / f"{arm}.step-{name}.json", dict(files=snapshot(folder), requested=list(requests)))
+
+
+def plan(root, arm):
+    require((root / f"{arm}.step-request-1.json").exists(), "Inspect the requested examples first")
+    folder, _, packet = search_step(root, arm, "plan")
     path = folder / "plan.json"
     design = json.loads(path.read_text())
-    nonempty(design, ["first_read", "alternative", "preference_reason"])
+    nonempty(design, ["first_read", "alternative", "preference_reason", "tradeoff"])
     preference = design["preference"]
     require(preference is None or preference in packet["preferences"], "Unknown preference")
     consulted = design["consulted"]
+    opened = {path.stem for path in (folder / "history").glob("*.png")}
     require(
-        isinstance(consulted, dict) and (consulted or not packet["examples"]),
-        "Inspect at least one prior image or document an empty library",
+        isinstance(consulted, dict) and set(consulted) == opened,
+        "Account for every requested image and only those images",
     )
     routes = {}
     for key, choice in consulted.items():
-        require(key in packet["examples"], f"Unknown example {key}")
         require(choice["decision"] in ("use", "reject"), "Choose use or reject")
-        nonempty(choice, ["observation", "principle", "where", "limit"])
-        routes[key] = "direct" if key in packet["direct"] else "analogy"
+        nonempty(choice, ["observation", "principle", "where", "limit", "without"])
+        require(choice["scope"] in ("composition", "detail"), "Distinguish layout from local reuse")
+        routes[key] = dict(decision=choice["decision"], scope=choice["scope"])
     save(root / f"{arm}.plan.json", dict(sha256=digest(path), routes=routes))
 
 
@@ -191,7 +237,7 @@ def close(root):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(required=True)
-    for func in (prepare, plan, freeze, reveal, close):
+    for func in (prepare, intent, inspect, plan, freeze, reveal, close):
         cmd = commands.add_parser(func.__name__)
         cmd.set_defaults(func=func)
         cmd.add_argument("root", type=Path)
@@ -201,7 +247,7 @@ def main():
             cmd.add_argument("--exclude", action="append", required=True)
             cmd.add_argument("--at", default="HEAD")
             cmd.add_argument("--old")
-        elif func in (plan, freeze):
+        elif func in (intent, inspect, plan, freeze):
             cmd.add_argument("arm", choices=["A", "B", "B-old"])
         elif func is reveal:
             cmd.add_argument("--original", type=Path, required=True)

@@ -60,7 +60,7 @@ In the synthetic trace, the primary winner grid loses magnitude and trend. The s
 
 ## Apply a lesson to a new comparison
 
-Separate discovery from execution. `find.py --query` uses the [relationship vocabulary](../knowledge/relationships.json) to return an inspected precedent and its possible applications. `find.py --task` uses structured evidence and requested readings. The analyst translates the paragraph into the brief. A match in prose cannot supply a clock, a trial count or an observation. A brief without a structured comparison can receive advice without selecting a renderer.
+Use [agent discovery](selection.md) to compare alternative explanations and open prior images with `--inspect`. `find.py --task` uses structured evidence and requested readings. The analyst translates the paragraph into the brief. A match in prose cannot supply a clock, a trial count or an observation. A brief without a structured comparison can receive advice without selecting a renderer.
 
 The [transit example](../research/transit-forecast/README.md) asks two questions on one CSV. Both require `time_index`, `clock_alignment`, `ordered_states`, `shared_frame`, `paired_ids`, `sample_ids`, `metric_values`, `metric_units`, `values` and `interval_method`. Supply `variable=time`, a real pairing, a native absolute measure, no reference or eligibility filter and `uncertainty="prediction intervals"`. Include the identity key and one focal system. The adapter supports two to four systems. A predictive interval describes possible observations. An SD over trials asks a different question.
 

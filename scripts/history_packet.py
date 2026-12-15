@@ -3,13 +3,15 @@
 import json
 import re
 import subprocess
-from pathlib import Path
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
-    from .library import ROOT, relationship_matches
+    from .discovery import collect
+    from .library import ROOT
 else:
-    from library import ROOT, relationship_matches
+    from discovery import collect
+    from library import ROOT
 
 
 def git(*args):
@@ -24,107 +26,66 @@ def normalize(value):
     return re.sub(r"[\W_]+", "", value.casefold())
 
 
-def export_history(folder, revision, exclude, question):
-    """Export a fixed corpus. The coordinator must also check conceptual near copies."""
+def export_history(folder, revision, exclude):
+    """Prepare the coordinator's private pool, never a dump into the design arm."""
     paths = set(git("ls-tree", "-r", "--name-only", revision, "knowledge").decode().splitlines())
 
-    def read(key):
-        path = f"knowledge/{key}.json"
+    @lru_cache(maxsize=None)
+    def read(path):
+        if path == "knowledge/relationships.json" and path not in paths:
+            return None
         return json.loads(git("show", f"{revision}:{path}"))
 
-    views = read("views")
-    atlas = read("inspections")
-    papers = read("paper_roles")
-    index = (
-        read("relationships")
-        if "knowledge/relationships.json" in paths
-        else {"concepts": {}, "routes": {}, "lessons": {}}
-    )
-    owners = {r["id"]: k for k, p in papers.items() for r in p["items"]}
-    lessons = {v["reference"]: v for v in index["lessons"].values()}
-    hits = relationship_matches(question, index)
     denied = {normalize(s) for s in exclude}
-    if "" in denied:
+    if not denied or "" in denied:
         raise ValueError("Specify meaningful holdout names")
 
     def blocked(*fields):
         text = normalize(json.dumps(fields, ensure_ascii=False))
         return any(term in text for term in denied)
 
-    # Treat a case, its paper and sibling figures as a single exposure unit.
-    def family(ref):
-        return owners.get(ref) or atlas.get(ref, {}).get("paper", ref)
-
-    rows = []
-    for name, view in views.items():
-        refs = view["references"]
-        card = dict(
-            roles=view["positions"],
-            move=view["expand"],
-            limit=view["avoid"],
-            needs=view["requires"],
-            principles=[atlas[r]["transfer"] for r in refs if r in atlas],
-        )
-        rows.append((name, refs, view["image"], card))
-    for ref, route in index["routes"].items():
-        if ref not in lessons:
-            continue  # scene readings already have a view
-        lesson = lessons[ref]
-        card = {
-            k: lesson[k]
-            for k in (
-                "role",
-                "lesson",
-                "hold",
-                "vary",
-                "location",
-                "condition",
-                "check",
-                "omit",
-                "drawing",
-            )
-        }
-        rows.append((lesson["mark"], [ref], route["image"], card))
-
-    hidden = set()
-    for name, refs, image, card in rows:
-        for ref in refs:
-            if blocked(
-                name,
-                image,
-                ref,
-                family(ref),
-                atlas.get(ref, {}).get("paper", ""),
-                papers.get(family(ref), {}).get("title", ""),
-            ):
-                hidden.add(family(ref))
+    records = collect(read)
+    atlas = read("knowledge/inspections.json")
+    papers = read("knowledge/paper_roles.json")
+    # A source cited by an older study can have a different local ID from
+    # the same paper in the newer paper-role inventory. Follow both aliases.
+    hidden = {entry["paper"] for ref, entry in atlas.items() if blocked(ref, entry["paper"])}
+    for family, paper in papers.items():
+        if blocked(family, paper.get("title", ""), [item["id"] for item in paper["items"]]):
+            hidden.add(family)
+    for name, row in records.items():
+        for ref, source in row["references"].items():
+            family = source["family"]
+            paper = atlas.get(ref, {}).get("paper", "")
+            if blocked(name, row["image"], ref, family, paper, papers.get(family, {}).get("title", "")):
+                hidden.update(filter(None, (family, paper)))
 
     folder.mkdir()
-    catalog: dict[str, dict] = {}
-    origins, direct = {}, {}
-    for name, refs, image, card in rows:
-        if any(family(r) in hidden for r in refs) or blocked(card):
+    catalog = {}
+    origins: dict[str, dict] = {}
+    for name, row in records.items():
+        refs = row["references"]
+        if any(
+            source["family"] in hidden or atlas.get(ref, {}).get("paper") in hidden
+            for ref, source in refs.items()
+        ):
             continue
-        path = Path(image).with_suffix(".png")
-        if path.parts[:1] not in (("scenes",), ("learning",)) or ".." in path.parts:
-            raise ValueError(f"Check image provenance for {name}")
-        key = f"E{len(catalog) + 1:02}"
+        if blocked(row["reading"], row["details"]):
+            continue
+        key = f"E{len(origins) + 1:02}"
+        path = row["image"]
         (folder / f"{key}.png").write_bytes(git("show", f"{revision}:{path}"))
-        catalog[key] = card
-        origins[key] = dict(name=name, references=refs, image=str(path))
-        for ref in refs:
-            if ref in hits:
-                direct[key] = hits[ref]
+        catalog[key] = dict(reading=row["reading"], **row["details"])
+        origins[key] = dict(name=name, references=list(refs), image=path)
 
-    # Include only published, scoped owner guidance. Keep its targets for exclusion.
     taste = {}
-    for row in read("feedback")["records"]:
+    for row in read("knowledge/feedback.json")["records"]:
         if (
             row["author"].startswith("owner")
             and row["applies"]
             and not blocked(row["targets"], row["lesson"], row["applies"], row["exclude"])
         ):
             taste[row["id"]] = {k: row[k] for k in ("lesson", "applies", "exclude")}
-    packet = dict(direct=direct, examples=catalog, preferences=taste)
+    packet = dict(examples=catalog, preferences=taste)
     (folder / "index.json").write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n")
-    return dict(revision=revision, examples=origins, direct=direct, excluded_families=sorted(hidden))
+    return dict(revision=revision, examples=origins, excluded_families=sorted(hidden))

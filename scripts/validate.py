@@ -108,6 +108,7 @@ def check_scenes(manifest):
     """Check new routes against inspected references and placed artifacts."""
     layers = {k: library.placed_views(k) for k in ("L1", *library.LAYERS, "atlas")}
     for key, view in library.load("views").items():
+        check(isinstance(view.get("reading"), str) and view["reading"].strip(), key)
         node = lineage.NODES[view["version"]]
         check(node["kind"] == "scene", key)
         folder = Path(node["artifact"]).parent

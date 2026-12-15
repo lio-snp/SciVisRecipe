@@ -1,5 +1,6 @@
 {
   "sample-first": {
+    "reading": "Two disturbances are equally large. At one physical landmark, why does one change the sampled appearance much more?",
     "version": "rim@1", "image": "scenes/rim/photo/figure.svg",
     "positions": ["introduction", "teaser", "problem_setup"], "placements": ["double"],
     "materials": ["photo", "vector"], "requires": ["selection_rule", "id_map"],
@@ -9,6 +10,7 @@
     "links": {"L1": ["tide", "scientific"], "L2": ["sample", "bounding-box", "text-group"], "L3": ["paired-crop", "zoom", "window-center"], "L4": ["gallery-pairs"], "L5": ["boundary-crops"]}
   },
   "surface-first": {
+    "reading": "How can two equal moves from the same starting point give very different responses, and where else does that sensitivity occur?",
     "version": "rim@1", "image": "scenes/rim/relief/figure.svg",
     "positions": ["introduction", "teaser", "problem_setup"], "placements": ["double"],
     "materials": ["photo", "field", "surface", "vector"], "requires": ["locations", "id_map", "coordinates", "field_definition"],
@@ -18,6 +20,7 @@
     "links": {"L1": ["tide", "scientific"], "L2": ["field", "mesh", "projection"], "L3": ["field-probe", "mapping", "texture-callout"], "L4": ["field-location"], "L5": ["drainage-ridge"]}
   },
   "ideal-landmark": {
+    "reading": "Which change should leave an ideal boundary unchanged, and what symmetry would make that possible?",
     "version": "rim@1", "image": "scenes/rim/ideal/figure.svg",
     "positions": ["problem_setup", "introduction", "theory"], "placements": ["single"],
     "materials": ["illustration", "vector"], "requires": ["selection_rule", "id_map"],
@@ -28,6 +31,7 @@
     "links": {"L1": ["tide"], "L2": ["sample"], "L3": ["zoom", "paired-crop"], "L4": ["gallery-pairs"], "L5": ["boundary-crops"]}
   },
   "coordinate-check": {
+    "reading": "Which components of two displacements account for their different costs? The reader needs to check the values.",
     "version": "rim@1", "image": "scenes/rim/analysis/figure.svg",
     "positions": ["analysis", "theory", "appendix"], "placements": ["single", "double"],
     "materials": ["field", "vector"], "requires": ["locations", "coordinates", "field_definition", "metric_units"],
@@ -37,6 +41,7 @@
     "links": {"L1": ["tide", "serif"], "L2": ["level-set", "field"], "L3": ["field-probe"], "L4": ["field-location"], "L5": ["tolerance-samples"]}
   },
   "local-operation": {
+    "reading": "Which part of an operation makes two distinct signed errors indistinguishable at the final readout?",
     "version": "readout@1", "image": "scenes/readout/grouped/figure.svg",
     "positions": ["method", "theory", "analysis"], "placements": ["double"],
     "materials": ["vector"], "requires": ["equation", "ports", "operation"],
@@ -46,6 +51,7 @@
     "links": {"L1": ["scientific", "evergreen"], "L2": ["operation", "node", "text-group"], "L3": ["term", "embedded-formula", "condition-bracket"], "L4": ["typed-flow", "operator-map"], "L5": ["dual-head-loss"]}
   },
   "paired-order": {
+    "reading": "Does an apparent winner keep its lead when the same rivals are paired again under changed conditions?",
     "version": "seed-crossing@1", "image": "scenes/paired-runs/final/figure.svg",
     "positions": ["introduction", "teaser"], "placements": ["single", "double"],
     "materials": ["vector"], "requires": ["metric_values", "metric_units", "matched_conditions", "budgets"],
@@ -55,6 +61,7 @@
     "links": {"L1": ["manuscript", "evergreen"], "L2": ["rank", "resource-budget"], "L3": ["contrast", "paired-subjects"], "L4": ["metric-profile"], "L5": ["metric-reversal"]}
   },
   "cycle-fold": {
+    "reading": "A single ordered record hides two different neighborhoods. How can a new choice of coordinates make both relations visible while preserving the identity of each item?",
     "version": "cycle-fold@1", "image": "learning/cases/cycle-fold/full/figure.svg",
     "positions": ["introduction", "problem_setup", "preliminaries"], "placements": ["double"],
     "materials": ["vector"], "objects": ["time_series"], "evidence": ["synthetic"],
@@ -66,6 +73,7 @@
     "links": {"L1": ["scientific"], "L2": ["trajectory", "seasonal-cycle", "matrix"], "L3": ["mapping", "index-permutation"], "L4": ["indexed-coupling"], "L5": ["cycle-fold@1"]}
   },
   "crop-join": {
+    "reading": "When two branches reunite, which part of an earlier object survives, and which contributions are still distinguishable after the operation?",
     "version": "crop-join@1", "image": "learning/cases/crop-join/full/figure.svg",
     "positions": ["method"], "placements": ["double"],
     "materials": ["vector"], "objects": ["tensor"], "evidence": ["synthetic"],
@@ -77,6 +85,7 @@
     "links": {"L1": ["scientific"], "L2": ["tensor-slice", "operation", "edges"], "L3": ["slice-registration", "tensor-address"], "L4": ["typed-flow", "scale-expansion"], "L5": ["crop-join@1"]}
   },
   "posed-views": {
+    "reading": "Which observations of one object are supplied and which must be inferred? How can a reader tell that the object persists despite a change of vantage point?",
     "version": "posed-views@1", "image": "learning/cases/posed-views/full/figure.svg",
     "positions": ["teaser", "introduction", "problem_setup"], "placements": ["double"],
     "materials": ["illustration", "vector"], "objects": ["image"], "evidence": ["synthetic"],
