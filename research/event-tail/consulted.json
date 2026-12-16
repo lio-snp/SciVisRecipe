@@ -1,0 +1,63 @@
+{
+  "questions": [
+    "Which deviations continue after a valve closes?",
+    "WHICH DEVIATIONS CONTINUE AFTER A VALVE CLOSES?",
+    "Do approximations still miss the same pressure samples once the pulse is over?"
+  ],
+  "consulted": {
+    "event-response": {
+      "reading": "How long does a prediction depart from the same reference once a separately timed event ends?",
+      "image": "learning/cases/event-tail/full/figure.png",
+      "references": {
+        "tide-event": {
+          "family": "tide-event",
+          "locator": "arXiv:2304.08424v5, PDF p. 10, Fig. 3",
+          "url": "https://arxiv.org/pdf/2304.08424v5"
+        }
+      },
+      "details": {
+        "role": "compare_alternatives",
+        "hold": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+        "vary": "Inclusion of one component.",
+        "location": "A narrow independent timing strip below the trajectories.",
+        "condition": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+        "check": "Compare distances just after the stop and again late in the record. Show a reversal if one exists.",
+        "omit": "Leave the convention for the stop, checkpoint and population results to the caption or table.",
+        "drawing": {
+          "event_pt": 3.8,
+          "reference_pt": 0.75,
+          "prediction_pt": 1.35
+        }
+      },
+      "evidence_for_claim": false
+    },
+    "prediction-bands": {
+      "reading": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+      "image": "learning/cases/width-at-target/spci/fig5/figure.png",
+      "references": {
+        "spci-f5": {
+          "family": "spci",
+          "locator": "Fig. 5, p. 9",
+          "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf"
+        }
+      },
+      "details": {
+        "role": "compare_alternatives",
+        "hold": "Observed sample IDs, times, units, lead and axis limits.",
+        "vary": "One forecast system per panel.",
+        "location": "Observations in front of each interval with one common scale.",
+        "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+        "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
+        "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
+        "drawing": {
+          "alpha": 0.25,
+          "point_pt": 1.95,
+          "miss": "open",
+          "edge_pt": 0.55
+        }
+      },
+      "evidence_for_claim": false
+    }
+  },
+  "source": "tide-event"
+}

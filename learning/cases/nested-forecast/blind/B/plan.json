@@ -1,0 +1,74 @@
+{
+  "first_read": "A figure is worthwhile because one block updates two different grids. Follow the incoming history across a bypass to subtraction, then follow the other head to the running forecast. Below, the residual continues through three stacks while their aligned forecast traces add to one terminal curve.",
+  "alternative": "Lead with three aligned forecast contributions over their pointwise sum, with a smaller recurrence diagram in the margin. This would emphasize how local bends enter the prediction.",
+  "tradeoff": "The arithmetic-first arrangement leaves little room to establish which operand re-enters a block. Give the dual update the full width first and compress the nine repetitions into three labelled groups below. The external caption can explain the equal thirds.",
+  "preference": "direct-paper-labels",
+  "preference_reason": "Short labels at the two heads and at the outgoing grids let the reader follow an edge without consulting a legend. Stack widths and knot counts belong next to their affected objects.",
+  "consulted": {
+    "E08": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "Long gray skip arrows link source strips with white-and-blue paired strips at matching heights on the rising side of a U. The last teal arrow leads to a segmentation map.",
+      "principle": "When channel identities remain separately available, show both contributions inside the joined tensor.",
+      "where": "Considered for the whole stack sequence and its three forecast joins.",
+      "limit": "There is no decoder at paired scales. The forecast sum removes the stack axis and only the backcast is subtracted from the incoming history residual.",
+      "without": "A vertical sequence of residual updates and aligned contributions makes the arithmetic explicit without suggesting a return to decoder resolution."
+    },
+    "E10": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "In the middle drawing the bottom black node feeds both a chain of learned operations and a direct route on the right. They meet at a red plus with a single outgoing arrow. The right drawing shows the same convergence at the final sample, and the left shows repeated layers.",
+      "principle": "Show a reusable block at a larger scale than the repeated computation. Let a direct route physically meet its transformed partner at an explicit arithmetic node, then draw the outgoing result.",
+      "where": "Rotate the block to read left to right across the top. Carry history straight to the minus sign above the pooled MLP route. Branch the forecast to a second, separate addition. Put the repeated computation and worked forecast below.",
+      "limit": "The source plus becomes subtraction with ordered operands on the history route. A distinct plus updates the future. Neither a dilated receptive field nor an optional projection belongs here.",
+      "without": "A pair of recurrence equations would leave the reader to reconstruct where the full history bypasses pooling and which output continues to the next block."
+    },
+    "E16": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "The central two-row matrix holds two entries for column 6 above a horizontal rule. The highlighted result below is +6, and the same entry reappears at column 6 in the output map. Column 4 cancels to zero.",
+      "principle": "Keep a common horizontal address and vertical scale through a signed reduction, and show the computed result on the same grid under its operands.",
+      "where": "Align the three supplied future traces above a rule and their pointwise sum beneath it, with the same start, end and units. Check that the first summed value is 0.02464939.",
+      "limit": "Every stack has weight one after its own three forecasts have been summed. No image coordinates, convolution or negative stack weights transfer.",
+      "without": "Small separate forecast thumbnails could suggest consecutive horizons and would make it harder to locate the same bend in the sum."
+    },
+    "E18": {
+      "decision": "reject",
+      "scope": "detail",
+      "observation": "The shared count vector sends a solid arrow to the class rows and a dashed orange arrow to a depth row. The depth output terminates at a training loss.",
+      "principle": "Use different edge styles for execution phases only when a branch can actually be omitted at prediction time.",
+      "where": "Considered at the MLP fork between the backcast and forecast heads.",
+      "limit": "Removing the first backcast would leave the second block without its specified residual. Both heads have a role during prediction.",
+      "without": "Two solid arrows from one MLP to separate learned heads distinguish their destinations without introducing a training phase."
+    }
+  },
+  "scene": {
+    "lead": "E10",
+    "entry": {
+      "source": "The bottom black junction in the center block sends one input to two routes.",
+      "target": "The incoming 288-sample residual splits into an unchanged horizontal bypass and the max-pooling route."
+    },
+    "operation": {
+      "source": "The learned chain and the shortcut converge on a red plus at the upper right of the block.",
+      "target": "The backcast head interpolates to 288 samples and meets the unchanged input at subtraction. A second head interpolates to 192 and reaches a separate plus with the previous forecast."
+    },
+    "consequence": {
+      "source": "The outgoing arrow above the plus carries the updated representation. The right-hand example locates its sum at the same terminal index.",
+      "target": "Two outgoing arrows expose the next residual and the updated forecast. In the repeated view only the residual continues down the stack chain. The three future contributions end in one summed 192-step trace."
+    },
+    "source_box": [
+      0.445,
+      0.03,
+      0.688,
+      0.89
+    ],
+    "target_box": [
+      0.012,
+      0.014,
+      0.988,
+      0.427
+    ],
+    "without_labels": "An uninterrupted upper path and a bent lower path converge at a minus sign. A separate branch reaches a plus and exits below the first output. In the repeated view the three curves have identical endpoints on the horizontal axis, and a rule separates them from the final curve.",
+    "secondary_home": "Below the expanded block, route the observed history into three successive three-block groups at left. Put pool widths by the groups, and knot counts by the corresponding stack traces at right. Keep the terminal forecast under the three aligned traces. Omit held-out observations and any fabricated residual waveforms."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "reader_task": "Trace how the 288 observed samples lead through nine blocks to one 192-step prediction, and explain which quantity the next block receives and which quantity the final forecast collects.",
+  "invariant": "Every block subtracts its interpolated backcast on the same 288-sample history grid and adds its interpolated forecast on the same 192-step future grid. The history residual continues across stack boundaries.",
+  "change": "Across the three stacks, max-pool width falls from 8 to 4 to 1 while the forecast knot count rises from 3 to 33 to 192. This allows increasingly local variation over the same horizon.",
+  "false_reading": "A reader could mistake the running forecast for the input to the next block, concatenate the contributions into consecutive horizons, or infer that observations after the origin were used.",
+  "evidence": "The synthetic history ends at sample 287. The three supplied contributions and their pointwise sum illustrate the forecast arithmetic. Equal thirds per stack are illustrative. No fitted history residuals, performance estimates or guaranteed frequency bands are available.",
+  "priority": "explain",
+  "secondary": "Identify how each block pools its incoming residual and uses one MLP with separate learned backcast and forecast heads, each followed by linear interpolation on its own grid. Each stack repeats this operation three times without implying tied block weights."
+}

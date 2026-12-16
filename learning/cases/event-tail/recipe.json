@@ -1,0 +1,28 @@
+{
+  "id": "event-tail",
+  "version": 1,
+  "parents": [
+    {
+      "ref": "sample-trace@1",
+      "kind": "adapt"
+    }
+  ],
+  "state": "candidate",
+  "purpose": "How long does a prediction depart from the same reference once a separately timed event ends?",
+  "when": "Give the intervention its own strip under a shared clock. Preserve the later deviations and reversals. Repeat observations only if the three paths occlude each other.",
+  "avoid": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+  "reference": "tide-event",
+  "drawing": "draw.py",
+  "review": "review.md",
+  "font": "Arial",
+  "width_pt": 312,
+  "height_pt": 194,
+  "dpi": 216,
+  "sha256": {
+    "draw.py": "72ba7b2464f5c076f52c8e4b8dfa412607c1e1b4afd8eddd4924c18029ddf2f2",
+    "figure.pdf": "99fae60a47075c275f5531c2e521e67f423823cd6f53414d1a7eb685cdf5b9ff",
+    "figure.png": "a4e3b8787819880f98538491da52dd90502f6ced49e3b046ba4fe6782794a3e6",
+    "figure.svg": "eb233f66b6efaa34b7ad0d62e1179402c5a0abd861a3f1343ff488ea05553806"
+  },
+  "application": "research/event-tail/full"
+}

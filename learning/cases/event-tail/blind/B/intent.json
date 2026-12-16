@@ -1,0 +1,9 @@
+{
+  "reader_task": "Decide whether the two predictions differ only during the short intervention and identify when the closer prediction changes afterward.",
+  "invariant": "Both predictions use the same one-epoch checkpoint, hourly indices 0 through 399 and observed reference in a single synthetic record. The type A intervention spans hours 168 through 191 inclusive.",
+  "change": "The full prediction uses a time-specific decoder and the ablated prediction omits it. Compare the direction and size of each prediction's departure from the reference as time passes.",
+  "false_reading": "The tall peak accounts for all differences, or the full prediction stays closer throughout. A single synthetic example cannot establish a causal explanation, faster learning or general model quality.",
+  "evidence": "Both predictions follow the peak at hour 180, with the full prediction closer. After the event, the ablated prediction runs high around hours 224–280, then the full prediction runs low around hours 312–335 while the ablated prediction follows the reference more closely.",
+  "priority": "explain",
+  "secondary": "Retain the surrounding hours so readers can judge how long each departure lasts and see where both predictions track the same recurring fluctuations."
+}

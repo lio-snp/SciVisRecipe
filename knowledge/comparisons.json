@@ -236,6 +236,33 @@
     "calculation": "None",
     "placement": "main"
   },
+  "event-response": {
+    "lesson": "event-tail@1",
+    "pattern": "time-alignment",
+    "questions": ["local"],
+    "shows": ["identity", "order", "trend", "absolute", "local", "tracking", "event_timing", "recovery"],
+    "requires": ["time_index", "clock_alignment", "ordered_states", "shared_frame", "paired_ids", "sample_ids", "metric_values", "metric_units", "matched_conditions", "values"],
+    "graphic": "Match two predictions to the same observations before, during and after a logged event.",
+    "loss": "One response cannot establish causation, aggregate performance or recovery outside the record.",
+    "gain": "Separate the known input duration from the response and retain local reversals.",
+    "legend_lookups": 1,
+    "calculation": "Compare distances from each observation at the same time.",
+    "placement": "main",
+    "variants": {
+      "overlay": {
+        "first": "Compare both predictions at each observation on one set of axes.",
+        "support": "The separate timing line uses the same clock as the response.",
+        "compress": "Share the observed curve. Coincident predictions can obscure one another.",
+        "local": ["identity"]
+      },
+      "aligned": {
+        "first": "Follow one prediction against the same observations in each of two synchronized rows.",
+        "support": "The timing line applies to both rows on identical scales.",
+        "compress": "Repeat the observed curve to expose overlaps. Comparing predictions requires a row change.",
+        "local": ["identity"]
+      }
+    }
+  },
   "support-map": {
     "pattern": "metric-profile",
     "questions": [

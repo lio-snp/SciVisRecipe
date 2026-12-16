@@ -1,0 +1,41 @@
+{
+  "action": "Draw the mapped operation with its actual objects first. Preserve the transition from the source, then add secondary readings without displacing it.",
+  "reference": "history/E10.png",
+  "focus": "source-focus.png",
+  "goal": "Trace how the 288 observed samples lead through nine blocks to one 192-step prediction, and explain which quantity the next block receives and which quantity the final forecast collects.",
+  "secondary": "Identify how each block pools its incoming residual and uses one MLP with separate learned backcast and forecast heads, each followed by linear interpolation on its own grid. Each stack repeats this operation three times without implying tied block weights.",
+  "scene": {
+    "lead": "E10",
+    "entry": {
+      "source": "The bottom black junction in the center block sends one input to two routes.",
+      "target": "The incoming 288-sample residual splits into an unchanged horizontal bypass and the max-pooling route."
+    },
+    "operation": {
+      "source": "The learned chain and the shortcut converge on a red plus at the upper right of the block.",
+      "target": "The backcast head interpolates to 288 samples and meets the unchanged input at subtraction. A second head interpolates to 192 and reaches a separate plus with the previous forecast."
+    },
+    "consequence": {
+      "source": "The outgoing arrow above the plus carries the updated representation. The right-hand example locates its sum at the same terminal index.",
+      "target": "Two outgoing arrows expose the next residual and the updated forecast. In the repeated view only the residual continues down the stack chain. The three future contributions end in one summed 192-step trace."
+    },
+    "source_box": [
+      0.445,
+      0.03,
+      0.688,
+      0.89
+    ],
+    "target_box": [
+      0.012,
+      0.014,
+      0.988,
+      0.427
+    ],
+    "without_labels": "An uninterrupted upper path and a bent lower path converge at a minus sign. A separate branch reaches a plus and exits below the first output. In the repeated view the three curves have identical endpoints on the horizontal axis, and a rule separates them from the final curve.",
+    "secondary_home": "Below the expanded block, route the observed history into three successive three-block groups at left. Put pool widths by the groups, and knot counts by the corresponding stack traces at right. Keep the terminal forecast under the three aligned traces. Omit held-out observations and any fabricated residual waveforms."
+  },
+  "check_before_drawing": {
+    "trace": "Follow one actual example through every arrow. Apply only the operation shown. Check identities, units, scale and origin against the destination. Show any extra change of reference explicitly or keep the original scale.",
+    "preserve": "Every block subtracts its interpolated backcast on the same 288-sample history grid and adds its interpolated forecast on the same 192-step future grid. The history residual continues across stack boundaries.",
+    "guard_against": "A reader could mistake the running forecast for the input to the next block, concatenate the contributions into consecutive horizons, or infer that observations after the origin were used."
+  }
+}

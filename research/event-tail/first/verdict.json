@@ -1,0 +1,9 @@
+{
+  "inspection": "Opened both initial PNGs with the input and code known. No independent reader or owner decision.",
+  "observations": [
+    "The command starts between 0 and 5 on the shared clock. Only its stop is a labeled tick.",
+    "Orange timing resembles the estimate without a lag term.",
+    "The original response ticks omit the nominal 100 kPa level."
+  ],
+  "next": "Give the timing line a distinct hue, retain the stroke contrast, and place ticks at both event boundaries and regular pressure levels."
+}

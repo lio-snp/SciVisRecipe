@@ -1,0 +1,11 @@
+# Design decision
+
+Use a figure. The paper's equations can specify each update, but tracing nine steps mentally makes it easy to confuse the state of the history with a partial sum on the future grid. Aligned series can show what changes as the resolution increases even when the horizon stays fixed.
+
+**First reading.** Follow the observed signal into the blue sequence of three stacks. The blue arrows carry the remaining history through consecutive blocks. Each orange branch emits three forecasts added together on the same horizontal sample grid. Read down the sum at the right and turn left to the dark result. For the source of the two paths, follow the input of one block along the bypass and through the two heads below.
+
+**Alternative.** Place nine blocks in one horizontal chain across the page, with one continuous residual line above and an addition line below. Put an enlarged single block next to a separate plot showing successive cumulative forecasts. This would make all nine state transitions explicit, but the long chain would compress the operators and a cumulative plot would obscure the shape of each individual contribution. The chosen arrangement compresses within-stack routing and needs one turn at the output. It keeps each stack's contribution visible at a common scale.
+
+**External caption.** Synthetic example of forecasting from 288 history samples. Within each block, max pooling uses the stack's indicated width. Two learned heads use the same block-local MLP output. Linear interpolation maps their coefficients onto the history and forecast grids. Subtracting the backcast gives the next residual, while the forecasts add over 192 future samples. Each block contributes one third of its stack's illustrated curve. The three contributions and their sum share a vertical scale, with gray lines marking zero. The signal from sample 288 onward is withheld. No history fit or trained model is illustrated. The example implies neither frequency separation nor parameter sharing between blocks.
+
+**Reproduction.** With Python, NumPy and Matplotlib, run `MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1 python3 draw.py` in this directory. The vector PDF is 456 × 236 pt. The companion PNG is 1368 × 708 px at 216 dpi.

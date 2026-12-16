@@ -19,6 +19,9 @@ else:
 
 # Keep code dispatch closed even if the catalog or submitted brief changes.
 FIELDS = {
+    "window-collapse": {"x", "starts", "weights", "synthetic"},
+    "nested-forecast": {"origin", "signal", "contributions", "pool_widths",
+                        "knot_counts", "blocks", "synthetic"},
     "causal-path": {"length", "dilations", "padding", "merge", "channels"},
     "cycle-fold": {"values", "periods", "probe"},
     "crop-join": {"side", "channels", "classes", "merge"},
@@ -28,6 +31,8 @@ FIELDS = {
 
 def explain(key, module, data):
     """Derive the external caption from the same coordinates as the figure."""
+    if key in {"window-collapse", "nested-forecast"}:
+        return module.describe(**data)
     if key == "causal-path":
         binding = module.trace(**data)
         end = binding["identity"]

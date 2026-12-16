@@ -1,0 +1,70 @@
+{
+  "questions": [
+    "Which part of a fitted profile goes back and which part adds beyond the observed edge?",
+    "WHICH PART OF A FITTED PROFILE GOES BACK AND WHICH PART ADDS BEYOND THE OBSERVED EDGE?",
+    "During surface extension, where do the local remainder and accumulated prediction go?"
+  ],
+  "consulted": {
+    "nested-forecast": {
+      "reading": "What is subtracted on the input grid and what adds on the output grid as successive stages introduce finer structure?",
+      "image": "learning/cases/nested-forecast/full/figure.png",
+      "references": {
+        "nhits-stack": {
+          "family": "nhits-stack",
+          "locator": "arXiv:2201.12886v6, PDF p. 3, Fig. 2",
+          "url": "https://arxiv.org/pdf/2201.12886v6"
+        }
+      },
+      "details": {
+        "move": "Pair each component with a stack. Expand just one stack and one block. Trace a bypass to minus and a separate head to plus. Show the summed curve when assembly is the question.",
+        "needs": [
+          "operation",
+          "ports",
+          "edge_types",
+          "axis_indices",
+          "extent",
+          "id_map"
+        ],
+        "limit": "Requires three stages of three blocks and two distinct output grids with additive, interpolated contributions. A shortcut addition or a channel concatenation is a different operation.",
+        "roles": [
+          "method"
+        ],
+        "principles": [
+          "Pair each component with a stack. Expand just one stack and one block. Trace a bypass to minus and a separate head to plus. Show the summed curve when assembly is the question."
+        ]
+      },
+      "evidence_for_claim": false
+    },
+    "causal-path": {
+      "reading": "Which earlier positions can actually contribute to one output, and how does the unchanged item return to the same address?",
+      "image": "learning/cases/causal-path/full/figure.png",
+      "references": {
+        "tcn-elements": {
+          "family": "tcn-elements",
+          "locator": "arXiv:1803.01271v2, PDF p. 4, Fig. 1(a–c)",
+          "url": "https://arxiv.org/pdf/1803.01271v2"
+        }
+      },
+      "details": {
+        "move": "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus.",
+        "needs": [
+          "operation",
+          "ports",
+          "edge_types",
+          "axis_indices",
+          "extent",
+          "id_map"
+        ],
+        "limit": "A span can have holes. A possible path does not measure memory. Unknown padding, changing resolution or a concatenation require a different trace.",
+        "roles": [
+          "method"
+        ],
+        "principles": [
+          "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus."
+        ]
+      },
+      "evidence_for_claim": false
+    }
+  },
+  "source": "nhits-stack"
+}

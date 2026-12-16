@@ -1,0 +1,18 @@
+{
+  "E06": {
+    "correspondence": "The same two predictions are compared against one reference during the intervention and in two later stretches. The closer prediction changes without changing the identities of the competitors.",
+    "test": "A reader should identify full as closer at hours 180 and 252 and ablated as closer at hour 325. Reject the transfer if the reader must infer any of these from a single overall ranking or if selected hours appear to represent independent trials."
+  },
+  "E13": {
+    "correspondence": "Recognizable bends in the observed trajectory anchor comparisons. Both predictions follow the event peak, then each departs from the reference in a different later window.",
+    "test": "Check whether the peak near hour 180 and the post-event cycles at 252 and 325 can each be matched back to the same observation and two distinct predictions. Reject any treatment that implies an uncertainty band or repeated runs."
+  },
+  "E16": {
+    "correspondence": "Subtracting the same hourly reference from each prediction can suppress their shared cycle while retaining when and in which direction each prediction misses.",
+    "test": "Ablated minus observed should be positive at hour 252 and full minus observed negative at hour 325. Reject a transfer if either sign or time is lost, or if suppressing the common cycle obscures that both predictions followed a large event."
+  },
+  "E05": {
+    "correspondence": "A competing choice is to compare absolute errors alone. Magnitude directly answers which prediction is closer, but can make overprediction and underprediction indistinguishable.",
+    "test": "Reflect each predicted value about the observation at that hour. If the evidence would look identical, it cannot support the directional comparison and should be rejected as the sole account of the trajectories."
+  }
+}

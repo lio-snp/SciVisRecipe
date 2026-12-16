@@ -1,0 +1,18 @@
+{
+  "E08": {
+    "correspondence": "Compare how a quantity survives a branch and a merge. In the forecasting block the incoming history survives as a direct operand of subtraction, while forecast contributions meet only in a separate future sum.",
+    "test": "Start at the second block of stack 1. Trace its two outputs across the first stack boundary. Fail if the forecast enters stack 2 as history, if the incoming residual cannot be found at subtraction, or if the forecast bypasses the final sum."
+  },
+  "E16": {
+    "correspondence": "An alternative is to treat the stack forecasts as signed channels on one ordered grid. Addition can suppress or accentuate a feature without changing its address.",
+    "test": "Check the first future sample. The three contributions 0.27, -0.47535061 and 0.23 must produce 0.02464939 at that same sample. Fail if contributions are concatenated, rectified or independently rescaled in a way that makes the addition misleading."
+  },
+  "E10": {
+    "correspondence": "An unchanged item returning to its original address is analogous to the direct history operand that bypasses pooling and meets the backcast. The precise set of earlier positions influencing a particular forecast is not supplied.",
+    "test": "Follow history sample 287 through the bypass. It must meet backcast sample 287 on a 288-sample grid even for width 8. Reject transfer if a local receptive field is asserted for the forecast or if a pooled sample replaces the direct operand."
+  },
+  "E18": {
+    "correspondence": "A possible false friend is a shared representation with a second head needed only in training. Here the two heads share an MLP within a block, and the backcast affects subsequent blocks during prediction.",
+    "test": "Remove the backcast head from the first block and attempt to recover the prescribed second input. If the explanation still permits that computation unchanged, the training-only interpretation has been transferred incorrectly."
+  }
+}

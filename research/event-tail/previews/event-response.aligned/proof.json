@@ -1,0 +1,14 @@
+{
+  "option": "event-response.aligned",
+  "inputs": {
+    "brief": "412539c61a6308d229d88109c011ddbf63a06e8b88bca508035b27956ec54f48",
+    "data": "15de57ea8d952fdbdd3130e068a22245af44fd60a82982196fb3d7ea7b35d861"
+  },
+  "files": {
+    "caption.txt": "ffb9801e02a915482dae99c481502a9eeb159b1e2dc33cd2e5e6e20faad3f0e7",
+    "figure.pdf": "4c4139d9bc6b48dfa2b3f3bcfe9643cfa3aa0cf14ebf1b3f68a505104a787f49",
+    "figure.png": "02ce8384bd73a408fede5aa2155d98a0ba29ab6e6dfd5d721955ba3e456cfb14",
+    "figure.svg": "96a7431244ad74c2ef56725f1c7490547357f07a9d08051fe1a8f52eb1eef4c4",
+    "resolved.json": "058e012f89e6cf237d415ecf04a11236c7bbdf4ab988367776f66e858760f3ba"
+  }
+}

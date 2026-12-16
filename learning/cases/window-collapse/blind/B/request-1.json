@@ -1,0 +1,14 @@
+{
+  "E05": {
+    "correspondence": "The signed errors become indistinguishable under a shared operation. Likewise, standardizing each window erases the level and spread that distinguished three inputs, even though their time structure persists.",
+    "test": "Trace two distinct inputs through the operation. Reject the analogy if the reader cannot pinpoint the first shared readout, or if the apparent match comes from comparing different time positions."
+  },
+  "E17": {
+    "correspondence": "An alternative is to ask what information a shared history omits. The standardized histories agree over all samples, yet an extra state variable can distinguish the underlying cases, just as each window's own statistics can distinguish its attention pattern.",
+    "test": "Check whether the entire shared history remains identifiable as the additional state separates cases. Reject a transfer that suggests the histories themselves diverge after conditioning or that conditioning must reproduce the original weights."
+  },
+  "E15": {
+    "correspondence": "A possible false friend is breaking a distance tie. Different attention patterns can reappear after standardization, but the extra information comes from the corresponding windows, not merely from choosing a different rule for ranking tied inputs.",
+    "test": "Hide the local statistics and ask whether the analogue still explains how the identical standardized inputs become distinguishable. If changing the comparison rule alone appears sufficient, reject it."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "choice.md": "1487e28c5ebafa6a312f5a1375cc0802a503109cf75fd8a44ca68a6c3c0f6d26",
+    "data.json": "51c89edd6749d7f075ef932c5ff1698e9e4b5c6c839d062129e3ae4c6e7dfad7",
+    "draw.py": "172a6d2e84446719ca11034027d2302f457aaac74cabed06e8b0bb2a693ffa83",
+    "figure.pdf": "1abf1c11d482cb3f08b08aa3e8586be08ea093658b953e86a8fe54cd1556da7d",
+    "figure.png": "db970fe368c89164aa8a2c19c425d4167216a3e7626372494dd1ff0f929d5134",
+    "problem.md": "c1b223a20c40c50446c9c284a0e026de8beb621646d32158d5fe37eebe1a94e7"
+  }
+}

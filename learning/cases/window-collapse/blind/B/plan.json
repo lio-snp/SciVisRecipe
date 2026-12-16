@@ -1,0 +1,65 @@
+{
+  "first_read": "The three windows share a waveform but have different levels and spreads. At the same query, the raw attention profiles differ, the standardized profiles coincide, and the conditioned profiles separate again. The full maps check whether that comparison extends beyond one query.",
+  "alternative": "Give the full record and selected intervals a narrow strip above nine larger attention maps. Use one shared probability scale and dispense with the individual query profiles.",
+  "tradeoff": "Larger maps would make every query easier to inspect and expose the windows' original positions. Aligned waveforms and synchronized slices make it easier to see what vanishes and returns at a fixed time. Preserve the start indices and full maps so readers can check correspondence.",
+  "preference": "direct-paper-labels",
+  "preference_reason": "Short treatment names, window identifiers and the selected query belong next to what they identify. The external caption can explain the fixed function and the limits of the example.",
+  "consulted": {
+    "E05": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "The orange A and blue B labels beside two possible depths recur at points on opposite sides of the parabola. A horizontal segment joins those points at exactly the same loss.",
+      "principle": "Repeat the identity of each operand at the comparison, and make equality a shared geometric position.",
+      "where": "Reuse the three window identities from the raw traces at the map columns and the probability profiles. Draw the identical standardized profiles only once with all three identifiers.",
+      "limit": "The equality here covers an entire probability array. A single pair of equal peaks would not justify merging curves.",
+      "without": "An unmarked single curve could be mistaken for one selected window, leaving the others unaccounted for."
+    },
+    "E15": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "Thin guides link P and Q on a disk and ellipse to pairs of marked residuals in separate traces. The two distance rules evaluate the same vectors.",
+      "principle": "Check whether a separation comes from reinterpreting existing coordinates or supplying additional information.",
+      "where": "Exclude a two-boundary comparison from the conditioned readout. Name the window statistics supplied alongside the standardized values.",
+      "limit": "A new deterministic rule on identical standardized inputs alone cannot explain different weights.",
+      "without": "Dropping the threshold geometry avoids converting continuous probabilities into membership outcomes."
+    },
+    "E17": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "The large left field carries three identified paths. Its filled symbols reappear on a vertical time guide through two stacked plots. A and B approach opposite minima and finish at separate signed values, yet share the same lower potential curve and a joint endpoint label.",
+      "principle": "Preserve case identity in a common coordinate system. Compare synchronized readouts, combining traces only after verifying equality over their full domain.",
+      "where": "Use one large shared time axis for three raw windows on the left. Select the same relative query in each, carry it through the matching map rows, then compare three aligned profiles at right. The middle plot has one joint curve, and the final conditioned plot has three distinct curves.",
+      "limit": "The right-hand profiles run over key time with a fixed query. The three treatments are comparisons, not successive time steps. Reappearance of differences does not imply recovery of the raw weights.",
+      "without": "Nine unlinked maps would force the reader to locate the same query by eye and decide whether apparent similarities were exact or caused by a coarse color scale."
+    }
+  },
+  "scene": {
+    "lead": "E17",
+    "entry": {
+      "source": "Three releases with distinct markers occupy one potential field.",
+      "target": "Three windows with distinct markers occupy one plot on a common value scale and relative time axis. Each retains its original start, mean and population spread."
+    },
+    "operation": {
+      "source": "The same time guide intersects the separate signed states and the coincident A and B potential histories in stacked readouts.",
+      "target": "Select relative query 3 in all three windows. Read its row across the corresponding maps and compare probabilities over the same key times in aligned raw, standardized and conditioned plots. Use a common vertical probability scale and align a guide at key 3."
+    },
+    "consequence": {
+      "source": "A and B reach opposite minima while the two histories of potential end on one joint trace. The central release remains a separate case.",
+      "target": "The three standardized arrays coincide exactly. The final conditioned readout shows three distinct profiles with different concentrations. Its terminal objects are the actual conditioned probabilities for each window."
+    },
+    "source_box": [
+      0.696,
+      0.108,
+      0.951,
+      0.866
+    ],
+    "target_box": [
+      0.738,
+      0.115,
+      0.985,
+      0.9
+    ],
+    "without_labels": "Three traces share the same phase but differ in level and amplitude. The aligned comparison shows three profiles, one coincident profile with three identical maps, then three profiles again. The final peaks do not duplicate the raw peaks.",
+    "secondary_home": "Place window starts and local statistics beside the waveform key, and keep the nine full query-by-key arrays between the waveforms and the selected-query readouts. Leave equations and performance evidence in the manuscript."
+  }
+}

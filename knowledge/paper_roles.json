@@ -1136,5 +1136,188 @@
         "grouping": "Dashed bounds distinguish the generic module and its example. They do not connect the views in series."
       }
     ]
+  },
+  "nst-attention": {
+    "title": "Non-stationary Transformers: Exploring the Stationarity in Time Series Forecasting",
+    "authors": "Yong Liu, Haixu Wu, Jianmin Wang and Mingsheng Long",
+    "community": "machine learning",
+    "subfield": "time series forecasting",
+    "paper_type": "forecasting architecture",
+    "url": "https://arxiv.org/pdf/2205.14415v4",
+    "version": "arXiv:2205.14415v4",
+    "inspection": {
+      "date": "2026-12-17",
+      "pdf_pages": 21,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "sha256": "60797bc736ba73f1c6aef5200dd97b9e6d9fdec64b0ef2cfd0ee848a0a5db2a7",
+      "method": "Reviewed rendered pages for portfolio allocation and examined the target at 216 dpi. See the page ledger in learning/runs/2026-12-17-three.md."
+    },
+    "rights": "Link only. Redistribution of source artwork unverified.",
+    "division": "Fig. 1 motivates, Fig. 2 defines the correction, Tables 2–4 supply comparisons, Fig. 3 shows cases and Fig. 4 checks a statistic. The appendix separates proofs, algorithm details and limits.",
+    "items": [
+      {
+        "id": "nst-attention",
+        "locator": "arXiv:2205.14415v4, PDF p. 2, Fig. 1",
+        "section": "Introduction",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "Which distinctions among excerpts of one signal disappear after local scaling, and which reappear when the local statistics return?",
+        "variable": "Treatment and window",
+        "metric": "Attention weight",
+        "identity": "Orange, green and blue excerpts share their tint with windows on the long trace. Their vertical ranges grow.",
+        "uncertainty": "One illustration without a population interval.",
+        "observation": "The changing trace at left fans into tinted excerpts. Three rows enter nine small maps. Dashed vertical rules separate the models and the middle column repeats a similar texture.",
+        "interpretation": "Keeping the full record explains where a row came from, at the cost of resolution for individual weights.",
+        "adaptation": "Keep a parent record, then follow a colored window through a matched row of maps. Use the same weight range. If exact equality matters, extract a common query for a second reading.",
+        "limits": "Require three ordered disjoint 24-sample windows of a nonconstant record and comparable normalized weights. A similar texture does not prove equal weights or accuracy.",
+        "evidence": "paper illustration",
+        "grouping": "Local mean and spread sit with the excerpts. Column labels name alternatives. The caption explains the training setting."
+      }
+    ]
+  },
+  "nhits-stack": {
+    "title": "N-HiTS: Neural Hierarchical Interpolation for Time Series Forecasting",
+    "authors": "Cristian Challu, Kin G. Olivares, Boris N. Oreshkin, Federico Garza, Max Mergenthaler-Canseco and Artur Dubrawski",
+    "community": "machine learning",
+    "subfield": "time series forecasting",
+    "paper_type": "forecasting architecture",
+    "url": "https://arxiv.org/pdf/2201.12886v6",
+    "version": "arXiv:2201.12886v6",
+    "inspection": {
+      "date": "2026-12-17",
+      "pdf_pages": 18,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sha256": "d8450c02ec3026fca6064769904ff4faa59808ac2daf9d226565ec0a57acec5b",
+      "method": "Reviewed rendered pages for portfolio allocation and examined the target at 216 dpi. See the page ledger in learning/runs/2026-12-17-three.md."
+    },
+    "rights": "Link only. Redistribution of source artwork unverified.",
+    "division": "Fig. 1 motivates cost and resolution. Fig. 2 expands the mechanism. Fig. 3 and the proof address approximation. Figs. 4–5 and Tables 1–2 separate cost, examples, accuracy and ablation. Appendix numbering restarts.",
+    "items": [
+      {
+        "id": "nhits-stack",
+        "locator": "arXiv:2201.12886v6, PDF p. 3, Fig. 2",
+        "section": "Architecture",
+        "duty": "overview",
+        "questions": [
+          "mechanism"
+        ],
+        "structure": "What is subtracted on the input grid and what adds on the output grid as successive stages introduce finer structure?",
+        "variable": "Stack and resolution",
+        "metric": "Forecast component",
+        "identity": "A pale path carries an input around each block to subtraction. A separate side bus collects the predictions. Colored fans line up component traces with the stacks.",
+        "uncertainty": "One illustration without a population interval.",
+        "observation": "The forecast boundary recurs in four plots on the left. The middle stack expands to individual blocks, then one block opens into a shared trunk and two heads.",
+        "interpretation": "Nesting keeps the method definition general but leaves the terminal sum implicit.",
+        "adaptation": "Pair each component with a stack. Expand just one stack and one block. Trace a bypass to minus and a separate head to plus. Show the summed curve when assembly is the question.",
+        "limits": "Requires three stages of three blocks and two distinct output grids with additive, interpolated contributions. A shortcut addition or a channel concatenation is a different operation.",
+        "evidence": "paper schematic",
+        "grouping": "Input and output names sit outside pale nested boxes. Small indices carry the distinction between the two grids."
+      }
+    ]
+  },
+  "tide-event": {
+    "title": "Long-term Forecasting with TiDE: Time-series Dense Encoder",
+    "authors": "Abhimanyu Das, Weihao Kong, Andrew Leach, Shaan Mathur, Rajat Sen and Rose Yu",
+    "community": "machine learning",
+    "subfield": "time series forecasting",
+    "paper_type": "forecasting architecture",
+    "url": "https://arxiv.org/pdf/2304.08424v5",
+    "version": "arXiv:2304.08424v5",
+    "inspection": {
+      "date": "2026-12-17",
+      "pdf_pages": 21,
+      "viewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "sha256": "eee9d9e3248f262a137e6cf63920137263f3bbbe22cd8608e5eec77882af1999",
+      "method": "Reviewed rendered pages for portfolio allocation and examined the target at 216 dpi. See the page ledger in learning/runs/2026-12-17-three.md."
+    },
+    "rights": "Link only. Redistribution of source artwork unverified.",
+    "division": "Fig. 1 locates the decoder. Tables 1–3 carry aggregate comparisons, Fig. 2 costs, Fig. 3 a controlled example and Fig. 4 context sensitivity. Fig. 5 is a table-shaped ablation.",
+    "items": [
+      {
+        "id": "tide-event",
+        "locator": "arXiv:2304.08424v5, PDF p. 10, Fig. 3",
+        "section": "Ablation",
+        "duty": "ablation",
+        "questions": [
+          "local"
+        ],
+        "structure": "How long does a prediction depart from the same reference once a separately timed event ends?",
+        "variable": "Time and decoder presence",
+        "metric": "Value",
+        "identity": "The thin dashed baseline under the values turns solid red for a short interval. It borrows the time axis only.",
+        "uncertainty": "One illustration without a population interval.",
+        "observation": "The first high peaks draw attention. Farther right a green dash-dot trace repeatedly rises above red while the bottom red segment has already ended.",
+        "interpretation": "One clock preserves duration but overlap hides which prediction is closer during the event.",
+        "adaptation": "Give the intervention its own strip under a shared clock. Preserve the later deviations and reversals. Repeat observations only if the three paths occlude each other.",
+        "limits": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+        "evidence": "paper case",
+        "grouping": "The legend names the missing component. Type A and the checkpoint are defined on the page. The vertical label Value was outside the anonymous crop."
+      }
+    ]
   }
 }

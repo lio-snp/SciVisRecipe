@@ -1,0 +1,36 @@
+{
+  "id": "nested-forecast",
+  "version": 1,
+  "parents": [],
+  "state": "candidate",
+  "purpose": "What is subtracted on the input grid and what adds on the output grid as successive stages introduce finer structure?",
+  "when": "Pair each component with a stack. Expand just one stack and one block. Trace a bypass to minus and a separate head to plus. Show the summed curve when assembly is the question.",
+  "avoid": "Requires three stages of three blocks and two distinct output grids with additive, interpolated contributions. A shortcut addition or a channel concatenation is a different operation.",
+  "reference": "nhits-stack",
+  "drawing": "draw.py",
+  "review": "review.md",
+  "font": "STIXGeneral with Computer Modern math",
+  "width_pt": 456,
+  "height_pt": 236,
+  "dpi": 216,
+  "sha256": {
+    "draw.py": "393b78cb41a17264e64a1f50710c0b34e103920484bac885337c847a75032eb2",
+    "figure.pdf": "eeb92df4562d90ceeaecd0fffa00d8cf2ee33ff77bca0d0da7205a45ad5e3e18",
+    "figure.png": "f73dae31e93ee0b88c4683381b6b52fecafa7988ae5f00398c32ac586634ffab",
+    "figure.svg": "535b76918ea7a7e6221eaa8d85eceec058d786770bea881dc299f80803b0cc9d"
+  },
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "axis_indices",
+    "extent",
+    "id_map"
+  ],
+  "observables": [
+    "forecast_components",
+    "pool_widths",
+    "interpolation_knots",
+    "residual_route"
+  ]
+}

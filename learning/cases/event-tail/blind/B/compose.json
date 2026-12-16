@@ -1,0 +1,41 @@
+{
+  "action": "Draw the mapped operation with its actual objects first. Preserve the transition from the source, then add secondary readings without displacing it.",
+  "reference": "history/E13.png",
+  "focus": "source-focus.png",
+  "goal": "Decide whether the two predictions differ only during the short intervention and identify when the closer prediction changes afterward.",
+  "secondary": "Retain the surrounding hours so readers can judge how long each departure lasts and see where both predictions track the same recurring fluctuations.",
+  "scene": {
+    "lead": "E13",
+    "entry": {
+      "source": "Black observations trace a fall, low stretch and abrupt rise in the left column's first one-step panel.",
+      "target": "Dark observation dots trace the daily fluctuations and the large intervention peak on the full prediction row."
+    },
+    "operation": {
+      "source": "The left column repeats that same sequence in its next one-step panel at matching horizontal positions, changing the forecast band around the dots.",
+      "target": "Repeat the same 400 observation dots and time positions in the ablated row, replacing only the prediction curve. Use identical value limits and mark the same 24 event hours."
+    },
+    "consequence": {
+      "source": "The top band stays broad through the rise. The middle band follows the bend but still leaves individual points exposed at the crest.",
+      "target": "Both curves rise and return beside the same dots. The lower ablated curve separates upward in the earlier stretch after the event, the upper full curve separates downward later, and both return near the dots before hour 399."
+    },
+    "source_box": [
+      0.049,
+      0.031,
+      0.501,
+      0.529
+    ],
+    "target_box": [
+      0.109,
+      0.09,
+      0.98,
+      0.59
+    ],
+    "without_labels": "The repeated peak and troughs should register vertically. The larger later separation should switch rows, and the lower comparison should show a long positive departure followed by a negative departure of the other color. Method names and exact times require the key and ticks.",
+    "secondary_home": "Use the lower third for two signed error traces against zero on the same hourly axis. Keep the shared identity key above the plots, time ticks below and evaluation summaries in the caption."
+  },
+  "check_before_drawing": {
+    "trace": "Follow one actual example through every arrow. Apply only the operation shown. Check identities, units, scale and origin against the destination. Show any extra change of reference explicitly or keep the original scale.",
+    "preserve": "Both predictions use the same one-epoch checkpoint, hourly indices 0 through 399 and observed reference in a single synthetic record. The type A intervention spans hours 168 through 191 inclusive.",
+    "guard_against": "The tall peak accounts for all differences, or the full prediction stays closer throughout. A single synthetic example cannot establish a causal explanation, faster learning or general model quality."
+  }
+}

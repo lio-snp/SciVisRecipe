@@ -1,0 +1,19 @@
+{
+  "choice": "event-response.overlay",
+  "why": "Compare vertical gaps at 11 and 18 s without jumping rows. The two estimates stay distinguishable where the closer one changes. Exact ties and near-ties remain in the CSV.",
+  "authority": "Local coordinator review after opening both proposals. Owner preference unknown.",
+  "previews": {
+    "event-response.overlay": {
+      "path": "previews/event-response.overlay",
+      "observation": "The delayed recovery and its reversal stay on one clock. Coincident baseline markers partly hide the estimates.",
+      "sha256": "9a9f915be8a7740519e70437486f341705ff61c8fcb9d7c80ba7fe0c13d11ce9",
+      "proof_sha256": "870d7f7d4c28403b98527408f3fedccab011a1b9f06492e8559f8454ae2e4e9f"
+    },
+    "event-response.aligned": {
+      "path": "previews/event-response.aligned",
+      "observation": "Both errors are individually traceable. Comparing the much closer pair at 18 seconds takes a vertical jump.",
+      "sha256": "02ce8384bd73a408fede5aa2155d98a0ba29ab6e6dfd5d721955ba3e456cfb14",
+      "proof_sha256": "b5db494bdd50f40cd80c715bd1a06aa774b520938c9072490a7d1f0c20b541cb"
+    }
+  }
+}

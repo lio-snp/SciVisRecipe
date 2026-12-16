@@ -1,0 +1,18 @@
+{
+  "1": {
+    "arm": "B",
+    "digest": "80b10c5b330b69dcc9c3e929328430fc1e0b1868cc4e7d39b3acbe29f15d2b9a"
+  },
+  "2": {
+    "arm": "paper",
+    "digest": "e687ae3cedd7fe9ba2bf44b14217673f6fcb45b5e56a30b491006eec53a82276"
+  },
+  "3": {
+    "arm": "A",
+    "digest": "287ac30fd4d5eefad5e7fc0ad948f661795570c01dea1a29d32e11b79dbf8338"
+  },
+  "4": {
+    "arm": "C",
+    "digest": "a4e3b8787819880f98538491da52dd90502f6ced49e3b046ba4fe6782794a3e6"
+  }
+}

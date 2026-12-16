@@ -1,0 +1,15 @@
+{
+  "version": "window-collapse@1",
+  "evidence": "synthetic",
+  "source": {
+    "draw.py": "dffe3099de6430c9e06c36c90d6d18010081fac28b5fe629fadd75b6acb75660"
+  },
+  "files": {
+    "figure.pdf": "2d81f2ff6204cfdf1b1393b5a7bd90bd835b9796ab94f3d66195f8288d6af466",
+    "figure.svg": "10cdc07bcc2113592b37ecf059d48ca154a409e6043431c4da4f6f38d0bb573d",
+    "figure.png": "da78db095bd651f4fe90e54bfa9fd896669768e2e2c5a4641fdb81de53a4f131",
+    "caption.txt": "e3b1a2ecec9c710cdad68c635993c41aba8e602706b313586df8bff88fb2bbb3",
+    "selection.json": "e6bafbc620e970f85089e0153d15ae9fd85c072ce4c30d51e8ea6f68a7983621",
+    "resolved.json": "ae837b2943fa0cf3d678c05018d5f902516122080ef404b7c53bc55465097029"
+  }
+}

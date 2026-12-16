@@ -1,0 +1,1 @@
+Synthetic example. Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command. Top to bottom, With lag term and Without lag term. The timing line applies to both rows on identical scales. The thick segment marks [4, 10) s, including onset and excluding the stop. Lines connect samples as visual guides.

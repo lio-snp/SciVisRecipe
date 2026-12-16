@@ -1,0 +1,74 @@
+{
+  "first_read": "Find the same spike in both predictions at hours 168–191. Follow the aligned cycles past its end. The ablated prediction rises above the observations around 224–280, then the full prediction falls below them around 312–335. The closer prediction changes.",
+  "alternative": "Overlay both predictions and the observation in one full-height time plot and place their signed errors on a second shared axis below.",
+  "tradeoff": "Repeating the reference costs vertical resolution, but keeps each prediction visible where three lines would overlap at the event. The common error plot beneath restores a direct comparison of small misses without changing the value scales between methods.",
+  "preference": "neutral-panel-identifiers",
+  "preference_reason": "This is an ordered time record. Omit method headlines and summary text. Use a single small line and point key for identity, with axis labels for units and the error convention. The paper caption can name the checkpoint, establish panel order and qualify the synthetic intervention.",
+  "consulted": {
+    "E06": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "Two colored segments cross between seed columns. A diamond ends at the lower loss on the right and a circle ends at the higher loss. The storage and FLOPs table is separate below.",
+      "principle": "A paired rank exchange is easy to read when the same two configurations face two discrete conditions.",
+      "where": "Considered for comparing the lead near hours 252 and 325.",
+      "limit": "Selected ranks suppress the duration, size and direction of misses. A diagonal between two snapshots would bypass the observed hours between them.",
+      "without": "Keep the intervening predictions and reference at every hour. The change in proximity to zero remains directly inspectable."
+    },
+    "E13": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "In the left column, the top and middle panels repeat the same black observations at one-step lead. The upper blue band spans the trough and rise near index 680, while the middle band bends with the observations. Black points escape near the top of the rise.",
+      "principle": "Keep the same time positions and observations in front of each method so the reader can follow a bend through two different predictions.",
+      "where": "Stack the full and ablated predictions at identical scales with the same dark observation dots, the same marked event hours and the same complete time range in each row.",
+      "limit": "The source has multiple leads and interval bounds. This record supports just one paired comparison of point predictions. Only the known event receives background shading.",
+      "without": "A three-curve overlay can conceal one prediction beneath the other over the spike. It also makes each prediction harder to follow through the quiet cycles."
+    },
+    "E16": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "The outlined index 6 contains 1 and 7, yielding +6 at the same column in the strip and the map. The fixed stripe at column 4 contributes 5 minus 5, leaving a zero beside the positive and negative lobes.",
+      "principle": "Subtract aligned values while preserving the original address. Retain the signed output alongside its inputs so a shared feature can cancel without disappearing from the account.",
+      "where": "A shared lower plot places both prediction-minus-observed traces directly beneath their source hours, centered on a visible zero rule. Check the positive ablated error at 252 and the negative full error at 325.",
+      "limit": "Each subtraction uses one prediction and the observation at that hour. Temporal alignment establishes no cause and no movement between hours.",
+      "without": "Only the two raw traces would remain. The common peak would compress the smaller departures and make the closer prediction at hour 180 difficult to resolve."
+    },
+    "E05": {
+      "decision": "reject",
+      "scope": "detail",
+      "observation": "An orange filled circle at 1.75 and an open blue diamond at 2.75 sit at a common loss height on opposite sides of the parabola centered at 2.25. The signed offsets are opposite.",
+      "principle": "A symmetric loss can collapse distinct departures to a single value.",
+      "where": "Considered comparing absolute errors beneath the two trajectory plots.",
+      "limit": "Reflecting either prediction about its hourly observation leaves absolute error unchanged, erasing whether a later departure is above or below the reference.",
+      "without": "The signed error traces preserve both directions. Distance to the zero line still gives the magnitude of each miss."
+    }
+  },
+  "scene": {
+    "lead": "E13",
+    "entry": {
+      "source": "Black observations trace a fall, low stretch and abrupt rise in the left column's first one-step panel.",
+      "target": "Dark observation dots trace the daily fluctuations and the large intervention peak on the full prediction row."
+    },
+    "operation": {
+      "source": "The left column repeats that same sequence in its next one-step panel at matching horizontal positions, changing the forecast band around the dots.",
+      "target": "Repeat the same 400 observation dots and time positions in the ablated row, replacing only the prediction curve. Use identical value limits and mark the same 24 event hours."
+    },
+    "consequence": {
+      "source": "The top band stays broad through the rise. The middle band follows the bend but still leaves individual points exposed at the crest.",
+      "target": "Both curves rise and return beside the same dots. The lower ablated curve separates upward in the earlier stretch after the event, the upper full curve separates downward later, and both return near the dots before hour 399."
+    },
+    "source_box": [
+      0.049,
+      0.031,
+      0.501,
+      0.529
+    ],
+    "target_box": [
+      0.109,
+      0.09,
+      0.98,
+      0.59
+    ],
+    "without_labels": "The repeated peak and troughs should register vertically. The larger later separation should switch rows, and the lower comparison should show a long positive departure followed by a negative departure of the other color. Method names and exact times require the key and ticks.",
+    "secondary_home": "Use the lower third for two signed error traces against zero on the same hourly axis. Keep the shared identity key above the plots, time ticks below and evaluation summaries in the caption."
+  }
+}

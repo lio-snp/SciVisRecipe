@@ -1,0 +1,14 @@
+{
+  "option": "event-response.overlay",
+  "inputs": {
+    "brief": "412539c61a6308d229d88109c011ddbf63a06e8b88bca508035b27956ec54f48",
+    "data": "15de57ea8d952fdbdd3130e068a22245af44fd60a82982196fb3d7ea7b35d861"
+  },
+  "files": {
+    "caption.txt": "e6fb4ed6632f9428e6c61681c87287959e4fbd377213a23ba4dbefeda53aa510",
+    "figure.pdf": "6dc6ef3254c825a6960564d565a92842819eb3b40f2cd3ebfda65c8fd97ec436",
+    "figure.png": "1be98c03488900b94631365aa3d5b3216fa9b2003268b0198c3ea3c915420754",
+    "figure.svg": "d178fab00cd69917f041cd44b93975bd89f30d221d31c4396de53bf83a6d0759",
+    "resolved.json": "4d5bdc3364ddad62be6b985effd8198a1c643661bddfb00a4ff924c6fa3e4701"
+  }
+}

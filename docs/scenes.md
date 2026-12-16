@@ -75,3 +75,9 @@ bounds = group(page, 154, 116, [("Training loss", "panel_title"),
 Read a placed image before its formula. Identify the object, conflict, dominant scene and secondary evidence. Check whether the material combination preserves the chosen reference's hierarchy. Then trace each value, sample, connector and text owner. Look for a note that resembles an operation, a frame that interrupts a fraction or an unnecessary second border. Compare with open text on the same data. Inspect actual faces and the final width in color and gray. Record whether the style fits the intended reader, what remains a preference and who saw the answer.
 
 The [photo](../scenes/rim/review.md), [objective](../scenes/readout/review.md) and [published pair](../scenes/paired-runs/review.md) have different evidence classes. Their reviews distinguish portable decisions, conditional guidance and local repairs. The [feedback records](../knowledge/feedback.json) add checks without changing scores. The original pilot, these local readings and deterministic replay cannot establish an improvement in reader performance.
+
+## Follow the parent object or the two outputs
+
+When window preprocessing can erase a distinction, keep the parent signal visible. A fixed query can test exact coincidence. Use [the optical detector exercise](../research/scene-transfer/window-collapse/README.md) to compare both readings. Supply the actual windows, statistics and weights before allocating space to an array.
+
+For multiresolution extension, keep the subtraction on the observed grid separate from the sum on the extrapolation grid. [The surface exercise](../research/scene-transfer/nested-forecast/README.md) shows how the component curves sit beside the two enlargements. If the reader needs to reconstruct the final number, compare the [worked example](../learning/cases/nested-forecast/blind/A/figure.pdf). Neither arrangement characterizes every forecasting method.

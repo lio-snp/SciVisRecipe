@@ -1,0 +1,15 @@
+{
+  "version": "nested-forecast@1",
+  "evidence": "synthetic",
+  "source": {
+    "draw.py": "393b78cb41a17264e64a1f50710c0b34e103920484bac885337c847a75032eb2"
+  },
+  "files": {
+    "figure.pdf": "60ba37244933672da63ee854259cd0ce68c538a1a8048532c3d4b0f9541c62f6",
+    "figure.svg": "db2631eed5e02e0bdc943a2933c9f11f6bfb62386061c5112aeeee04283f4dc2",
+    "figure.png": "db364d2602e0be123aa5ab508403253e72a515b605d22d8355cf109da7915681",
+    "caption.txt": "b67676b725784ad10d28348e5d1e9eec2173ca342bdfe9ce0856bec8e48b898c",
+    "selection.json": "2d44f0ff1897be651721d266be434d60e32d7a259bba3321f790a79daf92f392",
+    "resolved.json": "bc9070bd2a3b86e865e8664c5edb2ee7c226efbe36ab83fbfdcf8649453400b7"
+  }
+}

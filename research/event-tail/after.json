@@ -1,0 +1,1550 @@
+{
+  "task": {
+    "claim": "In a synthetic chamber run the lag term helps track much of the relaxation, with a late exception.",
+    "prior": "A valve command is scheduled separately from the pressure samples. A run average hides transient errors.",
+    "gap": "When do the two approximations depart from the sampled pressure during the command and after it ends?",
+    "relation": "contrast",
+    "position": "analysis",
+    "role": "compare_alternatives",
+    "objects": [
+      "time_series",
+      "trajectory",
+      "event",
+      "metric"
+    ],
+    "inputs": [
+      "time_index",
+      "clock_alignment",
+      "ordered_states",
+      "shared_frame",
+      "paired_ids",
+      "sample_ids",
+      "metric_values",
+      "metric_units",
+      "matched_conditions",
+      "values"
+    ],
+    "audience": "specialist",
+    "purpose": "research",
+    "evidence": "synthetic",
+    "comparison": {
+      "duty": "ablation",
+      "question": "local",
+      "variable": "time",
+      "axis": "Elapsed time (s)",
+      "pairing": "One chamber, same sample ID and second for both approximations",
+      "metric": "Pressure",
+      "unit": "kPa",
+      "direction": "target",
+      "measure": "absolute",
+      "transform": "native",
+      "method": "With lag term",
+      "methods": [
+        "With lag term",
+        "Without lag term"
+      ],
+      "identity": {
+        "With lag term": "#006A82",
+        "Without lag term": "#B75016"
+      },
+      "reference": {
+        "kind": "none",
+        "name": "No comparator model"
+      },
+      "eligibility": "none",
+      "uncertainty": "none",
+      "missing": "Complete one-second schedule",
+      "facets": "One chamber run",
+      "structure": "time series",
+      "subfield": "fluid dynamics",
+      "precision": 1,
+      "settings": {
+        "Chamber A": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      },
+      "event": {
+        "onset": 4,
+        "stop": 10,
+        "unit": "s",
+        "independent": true,
+        "source": "Synthetic valve command schedule fixed before constructing the pressure samples"
+      },
+      "must": [
+        "event_timing",
+        "tracking",
+        "recovery"
+      ],
+      "reading": {
+        "first": "Follow both approximations against the same sampled response before, during and after the commanded pulse.",
+        "primary": [
+          "tracking",
+          "event_timing",
+          "recovery",
+          "absolute"
+        ],
+        "local": [
+          "identity"
+        ],
+        "table": [],
+        "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+        "verify": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline."
+      },
+      "style": {
+        "publication": "double",
+        "typography": "serif",
+        "marks": "standard"
+      }
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "time-alignment",
+      "profile": "diagnostic",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Follow one prediction against the same observations in each of two synchronized rows.",
+      "perspective": "temporal",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "event",
+          "time_series",
+          "trajectory"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "clock_alignment",
+          "ordered_states",
+          "shared_frame",
+          "time_index"
+        ]
+      },
+      "score": {
+        "objects": 6,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "states",
+          "job": "Locate a change between ordered observations.",
+          "binding": [
+            "event",
+            "time_series",
+            "trajectory"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+          "variants": [
+            "aligned snapshots",
+            "overlaid tracks",
+            "event strip"
+          ],
+          "output": "Aligned sequence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not interpolate an unobserved interval.",
+      "plan": {
+        "duty": "ablation",
+        "question": "local",
+        "variable": "time",
+        "axis": "Elapsed time (s)",
+        "pairing": "One chamber, same sample ID and second for both approximations",
+        "metric": "Pressure",
+        "unit": "kPa",
+        "direction": "target",
+        "measure": "absolute",
+        "transform": "native",
+        "method": "With lag term",
+        "methods": [
+          "With lag term",
+          "Without lag term"
+        ],
+        "identity": {
+          "With lag term": "#006A82",
+          "Without lag term": "#B75016"
+        },
+        "reference": {
+          "kind": "none",
+          "name": "No comparator model"
+        },
+        "eligibility": "none",
+        "uncertainty": "none",
+        "missing": "Complete one-second schedule",
+        "facets": "One chamber run",
+        "structure": "time series",
+        "subfield": "fluid dynamics",
+        "precision": 1,
+        "settings": {
+          "Chamber A": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        "event": {
+          "onset": 4,
+          "stop": 10,
+          "unit": "s",
+          "independent": true,
+          "source": "Synthetic valve command schedule fixed before constructing the pressure samples"
+        },
+        "must": [
+          "event_timing",
+          "tracking",
+          "recovery"
+        ],
+        "reading": {
+          "first": "Follow both approximations against the same sampled response before, during and after the commanded pulse.",
+          "primary": [
+            "tracking",
+            "event_timing",
+            "recovery",
+            "absolute"
+          ],
+          "local": [
+            "identity"
+          ],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "verify": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline."
+        },
+        "style": {
+          "publication": "double",
+          "typography": "serif",
+          "marks": "standard"
+        },
+        "mark": "event-response",
+        "graphic": "Follow one prediction against the same observations in each of two synchronized rows.",
+        "x": "Elapsed time (s)",
+        "y": "Pressure (kPa)",
+        "support": "The timing line applies to both rows on identical scales.",
+        "annotations": [],
+        "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
+        "binding": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+        "evidence": "synthetic",
+        "review_checks": [
+          "Compare distances just after the stop and again late in the record. Show a reversal if one exists."
+        ],
+        "lesson": {
+          "mark": "event-response",
+          "example": "research/event-tail/full",
+          "reference": "tide-event",
+          "role": "compare_alternatives",
+          "primitives": [
+            "trajectory"
+          ],
+          "micro": [
+            "event-alignment"
+          ],
+          "lesson": "How long does a prediction depart from the same reference once a separately timed event ends?",
+          "hold": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+          "vary": "Inclusion of one component.",
+          "location": "A narrow independent timing strip below the trajectories.",
+          "condition": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+          "check": "Compare distances just after the stop and again late in the record. Show a reversal if one exists.",
+          "omit": "Leave the convention for the stop, checkpoint and population results to the caption or table.",
+          "drawing": {
+            "event_pt": 3.8,
+            "reference_pt": 0.75,
+            "prediction_pt": 1.35
+          },
+          "source": "learning/cases/event-tail/recipe.json",
+          "perspective": "temporal",
+          "state": "candidate",
+          "version": "event-tail@1",
+          "references": [
+            "tide-event"
+          ],
+          "url": "https://arxiv.org/pdf/2304.08424v5",
+          "locator": "arXiv:2304.08424v5, PDF p. 10, Fig. 3",
+          "purpose": "How long does a prediction depart from the same reference once a separately timed event ends?",
+          "limit": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+          "evidence_for_claim": false,
+          "composition": "time-alignment",
+          "inspection": "learning/cases/event-tail/review.md",
+          "inputs": [
+            "clock_alignment",
+            "matched_conditions",
+            "metric_units",
+            "metric_values",
+            "ordered_states",
+            "paired_ids",
+            "sample_ids",
+            "shared_frame",
+            "time_index",
+            "values"
+          ],
+          "graphic": "Match two predictions to the same observations before, during and after a logged event.",
+          "readings": [
+            "identity",
+            "order",
+            "trend",
+            "absolute",
+            "local",
+            "tracking",
+            "event_timing",
+            "recovery"
+          ],
+          "image": "learning/cases/event-tail/full/figure.png",
+          "figure": "learning/cases/event-tail/full/figure.png"
+        },
+        "option": "event-response.aligned",
+        "variant": "aligned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "event_timing",
+            "identity",
+            "local",
+            "order",
+            "recovery",
+            "tracking",
+            "trend"
+          ],
+          "local": [
+            "identity"
+          ],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Follow one prediction against the same observations in each of two synchronized rows.",
+          "binding": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+          "compress": "Repeat the observed curve to expose overlaps. Comparing predictions requires a row change. Leave the convention for the stop, checkpoint and population results to the caption or table."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/time-alignment.svg",
+        "components": {
+          "states": "stylebook/micro/states.svg"
+        },
+        "related_micro": [
+          "event-alignment",
+          "linked-event"
+        ],
+        "proposed_recipes": [
+          "restart-gap"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "mark": "event-response",
+            "example": "research/event-tail/full",
+            "reference": "tide-event",
+            "role": "compare_alternatives",
+            "primitives": [
+              "trajectory"
+            ],
+            "micro": [
+              "event-alignment"
+            ],
+            "lesson": "How long does a prediction depart from the same reference once a separately timed event ends?",
+            "hold": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+            "vary": "Inclusion of one component.",
+            "location": "A narrow independent timing strip below the trajectories.",
+            "condition": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+            "check": "Compare distances just after the stop and again late in the record. Show a reversal if one exists.",
+            "omit": "Leave the convention for the stop, checkpoint and population results to the caption or table.",
+            "drawing": {
+              "event_pt": 3.8,
+              "reference_pt": 0.75,
+              "prediction_pt": 1.35
+            },
+            "source": "learning/cases/event-tail/recipe.json",
+            "perspective": "temporal",
+            "state": "candidate",
+            "version": "event-tail@1",
+            "references": [
+              "tide-event"
+            ],
+            "url": "https://arxiv.org/pdf/2304.08424v5",
+            "locator": "arXiv:2304.08424v5, PDF p. 10, Fig. 3",
+            "purpose": "How long does a prediction depart from the same reference once a separately timed event ends?",
+            "limit": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+            "evidence_for_claim": false,
+            "composition": "time-alignment",
+            "inspection": "learning/cases/event-tail/review.md",
+            "inputs": [
+              "clock_alignment",
+              "matched_conditions",
+              "metric_units",
+              "metric_values",
+              "ordered_states",
+              "paired_ids",
+              "sample_ids",
+              "shared_frame",
+              "time_index",
+              "values"
+            ],
+            "graphic": "Match two predictions to the same observations before, during and after a logged event.",
+            "readings": [
+              "identity",
+              "order",
+              "trend",
+              "absolute",
+              "local",
+              "tracking",
+              "event_timing",
+              "recovery"
+            ],
+            "image": "learning/cases/event-tail/full/figure.png",
+            "figure": "learning/cases/event-tail/full/figure.png",
+            "objects": [
+              "event",
+              "time_series",
+              "trajectory"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "time-alignment",
+      "profile": "diagnostic",
+      "layout": "matched_series",
+      "reading": {
+        "checkpoints_for_evolution": [
+          3,
+          5
+        ],
+        "order": [
+          "common axes and key",
+          "aligned comparisons",
+          "exception or uncertainty"
+        ],
+        "gate": "Hold extraction and scales fixed for direct comparison. Distinguish estimates from observations."
+      },
+      "focus": "Compare both predictions at each observation on one set of axes.",
+      "perspective": "temporal",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "event",
+          "time_series",
+          "trajectory"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "clock_alignment",
+          "ordered_states",
+          "shared_frame",
+          "time_index"
+        ]
+      },
+      "score": {
+        "objects": 6,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "states",
+          "job": "Locate a change between ordered observations.",
+          "binding": [
+            "event",
+            "time_series",
+            "trajectory"
+          ],
+          "source": "user-ref-05",
+          "preserve": "Keep the observation protocol, coordinates, units and color limits fixed. Mark gaps and unequal time intervals.",
+          "variants": [
+            "aligned snapshots",
+            "overlaid tracks",
+            "event strip"
+          ],
+          "output": "Aligned sequence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Do not interpolate an unobserved interval.",
+      "plan": {
+        "duty": "ablation",
+        "question": "local",
+        "variable": "time",
+        "axis": "Elapsed time (s)",
+        "pairing": "One chamber, same sample ID and second for both approximations",
+        "metric": "Pressure",
+        "unit": "kPa",
+        "direction": "target",
+        "measure": "absolute",
+        "transform": "native",
+        "method": "With lag term",
+        "methods": [
+          "With lag term",
+          "Without lag term"
+        ],
+        "identity": {
+          "With lag term": "#006A82",
+          "Without lag term": "#B75016"
+        },
+        "reference": {
+          "kind": "none",
+          "name": "No comparator model"
+        },
+        "eligibility": "none",
+        "uncertainty": "none",
+        "missing": "Complete one-second schedule",
+        "facets": "One chamber run",
+        "structure": "time series",
+        "subfield": "fluid dynamics",
+        "precision": 1,
+        "settings": {
+          "Chamber A": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        "event": {
+          "onset": 4,
+          "stop": 10,
+          "unit": "s",
+          "independent": true,
+          "source": "Synthetic valve command schedule fixed before constructing the pressure samples"
+        },
+        "must": [
+          "event_timing",
+          "tracking",
+          "recovery"
+        ],
+        "reading": {
+          "first": "Follow both approximations against the same sampled response before, during and after the commanded pulse.",
+          "primary": [
+            "tracking",
+            "event_timing",
+            "recovery",
+            "absolute"
+          ],
+          "local": [
+            "identity"
+          ],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "verify": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline."
+        },
+        "style": {
+          "publication": "double",
+          "typography": "serif",
+          "marks": "standard"
+        },
+        "mark": "event-response",
+        "graphic": "Compare both predictions at each observation on one set of axes.",
+        "x": "Elapsed time (s)",
+        "y": "Pressure (kPa)",
+        "support": "The separate timing line uses the same clock as the response.",
+        "annotations": [],
+        "table": "Keep unrounded operands, units, method IDs, eligibility and missing reasons in the companion table.",
+        "binding": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+        "evidence": "synthetic",
+        "review_checks": [
+          "Compare distances just after the stop and again late in the record. Show a reversal if one exists."
+        ],
+        "lesson": {
+          "mark": "event-response",
+          "example": "research/event-tail/full",
+          "reference": "tide-event",
+          "role": "compare_alternatives",
+          "primitives": [
+            "trajectory"
+          ],
+          "micro": [
+            "event-alignment"
+          ],
+          "lesson": "How long does a prediction depart from the same reference once a separately timed event ends?",
+          "hold": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+          "vary": "Inclusion of one component.",
+          "location": "A narrow independent timing strip below the trajectories.",
+          "condition": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+          "check": "Compare distances just after the stop and again late in the record. Show a reversal if one exists.",
+          "omit": "Leave the convention for the stop, checkpoint and population results to the caption or table.",
+          "drawing": {
+            "event_pt": 3.8,
+            "reference_pt": 0.75,
+            "prediction_pt": 1.35
+          },
+          "source": "learning/cases/event-tail/recipe.json",
+          "perspective": "temporal",
+          "state": "candidate",
+          "version": "event-tail@1",
+          "references": [
+            "tide-event"
+          ],
+          "url": "https://arxiv.org/pdf/2304.08424v5",
+          "locator": "arXiv:2304.08424v5, PDF p. 10, Fig. 3",
+          "purpose": "How long does a prediction depart from the same reference once a separately timed event ends?",
+          "limit": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+          "evidence_for_claim": false,
+          "composition": "time-alignment",
+          "inspection": "learning/cases/event-tail/review.md",
+          "inputs": [
+            "clock_alignment",
+            "matched_conditions",
+            "metric_units",
+            "metric_values",
+            "ordered_states",
+            "paired_ids",
+            "sample_ids",
+            "shared_frame",
+            "time_index",
+            "values"
+          ],
+          "graphic": "Match two predictions to the same observations before, during and after a logged event.",
+          "readings": [
+            "identity",
+            "order",
+            "trend",
+            "absolute",
+            "local",
+            "tracking",
+            "event_timing",
+            "recovery"
+          ],
+          "image": "learning/cases/event-tail/full/figure.png",
+          "figure": "learning/cases/event-tail/full/figure.png"
+        },
+        "option": "event-response.overlay",
+        "variant": "overlay",
+        "allocation": {
+          "main": [
+            "absolute",
+            "event_timing",
+            "identity",
+            "local",
+            "order",
+            "recovery",
+            "tracking",
+            "trend"
+          ],
+          "local": [
+            "identity"
+          ],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Compare both predictions at each observation on one set of axes.",
+          "binding": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+          "compress": "Share the observed curve. Coincident predictions can obscure one another. Leave the convention for the stop, checkpoint and population results to the caption or table."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/time-alignment.svg",
+        "components": {
+          "states": "stylebook/micro/states.svg"
+        },
+        "related_micro": [
+          "event-alignment",
+          "linked-event"
+        ],
+        "proposed_recipes": [
+          "restart-gap"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device.",
+        "studies": [
+          {
+            "mark": "event-response",
+            "example": "research/event-tail/full",
+            "reference": "tide-event",
+            "role": "compare_alternatives",
+            "primitives": [
+              "trajectory"
+            ],
+            "micro": [
+              "event-alignment"
+            ],
+            "lesson": "How long does a prediction depart from the same reference once a separately timed event ends?",
+            "hold": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+            "vary": "Inclusion of one component.",
+            "location": "A narrow independent timing strip below the trajectories.",
+            "condition": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+            "check": "Compare distances just after the stop and again late in the record. Show a reversal if one exists.",
+            "omit": "Leave the convention for the stop, checkpoint and population results to the caption or table.",
+            "drawing": {
+              "event_pt": 3.8,
+              "reference_pt": 0.75,
+              "prediction_pt": 1.35
+            },
+            "source": "learning/cases/event-tail/recipe.json",
+            "perspective": "temporal",
+            "state": "candidate",
+            "version": "event-tail@1",
+            "references": [
+              "tide-event"
+            ],
+            "url": "https://arxiv.org/pdf/2304.08424v5",
+            "locator": "arXiv:2304.08424v5, PDF p. 10, Fig. 3",
+            "purpose": "How long does a prediction depart from the same reference once a separately timed event ends?",
+            "limit": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+            "evidence_for_claim": false,
+            "composition": "time-alignment",
+            "inspection": "learning/cases/event-tail/review.md",
+            "inputs": [
+              "clock_alignment",
+              "matched_conditions",
+              "metric_units",
+              "metric_values",
+              "ordered_states",
+              "paired_ids",
+              "sample_ids",
+              "shared_frame",
+              "time_index",
+              "values"
+            ],
+            "graphic": "Match two predictions to the same observations before, during and after a logged event.",
+            "readings": [
+              "identity",
+              "order",
+              "trend",
+              "absolute",
+              "local",
+              "tracking",
+              "event_timing",
+              "recovery"
+            ],
+            "image": "learning/cases/event-tail/full/figure.png",
+            "figure": "learning/cases/event-tail/full/figure.png",
+            "objects": [
+              "event",
+              "time_series",
+              "trajectory"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "gallery-pairs",
+      "missing": [
+        "samples",
+        "selection_rule"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "operation",
+        "ports"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "ablation-ladder",
+      "missing": [
+        "denominators"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "evidence-forest",
+      "missing": [
+        "interval_method",
+        "replicate_count"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "residual-shell",
+      "source": "examples/residual-shell/recipe.json",
+      "accepted_here": [],
+      "origin": [
+        "synthetic"
+      ],
+      "state": "reviewed",
+      "evidence_for_claim": false,
+      "feedback": [
+        {
+          "id": "style-shortfall",
+          "targets": [
+            "residual-shell@1",
+            "patch-router@1",
+            "spectral-filter@1"
+          ],
+          "author": "owner via project audit",
+          "revision": "3fd8e744c5c3b951037a7805d8ff34de9b1b5ab0",
+          "dimension": "style fit",
+          "decision": "unmet preference",
+          "source": "Project Audit 3fd8e74, sections 1, 10 and 11",
+          "lesson": "The three demonstrations still feel too regular for the intended research style. Keep the correctness checks. Do not treat these examples as style targets or forbid symmetry.",
+          "applies": {},
+          "exclude": {},
+          "inherit": true,
+          "adjustment": 0,
+          "later_evidence": null,
+          "via": [
+            "residual-shell@1"
+          ]
+        },
+        {
+          "author": "owner",
+          "revision": "7a0907d7ecd55c4455541767457b51418f7d9916",
+          "source": "Owner instructions, 2026-12-12. Typography and project scope review.",
+          "exclude": {},
+          "adjustment": 0,
+          "later_evidence": "stylebook/index.html#controls",
+          "id": "direct-paper-labels",
+          "targets": [
+            "habitat-links@2",
+            "residual-shell@1",
+            "spectral-filter@1",
+            "patch-router@1"
+          ],
+          "dimension": "paper typography",
+          "decision": "scoped preference",
+          "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+          "applies": {
+            "purpose": "research"
+          },
+          "inherit": true,
+          "via": [
+            "residual-shell@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": "synthetic",
+  "comparison": {
+    "required": [
+      "absolute",
+      "event_timing",
+      "identity",
+      "local",
+      "order",
+      "recovery",
+      "tracking",
+      "trend"
+    ],
+    "question": "When do the two approximations depart from the sampled pressure during the command and after it ends?",
+    "prior": null,
+    "action": "compare",
+    "selected": null,
+    "assessments": [
+      {
+        "mark": "ratio-series",
+        "pattern": "paired-effects",
+        "eligible": false,
+        "direct": [
+          "eligibility",
+          "full_support",
+          "identity",
+          "magnitude",
+          "order",
+          "ratio",
+          "reference",
+          "sign",
+          "trend"
+        ],
+        "lost": [
+          "absolute",
+          "event_timing",
+          "local",
+          "recovery",
+          "tracking"
+        ],
+        "missing": [
+          "denominators",
+          "eligibility_flags"
+        ],
+        "issues": [
+          "Specify a native ratio before requesting a ratio scale"
+        ],
+        "veto": [],
+        "feedback": [],
+        "loss": "Absolute levels move to the companion table.",
+        "gain": "The vertical distance from parity and the valid run share a condition axis.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "ratio-series",
+        "allocation": {
+          "main": [
+            "eligibility",
+            "full_support",
+            "identity",
+            "magnitude",
+            "order",
+            "ratio",
+            "reference",
+            "sign",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Follow both approximations against the same sampled response before, during and after the commanded pulse.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "crossings",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "event_timing",
+          "local",
+          "recovery",
+          "tracking"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.overlay",
+        "allocation": {
+          "main": [
+            "absolute",
+            "crossings",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Follow the focal curve among all methods, then examine the crossings.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "One key. No repeated pass ranges. Link exact sampled operands to the table by facet and condition."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "event_timing",
+          "local",
+          "recovery",
+          "tracking"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.aligned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Follow each method on a separate, aligned row with shared scales.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Share ticks and the method key. Trade direct crossings for separation."
+        }
+      },
+      {
+        "mark": "absolute-series",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "crossings",
+          "identity",
+          "magnitude",
+          "order",
+          "reference",
+          "sampled",
+          "trajectories",
+          "trend"
+        ],
+        "lost": [
+          "event_timing",
+          "local",
+          "recovery",
+          "tracking"
+        ],
+        "missing": [],
+        "issues": [
+          "Use a short sweep of three to nine settings per population.",
+          "Use two matched native series without a filter or reference."
+        ],
+        "veto": [],
+        "feedback": [],
+        "loss": "Root-scale separation does not give a native ratio. Use a linked native readout.",
+        "gain": "Trace the same method through separation and crossing without changing its visual identity.",
+        "legend_lookups": 1,
+        "calculation": "Divide matched values for a ratio.",
+        "placement": "main",
+        "option": "absolute-series.sampled",
+        "allocation": {
+          "main": [
+            "absolute",
+            "crossings",
+            "identity",
+            "magnitude",
+            "order",
+            "reference",
+            "sampled",
+            "trajectories",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Compare the two values at each measured setting, then follow each method across settings.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use local scales for within-panel comparisons. Keep one shared method key."
+        }
+      },
+      {
+        "mark": "event-window",
+        "pattern": "time-alignment",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "local",
+          "magnitude",
+          "order",
+          "trend"
+        ],
+        "lost": [
+          "event_timing",
+          "recovery",
+          "tracking"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Cannot establish causation or longer-run risk.",
+        "gain": "Shows the timing of departure and return relative to the same clock.",
+        "legend_lookups": 1,
+        "calculation": "None",
+        "placement": "main",
+        "option": "event-window",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "local",
+            "magnitude",
+            "order",
+            "trend"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Follow both approximations against the same sampled response before, during and after the commanded pulse.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "event-response",
+        "pattern": "time-alignment",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "event_timing",
+          "identity",
+          "local",
+          "order",
+          "recovery",
+          "tracking",
+          "trend"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "One response cannot establish causation, aggregate performance or recovery outside the record.",
+        "gain": "Separate the known input duration from the response and retain local reversals.",
+        "legend_lookups": 1,
+        "calculation": "Compare distances from each observation at the same time.",
+        "placement": "main",
+        "option": "event-response.overlay",
+        "allocation": {
+          "main": [
+            "absolute",
+            "event_timing",
+            "identity",
+            "local",
+            "order",
+            "recovery",
+            "tracking",
+            "trend"
+          ],
+          "local": [
+            "identity"
+          ],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Compare both predictions at each observation on one set of axes.",
+          "binding": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+          "compress": "Share the observed curve. Coincident predictions can obscure one another. Leave the convention for the stop, checkpoint and population results to the caption or table."
+        }
+      },
+      {
+        "mark": "event-response",
+        "pattern": "time-alignment",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "event_timing",
+          "identity",
+          "local",
+          "order",
+          "recovery",
+          "tracking",
+          "trend"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "One response cannot establish causation, aggregate performance or recovery outside the record.",
+        "gain": "Separate the known input duration from the response and retain local reversals.",
+        "legend_lookups": 1,
+        "calculation": "Compare distances from each observation at the same time.",
+        "placement": "main",
+        "option": "event-response.aligned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "event_timing",
+            "identity",
+            "local",
+            "order",
+            "recovery",
+            "tracking",
+            "trend"
+          ],
+          "local": [
+            "identity"
+          ],
+          "table": [],
+          "caption": "Chamber pressure at one-second intervals with and without a lag term. The event is a scheduled valve command.",
+          "validate": "Check both values against the same sample, the valve control schedule, and the exception late in the return to baseline.",
+          "first": "Follow one prediction against the same observations in each of two synchronized rows.",
+          "binding": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+          "compress": "Repeat the observed curve to expose overlaps. Comparing predictions requires a row change. Leave the convention for the stop, checkpoint and population results to the caption or table."
+        }
+      }
+    ],
+    "references": [
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f4",
+        "locator": "Fig. 4, p. 8",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "ordered series index, window length 50 for wind and 100 for solar and electric",
+        "metric": "rolling coverage fraction and width in series units",
+        "identity": "four method traces repeat across the left and right panels",
+        "uncertainty": "shading describes trial variation. Exact multiplier is unspecified in the caption.",
+        "observation": "Each series has synchronized coverage and width plots. A horizontal guide appears on the coverage side.",
+        "interpretation": "The reader locates local deterioration and width changes hidden by Table 3.",
+        "adaptation": "Preserve window length, time alignment and method keys. Label exceptions on the corresponding segment.",
+        "limits": "The four methods form a subset of Table 3. Overlapping windows are dependent. Index and physical time differ across datasets.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "At column width the width traces separate more clearly than the tightly packed rolling coverage paths. The bright magenta band attracts attention.",
+          "identity": "The black path identifies the same method on both sides of each row. Repeated insets name four methods. The lines carry local dynamics without point symbols.",
+          "transfer": "Preserve the time correspondence within each row and read across at the dip. Try one shared key when inset keys compete with the data.",
+          "caution": "Windows differ by series. The marginal values in Table 3 cannot certify the coverage of a local window."
+        },
+        "grouping": "rolling windows by data index and method"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f5",
+        "locator": "Fig. 5, p. 9",
+        "section": "§5.2",
+        "duty": "case",
+        "questions": [
+          "local",
+          "ordered",
+          "paired"
+        ],
+        "structure": "time series",
+        "variable": "prediction index within each panel, horizon across panels",
+        "metric": "wind speed in m/s and per-panel coverage and width",
+        "identity": "EnbPI at steps 1 and 4, SPCI at steps 1 through 4",
+        "uncertainty": "colored bands are predictive intervals around the series",
+        "observation": "Small multiples overlay observations on bands and give summary values above each axis.",
+        "interpretation": "The reader can inspect adaptation at a particular time and see which horizons are comparable.",
+        "adaptation": "Use the intersection of observed conditions for direct contrasts and mark missing combinations.",
+        "limits": "Check vertical limits across panels. Predictive bands and variability across runs answer different questions.",
+        "evidence": "selected example",
+        "grouping": "forecast intervals over the same wind segment by horizon"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-fa1",
+        "locator": "Figs. A.1–A.2, p. 19",
+        "section": "Appendix B.1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "ordered"
+        ],
+        "structure": "time series",
+        "variable": "test time and residual lag on separate axes",
+        "metric": "rolling coverage fraction, interval width and unitless partial correlation",
+        "identity": "SPCI before adjustment for drift and changepoint simulations",
+        "uncertainty": "rolling window of 50 per §5.1. PACF uses 300 or 200 residuals.",
+        "observation": "Vertical marks at indices 500 and 1500 line up with coverage dips and wider intervals. Separate lag panels examine residual dependence.",
+        "interpretation": "Timing distinguishes an abrupt failure and recovery from an aggregate shortfall.",
+        "adaptation": "Align event guides across local metrics when event times are known. Keep lag separate from time.",
+        "limits": "The simulation provides the changepoints. A visual dip alone does not establish a cause.",
+        "evidence": "reported results",
+        "grouping": "two simulated regimes with aligned event and lag views"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "structure",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-f3",
+        "locator": "Fig. 3, p. 9",
+        "section": "§5.2",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "eligibility"
+        ],
+        "structure": "time series",
+        "variable": "calendar time within each hour of day",
+        "metric": "solar readings, prediction endpoints, binary inclusion and coverage fractions",
+        "identity": "EnbPI with random forest under missingness, six selected hours",
+        "uncertainty": "one trial shown per p. 8. The two traces bound predictions.",
+        "observation": "Each top track places points between two bounds. A binary strip underneath marks hits and misses. The tracks cover April–June and April–December respectively.",
+        "interpretation": "A status row exposes concentrations of failures that an overall average conceals.",
+        "adaptation": "Use a separate strip for status when effect magnitude already needs a quantitative axis. Match extents before vertically aligning values.",
+        "limits": "An observation hit differs from qualification of two methods. State the test and denominator explicitly. Selected hours cannot estimate a population rate.",
+        "evidence": "selected examples",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "Sparse and frequent misses are easier to distinguish on separate binary rows than among the interval bounds.",
+          "identity": "Hour labels link the traces to hit records. The two rows use different date ranges.",
+          "transfer": "For a common range, align the status strip with the measured conditions and explain its test once. If ranges differ, draw distinct axes.",
+          "caution": "An apparently aligned strip can invite a false pointwise match. Compare the first and last dates before reading vertically."
+        },
+        "grouping": "selected hours by date with bounds and a status strip"
+      },
+      {
+        "paper": "tide-event",
+        "url": "https://arxiv.org/pdf/2304.08424v5",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "tide-event",
+        "locator": "arXiv:2304.08424v5, PDF p. 10, Fig. 3",
+        "section": "Ablation",
+        "duty": "ablation",
+        "questions": [
+          "local"
+        ],
+        "structure": "How long does a prediction depart from the same reference once a separately timed event ends?",
+        "variable": "Time and decoder presence",
+        "metric": "Value",
+        "identity": "The thin dashed baseline under the values turns solid red for a short interval. It borrows the time axis only.",
+        "uncertainty": "One illustration without a population interval.",
+        "observation": "The first high peaks draw attention. Farther right a green dash-dot trace repeatedly rises above red while the bottom red segment has already ended.",
+        "interpretation": "One clock preserves duration but overlap hides which prediction is closer during the event.",
+        "adaptation": "Give the intervention its own strip under a shared clock. Preserve the later deviations and reversals. Repeat observations only if the three paths occlude each other.",
+        "limits": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+        "evidence": "paper case",
+        "grouping": "The legend names the missing component. Type A and the checkpoint are defined on the page. The vertical label Value was outside the anonymous crop."
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-f1",
+        "locator": "Fig. 1, p. 2",
+        "section": "§1",
+        "duty": "diagnostics",
+        "questions": [
+          "local",
+          "mechanism"
+        ],
+        "structure": "residual distribution and lag",
+        "variable": "residual magnitude and lag",
+        "metric": "residual values and unitless partial correlation",
+        "identity": "one-step random forest on Atlanta solar data",
+        "uncertainty": "no uncertainty envelope drawn",
+        "observation": "The skewed histogram and early lag peak use the same residual stream.",
+        "interpretation": "Shape and serial dependence are distinct reasons to question a simple reference.",
+        "adaptation": "Keep both plots when both properties motivate the model.",
+        "limits": "A lag plot does not localize a change in calendar time. Avoid inferring significance from height alone.",
+        "evidence": "reported results",
+        "grouping": "residual histogram beside partial autocorrelation"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-t2",
+        "locator": "Table 2, p. 9 and Fig. 6, p. 16",
+        "section": "§5.2 and Appendix B.4",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "mechanism"
+        ],
+        "structure": "paired policies",
+        "variable": "re-estimated, fixed or joint prediction policy",
+        "metric": "coverage percent and area as labeled",
+        "identity": "named rows for three policies, illustrative paths separate",
+        "uncertainty": "point summaries in the table",
+        "observation": "A grayed row flags the fixed policy. The appendix contrasts changing and stable dependence.",
+        "interpretation": "A small area can accompany insufficient coverage. The paths explain a possible mechanism.",
+        "adaptation": "List outcomes by policy. Label hypothetical explanations as constructions.",
+        "limits": "These alternatives do not form an additive sequence.",
+        "evidence": "reported comparison and constructed illustration",
+        "grouping": "categorical policy comparison and separate illustrative paths"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-f11",
+        "locator": "Table 5, p. 20 and Fig. 11, p. 21",
+        "section": "Appendix C.5",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "ordered",
+          "uncertainty"
+        ],
+        "structure": "paired policies",
+        "variable": "step within prediction horizon",
+        "metric": "table coverage and area, plot of per-step nominal probability",
+        "identity": "fixed and varying searches with a Bonferroni reference",
+        "uncertainty": "Fig. 11 shows standard deviation across three runs",
+        "observation": "A horizontal policy and a varying trace appear in each dataset panel. Summary outcomes stay in the table.",
+        "interpretation": "Similar aggregate outcomes can hide different allocations across steps.",
+        "adaptation": "Pair parameter diagnostics with outcomes only when the parameter explains the comparison.",
+        "limits": "The caption calls both curves blue. The legend distinguishes them. These are policy contrasts, not sequential increments.",
+        "evidence": "reported results",
+        "grouping": "two search policies with stepwise parameter traces"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "spci-ta1",
+        "locator": "Table A.1, p. 18",
+        "section": "Appendix B.1",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "exact"
+        ],
+        "structure": "method by dataset",
+        "variable": "time information withheld",
+        "metric": "coverage fraction and simulated width",
+        "identity": "four methods with two also in Table 1",
+        "uncertainty": "parenthesized values, caption refers to Table 1 setup",
+        "observation": "Four method blocks report the setting without time information.",
+        "interpretation": "Reading the same method across tables tests dependence on a feature.",
+        "adaptation": "Identify the shared methods and explicitly state what was withheld.",
+        "limits": "No run-level pairing is printed. This cannot identify an additive contribution for each component.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The upper line groups methods while a second line repeats the coverage and width pair.",
+          "identity": "One pair per method describes a single setting. The caption identifies the change relative to Table 1.",
+          "transfer": "Retain an explicit setting label. Use the table to compare alternatives in parallel.",
+          "caution": "Reading across the methods as if they were successive states would invent a sequence and an attribution."
+        },
+        "grouping": "feature availability comparison against Table 1"
+      }
+    ],
+    "rationale": "Compare the named proposals at placement size. Supply an explicit reviewed decision."
+  },
+  "reason": "Compare the named proposals at placement size. Supply an explicit reviewed decision.",
+  "hierarchy": {
+    "focal": "When do the two approximations depart from the sampled pressure during the command and after it ends?",
+    "compress": [],
+    "context": "Assume the stated prior. Label only what changes."
+  }
+}

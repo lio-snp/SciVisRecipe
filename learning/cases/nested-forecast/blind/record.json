@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "choice.md": "b432e2147803d4f5ac6b5f1bf7fc5e85fc9d5a4bbe19acc96faf9ad8aebd5c87",
+    "data.json": "51c89edd6749d7f075ef932c5ff1698e9e4b5c6c839d062129e3ae4c6e7dfad7",
+    "draw.py": "393b78cb41a17264e64a1f50710c0b34e103920484bac885337c847a75032eb2",
+    "figure.pdf": "eeb92df4562d90ceeaecd0fffa00d8cf2ee33ff77bca0d0da7205a45ad5e3e18",
+    "figure.png": "f73dae31e93ee0b88c4683381b6b52fecafa7988ae5f00398c32ac586634ffab",
+    "figure.svg": "535b76918ea7a7e6221eaa8d85eceec058d786770bea881dc299f80803b0cc9d",
+    "review.json": "62d9f167cd20e41ab021de221c3e5b87a51ad4a2b49cc6dd8ac9f97aa4b6ad94"
+  },
+  "manifest": "04786418af8936b8bf274ad82b7914f5a332492be9df8ab57b1a5c9014b570fb",
+  "reveal": "ff74afbe6a743a34cfc4dbc86e8995e196b2c29430321347b9a11e8eb227ff28",
+  "status": "recorded, no quality or transfer verdict"
+}

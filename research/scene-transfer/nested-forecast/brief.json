@@ -1,0 +1,47 @@
+{
+  "claim": "Successively finer corrections build a spatial extension of a measured profile while the remainder on the observed sites is passed to the next stage.",
+  "prior": "A fitted contribution on the measured strip could be mistaken for the extrapolation.",
+  "gap": "Which output gets removed at sampled sites and which gets accumulated on the extension?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "tensor",
+    "model_module"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "axis_indices",
+    "extent",
+    "id_map"
+  ],
+  "evidence": "synthetic",
+  "known": [
+    "Only sites 0\u2013287 enter the spatial extrapolator. Remaining sites are illustration context only."
+  ],
+  "presentation": {
+    "entry": "A synthetic surface cross section extends 192 positions beyond the available 288 samples.",
+    "tension": "An error is passed on one grid while predictions add on the other.",
+    "basis": "Three stages each repeat three updates. Max pooling with widths 16, 3, 1 precedes a per-block shared MLP and separate linearly interpolated fit and extension heads. The latter use 5, 25, 192 knots, with equal contributions within each stage.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "forecast_components",
+      "pool_widths",
+      "interpolation_knots",
+      "residual_route"
+    ],
+    "background": "plain",
+    "density": "dense",
+    "ownership": [
+      "module",
+      "node"
+    ],
+    "placement": "double"
+  }
+}

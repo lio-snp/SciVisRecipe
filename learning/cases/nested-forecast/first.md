@@ -1,0 +1,10 @@
+# First read for a methods section
+
+I saw the four PNGs in numerical order, together. I had the general SciVisRecipe task brief and the methods-section question. I recognized the N-HiTS-style architecture and found the nested layout in 2 and 3 familiar. I had no source key or manuscript and cannot identify provenance from these images. Seeing 1 first likely helped me interpret the others.
+
+1. The long blue bypass and minus sign caught my eye. I could reconstruct both block updates immediately. The lower rows show how progressively finer forecasts contribute to the result. I had to switch from a single block to the whole model halfway down and infer the sum from the equation and row alignment.
+2. I saw the three colored stacks beside the plots first. The zooms explain how a concrete three-stack model nests blocks and splits into two heads. The repeated time boundary helps locate the prediction interval. The small interpolation icons leave the operation implicit, and I cannot see the assembled forecast as a curve.
+3. The colored stacks and dotted zooms again came first. The ellipses and variable indices make this the clearest statement of arbitrary stack and block counts. I had to trace faint arrows through the ellipses to distinguish subtraction from accumulation. The plots suggest different resolutions but give no pooling widths or knot counts.
+4. I first followed the orange curves into the two plus signs and down to the dark forecast. Then I could follow the blue residuals and inspect one block below. This best connects a specific nine-block configuration to the signal it constructs. “Linear to 288/192” could mean a learned projection or interpolation, and the curves lack a stated common vertical scale.
+
+**Keep 4** for explaining this implementation. I would spell out interpolation if intended and state how the traces are scaled. I would choose 3 for a general architecture definition, or 1 if the text derives the two recurrences. The fixed example in 4 loses the generality of 3 and the explicit running forecast update in 1.

@@ -1,7 +1,7 @@
 """Evidence and reading gates for structured body comparisons, after ordinary eligibility."""
 
 import re
-from math import isfinite
+from math import isclose, isfinite
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
@@ -13,7 +13,7 @@ else:
 
 VIEWS = load("comparisons")
 AUTOMATIC = {"absolute-series", "stage-levels", "signed-steps", "ratio-series", "interval-rows",
-             "prediction-bands", "rolling-pair", "selection-scope"}
+             "prediction-bands", "rolling-pair", "selection-scope", "event-response"}
 INPUTS = {"eligibility_flags", "reference_ids", "native_values"}
 READS = {
     "fixed": {"identity", "absolute", "magnitude"},
@@ -204,6 +204,37 @@ def valid_settings(settings):
     )
 
 
+def event_issues(c):
+    """A response cannot supply its own stimulus clock."""
+    event = c.get("event")
+    if (not isinstance(event, dict) or event.get("independent") is not True
+            or not all(isinstance(event.get(k), str) and event[k].strip().casefold()
+                       not in {"", "unknown", "none", "n/a"} for k in ("source", "unit"))):
+        return ["Supply the independent event schedule, provenance and time unit."]
+    start, stop = event.get("onset"), event.get("stop")
+    settings = c.get("settings")
+    if (not valid_settings(settings) or len(settings) != 1
+            or not all(type(t) in (int, float) and isfinite(t) for t in (start, stop))):
+        return ["Declare one sample schedule, onset and exclusive stop."]
+    xs = next(iter(settings.values()))
+    if not (start in xs and stop in xs and xs[0] < start < stop < xs[-1]):
+        return ["Align both event boundaries with samples and retain pre-event and recovery observations."]
+    if not all(isclose(b - a, xs[1] - xs[0], rel_tol=1e-8) for a, b in zip(xs, xs[1:])):
+        return ["Use a regular sampling grid."]
+    methods = c.get("methods")
+    if (not isinstance(methods, list) or len(methods) != 2
+            or not all(isinstance(m, str) and m.strip() and m.casefold() != "observed" for m in methods)
+            or len(set(methods)) != 2 or set(methods) != c["identity"].keys()):
+        return ["Name two predictions separately from the observed response."]
+    if (c["duty"] != "ablation" or c["variable"] != "time" or c["pairing"] == "none"
+            or c["measure"] != "absolute" or c["transform"] != "native" or c["direction"] != "target"
+            or c["reference"]["kind"] != "none" or c["eligibility"] != "none"
+            or c["uncertainty"] != "none" or c.get("annotations")
+            or not {"tracking", "event_timing", "recovery"} <= set(c["reading"]["primary"])):
+        return ["Use a paired native ablation with observed tracking, event timing and recovery."]
+    return []
+
+
 def scope_issues(c):
     """Bind every fixed run to a declared pool before looking at its scores."""
     methods, pools, fixed = c.get("methods"), c.get("configurations"), c.get("fixed")
@@ -392,6 +423,8 @@ def decide(task, candidates, blocked, use_feedback):
     layouts = "reading" in c
     studies = applied_studies()
     for mark, row in VIEWS.items():
+        if mark == "event-response" and (not layouts or "event_timing" not in needed):
+            continue
         if mark == "selection-scope" and (not layouts or "pointwise_best" not in needed):
             continue
         if c["question"] not in row["questions"] and mark != prior:
@@ -458,6 +491,8 @@ def decide(task, candidates, blocked, use_feedback):
             issues.append("No measured ordering for this reading")
         if c["measure"] in ("ratio", "difference", "contribution") and c["pairing"] == "none":
             issues.append("Missing comparison unit")
+        if mark == "event-response":
+            issues.extend(event_issues(c))
         if mark == "event-window" and c["variable"] != "time":
             issues.append("No observed event clock")
         if c["question"] not in row["questions"]:
@@ -508,6 +543,8 @@ def decide(task, candidates, blocked, use_feedback):
             records.append(assessment)
             if ok and avail is not None:
                 plan = recipe(c, mark, row)
+                if mark == "event-response":
+                    plan["evidence"] = task["evidence"]
                 plan["review_checks"] = [f["lesson"] for f in feedback]
                 if lesson:
                     plan["lesson"] = lesson

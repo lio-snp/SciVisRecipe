@@ -1,0 +1,24 @@
+{
+  "files": {
+    "data.json": "51c89edd6749d7f075ef932c5ff1698e9e4b5c6c839d062129e3ae4c6e7dfad7",
+    "history/E08.json": "dace4d07bb9085cbcf90fbfed61de1fc02d407a9bd639001125a53af2adc36af",
+    "history/E08.png": "1b82cf3eed68770ad1ba0f2da9a0850d0a5356fd15fd9e96df75a557ee198b73",
+    "history/E10.json": "9701241bbade35fe2bc9e9d1829860551626cc483069c915fdf2db69c024ddc0",
+    "history/E10.png": "ac0430690e5149b061ae84c5dd0e7592e448aab3c79a9a0ec23767bcda5a71d4",
+    "history/E16.json": "66b26b56a976b063241dc2fdceaf847c083c028af78114ce2042135ae041a56f",
+    "history/E16.png": "1ba3c11c3754dcc867f3e11243ab686a98db3e2a9bca38ad1ca00c932bf70baf",
+    "history/E18.json": "5bb38ceac99cb5139d2873668e0c20bae87b417901f970201b11ae39ac8438da",
+    "history/E18.png": "c3c7a2d9638d9670fa1afbf66327cbffffe3b1322081d4671f8ed8b5b164b897",
+    "history/preferences.json": "f409c15040151c29e7ec5d135394d6bd3cc074c3b16842367327e2325249d7f5",
+    "intent.json": "7dd90bfbebf3c25dc56470e9e0014f2e3610d591ffcf7ab82fac2657535b516e",
+    "problem.md": "c1b223a20c40c50446c9c284a0e026de8beb621646d32158d5fe37eebe1a94e7",
+    "questions.json": "3763f3664d54b94c0020d323fc2d477f8d673ab79f1e17d62b99949f7db9bd08",
+    "request-1.json": "c1cb6a75c8c54e6da622407622247e616b1bc4ca9d99706fe705cc00850b2da7"
+  },
+  "requested": [
+    "E08",
+    "E16",
+    "E10",
+    "E18"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "action": "Draw the mapped operation with its actual objects first. Preserve the transition from the source, then add secondary readings without displacing it.",
+  "reference": "history/E17.png",
+  "focus": "source-focus.png",
+  "goal": "A figure is warranted to explain which differences in temporal attention disappear when three windows are standardized separately and which distinctions return when each window's mean and spread are supplied again.",
+  "secondary": "Let readers trace each window's local statistics to the corresponding query-to-key probabilities under each treatment.",
+  "scene": {
+    "lead": "E17",
+    "entry": {
+      "source": "Three releases with distinct markers occupy one potential field.",
+      "target": "Three windows with distinct markers occupy one plot on a common value scale and relative time axis. Each retains its original start, mean and population spread."
+    },
+    "operation": {
+      "source": "The same time guide intersects the separate signed states and the coincident A and B potential histories in stacked readouts.",
+      "target": "Select relative query 3 in all three windows. Read its row across the corresponding maps and compare probabilities over the same key times in aligned raw, standardized and conditioned plots. Use a common vertical probability scale and align a guide at key 3."
+    },
+    "consequence": {
+      "source": "A and B reach opposite minima while the two histories of potential end on one joint trace. The central release remains a separate case.",
+      "target": "The three standardized arrays coincide exactly. The final conditioned readout shows three distinct profiles with different concentrations. Its terminal objects are the actual conditioned probabilities for each window."
+    },
+    "source_box": [
+      0.696,
+      0.108,
+      0.951,
+      0.866
+    ],
+    "target_box": [
+      0.738,
+      0.115,
+      0.985,
+      0.9
+    ],
+    "without_labels": "Three traces share the same phase but differ in level and amplitude. The aligned comparison shows three profiles, one coincident profile with three identical maps, then three profiles again. The final peaks do not duplicate the raw peaks.",
+    "secondary_home": "Place window starts and local statistics beside the waveform key, and keep the nine full query-by-key arrays between the waveforms and the selected-query readouts. Leave equations and performance evidence in the manuscript."
+  },
+  "check_before_drawing": {
+    "trace": "Follow one actual example through every arrow. Apply only the operation shown. Check identities, units, scale and origin against the destination. Show any extra change of reference explicitly or keep the original scale.",
+    "preserve": "Each 24-sample window contains the same two-cycle waveform up to location and scale. Its sample order and query and key times stay fixed across treatments.",
+    "guard_against": "Conditioning exactly recovers the raw weights, or these synthetic affinities establish an accuracy gain for a trained forecaster."
+  }
+}

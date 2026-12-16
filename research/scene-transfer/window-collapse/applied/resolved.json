@@ -1,0 +1,37 @@
+{
+  "version": "window-collapse@1",
+  "via": "indexed-coupling",
+  "reference": [
+    "nst-attention"
+  ],
+  "placement": "double",
+  "binding": {
+    "starts": [
+      24,
+      72,
+      144
+    ],
+    "means": [
+      -0.32999999999999996,
+      9.25185853854297e-18,
+      0.32
+    ],
+    "sd": [
+      0.12966911519503477,
+      0.2674425555429218,
+      0.3971116707379565
+    ],
+    "max_window_range": [
+      0.03243976,
+      0.0,
+      0.08029179
+    ],
+    "common_max": 0.18015533
+  },
+  "size_pt": [
+    385,
+    144
+  ],
+  "dpi": 216,
+  "input_sha256": "b48dac1dcf5080257f7ea777e1c3f60f2eded0d5ba4317d5e6b2c0647f180de1"
+}

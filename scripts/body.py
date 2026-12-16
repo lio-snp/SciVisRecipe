@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from shutil import copytree
 
 if TYPE_CHECKING or __package__:
-    from . import render, ratio_view, traces, stages, band_views, selection_scope
+    from . import render, ratio_view, traces, stages, band_views, selection_scope, events
     from .planning import select
 else:
     import render
@@ -20,6 +20,7 @@ else:
     import traces
     import band_views
     import selection_scope
+    import events
     from planning import select
 
 from matplotlib.text import Text
@@ -162,6 +163,7 @@ def intervals(plan, rows, spec):
 
 
 DRAW = {
+    "event-response": events.draw,
     "selection-scope": selection_scope.draw,
     "ratio-series": ratio_view.draw,
     "signed-steps": signed_steps,
@@ -335,6 +337,8 @@ def generate(brief, data, out, *, preview=None, decision=None):
             caption = plan["reading"]["caption"] + " " + plan["support"]
             if plan["mark"] in ("prediction-bands", "rolling-pair"):
                 caption = band_views.caption(plan, page.used)
+            elif plan["mark"] == "event-response":
+                caption = events.caption(plan)
             elif plan["mark"] == "selection-scope":
                 caption = selection_scope.caption(plan, page.used)
             elif plan["mark"] == "absolute-series" and plan.get("variant") == "sampled":

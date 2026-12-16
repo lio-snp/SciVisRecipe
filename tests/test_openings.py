@@ -14,6 +14,8 @@ from scripts.scene import render
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "research/scene-transfer"
 ROUTES = {
+    "window-collapse": ("indexed-coupling", "nst-attention", "time_index"),
+    "nested-forecast": ("typed-flow", "nhits-stack", "extent"),
     "causal-path": ("typed-flow", "tcn-elements", "extent"),
     "cycle-fold": ("indexed-coupling", "timesnet-fold", "time_index"),
     "crop-join": ("typed-flow", "unet-1", "extent"),
@@ -72,6 +74,25 @@ class OpeningTests(unittest.TestCase):
             spec["observables"] = spec["entry"]
             with self.assertRaisesRegex(ValueError, "observables"):
                 select(task)
+
+    def test_unpaired_windows_and_incompatible_grids_block_drawing(self):
+        from importlib import import_module
+
+        windows = import_module("learning.cases.window-collapse.draw").describe
+        data = read(CASES / "window-collapse/data.json")
+        with self.assertRaisesRegex(ValueError, "disjoint"):
+            windows(**dict(data, starts=[24, 26, 144]))
+        data["weights"]["raw"][0][0][0] += .01
+        with self.assertRaisesRegex(ValueError, "mass"):
+            windows(**data)
+        stacks = import_module("learning.cases.nested-forecast.draw").describe
+        data = read(CASES / "nested-forecast/data.json")
+        with self.assertRaisesRegex(ValueError, "192"):
+            stacks(**dict(data, origin=289))
+        with self.assertRaisesRegex(ValueError, "knot counts"):
+            stacks(**dict(data, knot_counts=[5, 5, 192]))
+        total = stacks(**data)[1]["forecast"]
+        self.assertEqual(total, list(map(sum, zip(*data["contributions"]))))
 
     def test_causal_reach_preserves_gaps_and_stops_at_padding(self):
         from importlib import import_module

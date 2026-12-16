@@ -363,5 +363,29 @@
     "parents": [],
     "reason": "Check the actual predecessor set separately from the span, then trace the bypass into a sum at one address.",
     "artifact": "learning/cases/causal-path/recipe.json"
+  },
+  {
+    "ref": "window-collapse@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Keep a parent record, then follow a colored window through a matched row of maps. Use the same weight range. If exact equality matters, extract a common query for a second reading.",
+    "artifact": "learning/cases/window-collapse/recipe.json"
+  },
+  {
+    "ref": "nested-forecast@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Pair each component with a stack. Expand just one stack and one block. Trace a bypass to minus and a separate head to plus. Show the summed curve when assembly is the question.",
+    "artifact": "learning/cases/nested-forecast/recipe.json"
+  },
+  {
+    "ref": "event-tail@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [{"ref": "sample-trace@1", "kind": "adapt"}],
+    "reason": "Give the intervention its own strip under a shared clock. Preserve the later deviations and reversals. Repeat observations only if the three paths occlude each other.",
+    "artifact": "learning/cases/event-tail/recipe.json"
   }
 ]

@@ -1,0 +1,205 @@
+{
+  "task": {
+    "claim": "Gain and offset in an optical scan can change local similarity weights even when the repeating shape stays the same.",
+    "prior": "Within-window standardization makes the detector response easier to compare.",
+    "gap": "Which differences disappear when each excerpt is centered and scaled, and which return when its level and spread are used again?",
+    "position": "introduction",
+    "role": "explain_mechanism",
+    "relation": "identity",
+    "audience": "general",
+    "purpose": "research",
+    "objects": [
+      "time_series",
+      "matrix"
+    ],
+    "inputs": [
+      "time_index",
+      "values",
+      "axis_indices",
+      "links",
+      "id_map",
+      "shared_frame"
+    ],
+    "evidence": "synthetic",
+    "known": [
+      "Readings use a common sampling clock. Each query has 24 candidate keys."
+    ],
+    "presentation": {
+      "entry": "Three stretches of a continuous optical scan with increasing detector gain.",
+      "tension": "Different offsets and amplitudes can produce indistinguishable local associations.",
+      "basis": "Synthetic readings at 192 ticks. Each 24-sample excerpt supplies paired row-normalized weights before and after scaling and after reuse of its statistics.",
+      "materials": [
+        "vector"
+      ],
+      "observables": [
+        "window_starts",
+        "query_key_weights",
+        "normalization_statistics"
+      ],
+      "background": "plain",
+      "density": "sparse",
+      "ownership": [
+        "callout",
+        "emphasis"
+      ],
+      "placement": "double"
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "indexed-coupling",
+      "profile": "motivation",
+      "layout": "indexed_pair",
+      "reading": {
+        "order": [
+          "named rows and columns",
+          "selected entries",
+          "corresponding links"
+        ],
+        "gate": "Check both indices and every nonzero contribution. Keep any changes of order visible."
+      },
+      "focus": "Highlight an indexed entry and follow its two indices into the corresponding link or observable pattern.",
+      "perspective": "relational",
+      "fit": {
+        "relation": "identity",
+        "role": "explain_mechanism",
+        "objects": [
+          "matrix"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "axis_indices",
+          "id_map",
+          "links",
+          "values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 0,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "matrix",
+          "job": "Expose a selected relation inside an indexed array.",
+          "binding": [
+            "matrix"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Name axis order, shape, units and slice. Preserve signed versus unsigned scales. Distinguish masked entries from zero.",
+          "variants": [
+            "sparse cell map",
+            "aligned tensor slices",
+            "matrix with dimension braces"
+          ],
+          "output": "Indexed cell or tensor slice"
+        },
+        {
+          "component": "mapping",
+          "job": "Recover a source object after a change of representation.",
+          "binding": [
+            "matrix"
+          ],
+          "source": "user-ref-04",
+          "preserve": "Carry indices through permutations. Show one-to-many links explicitly. Use an unheaded leader for identity.",
+          "variants": [
+            "matching keyed marks",
+            "paired guides",
+            "lookup strip"
+          ],
+          "output": "Cross-view correspondence"
+        }
+      ],
+      "omit": [],
+      "avoid": "Show index permutations explicitly. A nonzero entry alone does not establish influence.",
+      "visual_guidance": {
+        "composition": "stylebook/compositions/indexed-coupling.svg",
+        "components": {
+          "matrix": "stylebook/primitives/matrix.svg",
+          "mapping": "stylebook/micro/mapping.svg"
+        },
+        "related_micro": [
+          "node-to-cell"
+        ],
+        "proposed_recipes": [
+          "port-direction"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "sample-correspondence",
+      "missing": [
+        "representation",
+        "sample_ids",
+        "samples"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [],
+  "evidence": "synthetic",
+  "reason": "Ranked by shared objects, focal inputs, section, reader and applicable feedback.",
+  "hierarchy": {
+    "focal": "Which differences disappear when each excerpt is centered and scaled, and which return when its level and spread are used again?",
+    "compress": [
+      "Readings use a common sampling clock. Each query has 24 candidate keys."
+    ],
+    "context": "Within-window standardization makes the detector response easier to compare."
+  },
+  "presentation": {
+    "entry": "Three stretches of a continuous optical scan with increasing detector gain.",
+    "tension": "Different offsets and amplitudes can produce indistinguishable local associations.",
+    "basis": "Synthetic readings at 192 ticks. Each 24-sample excerpt supplies paired row-normalized weights before and after scaling and after reuse of its statistics.",
+    "compress": [
+      "Readings use a common sampling clock. Each query has 24 candidate keys."
+    ],
+    "lettering": {
+      "callout": "open",
+      "emphasis": "side"
+    },
+    "views": [
+      {
+        "view": "window-collapse",
+        "via": "indexed-coupling",
+        "expand": "Keep a parent record, then follow a colored window through a matched row of maps. Use the same weight range. If exact equality matters, extract a common query for a second reading.",
+        "loss": "Require three ordered disjoint 24-sample windows of a nonconstant record and comparable normalized weights. A similar texture does not prove equal weights or accuracy.",
+        "references": [
+          "nst-attention"
+        ],
+        "layers": {
+          "L1": [
+            "scientific"
+          ],
+          "L2": [
+            "trajectory",
+            "matrix"
+          ],
+          "L3": [
+            "mapping"
+          ],
+          "L4": [
+            "indexed-coupling"
+          ],
+          "L5": [
+            "window-collapse@1"
+          ]
+        },
+        "version": "window-collapse@1",
+        "example": "learning/cases/window-collapse/full/figure.svg",
+        "checks": [
+          "Keep a parent record, then follow a colored window through a matched row of maps. Use the same weight range. If exact equality matters, extract a common query for a second reading."
+        ]
+      }
+    ],
+    "scope": "Unranked precedents. Inspect sources and verify rights, values and object identities."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "claim": "Gain and offset in an optical scan can change local similarity weights even when the repeating shape stays the same.",
+  "prior": "Within-window standardization makes the detector response easier to compare.",
+  "gap": "Which differences disappear when each excerpt is centered and scaled, and which return when its level and spread are used again?",
+  "position": "introduction",
+  "role": "explain_mechanism",
+  "relation": "identity",
+  "audience": "general",
+  "purpose": "research",
+  "objects": [
+    "time_series",
+    "matrix"
+  ],
+  "inputs": [
+    "time_index",
+    "values",
+    "axis_indices",
+    "links",
+    "id_map",
+    "shared_frame"
+  ],
+  "evidence": "synthetic",
+  "known": [
+    "Readings use a common sampling clock. Each query has 24 candidate keys."
+  ],
+  "presentation": {
+    "entry": "Three stretches of a continuous optical scan with increasing detector gain.",
+    "tension": "Different offsets and amplitudes can produce indistinguishable local associations.",
+    "basis": "Synthetic readings at 192 ticks. Each 24-sample excerpt supplies paired row-normalized weights before and after scaling and after reuse of its statistics.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "window_starts",
+      "query_key_weights",
+      "normalization_statistics"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "callout",
+      "emphasis"
+    ],
+    "placement": "double"
+  }
+}
