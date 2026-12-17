@@ -87,6 +87,8 @@ def collect(read):
             condition=route["transfer"],
             limit=study["limit"],
         )
+    for name, decision in index.get("decisions", {}).items():
+        rows[name]["details"]["decision"] = decision
     return rows
 
 
@@ -113,8 +115,8 @@ def browse(question, inspect=(), atlas=False):
             inspect={key: pool[key] for key in inspect},
             next_step="Open each local image or follow the cited paper page. Map the invariant and operation. "
             "Reject incompatible readings. "
-            "Compare a different organizing principle. For an explanation, reopen the strongest fitting image "
-            "and draw its visible operation with the new objects first. Protect exact lookup when that is "
+            "Render an independent, a precedent-led and a combined alternative. Inspect the primary region "
+            "alone and removed. Compare style, end result, lost reading and fallback. Protect exact lookup when that is "
             "the primary task. Check evidence separately.",
         )
     return dict(

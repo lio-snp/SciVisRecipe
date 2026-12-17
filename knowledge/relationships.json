@@ -232,5 +232,70 @@
       "perspective": "temporal",
       "state": "candidate"
     }
+  },
+  "decisions": {
+    "prediction-bands": {
+      "problem": "Filled ranges from different models hide each other.",
+      "requires": "The same samples must remain visible inside each interval.",
+      "breaks": "Two thin lines differ briefly and the distance itself matters. Repeating a whole record costs the important pixels.",
+      "alternative": "Overlay at true duration and expand the difference on a labeled scale.",
+      "appearance": "Carry the quiet observation marks and common limits. Drop the repeated frame if occlusion has gone."
+    },
+    "rolling-pair": {
+      "problem": "Two quantities follow the same evolving regime.",
+      "requires": "A shared clock and paired conditions allow a vertical check.",
+      "breaks": "A tall excursion compresses the only important contrast.",
+      "alternative": "Keep one overview and enlarge that contrast.",
+      "appearance": "Use a quiet axis, method ink consistent across rows and a guide only for a meaningful threshold."
+    },
+    "event-response": {
+      "problem": "The main distinction continues beyond the event.",
+      "requires": "The event is known independently of the curves.",
+      "breaks": "A small within-event difference vanishes at full extent.",
+      "alternative": "Leave the parent clock intact. Expand the small error with separate, explicit ticks.",
+      "appearance": "A timing mark costs less space than a second copy of each signal. Reserve color for identity or timing."
+    },
+    "causal-path": {
+      "problem": "A bypass can be confused with a transformed path.",
+      "requires": "The reader must reproduce the operation at a junction.",
+      "breaks": "An enlarged operator displaces the terminal result that the paragraph needs.",
+      "alternative": "Lead with the assembled object and attach a small detail only at the ambiguous operation.",
+      "appearance": "Use line continuity and one marked junction. Distinguish roles through shapes before adding any tint."
+    },
+    "nested-forecast": {
+      "problem": "A repeated model and its contribution live at different scales.",
+      "requires": "One component can be tracked from source to joined output.",
+      "breaks": "The reader needs a sum but the diagram ends at separate operands.",
+      "alternative": "Put the terminal trace next to its contributors. Move recursion to the derivation.",
+      "appearance": "Carry one accent across the instance and its detail. Subordinate outlines to the actual traces."
+    },
+    "channel-sum": {
+      "problem": "An output at one address depends on several inputs.",
+      "requires": "Registration and an actual reduction are defined.",
+      "breaks": "Concatenation preserves both entries, or the operands have incompatible grids.",
+      "alternative": "Show the two pieces side by side at the join and trace them forward.",
+      "appearance": "Align corresponding entries and isolate the result by space or weight. Never import a lookup table into an explanation just because the example used numbers."
+    },
+    "crop-join": {
+      "problem": "A local feature bypasses a bottleneck and remains separately addressable after joining.",
+      "requires": "Channel concatenation and the correspondence of individual items are known.",
+      "breaks": "Summation removes identity, or a global descriptor has no spatial address of its own.",
+      "alternative": "For broadcasting, show one shared descriptor reused at several different addresses. Drop any invented spatial crop.",
+      "appearance": "Use width or adjoining strips for channel provenance. Separate an unchanged copy from a learned transform by line semantics."
+    },
+    "window-collapse": {
+      "problem": "Similar shape can conceal different origins.",
+      "requires": "A sample can be followed across a transformation.",
+      "breaks": "Repeating all numeric details would displace the source signal.",
+      "alternative": "Keep the parent observation visible and show a selected slice. Move lookup values outside the image.",
+      "appearance": "Restrict accents to stable sample identities, let the structure carry the grouping and preserve continuous shading when quantitative."
+    },
+    "paired-order": {
+      "problem": "The order changes when the evaluation condition changes.",
+      "requires": "The candidates and pairing units remain comparable.",
+      "breaks": "Endpoint ranks conceal the evolution or the duration of a reversal.",
+      "alternative": "Keep the underlying trajectories. A signed gap can expose the switch if the zero line and direction are explicit.",
+      "appearance": "Directly join the same identity, let the crossing carry the claim, and avoid encoding ranks with a different decorative color per region."
+    }
   }
 }

@@ -86,6 +86,10 @@ def export_history(folder, revision, exclude):
             and not blocked(row["targets"], row["lesson"], row["applies"], row["exclude"])
         ):
             taste[row["id"]] = {k: row[k] for k in ("lesson", "applies", "exclude")}
-    packet = dict(examples=catalog, preferences=taste)
+    design = read("knowledge/design.json")
+    # Preserve real project choices without exporting the target manuscript.
+    style = {k: design[k] for k in ("type_profiles", "marks", "palettes")}
+    style["families"] = design["typography"]["families"]
+    packet = dict(examples=catalog, preferences=taste, style=style)
     (folder / "index.json").write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n")
     return dict(revision=revision, examples=origins, excluded_families=sorted(hidden))
