@@ -37,7 +37,13 @@ The local inventory joins scene readings, applied comparison lessons and complet
 
 ### Carry the operation into the first drawing
 
-Decide which question gets the main scene before browsing. An example with exact indices can still be asking why a new representation helps. For an explanation, locate where the chosen precedent makes the change visible. Keep it open and design that part first with the new data. Preserve the relationship among the parts even if you replace the material or projection. A path through one shared scene can do this. A familiar pair of input and output plots can leave the critical transition to the reader.
+State an unaided proposal before search. Read the source's `details.decision` when available. What visual obstruction did this choice remove? Which premises still hold? A filled interval can obscure a second interval. Two thin predictions may need precisely the overlap that separate panels remove. Carry the matched outcomes across both tasks. Let the evidence decide about panels.
+
+For a new drawing compare three equally supported candidates on the same data and canvas. Develop the unaided proposal. Give the strongest precedent a serious attempt, including its typography, density and visual hierarchy. Select or recombine the useful elements in a third, materially different approach. Where no precedent fits, document the failed condition and try a competing interpretation. No preference vote or score is assigned by the search.
+
+Look at each proposed main scene alone, then cover it. The first view should reveal the primary relation through to its result. The second should lose that relation. If the reader can still give the full answer, the large element may only support a secondary task. Keep this a design judgment. Compare the lost reading, evidence cost, exact scale and visual character before selecting. A control that already contains a feature cannot establish benefit from retrieval.
+
+Use the project's type profiles and actual font files. Compare line weight, gaps, text density and the role of color to an opened source. Make one choice per semantic role. A light field grouping a whole branch differs from individually dressing every operator. For a motivation or system overview, move numeric lookup outside the artwork unless its arrangement is itself the scientific object. No policy excludes scientific matrices or necessary grouping.
 
 For example, the [sensor exercise](../learning/three-stages.md#what-the-agent-led-replay-caught) showed both neighbors but left the act of regrouping implicit. Keep a traceable sample in the portion being rearranged, show the alignment, then follow the two emerging directions. A short index key can handle verification. When the reader actually needs an address, an indexed map may already do the job.
 

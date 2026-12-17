@@ -38,12 +38,28 @@ Match model, data, budget, tools and size. A and B initially receive exactly the
 }
 ```
 
-**Start the first drawing from the strongest applicable visual argument.** With the prior image open, mentally replace its scientific objects with the new ones. Follow one of them through the arrangement. Preserve the perceptual work of the original, including the transition, the relative prominence of the parts and what the reader can see before checking numbers. Remove features that would misstate the science. Compare a simpler alternative. If lookup is secondary, move it to a key, a local mark, a caption or a table before sacrificing the operation. If lookup is primary, protect the scale and identities first. Reject an attractive precedent if it implies data or structure the new task lacks.
+### Three rendered options
 
-Before drawing, B returns `plan.json`. The following is a schema example, never a suggested answer. Use actual image keys. Use `null` when no scoped preference applies. Explain a missing or empty library in the plan.
+Include an `unaided` proposal in the locked B intent. Match general author constraints and candidate budgets for A and B. Give neither side any target-specific visual hints. Before the reveal both arms render `options/{one,two,three}.{png,pdf}` on the same canvas at the same resolution. Keep editable code. A develops three independent alternatives. B develops its initial proposal, a substantial precedent-led attempt, and a selective synthesis or departure. They should differ in what is followed, how objects are arranged or which evidence leads. Save first proofs before repair. Do not substitute three colorways. Never use invalid science for variety.
+
+B inspects the released images, their decision records and `history/style.json`. Name the obstruction a source solved, when it recurs, when to abandon that form and what can replace it. Check at least one actual sample. Explain how faces, math, weight, spacing, color and density carry a visible reading. The historical images are earlier studies. A faithful reconstruction and a target-paper inspection are distinct evidence.
+
+Before selecting, write `options.json` keyed by `one`, `two`, `three`. Each entry contains `idea`, `cost`, `style`, `sources` (requested IDs), `focus` (unit bounds from top left) and `result` (a unit point on the visual consequence). Use no sources for one. When two cannot use a source, explain `no_fit`. Choose a region that includes the outcome and requires a real tradeoff.
+
+Run `python3 scripts/rehearse.py compare "$run" B`. Open all six files under `checks/`. Ask what the main region shows in isolation and what is lost on removal. The full caption may identify conditions. A view that only exposes the auxiliary mechanism fails. The gate records this judgment and checks containment, format, reported PDF faces and candidate integrity. It cannot verify understanding, typography or authorship. Simple PDF resources are read like the project renderer. Use a readable embedded-font export and inspect the rendered page. A deliberate exception to the DejaVu Sans fallback check requires a scoped `font-exception.md`. Source replications remain separate.
+
+After these checks B writes `plan.json`. Explain any missing history and allow rejection of all sources. The following example shows the fields. Match the target bounds to the selected option.
 
 ```json
 {
+  "selected": "two",
+  "style_evidence": "What actual spacing, type and color choices survived?",
+  "history_delta": "What did history change beyond the pre-search idea?",
+  "reverse": {
+    "one": {"alone":"Reading", "removed":"Loss", "answers":false, "verdict":"Reason"},
+    "two": {"alone":"Reading", "removed":"Loss", "answers":true, "verdict":"Reason"},
+    "three": {"alone":"Reading", "removed":"Loss", "answers":true, "verdict":"Cost"}
+  },
   "first_read": "Which objects should readers follow first, and why?",
   "alternative": "Which other organization is plausible and what would it cost?",
   "tradeoff": "Which reading wins the space and which becomes harder?",
@@ -75,9 +91,9 @@ Before drawing, B returns `plan.json`. The following is a schema example, never 
 
 Account for each requested image with `use` or `reject` and `composition` or `detail`. Choose the lead among compositions actually used. If none fit, set `scene` to `null` and supply `no_scene_reason`. Detail-only borrowing and rejecting every example remain valid. The three roles can share a single coordinate system or occupy different parts of one object. They never prescribe a panel count or perspective. For each box mark the region that carries the operation as `[left, top, right, bottom]` in fractions of the full image, measured from its upper left. Choose bounds from this drawing. The sample bounds above have no special meaning.
 
-Run `python3 scripts/rehearse.py plan "$run" B`. When a scene transfers, the same designer now opens `compose.json`, the named full image and `source-focus.png`. Before rendering, follow one real item through the planned marks. Apply only the operation on each arrow. Does it land at the stated position with the same units and origin? If another change of reference is needed, show it or retain the old axis. Start the actual drawing with this mapped relationship at the intended scale. Then fit the secondary reading. Preserve the first successful render, even if the operation did not survive. Repeat for B-old when present.
+Run `python3 scripts/rehearse.py plan "$run" B`. When a scene transfers, the same designer now opens `compose.json`, the named full image and `source-focus.png`. Trace the selected marks through to the terminal object. With no fit, preserve the failed alternatives. If none answers the question, keep the incomplete round and start a fresh private run. Never change a locked region to improve its verdict.
 
-Each designer saves `choice.md` with the need for a figure, alternative, tradeoff, external caption, limitations and possible recognition, plus an editable source and `figure.png`. Keep a justified table or prose recommendation if the figure adds nothing. Render the proposed placement for comparison or leave the visual exercise incomplete. Freeze each arm independently. Never repair the initial designs in place.
+Copy the selected files unchanged as `figure.png` and `figure.pdf`. Save `choice.md` with an external caption, limits, recognition and alternative costs. A also saves all three options and the editable source. Record substantive differences and preflight corrections separately. If the paper needs only a table or a sentence, report that outcome without claiming a complete visual comparison.
 
 ```sh
 python3 scripts/rehearse.py freeze "$run" A

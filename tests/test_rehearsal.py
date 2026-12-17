@@ -20,7 +20,7 @@ class RehearsalTest(unittest.TestCase):
         self.brief.write_text("How do different periods change neighbors at the same phase?")
 
     def prepare(self, *exclude):
-        rehearse.prepare(self.root, self.brief, list(exclude))
+        rehearse.prepare(self.root, self.brief, list(exclude), competition=False)
         return rehearse.checked(self.root)["B"]["history"]
 
     def intent(self, priority="explain"):
@@ -235,3 +235,66 @@ class RehearsalTest(unittest.TestCase):
         path.write_text(json.dumps(design))
         rehearse.plan(self.root, "B")
         self.assertIn("exact lookup", (self.root / "B/compose.json").read_text())
+
+    def competition(self):
+        rehearse.prepare(self.root, self.brief, ["wire-test"])
+        folder = self.root / "B"
+        key = next(iter(rehearse.checked(self.root)["B"]["history"]["examples"]))
+        rehearse.save(folder / "intent.json", dict.fromkeys(
+            ("reader_task", "invariant", "change", "false_reading", "evidence", "secondary",
+             "unaided", "priority"), "explain"))
+        rehearse.intent(self.root, "B")
+        self.request(key)
+        (folder / "options").mkdir()
+        options = {}
+        for i, name in enumerate(rehearse.OPTIONS):
+            stem = folder / "options" / name
+            Image.new("RGB", (32, 24), (i * 60, 0, 0)).save(stem.with_suffix(".png"))
+            # An export-header fixture tests the same limited resource check as render.py.
+            stem.with_suffix(".pdf").write_bytes(b"%PDF-1.4\n/MediaBox [0 0 32 24] /BaseFont /ABCDEF+Fixture\n")
+            options[name] = dict(idea=name, cost="duration", style="stroke encodes split",
+                                 sources=[key] if i else [], focus=[.25, 0, .75, 1], result=[.5, .6])
+        rehearse.save(folder / "options.json", options)
+        return folder, key
+
+    def test_containment_and_default_font_substitution(self):
+        folder, _ = self.competition()
+        path = folder / "options.json"
+        options = json.loads(path.read_text())
+        options["one"]["result"] = [.8, .2]
+        path.write_text(json.dumps(options))
+        with self.assertRaisesRegex(ValueError, "Outcome outside"):
+            rehearse.compare(self.root, "B")
+        (folder / "options/three.pdf").write_bytes(b"%PDF-1.4\n/BaseFont /ABCDEF+DejaVuSans")
+        with self.assertRaisesRegex(ValueError, "Unexplained"):
+            rehearse.compare(self.root, "B")
+
+    def test_compare_preserves_all_options_even_when_history_loses(self):
+        import shutil
+
+        folder, key = self.competition()
+        rehearse.compare(self.root, "B")
+        with Image.open(folder / "checks/one-removed.png") as im:
+            self.assertEqual(im.getpixel((14, 5)), (255, 255, 255))
+            self.assertEqual(im.getpixel((2, 5)), (0, 0, 0))
+        self.choose(key)
+        path = folder / "plan.json"
+        plan = json.loads(path.read_text())
+        plan.update(selected="one", style_evidence="line weight", history_delta="no transfer",
+                    reverse={k: dict(alone="order", removed="lost", answers=False, verdict="miss")
+                             for k in rehearse.OPTIONS})
+        path.write_text(json.dumps(plan))
+        with self.assertRaisesRegex(ValueError, "selected focus"):
+            rehearse.plan(self.root, "B")
+        plan["reverse"]["one"]["answers"] = True
+        path.write_text(json.dumps(plan))
+        rehearse.plan(self.root, "B")
+        self.draw("B")
+        shutil.copy(folder / "options/one.pdf", folder / "figure.pdf")
+        with self.assertRaisesRegex(ValueError, "selected candidate"):
+            rehearse.freeze(self.root, "B")
+        shutil.copy(folder / "options/one.png", folder / "figure.png")
+        rehearse.freeze(self.root, "B")
+        (folder / "options/two.png").write_bytes(b"replaced")
+        with self.assertRaisesRegex(ValueError, "Changed input"):
+            rehearse.checked(self.root)

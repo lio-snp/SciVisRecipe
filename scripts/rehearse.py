@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -40,7 +41,7 @@ def snapshot(folder):
     return files
 
 
-def prepare(root, brief, exclude, at="HEAD", old=None, data=None):
+def prepare(root, brief, exclude, at="HEAD", old=None, data=None, *, competition=True):
     require(not root.resolve().is_relative_to(ROOT), "Use a private directory outside the repository")
     require(exclude and brief.read_text().strip(), "Provide the problem and withheld families")
     current = commit(at)
@@ -67,7 +68,7 @@ def prepare(root, brief, exclude, at="HEAD", old=None, data=None):
             history = export_history(pool, revision, exclude)
             history["sha256"] = snapshot(pool)
         manifest[arm] = dict(inputs=snapshot(folder), history=history)
-    save(root / "manifest.json", dict(exclude=exclude, arms=manifest))
+    save(root / "manifest.json", dict(exclude=exclude, arms=manifest, competition=competition))
 
 
 def checked(root):
@@ -117,6 +118,8 @@ def intent(root, arm):
     reasoning = json.loads((folder / "intent.json").read_text())
     nonempty(reasoning, ["reader_task", "invariant", "change", "false_reading", "evidence", "secondary"])
     require(reasoning.get("priority") in ("explain", "lookup"), "Name the primary reading before search")
+    if competing(root):
+        nonempty(reasoning, ["unaided"])
     prompts = {key: item["reading"] for key, item in packet["examples"].items()}
     save(folder / "questions.json", prompts)
     save(root / f"{arm}.step-intent.json", dict(files=snapshot(folder)))
@@ -141,6 +144,7 @@ def inspect(root, arm):
     if number == 1:
         history.mkdir()
         save(history / "preferences.json", packet["preferences"])
+        save(history / "style.json", packet["style"])
     for key in requests:
         save(history / f"{key}.json", packet["examples"][key])
         (history / f"{key}.png").write_bytes((pool / f"{key}.png").read_bytes())
@@ -168,6 +172,113 @@ def crop(source, box, destination):
             proof_image.save(out, format="PNG")
 
 
+OPTIONS = ("one", "two", "three")
+
+
+def competing(root):
+    """Earlier frozen studies never had a candidate round."""
+    return json.loads((root / "manifest.json").read_text()).get("competition", False)
+
+
+def candidate_proofs(folder):
+    """Audit simple PDF exports as in render.py. Do not infer a font from its appearance."""
+    proofs: dict[str, dict] = {}
+    for name in OPTIONS:
+        stem = folder / "options" / name
+        with Image.open(stem.with_suffix(".png")) as image:
+            require(image.format == "PNG", "Supply a rendered option")
+            pixels = hashlib.sha256(image.convert("RGB").tobytes()).hexdigest()
+            size = image.size
+        pdf = stem.with_suffix(".pdf").read_bytes()
+        faces = sorted(set(re.findall(rb"/BaseFont\s*/(?:[A-Z]+\+)?([^\s/<>()\[\]]+)", pdf)))
+        names = [face.decode("ascii") for face in faces]
+        require(pdf.startswith(b"%PDF-") and names, "Export a PDF with inspectable font resources")
+        if any("dejavusans" in face.lower() for face in names):
+            require((folder / "font-exception.md").is_file()
+                    and (folder / "font-exception.md").read_text().strip(),
+                    "Unexplained DejaVu Sans. Resolve substitution or document a deliberate exception")
+        boxes = re.findall(rb"/MediaBox\s*\[([^\]]+)\]", pdf)
+        require(len(boxes) == 1, "Use individual single-page PDF exports with a direct MediaBox")
+        x0, y0, x1, y1 = map(float, boxes[0].split())
+        points = (round(x1 - x0, 3), round(y1 - y0, 3))
+        require(min(points) > 0, "Invalid PDF extent")
+        proofs[name] = dict(pixels=pixels, size=size, points=points, pdf_faces=names)
+    require(len({entry["pixels"] for entry in proofs.values()}) == 3, "Duplicate candidate pixels")
+    require(len({entry["size"] for entry in proofs.values()}) == 1, "Match all candidate sizes")
+    require(len({entry["points"] for entry in proofs.values()}) == 1, "Match PDF placement")
+    return proofs
+
+
+def compare(root, arm):
+    """Freeze the rendered alternatives before showing any isolation tests."""
+    require(competing(root) and arm != "A", "Only a new historical arm uses compare")
+    require((root / f"{arm}.step-request-1.json").exists(), "Inspect examples before rendering")
+    arms = checked(root)
+    require(arm in arms and not (root / f"{arm}.plan.json").exists(), "Unknown or locked arm")
+    folder = root / arm
+    require(not any((folder / f).exists() for f in ("plan.json", "figure.png", "figure.pdf")),
+            "Compare options before selecting a representative")
+    rows = json.loads((folder / "options.json").read_text())
+    require(set(rows) == set(OPTIONS), "Supply three alternatives")
+    require(not (root / f"{arm}.step-compare.json").exists(), "Comparison already locked")
+    proofs = candidate_proofs(folder)
+    opened = {p.stem for p in (folder / "history").glob("*.png")}
+    for name, row in rows.items():
+        nonempty(row, ["idea", "style", "cost"])
+        refs = row["sources"]
+        require(isinstance(refs, list) and set(refs) <= opened, "Unknown example in candidate")
+        require(name != "one" or not refs, "Keep the initial idea independent")
+        if name == "two" and not refs:
+            nonempty(row, ["no_fit"])
+        left, top, right, bottom = region(row["focus"])
+        x, y = row["result"]
+        require(left <= x <= right and top <= y <= bottom, "Outcome outside main region")
+        width, height = proofs[name]["size"]
+        require(round(right * width) > round(left * width) and round(bottom * height) > round(top * height),
+                "Focus smaller than one pixel")
+        require((right - left) * (bottom - top) < 1, "Select a focus smaller than the canvas")
+    require(len({r["idea"].strip() for r in rows.values()}) == 3, "Explain three different readings")
+    directory = folder / "checks"
+    directory.mkdir()
+    for name, row in rows.items():
+        source = folder / "options" / (name + ".png")
+        crop(source, row["focus"], directory / (name + "-only.png"))
+        with Image.open(source) as image:
+            masked = image.convert("RGB")
+            bounds = tuple(round(v * image.size[i % 2]) for i, v in enumerate(row["focus"]))
+            masked.paste("white", bounds)
+            masked.save(directory / (name + "-removed.png"))
+    save(directory / "proofs.json", proofs)
+    save(root / f"{arm}.step-compare.json", dict(files=snapshot(folder)))
+
+
+def decision(folder, design, routes):
+    rows = json.loads((folder / "options.json").read_text())
+    checks = design["reverse"]
+    require(set(checks) == set(rows), "Review every pair of focus images")
+    for row in checks.values():
+        nonempty(row, ["alone", "removed", "verdict"])
+        require(type(row.get("answers")) is bool, "State whether the main reading survived")
+    name = design["selected"]
+    require(name in rows and checks[name]["answers"], "The selected focus must answer the original task")
+    nonempty(design, ["style_evidence", "history_delta"])
+    require({k for k, r in routes.items() if r["decision"] == "use"} <= set(rows[name]["sources"]),
+            "Only claim sources used by this alternative")
+    if design.get("scene"):
+        require(rows[name]["focus"] == design["scene"]["target_box"], "Do not move the reviewed focus")
+    return name
+
+
+def representative(folder, selected=None):
+    proofs = candidate_proofs(folder)
+    matches = [n for n in OPTIONS if all(
+        digest(folder / ("figure." + ext)) == digest(folder / "options" / (n + "." + ext))
+        for ext in ("png", "pdf"))]
+    require(len(matches) == 1 and (not selected or matches[0] == selected),
+            "Freeze the selected candidate unchanged, both PNG and PDF")
+    return dict(selected=matches[0], candidates=proofs)
+
+
 def compose(folder, design, routes):
     """Give the designer one visual starting point before any new drawing."""
     leads = {key for key, route in routes.items()
@@ -188,7 +299,7 @@ def compose(folder, design, routes):
     crop(folder / "history" / f"{lead}.png", scene.get("source_box"), folder / "source-focus.png")
     intent_record = json.loads((folder / "intent.json").read_text())
     action = (
-        "Draw the mapped operation with its actual objects first. Preserve the transition "
+        "Check the selected operation and its actual consequence. Verify the transition "
         "from the source, then add secondary readings without displacing it."
         if intent_record["priority"] == "explain"
         else "Start with the exact lookup and its key. Retain only the context needed to check it."
@@ -227,6 +338,9 @@ def plan(root, arm):
         nonempty(choice, ["observation", "principle", "where", "limit", "without"])
         require(choice["scope"] in ("composition", "detail"), "Distinguish layout from local reuse")
         routes[key] = dict(decision=choice["decision"], scope=choice["scope"])
+    if competing(root):
+        require((root / f"{arm}.step-compare.json").exists(), "Compare candidates before selection")
+        decision(folder, design, routes)
     files = compose(folder, design, routes)
     if files:
         save(root / f"{arm}.step-scene.json", dict(files=files))
@@ -257,6 +371,9 @@ def freeze(root, arm):
     if arm == "A":
         require(not (folder / "history").exists(), "The baseline cannot take a history packet")
     record: dict = {"sha256": proof(folder)}
+    if competing(root):
+        chosen = None if arm == "A" else json.loads((folder / "plan.json").read_text())["selected"]
+        record.update(representative(folder, chosen))
     if (root / f"{arm}.step-scene.json").exists():
         scene = json.loads((folder / "compose.json").read_text())["scene"]
         focus = root / f"{arm}.focus.png"
@@ -272,6 +389,10 @@ def reveal(root, original, locator):
         locator.strip() and original.suffix.lower() in (".png", ".pdf", ".jpg", ".jpeg"),
         "Identify the original image or paper page",
     )
+    if competing(root):
+        sizes = {tuple(json.loads((root / f"{arm}.frozen.json").read_text())
+                       ["candidates"]["one"]["points"]) for arm in arms}
+        require(len(sizes) == 1, "Match physical placement across arms")
     source = dict(locator=locator, original_sha256=digest(original))
     (root / "C").mkdir()
     save(root / "reveal.json", source)
@@ -309,7 +430,7 @@ def close(root):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(required=True)
-    for func in (prepare, intent, inspect, plan, freeze, reveal, close):
+    for func in (prepare, intent, inspect, compare, plan, freeze, reveal, close):
         cmd = commands.add_parser(func.__name__)
         cmd.set_defaults(func=func)
         cmd.add_argument("root", type=Path)
@@ -319,7 +440,7 @@ def main():
             cmd.add_argument("--exclude", action="append", required=True)
             cmd.add_argument("--at", default="HEAD")
             cmd.add_argument("--old")
-        elif func in (intent, inspect, plan, freeze):
+        elif func in (intent, inspect, compare, plan, freeze):
             cmd.add_argument("arm", choices=["A", "B", "B-old"])
         elif func is reveal:
             cmd.add_argument("--original", type=Path, required=True)
