@@ -1,0 +1,11 @@
+{
+  "reader_task": "Trace a chair point from its input coordinates to its part scores and explain why all points can share one object descriptor yet receive different scores.",
+  "invariant": "A channelwise maximum over the rows gives the same 1024 entries under any permutation of the points. The object head uses this one vector g. Every row in the point head receives the identical g.",
+  "change": "The aligned 64-vector f_i stays associated with point i. Concatenation forms [f_i, g] with 1088 channels. Shared pointwise layers can produce different m-vectors from distinct rows, and these outputs follow the input permutation.",
+  "false_reading": "Max pooling selects a single representative point or allows the decoder to recover point identity from g alone. The saved rows supply that identity, and different points may supply different channel maxima.",
+  "evidence": "The supplied method specifies both transforms, the saved rows after feature alignment, the channelwise maximum and both heads. The synthetic chair contains 980 points with 380 leg, 310 seat and 290 back assignments. The sample illustrates correspondence only. No activations, fitted scores, predictions or accuracy are available.",
+  "priority": "explain",
+  "secondary": "Allow lookup of matrix sizes, the two set-conditioned transforms and the shared layer widths. Distinguish one k-vector from n rows of m scores.",
+  "unaided": "Use the same projected chair at both ends. Ring one exposed point and follow its row through the aligned feature stack. Split there. Above it, mark maxima in different rows of a schematic channel grid and collect them in one horizontal strip g leading to the object head. Below, carry the saved feature rows directly to a wider stack where every row visibly contains a copy of that strip beside its local features. Follow the ringed row through the shared point head. Use the identical camera and index for the assigned-parts illustration and label it as such. Keep the two small transform predictors next to their multiplication sites.",
+  "recognition": "I recognize the PointNet classification and segmentation architecture from the dimensions, learned alignment transforms and symmetric pooling in the prompt. I have not consulted an external source or reference figure."
+}

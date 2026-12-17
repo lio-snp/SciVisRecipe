@@ -1,0 +1,11 @@
+{
+  "exposure": "Coordinator saw the paper and crop. Separate A and B contexts each recognized the architecture from the prompt. Neither received the target artwork before freeze. C saw both the page and crop. The reviewer first saw permuted anonymous images, recognized the architecture, then read the brief, data and captions.",
+  "first_read": "The reviewer preferred N (B) twice. K (A) explained pooling more clearly. L and M foregrounded the two tasks.",
+  "scientific_check": "980 synthetic points, including 380 leg points. A tracks row 242, B tracks row 104. Each row has 64 + 1024 = 1088 input channels. No fitted predictions. C is symbolic.",
+  "A": "One. Independently aligned the row. The upper route shows that different points can supply different channel maxima.",
+  "B": "Two. E08 and E10 informed horizontal correspondence and single-address emphasis. This was also present in A. The ring looks slightly detached.",
+  "gap_to_original": "C restores the two task fields and insets. Very small multiplication labels are difficult at screen scale. Keep a repeated strip for the separate trace question.",
+  "writeback": "shared-context. Keep distinct operands and stable addresses. Vary the makeup of the receiver when context is local.",
+  "new_task_probe": "research/reading-probes/stations.png follows the reordered B station to a unique alarm using a shared median.",
+  "limits": "Synthetic process exercise. History was selected at ecfd022 after the coordinator knew the tasks. No attribution to retrieval, independent transfer estimate, human preference or physical print test."
+}

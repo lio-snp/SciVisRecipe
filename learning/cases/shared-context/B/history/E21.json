@@ -1,0 +1,8 @@
+{
+  "reading": "A shared count vector suffices for the class logits. Only the training objective needs the depth head and both labels.",
+  "move": "Expand the last shared feature where its uses diverge. Align both operators with the same index and put each target beside the only loss that consumes it.",
+  "invariant": "Retain one-based, row-major order for all eight 4 by 4 tiles. Use the same count vector at both heads and normalize depth errors by one metre before squaring.",
+  "location": "Tile 2 at left becomes the boxed second count. The aligned coefficient column crosses the three class rows above and the auxiliary row below. The class and depth targets enter their losses at upper and lower right.",
+  "condition": "Expand a shared representation at a fork. Mark targets and losses only if the task supplies those ports and their deployment status.",
+  "limit": "This hand-set computation illustrates data dependencies. It cannot establish calibration, accuracy, learned weights or a benefit from auxiliary training."
+}

@@ -1,0 +1,41 @@
+{
+  "action": "Check the selected operation and its actual consequence. Verify the transition from the source, then add secondary readings without displacing it.",
+  "reference": "history/E08.png",
+  "focus": "source-focus.png",
+  "goal": "Trace a chair point from its input coordinates to its part scores and explain why all points can share one object descriptor yet receive different scores.",
+  "secondary": "Allow lookup of matrix sizes, the two set-conditioned transforms and the shared layer widths. Distinguish one k-vector from n rows of m scores.",
+  "scene": {
+    "lead": "E08",
+    "entry": {
+      "source": "The 512-channel encoder stack just above the bottom level sends a gray copy to the right and a downward path into the bottleneck.",
+      "target": "The aligned n by 64 feature stack sends its rows straight across and feeds the deeper shared MLP below."
+    },
+    "operation": {
+      "source": "The gray copy and the green return enter adjacent white and blue portions of a wider stack.",
+      "target": "The copied local features and repeated global descriptor occupy adjacent channel regions of the n by 1088 stack. A columnwise maximum and broadcast replace the spatial return."
+    },
+    "consequence": {
+      "source": "A learned horizontal arrow takes the combined 1024 channels into a new 512-channel stack on the same level.",
+      "target": "The shared point layers take the combined rows to n by m scores. The selected rust row retains its address while the one global strip also feeds object classification."
+    },
+    "source_box": [
+      0.252,
+      0.81,
+      0.663,
+      0.99
+    ],
+    "target_box": [
+      0.325,
+      0.042,
+      0.864,
+      0.95
+    ],
+    "without_labels": "One colored row spans the upper route from the source to the wider stack and the score row. A lower grid with distinct highlighted cells collapses to one strip. That strip rises to the repeated right-hand region. The exact reduction, channel sizes and layer types need the adjacent labels.",
+    "secondary_home": "Set-conditioned alignment and layer widths are on the entrance and learned arrows. The permutation equations sit in the space below the two transform predictors. The external caption must identify the synthetic assignments, schematic maxima and unmeasured score slots."
+  },
+  "check_before_drawing": {
+    "trace": "Follow one actual example through every arrow. Apply only the operation shown. Check identities, units, scale and origin against the destination. Show any extra change of reference explicitly or keep the original scale.",
+    "preserve": "A channelwise maximum over the rows gives the same 1024 entries under any permutation of the points. The object head uses this one vector g. Every row in the point head receives the identical g.",
+    "guard_against": "Max pooling selects a single representative point or allows the decoder to recover point identity from g alone. The saved rows supply that identity, and different points may supply different channel maxima."
+  }
+}

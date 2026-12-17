@@ -1,0 +1,26 @@
+{
+  "one": {
+    "idea": "Follow the ring on the front leg into the saved row. The other route rises through a schematic grid of channel winners, collapses into one strip and returns to every row. The two origins remain visible beside one another. The original and assigned-parts views use the same projection and point index.",
+    "sources": [],
+    "style": "The composition follows the unaided sketch. The scientific profile sets regular Arial labels at 7.2–8.5 pt and STIX variables at 8.2–11 pt. Tide ochre tracks the point while teal marks a shared descriptor. The 1.15 pt main path dominates 0.65 pt transform taps. Keeping the 8 pt row pitch in the source, joined stack and scores helps the eye relocate the selected row.",
+    "cost": "Two bends separate the stored feature from its copy. The grid depicts possible channel maxima only. The caption must distinguish supplied assignments from predictions.",
+    "focus": [0.33, 0.06, 0.846, 0.958],
+    "result": [0.808, 0.75]
+  },
+  "two": {
+    "idea": "Read across matching rows first and then inspect the detour below them. A single horizontal level preserves the point address, while a lower reduction returns as the same descriptor beside every row. The small permutation equations specify what survives a reordering.",
+    "sources": ["E08", "E10"],
+    "style": "E08 aligns the two ends of each saved path and gives copied channels a visibly separate width. Here five rows on a 10 pt pitch align across the join. Blue 1.14 pt arrows carry learned maps and gray 0.75 pt arrows preserve rows, except for the 1.35 pt rust trace. E10 motivates the continuous selected address. A strip repeats in green where E08 would change spatial resolution. The scientific profile pairs regular 7.6–8 pt Arial with adjacent 9 pt STIX dimensions.",
+    "cost": "The reader must descend from the copied rows and then return upward to explain the shared context. The schematic widths show provenance and do not scale with channel count.",
+    "focus": [0.325, 0.042, 0.864, 0.95],
+    "result": [0.828, 0.266]
+  },
+  "three": {
+    "idea": "Compare two points of one large chair. Dashed leaders identify the supplied back and leg samples. Separate bracketed rows expose distinct local terms and equal copies of g before the same point head. The complete classification route stays above the comparison.",
+    "sources": ["E07", "E21", "E10"],
+    "style": "E07 retains one sample across coordinate changes. Here two rings and 0.85 pt dashed leaders preserve the two addresses without implying additional computation. E21 aligns a repeated operand across uses. Its dark green is reserved for g and its class route, while E10 inspires the continuous point traces. Regular 7.6–8.6 pt Arial names operations. STIX variables grow to 12 pt at the join. The two rows are 47 pt apart, leaving the shared MLP widths between them. Each bracket has a 0.85 pt edge, visibly lighter than the 1.12 pt score arrows.",
+    "cost": "Only two part outputs are expanded. The equality applies to the aligned green segment alone. Compared with the grids in one and two, channelwise pooling depends more on reading the formula. The assigned parts are examples, and the colored score slots have no measured values.",
+    "focus": [0.262, 0.392, 0.976, 0.898],
+    "result": [0.925, 0.804]
+  }
+}

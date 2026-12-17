@@ -794,7 +794,8 @@
     "text": "Short legends identify architecture within each panel and the caption explains stroke weight.",
     "inputs": "Depth by architecture runs with matched schedules and train/validation traces",
     "transfer": "Track the reversal for one color pair across both panels.",
-    "limit": "Do not swap train and validation when exporting thin strokes."
+    "limit": "Do not swap train and validation when exporting thin strokes.",
+    "reinspection": "2026-12-17. Page and crop inspected again. Paired signed differences retain reversals but cancel shared drops. See learning/cases/depth-contrast/review.md."
   },
   "resnet-5": {
     "paper": "Deep Residual Learning for Image Recognition",
@@ -2654,5 +2655,26 @@
     "text": "The legend names the missing component. Type A and the checkpoint are defined on the page. The vertical label Value was outside the anonymous crop.",
     "transfer": "Give the intervention its own strip under a shared clock. Preserve the later deviations and reversals. Repeat observations only if the three paths occlude each other.",
     "limit": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority."
+  },
+  "pointnet-set": {
+    "paper": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+    "source": "https://arxiv.org/pdf/1612.00593v2",
+    "locator": "arXiv:1612.00593v2, PDF p. 3, Fig. 2",
+    "pdf_page": 3,
+    "figure": 2,
+    "pdf_sha256": "f13e3b3c744a3977155876e2d5dcd1d0cf83c22f98ce9cc11e0a2f5e37388b6a",
+    "viewed": "2026-12-17",
+    "evidence": "source-inspected",
+    "method": "Read the rendered paper page and a high resolution figure crop before preparing the synthetic exercise. The designers saw the target only for reconstruction.",
+    "artwork": "Link only. Redistribution rights for the original have not been verified.",
+    "font_family": "Serif appearance. No identification from page-wide resources.",
+    "font_size_pt": "Not measured in source.",
+    "role": "Architecture",
+    "relationship": "How can a single order-independent summary still inform a distinct decision at each input address?",
+    "composition": "The upper classifier ends in a single score vector. Two dashed arrows return a local tensor and the global descriptor to a split strip in the lower path.",
+    "local_detail": "The wedge collapses a tall tensor to a narrow bar. The saved local features retain height. Two small multiplication diagrams explain transforms.",
+    "text": "Italic names sit at the group boundary. Tensor dimensions fit the orientation of the strip. Thin black edges do most of the work.",
+    "transfer": "Show the separately preserved local operand next to repeated copies of the shared context. Distinguish group membership from signal flow.",
+    "limit": "A sum, a per-address context or a training-only auxiliary head calls for different routing."
   }
 }

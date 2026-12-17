@@ -1,0 +1,11 @@
+{
+  "exposure": "Coordinator saw the paper and crop. Separate A and B contexts each recognized the architecture from the prompt. Neither received the target artwork before freeze. C saw both the page and crop. The reviewer first saw permuted anonymous images, recognized the architecture, then read the brief, data and captions.",
+  "first_read": "The reviewer preferred L (A) first. After the brief N (B) better protected the single sign disagreement. M (C) was preferred for learning dynamics.",
+  "scientific_check": "138 updates in each of eight synthetic traces. At update 488000, direct training and validation depth differences are -0.555 and +2.145 percentage points. All other signs agree within conditions. Single synthetic run per configuration.",
+  "A": "One. Signed ticks and bolder validation labels make the reversal clear, but the one exception is easy to miss.",
+  "B": "One. The signed comparison was locked in the initial idea. The paired raw views and stem comparison competed but lost. No gain credited to retrieval.",
+  "gap_to_original": "C restores the common drops hidden by subtraction. A wider 20\u201380% vertical scale compresses late gaps. Cyan remains weak on white.",
+  "writeback": "depth-contrast. Keep stable hues across paired conditions. Prefer raw trajectories for convergence and signed differences for the reversal. Existing inspection resnet-4 rechecked.",
+  "new_task_probe": "research/reading-probes/refine.png keeps the absolute error drops and order switch on one clock.",
+  "limits": "Synthetic process exercise. History was selected at ecfd022 after the coordinator knew the tasks. No attribution to retrieval, independent transfer estimate, human preference or physical print test."
+}

@@ -1,0 +1,22 @@
+{
+  "E08": {
+    "correspondence": "At the reunion, the reader must still be able to point to the saved local row and to the common descriptor as distinct parts of the wider row.",
+    "test": "Reject the join convention if it hides which entries survive or makes adding two vectors look identical to appending their channels."
+  },
+  "E10": {
+    "correspondence": "Trace one output backwards to its own earlier address and to a second route that can draw information from many addresses. This tests whether the diagram can distinguish point correspondence from the extent of context.",
+    "test": "Reject if the trace depends on a fixed order, implies that only neighboring points can contribute, or leaves the original address ambiguous."
+  },
+  "E07": {
+    "correspondence": "The sample is a point on a surface and also a row of a feature matrix. A persistent identity across representations would make the return from one marked row to the chair checkable.",
+    "test": "Reject if the match relies on coincident physical positions, or if a reader would infer that adjacent matrix rows represent nearby chair points."
+  },
+  "E05": {
+    "correspondence": "Contrast the information lost by a many-to-one readout with the point information carried around it. A reader should see why a single pooled vector cannot assign different scores by itself.",
+    "test": "Reject if the visual evidence requires a numerical cancellation or a specific sign symmetry absent from the channelwise maximum, or suggests that the collapsed representation can be inverted."
+  },
+  "E21": {
+    "correspondence": "Use a contrasting case to check whether the two heads actually require different inputs. Here the object head needs only g, while the labeling head also needs each saved row and remains available at inference.",
+    "test": "Reject if the branching grammar implies that both heads take the same descriptor alone, that one supervises the other, or that the point head disappears after training."
+  }
+}

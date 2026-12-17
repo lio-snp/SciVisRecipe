@@ -1,0 +1,26 @@
+{
+  "reading": "When two branches reunite, which part of an earlier object survives, and which contributions are still distinguishable after the operation?",
+  "move": "Align each saved tensor with its decoder partner. Mark the retained spatial support at the source and distinguish the two channel contributions at the join.",
+  "needs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "axis_indices",
+    "extent",
+    "id_map"
+  ],
+  "limit": "Check the operation and extents at each scale. A split stack means concatenation. For arithmetic show per-edge trims separately from the final margin.",
+  "roles": [
+    "method"
+  ],
+  "principles": [
+    "Align paired scale levels to expose the skip paths. Separate spatial extent from channel count and give copied features their own visual treatment at concatenation."
+  ],
+  "decision": {
+    "problem": "A local feature bypasses a bottleneck and remains separately addressable after joining.",
+    "requires": "Channel concatenation and the correspondence of individual items are known.",
+    "breaks": "Summation removes identity, or a global descriptor has no spatial address of its own.",
+    "alternative": "For broadcasting, show one shared descriptor reused at several different addresses. Drop any invented spatial crop.",
+    "appearance": "Use width or adjoining strips for channel provenance. Separate an unchanged copy from a learned transform by line semantics."
+  }
+}

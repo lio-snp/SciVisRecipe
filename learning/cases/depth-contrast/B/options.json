@@ -1,0 +1,26 @@
+{
+  "one": {
+    "idea": "Give both 34-minus-18 error differences the same zero. Read the opposite signs first and then compare the late separation between each jagged training trace and its heavier validation trace. The open point marks the one negative direct training contrast.",
+    "sources": [],
+    "style": "The unaided design uses Times New Roman at 9.5 pt for endpoint labels, 10 pt axes and STIX math. The 337 pt-wide time axis leaves room for short angled leaders. Warm direct and cool shortcut traces are separated by position, with 0.76 pt training and 1.62 pt validation lines. The equal-error line carries its own label.",
+    "cost": "Subtracting removes the absolute descent in error at both schedule changes. Before the last change, the two traces for a condition overlap often.",
+    "focus": [0.337, 0.093, 0.801, 0.814],
+    "result": [0.66657, 0.80026]
+  },
+  "two": {
+    "idea": "Compare raw errors within direct and shortcut conditions on matching axes. Follow the same 34-layer identity from above the shallower pair on the left to below it on the right. Paired enlargements keep the late training and validation order visible.",
+    "sources": ["E14", "E15", "E13"],
+    "style": "E14's aligned continuous sweeps and crossed color and dash key become two 206 pt plots with a 15 pt gutter, a stable color per depth and a dash pattern per split. E15's blue and red identities persist through order changes. A 138-point record cannot support its large markers. E13's magnification alternative motivates two matched 120 by 51 pt windows with their own ticks. Scientific profile Arial 8 pt ticks and STIX math accompany 0.74 pt dashed training and 1.13 pt solid validation curves.",
+    "cost": "The raw view preserves common learning dynamics but requires decoding both color and dashes. The brief exception on the left is difficult to resolve even in the enlargement.",
+    "focus": [0.217, 0.134, 0.964, 0.475],
+    "result": [0.82847, 0.39488]
+  },
+  "three": {
+    "idea": "Read training first, then check validation at the same positions along the shared clock. Each dot and stem shows a signed depth difference from zero. The late shortcut stems grow longer in training while their validation counterparts remain nearly level.",
+    "sources": ["E06", "E16", "E13"],
+    "style": "E06's signed alternative replaces endpoint ranks. E16's discrete observations become 1.83 pt dots with one open exception, without an interval. Each row is 68 pt high and uses the same scale, with 11 pt between rows. The mineral palette pairs red and blue observations with 0.55 pt light stems. E13's timing is retained with aligned 0.64 pt dashed schedule marks. Arial 9 pt local labels and STIX math use the scientific profile.",
+    "cost": "Stem density adds texture at print size and comparing the splits takes an eye movement. The plot shows depth contrasts only, so absolute error levels are unavailable.",
+    "focus": [0.369, 0.041, 0.864, 0.708],
+    "result": [0.72518, 0.39013]
+  }
+}

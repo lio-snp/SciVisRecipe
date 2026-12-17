@@ -296,6 +296,34 @@
       "breaks": "Endpoint ranks conceal the evolution or the duration of a reversal.",
       "alternative": "Keep the underlying trajectories. A signed gap can expose the switch if the zero line and direction are explicit.",
       "appearance": "Directly join the same identity, let the crossing carry the claim, and avoid encoding ranks with a different decorative color per region."
+    },
+    "shared-context": {
+      "problem": "Show the separately preserved local operand next to repeated copies of the shared context. Distinguish group membership from signal flow.",
+      "requires": "The individual identity survives and the global feature is shared across rows at inference.",
+      "breaks": "A sum, a per-address context or a training-only auxiliary head calls for different routing.",
+      "alternative": "For an identity question align a highlighted row through the join. For a method overview group the two tasks and expand one operator.",
+      "appearance": "Use a quiet field per task, neutral outlines, and the shape of the operands. Rely on whitespace or weight for individual operators."
+    },
+    "depth-contrast": {
+      "problem": "Keep treatment identity stable as the intervention changes. Preserve the raw learning path if schedule or convergence is the question.",
+      "requires": "Both depths and both splits share the unit, evaluation procedure and clock. Subtract only paired measurements.",
+      "breaks": "Subtracting hides absolute levels. A shared inflection can disappear completely. Thin traces may also hide short reversals.",
+      "alternative": "When the sign itself matters compare within-condition signed differences against one labeled zero. Protect exceptions with an observed mark.",
+      "appearance": "Keep depth hue constant across panels and weight for split. Reconsider pale cyan on white when copying the layout to small print."
+    }
+  },
+  "examples": {
+    "shared-context": {
+      "reference": "pointnet-set",
+      "image": "learning/cases/shared-context/B/figure.png",
+      "reading": "How can a single order-independent summary still inform a distinct decision at each input address?",
+      "rendered_example": "Pre-reveal synthetic adaptation. The local row runs straight across. A return from below appends the same pooled descriptor to each row. The two task bands are in the cited paper only."
+    },
+    "depth-contrast": {
+      "reference": "resnet-4",
+      "image": "learning/cases/depth-contrast/B/figure.png",
+      "reading": "Does an intervention reverse the effect of increasing capacity, and do optimization and held-out behavior agree over time?",
+      "rendered_example": "Pre-reveal synthetic contrast. This one-axis alternative subtracts matched errors and exposes a single training exception. Consult the paper for the paired raw trajectories and schedule drops."
     }
   }
 }

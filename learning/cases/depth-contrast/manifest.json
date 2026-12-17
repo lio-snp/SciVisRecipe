@@ -1,0 +1,209 @@
+{
+  "exclude": [
+    "ResNet",
+    "1512.03385",
+    "Deep Residual Learning"
+  ],
+  "arms": {
+    "A": {
+      "inputs": {
+        "data.json": "08afce0179cd88cfae2cee22614f8d99a02d1e411fa5260a018523440ac79746",
+        "problem.md": "f453f1814db79bf9fb413250e0375bd22ea0f8add5783889e07afc726e2e89b0"
+      },
+      "history": null
+    },
+    "B": {
+      "inputs": {
+        "data.json": "08afce0179cd88cfae2cee22614f8d99a02d1e411fa5260a018523440ac79746",
+        "problem.md": "f453f1814db79bf9fb413250e0375bd22ea0f8add5783889e07afc726e2e89b0"
+      },
+      "history": {
+        "revision": "ecfd0229facb2ebe3ec549673b9716eefd4ec16e",
+        "examples": {
+          "E01": {
+            "name": "sample-first",
+            "references": [
+              "aapb-1"
+            ],
+            "image": "scenes/rim/photo/figure.png"
+          },
+          "E02": {
+            "name": "surface-first",
+            "references": [
+              "aapb-1",
+              "policy-1"
+            ],
+            "image": "scenes/rim/relief/figure.png"
+          },
+          "E03": {
+            "name": "ideal-landmark",
+            "references": [
+              "aapb-1"
+            ],
+            "image": "scenes/rim/ideal/figure.png"
+          },
+          "E04": {
+            "name": "coordinate-check",
+            "references": [
+              "policy-1"
+            ],
+            "image": "scenes/rim/analysis/figure.png"
+          },
+          "E05": {
+            "name": "local-operation",
+            "references": [
+              "policy-1",
+              "nestor-1"
+            ],
+            "image": "scenes/readout/grouped/figure.png"
+          },
+          "E06": {
+            "name": "paired-order",
+            "references": [
+              "nestor-2",
+              "nestor-5"
+            ],
+            "image": "scenes/paired-runs/final/figure.png"
+          },
+          "E07": {
+            "name": "cycle-fold",
+            "references": [
+              "timesnet-fold"
+            ],
+            "image": "learning/cases/cycle-fold/full/figure.png"
+          },
+          "E08": {
+            "name": "crop-join",
+            "references": [
+              "unet-1"
+            ],
+            "image": "learning/cases/crop-join/full/figure.png"
+          },
+          "E09": {
+            "name": "posed-views",
+            "references": [
+              "nerf-1"
+            ],
+            "image": "learning/cases/posed-views/full/figure.png"
+          },
+          "E10": {
+            "name": "causal-path",
+            "references": [
+              "tcn-elements"
+            ],
+            "image": "learning/cases/causal-path/full/figure.png"
+          },
+          "E11": {
+            "name": "window-collapse",
+            "references": [
+              "nst-attention"
+            ],
+            "image": "learning/cases/window-collapse/full/figure.png"
+          },
+          "E12": {
+            "name": "nested-forecast",
+            "references": [
+              "nhits-stack"
+            ],
+            "image": "learning/cases/nested-forecast/full/figure.png"
+          },
+          "E13": {
+            "name": "event-response",
+            "references": [
+              "tide-event"
+            ],
+            "image": "learning/cases/event-tail/full/figure.png"
+          },
+          "E14": {
+            "name": "selection-scope",
+            "references": [
+              "smoothadv-f2"
+            ],
+            "image": "learning/cases/selection-scope/full/figure.png"
+          },
+          "E15": {
+            "name": "absolute-series",
+            "references": [
+              "selectivenet-f2"
+            ],
+            "image": "learning/cases/operating-points/full/figure.png"
+          },
+          "E16": {
+            "name": "prediction-bands",
+            "references": [
+              "spci-f5"
+            ],
+            "image": "learning/cases/width-at-target/spci/fig5/figure.png"
+          },
+          "E17": {
+            "name": "rolling-pair",
+            "references": [
+              "spci-f4"
+            ],
+            "image": "learning/cases/width-at-target/spci/fig4/figure.png"
+          },
+          "E18": {
+            "name": "error-geometry",
+            "references": [
+              "aapb-1",
+              "bi-bridge-2"
+            ],
+            "image": "studies/error-geometry/full/figure.png"
+          },
+          "E19": {
+            "name": "channel-sum",
+            "references": [
+              "nestor-1",
+              "nerf-2"
+            ],
+            "image": "studies/channel-sum/full/figure.png"
+          },
+          "E20": {
+            "name": "drainage-ridge",
+            "references": [
+              "ode-1",
+              "ode-8"
+            ],
+            "image": "studies/drainage-ridge/full/figure.png"
+          },
+          "E21": {
+            "name": "dual-head-loss",
+            "references": [
+              "vit-1",
+              "nestor-1"
+            ],
+            "image": "studies/dual-head-loss/full/figure.png"
+          }
+        },
+        "excluded_families": [
+          "Deep Residual Learning for Image Recognition"
+        ],
+        "sha256": {
+          "E01.png": "ad42d8dcbd80a72ff1b589bd52f6d86162df10ad277223df5b27089fd2a3391d",
+          "E02.png": "11898e1ddc02a5732397d5351477a3f553c090411fa861467d9bccf73d8d274b",
+          "E03.png": "a1e32b3bd75fbf11be4db41e83b03f36c449d8d91f304b18b7c5d39111d8847d",
+          "E04.png": "2e3930d3dd796ec8b4884b285216e7b11347731921ffb0cd7407ce323351e0fc",
+          "E05.png": "d5780841d71103c65a3aabb8f65749de49203598dec8014ce6deca31fa3ffd26",
+          "E06.png": "1f7ddef2d198bf5b067e3a2e0eb07c3b1ddc055535764ccab1355976198ab7d3",
+          "E07.png": "da80f1145e3da4e1c4c805c98b611c1828892436d53be5e1e5c0bca2dc3e78e7",
+          "E08.png": "1b82cf3eed68770ad1ba0f2da9a0850d0a5356fd15fd9e96df75a557ee198b73",
+          "E09.png": "6b9654806bcb12abdd8b78afbcb6753a421df87efce4b9636384939da0702993",
+          "E10.png": "ac0430690e5149b061ae84c5dd0e7592e448aab3c79a9a0ec23767bcda5a71d4",
+          "E11.png": "d3b1995fc0f887d7d30a1394b64c89592b0c80159319e31993bae755321698f6",
+          "E12.png": "f73dae31e93ee0b88c4683381b6b52fecafa7988ae5f00398c32ac586634ffab",
+          "E13.png": "a4e3b8787819880f98538491da52dd90502f6ced49e3b046ba4fe6782794a3e6",
+          "E14.png": "55e87b160d0eda0679c574a10e8053109a4c9de77173af6ebb8653fd3322f8b1",
+          "E15.png": "70362eae01ca1ff775eb9237300f436826591f2d7b7e29eec1cee13523f9d313",
+          "E16.png": "4b3e718e672df8a3b70573b2551e266180dcee3da9cb11bf8077b5f968c20b81",
+          "E17.png": "c9aa342e319c010036a846b98a0f576fd2e982ff5603858ab8574dedeb3cdbd0",
+          "E18.png": "f02b7f6d509360d02527bc0a4bd59711cf4a97378198552d0449f6b81e55ecdd",
+          "E19.png": "1ba3c11c3754dcc867f3e11243ab686a98db3e2a9bca38ad1ca00c932bf70baf",
+          "E20.png": "b16a19a05de4dd285a1f95cc767f7a7e113603c3d5418d439d7c39d8b5897e36",
+          "E21.png": "c3c7a2d9638d9670fa1afbf66327cbffffe3b1322081d4671f8ed8b5b164b897",
+          "index.json": "7994756426a7d33775f2181bcc61498b1097c26d6d7d64ea1395b097ee763a39"
+        }
+      }
+    }
+  },
+  "competition": true
+}

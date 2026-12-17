@@ -1,0 +1,19 @@
+{
+  "reading": "Which part of an operation makes two distinct signed errors indistinguishable at the final readout?",
+  "move": "Follow the operands through the named operation into the plot. Compare open labels with a local formula boundary.",
+  "needs": [
+    "equation",
+    "ports",
+    "operation"
+  ],
+  "limit": "An explanatory group has no computational input or output. Keep hypothetical conditions distinct from observations.",
+  "roles": [
+    "method",
+    "theory",
+    "analysis"
+  ],
+  "principles": [
+    "Keep local evaluation inside the operation. Use a separate open bracket for alternatives beside it. Check the same operands in an unboxed control.",
+    "Give the chosen child a stable color and index at each magnification. Keep context branches visible at lower contrast."
+  ]
+}

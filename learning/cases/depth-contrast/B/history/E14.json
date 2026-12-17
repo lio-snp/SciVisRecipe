@@ -1,0 +1,16 @@
+{
+  "reading": "Reveal how the lead changes when a family has to keep one member for the entire sweep.",
+  "role": "compare_alternatives",
+  "hold": "Keep the cohort, setting, unit, eligibility rule and direction fixed within each comparison.",
+  "vary": "At each measured setting compare the best passing member against a single predeclared member. Keep family identity across rules.",
+  "location": "The optimum panel corresponds to the left plot of Fig. 2. Fixed runs use its right-hand logic. Keep the conditional middle view only when the question includes a third choice level.",
+  "condition": "Two families on a complete common schedule. The fixed comparator is specified in advance. No ratios, missing cells, per-case optimization or uncertainty estimates.",
+  "check": "Disclose the selection split and pool sizes. Check every switch, tie and empty set against the table. An observed zero must survive.",
+  "omit": "Delegate exact configurations and failures to the companion table. Leave the rule order and evidence scope in the caption.",
+  "drawing": {
+    "line_pt": 1.05,
+    "marker_pt": 5.3,
+    "inner_pt": 2.25,
+    "plot_height_pt": 109
+  }
+}

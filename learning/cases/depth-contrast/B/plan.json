@@ -1,0 +1,79 @@
+{
+  "first_read": "Locate equal error, then follow the 34-minus-18 error difference for each condition. The direct traces are generally above zero and the shortcut traces stay below. After 300,000 updates the shortcut training advantage grows while the validation advantage stays near three percentage points. The single open direct training point at 488,000 updates falls below zero.",
+  "alternative": "Two keeps all eight raw error curves and enlarges the late period within each condition. Three gives training and validation separate rows with individually marked contrasts.",
+  "tradeoff": "One sacrifices absolute learning curves. Its thin training lines intersect the heavier validation lines early, but one zero and one clock let the reader judge both the direction and the late divergence directly. The paired enlargements in two still make the brief exception hard to see. Three exposes every sample at the cost of comparing across two zero lines and a dense field of stems.",
+  "preference": "direct-paper-labels",
+  "preference_reason": "Regular labels beside the four endpoints name the condition and split where the reader inspects late behavior. This preference supports the treatment of labels. It does not establish an owner preference for one candidate.",
+  "selected": "one",
+  "style_evidence": "I inspected all three full PNGs, their isolated regions and their complementary masks. The proof record reports 1872 by 736 pixels and Times New Roman regular and italic with STIX math for one. Its 337 pt time axis and 9.5 pt direct labels fit within 468 pt. The 0.76 pt training curves separate visibly from 1.62 pt validation curves after the second schedule mark. The hollow point visibly clears the zero line. The history candidates use Arial and STIX. These are visual checks on rendered files, not an independent reader trial.",
+  "history_delta": "The shared signed contrast, relative line weights, endpoint labels and schedule marks were specified before history release. History prompted a raw-error view with matching late enlargements and a separated dot-and-stem view. Comparing these made the cost of losing raw levels explicit and confirmed that alignment across splits mattered here. Neither historical composition was selected.",
+  "reverse": {
+    "one": {
+      "alone": "Two pairs of traces occupy opposite sides of one dark rule. Beyond the dashed line the thin blue trace pulls well below the heavier blue trace. A single red loop dips across the rule. Labels in the full plot supply the identities, units and update count.",
+      "removed": "Early signs and detached endpoint labels survive. There is no evidence left about the sustained late separation or the short red reversal.",
+      "answers": true,
+      "verdict": "Strongest. A common zero distinguishes direction and a common ordinate exposes the distance between training and validation at each update."
+    },
+    "two": {
+      "alone": "The paired enlargements show red generally higher on the left and lower on the right. The red dashed trace is especially low on the right. The isolated area also catches an unrelated fragment of the right plot's initial descent. The short left-side reversal is difficult to identify.",
+      "removed": "The parent curves still show a broad rank reversal and the shared drops. Distinguishing the small late gaps becomes harder. Part of the early right-hand curve also disappears with the insets.",
+      "answers": true,
+      "verdict": "The late rank change reads, but the insets duplicate evidence and the split comparison requires decoding four traces per condition. Best for looking up absolute levels."
+    },
+    "three": {
+      "alone": "The two rows have the same red-above and blue-below structure. After the vertical mark the upper blue stems lengthen while lower blue stems stay nearly constant. An open red point lies below the upper zero.",
+      "removed": "Early row agreement survives. The late increase in the upper row, the contrasting stability below and the open point vanish.",
+      "answers": true,
+      "verdict": "A clear alternative for inspecting observations individually. Matching the rows and estimating the difference in stem lengths takes more work than seeing the separation on one axis."
+    }
+  },
+  "consulted": {
+    "E06": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "Orange circles and green diamonds exchange vertical order between two seed columns. A separate block underneath reports resource values.",
+      "principle": "Keep the rivals identifiable across a rank exchange.",
+      "where": "Considered for the reversal across shortcut conditions in three. The selected common-zero design was already in the initial intent.",
+      "limit": "Two ranks cannot carry 138 matched times or the duration of the late divergence.",
+      "without": "The signed depth contrasts in one retain the reversal and its time course independently of the seed layout."
+    },
+    "E13": {
+      "decision": "reject",
+      "scope": "detail",
+      "observation": "Three overlaid trajectories share a prominent spike. A short red segment near the bottom marks the pulse on a separate timing line.",
+      "principle": "Keep externally known timing aligned with a common clock and inspect departures beyond it.",
+      "where": "The associated magnification suggestion informed the late windows in two. The shared schedule marks in one were part of the original intent.",
+      "limit": "The two schedule changes are instants. Drawing a pulse would imply an unsupported duration.",
+      "without": "The two scheduled instants remain visible as dashed vertical rules without an event strip or a second time axis."
+    },
+    "E14": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "Side-by-side sweeps keep families and settings identifiable through color and line style. The right-hand panels repeat a multi-entry key.",
+      "principle": "Follow fixed competitors on matched scales through a complete sweep.",
+      "where": "Used to test the raw paired plots of two only.",
+      "limit": "Four overlapping lines per plot leave a small direct training reversal difficult to resolve even when enlarged.",
+      "without": "A single shared zero and fixed subtraction order preserve the matched comparison. The absolute error descent is lost."
+    },
+    "E15": {
+      "decision": "reject",
+      "scope": "detail",
+      "observation": "Blue squares and red circles mark individual measured settings, meeting at the right edge in each of two panels.",
+      "principle": "A method keeps its identity even when the ordering changes or the measured values coincide.",
+      "where": "Considered for depth identity in two. The selected design assigns color to shortcut condition.",
+      "limit": "The reference has a handful of settings. Full-size symbols at all 138 updates would overlap here.",
+      "without": "Continuous lines carry all measured contrasts and a single open marker makes the exceptional observed sign easy to locate."
+    },
+    "E16": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "Six plots put small dark observations in front of differently shaped blue envelopes. Row and column comparisons reveal where observations escape.",
+      "principle": "Keep observations aligned and individually visible while comparing evidence across views.",
+      "where": "Considered for the point-based rows of three only.",
+      "limit": "Training and validation are distinct series from one run per configuration. Neither supplies a predictive interval for the other.",
+      "without": "One shared axis makes their signed separation directly readable without any band or duplicated frame."
+    }
+  },
+  "scene": null,
+  "no_scene_reason": "One develops the recorded unaided idea. Its organizing move is subtraction at the same update within each condition. The history alternatives were tested and rejected, so attributing the selected scene to a historical figure would misstate its origin."
+}

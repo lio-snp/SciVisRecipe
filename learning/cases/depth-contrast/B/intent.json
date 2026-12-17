@@ -1,0 +1,11 @@
+{
+  "reader_task": "Determine whether moving from 18 to 34 layers helps or hurts training in each condition and whether validation agrees throughout learning, especially after the last schedule change.",
+  "invariant": "At each matched update, compare the same error measure within a fixed shortcut condition and split. Use the 18-layer run as the baseline, with identical training schedules and lower error preferred.",
+  "change": "Depth increases from 18 to 34 layers. Without shortcuts the deeper model usually has higher error. With identity shortcuts its error is lower, and the training advantage widens late while validation gains remain smaller.",
+  "false_reading": "Do not conflate depth effects with a training versus validation gap, imply perfect sign agreement at every update, or infer a general effect from a single synthetic run per configuration.",
+  "evidence": "At the 138 matched updates, direct 34-minus-18 error is positive at 137 training and all validation samples. Both shortcut contrasts are negative at all samples. At 548,000 updates the training and validation differences are +1.579 and +2.221 percentage points for direct and −4.805 and −3.098 for shortcut.",
+  "priority": "explain",
+  "secondary": "Keep the common schedule landmarks and every sampled contrast visible, including the brief sign exception and the late difference in magnitude between the two splits.",
+  "unaided": "Plot paired error differences in percentage points over the full training horizon on one shared axis. A firm zero rule separates higher from lower error at 34 layers. Directly label the two conditions beside their trajectories. Use a thin jagged training trace and heavier validation trace per condition with distinct accessible hues, light schedule markers at 15 and 30, and readable serif type with matching math. Use an external caption for the subtraction, the single synthetic runs and their limits.",
+  "recognition": "The 18- versus 34-layer contrast with identity shortcuts recalls the degradation experiment in Deep Residual Learning for Image Recognition. This is recognition from the prompt alone. No external figure or data were consulted."
+}

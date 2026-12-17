@@ -1,0 +1,24 @@
+{
+  "id": "shared-context",
+  "version": 1,
+  "parents": [],
+  "state": "candidate",
+  "purpose": "How can a single order-independent summary still inform a distinct decision at each input address?",
+  "when": "The individual identity survives and the global feature is shared across rows at inference.",
+  "avoid": "A sum, a per-address context or a training-only auxiliary head calls for different routing.",
+  "reference": "pointnet-set",
+  "drawing": "B/draw.py",
+  "review": "review.md",
+  "font": "Arial and STIX",
+  "width_pt": 468,
+  "height_pt": 184,
+  "dpi": 288,
+  "example": "Pre-reveal synthetic adaptation. The local row runs straight across. A return from below appends the same pooled descriptor to each row. The two task bands are in the cited paper only.",
+  "selection": "two",
+  "sha256": {
+    "B/draw.py": "b0928c8a9e9e59b6144f282f69615501f67a4d192bd18f9cd82873a2efcda814",
+    "B/figure.png": "f171abd519aef2a7c5c600c1b60a2b8fe21ab4aeeab380156b3c203ad45d4627",
+    "B/figure.pdf": "7349c49d7ab7c43b5be9499b2a29d14d46f32ef0cf6faaf965995f75c118017b",
+    "B/data.json": "928c08fb943a6c2fe527574a62368bc988f90ab274cf8f4622141af14337ea86"
+  }
+}

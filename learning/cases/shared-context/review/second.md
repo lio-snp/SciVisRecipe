@@ -1,0 +1,7 @@
+# After reading the brief and captions
+
+**Tracing question — N.** I can follow the leg point through the two alignments to the rust row, read the channel maximum below, then follow the green arrow back to that row. The shared head sees 64 point-specific values plus the same 1,024 values for every point. It can therefore give each point different scores. The lower head maps the pooled vector alone to five illustrative object scores. The two permutation equations agree with these paths. K’s explicit concatenation formula would help here.
+
+**General Method layout — N again.** Its paths, horizontal type and whitespace give me a clearer hierarchy at this width. K is close, with stronger auxiliary-network and pooling explanations, but its top line competes with the main flow. The dotted link to given labels risks implying model output. L preserves a useful classification-first overview with legible group boundaries. L and M rely on the caption or prior knowledge to explain the broadcast. Their inset type and vertical dimensions are harder to scan. I recognized PointNet before the reveal.
+
+**Limits.** The data contain 980 synthetic points (380 leg, 310 seat, 290 back), with three parts and five illustrative classes. K and N agree at that level. Their captions correctly distinguish assignments from predictions. N’s circled leg point looks slightly detached. I cannot verify individual point identities, exact PDF placement or print legibility from these PNGs. No measured model performance is available.

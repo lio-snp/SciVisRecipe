@@ -1,0 +1,83 @@
+{
+  "sha256": {
+    "__pycache__/draw.cpython-311.pyc": "4afe66566627b1843eaadb2d2d951b3249df797dd8cdb19a6fe0dcde58d600b0",
+    "checks/one-only.png": "b5f75cd7c7a218c5b1b66c0b8307c2e1e2af60b917ab3e70a9065d58660813ee",
+    "checks/one-removed.png": "818269798bd9668ff51b7b300b1727895b5993cffc008e0faf82ac63ebc9fedd",
+    "checks/proofs.json": "0ef3c057193fb32527d44ccea1f885d1f43b7137d449c46ef8341df7c0644f4e",
+    "checks/three-only.png": "d91839d3eed4ab20c5b282d077ebd864985ff7244e5b6a29e6994eba7f11555b",
+    "checks/three-removed.png": "3c900ceba1272aa282dc587b8ddc96ede67d9683fbb0b0b530e2abe60f415e3b",
+    "checks/two-only.png": "c4e4b31a64219da3642aae26a8cd547b4f83e9a54794c9f3ba567877f7559506",
+    "checks/two-removed.png": "93e37f605a6decd60f7ce64e125c27d675e9fc233a6560c2a0fc3e199430c841",
+    "choice.md": "331cb70be15f59d75932188f6ac4d12b7718b70c6738bf2f3b17909f553c81c9",
+    "compose.json": "adf08f104b90dd3e8eb41bd34c7c8626170c7419a19f7c003d729ec483f4dd9d",
+    "data.json": "928c08fb943a6c2fe527574a62368bc988f90ab274cf8f4622141af14337ea86",
+    "draw.py": "2556e1191fa14abd41b93d7edf1a8670381c778eb20bef5d4764da12683e0a71",
+    "figure.pdf": "7349c49d7ab7c43b5be9499b2a29d14d46f32ef0cf6faaf965995f75c118017b",
+    "figure.png": "f171abd519aef2a7c5c600c1b60a2b8fe21ab4aeeab380156b3c203ad45d4627",
+    "history/E05.json": "364c43549a8287ffb817c9bf02ec814917fe010f06e69edf5ebefe349f6965da",
+    "history/E05.png": "d5780841d71103c65a3aabb8f65749de49203598dec8014ce6deca31fa3ffd26",
+    "history/E07.json": "729d2cd229f9fb499eeacde5a30e183711e91a4be41b203f547b8fdd6a32d3dd",
+    "history/E07.png": "da80f1145e3da4e1c4c805c98b611c1828892436d53be5e1e5c0bca2dc3e78e7",
+    "history/E08.json": "1da4c20147a1ed458406a332cd7a03337adabe213347b05e6c42c1e4f50df256",
+    "history/E08.png": "1b82cf3eed68770ad1ba0f2da9a0850d0a5356fd15fd9e96df75a557ee198b73",
+    "history/E10.json": "ade7685ec792e416e026991dfa5272191a2b669ba6a3bbc5d5c3ba4dfb93e16d",
+    "history/E10.png": "ac0430690e5149b061ae84c5dd0e7592e448aab3c79a9a0ec23767bcda5a71d4",
+    "history/E21.json": "5bb38ceac99cb5139d2873668e0c20bae87b417901f970201b11ae39ac8438da",
+    "history/E21.png": "c3c7a2d9638d9670fa1afbf66327cbffffe3b1322081d4671f8ed8b5b164b897",
+    "history/preferences.json": "f409c15040151c29e7ec5d135394d6bd3cc074c3b16842367327e2325249d7f5",
+    "history/style.json": "ba02689275adceb93294a8bce554950cc64fcfb8091656a616c3033596993183",
+    "intent.json": "282de9cfb554a7f4179a5bca8b3c5a1e3c6b53c949cb29e7f8c151df44de775f",
+    "options/one.pdf": "7cda398edbf98a2c4fb8e6952b4c845cfee4d2631db698cc63aaad13b0b3ba65",
+    "options/one.png": "e97723ea01295301f85aa19b5fbf7bdc6fd760862ad79d317a3af6ac9c8b4c7b",
+    "options/three.pdf": "e34cc9e232dd2cc1b671ccb2cfe0151d92e326c865fccdcce19a3ab6dc83bae7",
+    "options/three.png": "0426fa1b86ec283843c01f21f68cac32a81da6720967fc3731e3a5f3c74d0a93",
+    "options/two.pdf": "7349c49d7ab7c43b5be9499b2a29d14d46f32ef0cf6faaf965995f75c118017b",
+    "options/two.png": "f171abd519aef2a7c5c600c1b60a2b8fe21ab4aeeab380156b3c203ad45d4627",
+    "options.json": "86f8c7369ec8cb88a20e8d407b80698787fdd68cf8993573af1baa572c8e6ae8",
+    "plan.json": "83e5c5180c3245c808e715900b1f6ed39420336a006989225a9db4509f909e0c",
+    "problem.md": "b263499635dfa8100bc0bd470aecf2aea83f86f86c7478b58b0824ff4604549d",
+    "questions.json": "49fbfc310375e3b2e8a43da737124a61bb6364ef2ce1dfdc030d61250d068c21",
+    "request-1.json": "c8c2682492766e4c9fd6d244e6b80aac0c30a351624dcac0fe3a232e97e7750a",
+    "source-focus.png": "b775f420b933cf7037dcdd2665d6678e3b5ab4d571a6ff13b4e013b5989ed643"
+  },
+  "selected": "two",
+  "candidates": {
+    "one": {
+      "pixels": "7c85aa5ed946e1ab9555e73b98badc4bbb76240949b8221bd502c4a1a690f882",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "ArialMT",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ]
+    },
+    "two": {
+      "pixels": "2480cff483894a0f0e678459c0d6cef469c5a031e2bc492187557f6d5a601a3a",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "ArialMT",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ]
+    },
+    "three": {
+      "pixels": "11afbfe4266b28ee0959e4c29ded65c9be7680017c3552ed769c5e82345156ff",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "ArialMT",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ]
+    }
+  },
+  "focus": "c4e4b31a64219da3642aae26a8cd547b4f83e9a54794c9f3ba567877f7559506"
+}

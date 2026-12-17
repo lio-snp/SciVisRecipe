@@ -1,5 +1,7 @@
 # What should a figure let a reader check?
 
+See the [two six-option comparisons](runs/2026-12-17-choices.md) and [two cross-field probes](../research/reading-probes/README.md). A visible transfer in one case and a rejected analogy in another call for different conclusions.
+
 On [17 December](runs/2026-12-17-01.md) an opening kept the parent series, a model enlargement separated two arithmetic outputs and a paired ablation kept the event clock independent. Compare the three frozen alternatives and source-guided corrections [by reading task](runs/2026-12-17-01.md#decisions).
 
 At [checkpoint 5](runs/2026-12-16-01.md), compare a [generic block and a worked position](cases/causal-path/review.md) with three frozen dependency graphs. [Try a spatial scan](../research/scene-transfer/causal-path/README.md) whose footprint contains holes.

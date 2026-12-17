@@ -1,0 +1,26 @@
+{
+  "reading": "Does an apparent winner keep its lead when the same rivals are paired again under changed conditions?",
+  "move": "Follow one pair across the same conditions. Give a rank exchange and the resource mismatch different visual weight.",
+  "needs": [
+    "metric_values",
+    "metric_units",
+    "matched_conditions",
+    "budgets"
+  ],
+  "limit": "Two conditions cannot establish a distribution of outcomes. Do not interpolate categorical runs.",
+  "roles": [
+    "introduction",
+    "teaser"
+  ],
+  "principles": [
+    "Make the comparison at constant response and distinguish measured, interpolated and projected coordinates.",
+    "Align the outputs and change only the allocation of shared operators. Place each symbolic cost beneath its owner."
+  ],
+  "decision": {
+    "problem": "The order changes when the evaluation condition changes.",
+    "requires": "The candidates and pairing units remain comparable.",
+    "breaks": "Endpoint ranks conceal the evolution or the duration of a reversal.",
+    "alternative": "Keep the underlying trajectories. A signed gap can expose the switch if the zero line and direction are explicit.",
+    "appearance": "Directly join the same identity, let the crossing carry the claim, and avoid encoding ranks with a different decorative color per region."
+  }
+}

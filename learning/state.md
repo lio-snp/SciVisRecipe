@@ -2,6 +2,8 @@
 
 ## Resume here
 
+- **Next run — checkpoint 10 pending.** The [17 December targeted extension](runs/2026-12-17-choices.md) crossed ten. Use a fresh responsibility, independent A, B-old and B, then a revealed C and separate anonymous readings. Use the same candidate budget for each. Pin both snapshots before choosing the task. Exclude PointNet, the ResNet family, both paper tasks, the station and solver probes and close relatives. The two new cases are candidates. Neither proves a retrieval benefit. Preserve the rejection of the historical layout in the signed comparison.
+
 - For B and B-old, lock the reading priority, request examples and [transfer a visible operation into the first drawing](three-stages.md#a-and-b-before-disclosure). Check an actual item through every arrow before rendering. The [resonator exercise](three-stages.md#same-library-different-first-drawing) is exposed, as are the multiplexed receiver, irrigation decision and aggregate-only probes. Preserve all prior cases and all frozen first renders.
 
 - Use [A, B and C](three-stages.md) on regular days. At each checkpoint freeze A, B-old and B independently before C. No retroactive B labels for earlier designs. A replay of an exposed study does not change the counts.
@@ -28,8 +30,8 @@
 
 The [13 December transit exercise](../research/transit-forecast/README.md) connected two SPCI readings to selection and rendering. Exclude the stellar transit task, the sensor replay and hydrology wording probe from independent checks. Neither the case count nor the milestone changed. Use the [integration procedure](../docs/body.md#apply-a-lesson-to-a-new-comparison) for the next source. Track any unimplemented reading and its missing evidence or adapter here.
 
-- Nine completed distinct cases — `width-at-target`, `operating-points`, `selection-scope`, `cycle-fold`, `posed-views`, `crop-join`, `window-collapse`, `nested-forecast`, `event-tail`. Count each once even across days.
-- **Checkpoint 5 processed** on 16 December after the count rose from 3 to 6. No pending checkpoint. Next threshold 10. Rotate to a different responsibility then. This comparison adds no case. Prior recognition and ambient context limit attribution. No independent efficacy or owner verdict.
+- Eleven completed distinct cases — `width-at-target`, `operating-points`, `selection-scope`, `cycle-fold`, `posed-views`, `crop-join`, `window-collapse`, `nested-forecast`, `event-tail`, `shared-context` and `depth-contrast`. Count each once even across days.
+- **Checkpoint 5 processed** on 16 December after the count rose from 3 to 6. Checkpoint 10 is now due. The earlier checkpoint comparison adds no case. Prior recognition and ambient context limit attribution. No independent efficacy or owner verdict.
 - Also exclude every paper in the [scale](runs/2026-12-15-scale.md) and [sequence](runs/2026-12-15-sequence.md) ledgers, the three Fig. 1 sources, blind materials, vibration trace, biplane, telescope, land map and related search or negative probes from held-out use.
 - Exposed during learning: SPCI, EnbPI, Adaptive Conformal Inference, Beyond Exchangeability, CopulaCPTS, ConForME and the synthetic crop-yield probe. The case is already related to a prior coverage example. See the dated ledgers for abstract-only screening. Exclude exposed tasks and close variants from independent verification. No held-out evaluation task was spent on 13 December.
 - Also exposed on 14 December were SelectiveNet, the 2017 selective classifier, one-sided prediction, all sources in the two supporting portfolios, and the sensor-budget and graph-search exercises. These were learning materials. No held-out test or owner approval has been recorded.

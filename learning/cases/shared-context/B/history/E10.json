@@ -1,0 +1,26 @@
+{
+  "reading": "Which earlier positions can actually contribute to one output, and how does the unchanged item return to the same address?",
+  "move": "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus.",
+  "needs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "axis_indices",
+    "extent",
+    "id_map"
+  ],
+  "limit": "A span can have holes. A possible path does not measure memory. Unknown padding, changing resolution or a concatenation require a different trace.",
+  "roles": [
+    "method"
+  ],
+  "principles": [
+    "Trace one endpoint through the spaced inputs. Separate the reusable block from a worked sum. Follow both routes into the same plus."
+  ],
+  "decision": {
+    "problem": "A bypass can be confused with a transformed path.",
+    "requires": "The reader must reproduce the operation at a junction.",
+    "breaks": "An enlarged operator displaces the terminal result that the paragraph needs.",
+    "alternative": "Lead with the assembled object and attach a small detail only at the ambiguous operation.",
+    "appearance": "Use line continuity and one marked junction. Distinguish roles through shapes before adding any tint."
+  }
+}

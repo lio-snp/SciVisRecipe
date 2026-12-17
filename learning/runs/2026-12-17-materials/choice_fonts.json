@@ -1,0 +1,198 @@
+{
+  "depth/A/figure.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "depth/A/options/one.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "depth/A/options/three.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "depth/A/options/two.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "depth/B/figure.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "STIXGeneral-Regular",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+    ]
+  },
+  "depth/B/options/one.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "STIXGeneral-Regular",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+    ]
+  },
+  "depth/B/options/three.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "ArialMT",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "depth/B/options/two.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "ArialMT",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "depth/C/figure.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "TimesNewRomanPSMT"
+    ]
+  },
+  "point/A/figure.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/A/options/one.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/A/options/three.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/A/options/two.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/B/figure.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/B/options/one.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/B/options/three.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/B/options/two.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "point/C/figure.pdf": {
+    "points": [
+      468.0,
+      184.0
+    ],
+    "used": [
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+    ]
+  }
+}

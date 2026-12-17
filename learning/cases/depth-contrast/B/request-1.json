@@ -1,0 +1,22 @@
+{
+  "E06": {
+    "correspondence": "The same depth pair competes under two shortcut conditions. The reader must see which member leads within each condition, then notice the reversal.",
+    "test": "Disqualify a presentation that changes the rivals across conditions or reduces the comparison to a pooled winner, hiding the within-condition sign."
+  },
+  "E14": {
+    "correspondence": "A fixed 18-layer baseline makes the advantage of the 34-layer run interpretable across the entire schedule, even when the gap changes late.",
+    "test": "Disqualify any comparison based on switching the reference at each update or summarizing only the endpoint."
+  },
+  "E15": {
+    "correspondence": "The depth identities and subtraction order must persist across a brief reversal in direct training error. Even a single contrary observation matters to a claim of consistent direction.",
+    "test": "Disqualify an encoding that relabels traces by current rank or obscures a measured crossing by smoothing or averaging."
+  },
+  "E13": {
+    "correspondence": "Shared schedule landmarks allow readers to inspect whether the two splits retain the same sign after the last change and whether their separation grows.",
+    "test": "Disqualify a design that needs a causal event interpretation or aligns independently shifted time axes, since both splits share the same update clock."
+  },
+  "E16": {
+    "correspondence": "As a contrasting task, a reader comparing two traces may look for matching bends. Here training and validation can agree in direction even when one is noisy and their magnitudes diverge.",
+    "test": "Disqualify an encoding that makes either split look like a predictive interval for the other or suggests repeated runs. Each split contributes a single observed series per configuration."
+  }
+}

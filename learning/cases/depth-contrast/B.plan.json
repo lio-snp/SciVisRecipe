@@ -1,0 +1,25 @@
+{
+  "sha256": "e36f361ce6abeebb11a60e40ad7f35b836f45f927650a459e268447ee24bd7d3",
+  "routes": {
+    "E06": {
+      "decision": "reject",
+      "scope": "composition"
+    },
+    "E13": {
+      "decision": "reject",
+      "scope": "detail"
+    },
+    "E14": {
+      "decision": "reject",
+      "scope": "composition"
+    },
+    "E15": {
+      "decision": "reject",
+      "scope": "detail"
+    },
+    "E16": {
+      "decision": "reject",
+      "scope": "composition"
+    }
+  }
+}

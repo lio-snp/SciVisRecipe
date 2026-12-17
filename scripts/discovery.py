@@ -87,6 +87,14 @@ def collect(read):
             condition=route["transfer"],
             limit=study["limit"],
         )
+    for name, example in index.get("examples", {}).items():
+        ref = example["reference"]
+        source = atlas[ref]
+        add(name, [ref], example["image"], example["reading"],
+            move=index["decisions"][name]["problem"], limit=index["decisions"][name]["breaks"],
+            roles=[source["role"]],
+            paper_composition=source["composition"], paper_text=source["text"],
+            rendered_example=example["rendered_example"])
     for name, decision in index.get("decisions", {}).items():
         rows[name]["details"]["decision"] = decision
     return rows

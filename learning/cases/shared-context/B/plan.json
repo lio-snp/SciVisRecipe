@@ -1,0 +1,96 @@
+{
+  "first_read": "Start on the ringed chair leg. Travel straight across the rust row from its saved 64 entries to the same row of part scores. Look below that bridge to see different points supply different channel maxima. The one resulting green vector feeds the object head and is copied beside each saved row. The shared point head can distinguish rows through their local entries.",
+  "alternative": "Three expands a back point and a leg point. The two indexed brackets make a particularly direct comparison of what the two inputs share. One gives the global reduction a clean vertical axis.",
+  "tradeoff": "Two asks for one excursion down and back to follow the descriptor. In exchange, the saved row stays at the same height through the join and the output, and the grid shows that a maximum need not select one representative point. Three shows only two rows and leaves the reduction largely to a formula. One changes the height of the selected row at the copy.",
+  "preference": "direct-paper-labels",
+  "preference_reason": "Dimensions sit next to their tensors. Short operation labels leave room for the row-to-row paths and the visibly separate copied strip. This choice is consistent with the preference. It supplies no evidence of a reader study.",
+  "selected": "two",
+  "style_evidence": "In E08 the gray horizontal path is distinct from the blue learned arrows, and the destination has adjacent channel regions. In two, gray 0.75 pt arrows carry unchanged rows across a common 10 pt pitch, navy 1.14 pt arrows mark the learned maps and the rust 1.35 pt arrow picks out one row following E10's use of one conspicuous address. Green marks the pooled vector and its repeated columns. The scientific profile supplies regular Arial at 7.6 to 8 pt and STIX dimensions at 9 pt. The proof lists ArialMT and STIXGeneral regular and italic at 1872 by 736 pixels.",
+  "history_delta": "The unaided design already kept a local row beside a broadcast descriptor. E08 changed which route controls the layout. Aligning the source and destination stacks horizontally moves the global path underneath and gives every saved row an explicit correspondence. E10 suggested singling out one continuous address through that alignment.",
+  "reverse": {
+    "one": {
+      "alone": "The crop shows a channel grid collapsing to a teal strip. The strip repeats in each row beside the retained ochre entry. Its corresponding score row is visible even though the outside end of its label is clipped.",
+      "removed": "The chair views and the object score strip survive. The source of the local identity and the operation that supplies context to every point disappear.",
+      "answers": true,
+      "verdict": "The shared context is clear, but the eye has to find the same row again after taking a corner."
+    },
+    "two": {
+      "alone": "The rust row runs directly from the left stack through the split stack to the emphasized score row. Underneath, the channel maxima form a single green strip whose upward route supplies the repeated green entries. The object score end is cut by the crop, but the separate object route is visible.",
+      "removed": "The two rings and the permutation equations still identify the task and state the desired symmetry. Neither shows how a local address survives pooling. The entire reason the two outputs can coexist is lost.",
+      "answers": true,
+      "verdict": "Strongest for the locked task. The selected row can be followed continuously while the separate lower path explains the context it receives."
+    },
+    "three": {
+      "alone": "The two bracketed inputs align distinct local symbols with matching green strips. Each leads through shared layers to its own score slots. The equality sits under the green segment, although a hurried reader might extend it to both complete rows.",
+      "removed": "The upper route still explains classification, including the channelwise maximum. The large chair and marked points remain, but there is no explanation for how each would receive its own score vector.",
+      "answers": true,
+      "verdict": "Best for comparing two named inputs. The crop alone cannot show how the shared vector was formed or how the entire set of rows reconnects."
+    }
+  },
+  "consulted": {
+    "E08": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "In the bottom U, a gray arrow crosses directly from the retained 512-channel stack to the white part of a split 1024-channel stack. A lower blue path returns upward into its adjacent blue part. The combined stack feeds a new 512-channel stack.",
+      "principle": "Put the unchanged route on a single level, take the transformed path below that level and let the two paths enter distinct portions of the same destination.",
+      "where": "The n by 64 feature rows, the aligned saved rows of the n by 1088 stack and the corresponding point scores all occupy the upper level. The green descriptor returns from below into the right-hand columns.",
+      "limit": "The descriptor has no spatial address. It is broadcast identically at all n addresses. There is no spatial crop, up-convolution or change of resolution, and channel widths are schematic.",
+      "without": "The unaided bent bypass preserves the mathematics but requires a second search for the same row after the vertical offset."
+    },
+    "E10": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "The rightmost address is picked out repeatedly in blue on the successive strips. The worked junction at right has distinguishable incoming paths.",
+      "principle": "A single address can be traced across a larger operation if its mark and position stay stable.",
+      "where": "The rust ring and the middle rust row identify one input, its unchanged local entry at the join and its own score row.",
+      "limit": "The chair has no causal sequence or dilation. Joining appends channels, so the residual plus would misstate the operation.",
+      "without": "All five saved rows would look interchangeable, making it slower to trace the marked input through its score head."
+    },
+    "E07": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "A marked sample reappears along several period-dependent walks and on multiple folded planes.",
+      "principle": "Reorganize coordinates around the same indexed item when those coordinates expose different neighborhoods.",
+      "where": "Considered for the chair-to-row comparison in three. The chosen scene uses one common row level instead of a family of reordered planes.",
+      "limit": "An unordered set has no prescribed temporal neighborhoods. Folding could suggest that matrix adjacency carries geometric information.",
+      "without": "The matching line of saved rows suffices to follow the marked point without introducing any new order."
+    },
+    "E05": {
+      "decision": "reject",
+      "scope": "detail",
+      "observation": "Two opposite signed offsets meet the same horizontal level on a quadratic loss curve.",
+      "principle": "A pair of worked alternatives can make a many-to-one operation inspectable if their evaluated values are supplied.",
+      "where": "Considered at the maximum over points. The selected grid shows possible winners in different rows instead.",
+      "limit": "No measured activations are supplied, and the reduction does not have the signed symmetry of the illustrated loss.",
+      "without": "The channel grid and the indexed maximum already show what is retained at reduction, with no numerical equality to fabricate."
+    },
+    "E21": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "A shared count strip is centered between two vertically aligned weight arrays. A blue mark ties the second count to both operators, and dashed orange paths end in a training loss.",
+      "principle": "Align the same operand across its consumers when both operators can be inspected at the same input index.",
+      "where": "The paired comparison was tried in three. The chosen scene gives the point-specific input its own horizontal route.",
+      "limit": "The two heads in this task have different inputs. The point head requires local rows as well as the common descriptor. Both heads produce scores and no training loss belongs in the scene.",
+      "without": "The lower object path and upward copying path already expose the two uses of the descriptor while preserving the additional local input."
+    }
+  },
+  "scene": {
+    "lead": "E08",
+    "entry": {
+      "source": "The 512-channel encoder stack just above the bottom level sends a gray copy to the right and a downward path into the bottleneck.",
+      "target": "The aligned n by 64 feature stack sends its rows straight across and feeds the deeper shared MLP below."
+    },
+    "operation": {
+      "source": "The gray copy and the green return enter adjacent white and blue portions of a wider stack.",
+      "target": "The copied local features and repeated global descriptor occupy adjacent channel regions of the n by 1088 stack. A columnwise maximum and broadcast replace the spatial return."
+    },
+    "consequence": {
+      "source": "A learned horizontal arrow takes the combined 1024 channels into a new 512-channel stack on the same level.",
+      "target": "The shared point layers take the combined rows to n by m scores. The selected rust row retains its address while the one global strip also feeds object classification."
+    },
+    "source_box": [0.252, 0.81, 0.663, 0.99],
+    "target_box": [0.325, 0.042, 0.864, 0.95],
+    "without_labels": "One colored row spans the upper route from the source to the wider stack and the score row. A lower grid with distinct highlighted cells collapses to one strip. That strip rises to the repeated right-hand region. The exact reduction, channel sizes and layer types need the adjacent labels.",
+    "secondary_home": "Set-conditioned alignment and layer widths are on the entrance and learned arrows. The permutation equations sit in the space below the two transform predictors. The external caption must identify the synthetic assignments, schematic maxima and unmeasured score slots."
+  }
+}

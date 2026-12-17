@@ -1,0 +1,21 @@
+{
+  "reading": "A single ordered record hides two different neighborhoods. How can a new choice of coordinates make both relations visible while preserving the identity of each item?",
+  "move": "Keep the selected time visible on the trace. For each period, align successive cycles and mark both the containing cycle and the same phase across cycles.",
+  "needs": [
+    "time_index",
+    "shared_frame",
+    "axis_indices",
+    "values",
+    "links",
+    "id_map"
+  ],
+  "limit": "Assumed periods determine the alignment. A fold cannot establish periodicity. For exact lag lookup retain a common time axis and list the sample IDs.",
+  "roles": [
+    "introduction",
+    "problem_setup",
+    "preliminaries"
+  ],
+  "principles": [
+    "Follow one point from the trace through both walks into the plane. Save implementation and estimation for Methods."
+  ]
+}

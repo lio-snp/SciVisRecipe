@@ -387,5 +387,21 @@
     "parents": [{"ref": "sample-trace@1", "kind": "adapt"}],
     "reason": "Give the intervention its own strip under a shared clock. Preserve the later deviations and reversals. Repeat observations only if the three paths occlude each other.",
     "artifact": "learning/cases/event-tail/recipe.json"
+  },
+  {
+    "ref": "shared-context@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Show the separately preserved local operand next to repeated copies of the shared context. Distinguish group membership from signal flow.",
+    "artifact": "learning/cases/shared-context/recipe.json"
+  },
+  {
+    "ref": "depth-contrast@1",
+    "kind": "scene",
+    "state": "candidate",
+    "parents": [],
+    "reason": "Keep treatment identity stable as the intervention changes. Preserve the raw learning path if schedule or convergence is the question.",
+    "artifact": "learning/cases/depth-contrast/recipe.json"
   }
 ]

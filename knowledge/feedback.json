@@ -822,6 +822,28 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "Pair each component with a stack. Expand just one stack and one block. Trace a bypass to minus and a separate head to plus. Show the summed curve when assembly is the question."
+    },
+    {
+      "id": "compare-before-reveal",
+      "author": "owner",
+      "targets": [
+        "window-collapse@1",
+        "nested-forecast@1",
+        "event-tail@1"
+      ],
+      "revision": "78dac2c",
+      "dimension": "first drawing and visual hierarchy",
+      "decision": "scoped preference",
+      "source": "Owner review of the initial 17 December studies. See learning/runs/2026-12-17-choices.md.",
+      "applies": {
+        "purpose": "research",
+        "phase": "first drawing"
+      },
+      "exclude": {},
+      "inherit": true,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Show materially different early alternatives. Select an actual publication face and inspect the export. Avoid unexplained DejaVu Sans, repeated pastel boxes with darker matching borders, and lookup tables inside motivation or framework artwork. Preserve necessary matrices, meaningful grouping and faithful replications."
     }
   ]
 }

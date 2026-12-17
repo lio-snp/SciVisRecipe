@@ -1,0 +1,24 @@
+{
+  "id": "depth-contrast",
+  "version": 1,
+  "parents": [],
+  "state": "candidate",
+  "purpose": "Does an intervention reverse the effect of increasing capacity, and do optimization and held-out behavior agree over time?",
+  "when": "Both depths and both splits share the unit, evaluation procedure and clock. Subtract only paired measurements.",
+  "avoid": "Subtracting hides absolute levels. A shared inflection can disappear completely. Thin traces may also hide short reversals.",
+  "reference": "resnet-4",
+  "drawing": "B/draw.py",
+  "review": "review.md",
+  "font": "Times New Roman and STIX",
+  "width_pt": 468,
+  "height_pt": 184,
+  "dpi": 288,
+  "example": "Pre-reveal synthetic contrast. This one-axis alternative subtracts matched errors and exposes a single training exception. Consult the paper for the paired raw trajectories and schedule drops.",
+  "selection": "one",
+  "sha256": {
+    "B/draw.py": "5dbc84a4693ae7e2ddb1fa06854a45724bc182886a24c78c276203eec9a3c287",
+    "B/figure.png": "7d7e4004ae86ec3bb504be37c3e3c50bcddeadc8bd3796b868c815488154a6d2",
+    "B/figure.pdf": "5c35950ed881fa802b30f0b85e2e355c5c62a2f244ff9539e4f96e621e5639e3",
+    "B/data.json": "08afce0179cd88cfae2cee22614f8d99a02d1e411fa5260a018523440ac79746"
+  }
+}

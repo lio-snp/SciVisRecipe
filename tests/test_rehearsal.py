@@ -81,6 +81,22 @@ class RehearsalTest(unittest.TestCase):
         (folder / "draw.py").write_text("# fixture")
         Image.new("RGB", (40, 20)).save(folder / "figure.png")
 
+    def test_paper_reading_and_rendered_alternative_stay_distinct(self):
+        from scripts.discovery import browse
+
+        query = "Which changes persist on a new clock?"
+        options = browse(query)["unranked"]
+        self.assertTrue({"depth-contrast", "shared-context"} <= options.keys())
+        examples = browse(query, ["depth-contrast", "shared-context"])["inspect"]
+        for row in examples.values():
+            self.assertFalse(row["evidence_for_claim"])
+            self.assertTrue(row["details"]["paper_composition"])
+            self.assertIn("Pre-reveal", row["details"]["rendered_example"])
+            self.assertTrue((rehearse.ROOT / row["image"]).is_file())
+        pack = self.prepare("PointNet", "1512.03385", "ResNet")
+        for row in pack["examples"].values():
+            self.assertNotIn(row["name"], examples)
+
     def test_paper_siblings_and_visual_aliases_are_withheld(self):
         pack = self.prepare("spci-f5", "posed-views", "U-Net")
         self.assertTrue({"nerf", "unet", "spci"} <= set(pack["excluded_families"]))

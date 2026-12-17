@@ -1,0 +1,77 @@
+{
+  "sha256": {
+    "checks/one-only.png": "a2812983ee4406ff4ad35caaf28111961d9bbdbac8733abe0213decad43dc6a7",
+    "checks/one-removed.png": "a3ecc551ac94d358e3386df5e44560ca422230673e4ac776b9377ed5bb31815b",
+    "checks/proofs.json": "874b2cb0c875f50a80aed996d6bd8c84a7252068305773f082920b0f7f777c42",
+    "checks/three-only.png": "c21d57ad033cdbfc9b611dbc2dff311fc04a1b7fe36baa2a7601df58d6690ad8",
+    "checks/three-removed.png": "231dfe0ab96c2f978f8c5d87cb0db67317762c208509ee6ff778d0e272facabf",
+    "checks/two-only.png": "240a8df7e7a2607dbd0107317dd89082c729e8f357b78c41770fb16a93bf71f5",
+    "checks/two-removed.png": "dc518c1c14916e15796ea2e10d0cb328da9a94fea58a4946096e1e62cd371c4d",
+    "choice.md": "9c7b0aebc1b34b5978d6abdcb2889681a71de2665ccce942e45f3c671a5a3056",
+    "data.json": "08afce0179cd88cfae2cee22614f8d99a02d1e411fa5260a018523440ac79746",
+    "draw.py": "5edc8b170a3451949b0991b789b06655bfdc6b9eba639d218d7670f26b98f3a4",
+    "figure.pdf": "5c35950ed881fa802b30f0b85e2e355c5c62a2f244ff9539e4f96e621e5639e3",
+    "figure.png": "7d7e4004ae86ec3bb504be37c3e3c50bcddeadc8bd3796b868c815488154a6d2",
+    "history/E06.json": "e10abf6a86531cbdc3632e417b4eba0dea8cc0f1da56095e5ce318e0597d4218",
+    "history/E06.png": "1f7ddef2d198bf5b067e3a2e0eb07c3b1ddc055535764ccab1355976198ab7d3",
+    "history/E13.json": "3a87b98b1914f007b1e9a4a41ad4b490d36973b20689e93b81c1221a31ee4be5",
+    "history/E13.png": "a4e3b8787819880f98538491da52dd90502f6ced49e3b046ba4fe6782794a3e6",
+    "history/E14.json": "6ac1000295259999995fc79f54904d2c26ab86f3509cdaa687fe3540dd235837",
+    "history/E14.png": "55e87b160d0eda0679c574a10e8053109a4c9de77173af6ebb8653fd3322f8b1",
+    "history/E15.json": "a1097360fc13074d3efbc84e19c199c43b005fdfb38d76abdcb2714233fc4e8e",
+    "history/E15.png": "70362eae01ca1ff775eb9237300f436826591f2d7b7e29eec1cee13523f9d313",
+    "history/E16.json": "1db4fc32dd5ba405cbc63cd8cce30076790dba5b9855943cd8cac04d6e090b82",
+    "history/E16.png": "4b3e718e672df8a3b70573b2551e266180dcee3da9cb11bf8077b5f968c20b81",
+    "history/preferences.json": "f409c15040151c29e7ec5d135394d6bd3cc074c3b16842367327e2325249d7f5",
+    "history/style.json": "ba02689275adceb93294a8bce554950cc64fcfb8091656a616c3033596993183",
+    "intent.json": "98a0af386ca646517c0ef2ae104fec2f5cba936d36a6ffcc7dbb379c45dc8727",
+    "options/one.pdf": "5c35950ed881fa802b30f0b85e2e355c5c62a2f244ff9539e4f96e621e5639e3",
+    "options/one.png": "7d7e4004ae86ec3bb504be37c3e3c50bcddeadc8bd3796b868c815488154a6d2",
+    "options/three.pdf": "7a1ec4bbbd3ec9d86ef21977ed6e41c138c72f26d936a2b41cee7a8ad6ec83e1",
+    "options/three.png": "709c53ec5081ab00a58359dc03478c84b8d2c6c9dfdf8956c97710ef5d2d2683",
+    "options/two.pdf": "cec528db8d36e584092af917724794bb3b61fff22ee64e3ce463a89f87b7265a",
+    "options/two.png": "3aa0ed097d4e084943b7ce22e3a64f92edf8a81746b0ffea103f4a788a9359fb",
+    "options.json": "f7f57eba3d7b84c53f24e9a92e4626b3fe50049bd93e784a7f329615b1a6ccb7",
+    "plan.json": "e36f361ce6abeebb11a60e40ad7f35b836f45f927650a459e268447ee24bd7d3",
+    "problem.md": "f453f1814db79bf9fb413250e0375bd22ea0f8add5783889e07afc726e2e89b0",
+    "questions.json": "49fbfc310375e3b2e8a43da737124a61bb6364ef2ce1dfdc030d61250d068c21",
+    "request-1.json": "b9351a6fb2b0adf76728e9637a357ec2db8bd9eb3e5b32b4f771f7fb603a0e94"
+  },
+  "selected": "one",
+  "candidates": {
+    "one": {
+      "pixels": "49cfc0d0ec08da38c57fe138e953e670f9163bdb0859726114edeaae19f0809c",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "STIXGeneral-Regular",
+        "TimesNewRomanPS-ItalicMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    "two": {
+      "pixels": "addee62abc075a59838e7a7f109471d3165028adb5de41c3c4cd4caff3082601",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "ArialMT",
+        "STIXGeneral-Regular"
+      ]
+    },
+    "three": {
+      "pixels": "abc609d350d5db55086ab692be882935fdaee612ffe828ccf92a3ce700e5e9cb",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "ArialMT",
+        "STIXGeneral-Regular"
+      ]
+    }
+  }
+}

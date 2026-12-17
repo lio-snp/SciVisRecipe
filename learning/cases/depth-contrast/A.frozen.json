@@ -1,0 +1,53 @@
+{
+  "sha256": {
+    "choice.md": "dcf8c9ece10995d458a2ced4556cf071953d1a1486b7bc183c61f651961aa8c9",
+    "data.json": "08afce0179cd88cfae2cee22614f8d99a02d1e411fa5260a018523440ac79746",
+    "draw.py": "82e289661de76a1903ac18672798495e3acd4f2c0568a217be5e83ff8fd9d772",
+    "figure.pdf": "93beffcea64abe8c4dc5a0ff576254a93aa39fa28efae6fa5fe2878abf298d16",
+    "figure.png": "628531084c1e87cda3155474801a92ca3be1acd9e64d2da59f2f425c783ac29d",
+    "options/one.pdf": "93beffcea64abe8c4dc5a0ff576254a93aa39fa28efae6fa5fe2878abf298d16",
+    "options/one.png": "628531084c1e87cda3155474801a92ca3be1acd9e64d2da59f2f425c783ac29d",
+    "options/three.pdf": "df920359e57df5d3d267bff43fe7ef048b0cc9079f70a737dd7f4287d81211ab",
+    "options/three.png": "98aaae377aff3ff1719426d042754f3308ca1132393706eb744c2bef6a215110",
+    "options/two.pdf": "4f63acf73e8b6ba47409a8ffc279c754bfdd30b54e709a1eadd2bb7abc42884b",
+    "options/two.png": "5f9b9491cd67c2a17a9f47b968ee3342ab9c643c097ec6f13ee58eb4aa302933",
+    "problem.md": "f453f1814db79bf9fb413250e0375bd22ea0f8add5783889e07afc726e2e89b0"
+  },
+  "selected": "one",
+  "candidates": {
+    "one": {
+      "pixels": "8f91384aa0332c51e33833c3c2fe3afb52a0b001b3b9d7d75541d9495032a6f2",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "STIXGeneral-Bold",
+        "STIXGeneral-Italic",
+        "STIXGeneral-Regular"
+      ]
+    },
+    "two": {
+      "pixels": "3bc81e7e9ef6b81141ecf6c3a34ac5e44a3e9a7ce2d7eb3f6283febf5f6add3b",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "STIXGeneral-Bold",
+        "STIXGeneral-Regular"
+      ]
+    },
+    "three": {
+      "pixels": "f0a89bd86dcf13278764fc47d65f8b14522c790ecbb785595b6f387f26c12910",
+      "size": [
+        1872,
+        736
+      ],
+      "pdf_faces": [
+        "STIXGeneral-Bold",
+        "STIXGeneral-Regular"
+      ]
+    }
+  }
+}
