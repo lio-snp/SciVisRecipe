@@ -2676,5 +2676,26 @@
     "text": "Italic names sit at the group boundary. Tensor dimensions fit the orientation of the strip. Thin black edges do most of the work.",
     "transfer": "Show the separately preserved local operand next to repeated copies of the shared context. Distinguish group membership from signal flow.",
     "limit": "A sum, a per-address context or a training-only auxiliary head calls for different routing."
+  },
+  "deep-ensembles-support": {
+    "paper": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+    "source": "https://papers.nips.cc/paper_files/paper/2017/file/9ef2ed4b7fd2c810847ffa5fa85bce38-Paper.pdf",
+    "locator": "NIPS 2017 proceedings, PDF p. 6, Fig. 1, section 3.2 on p. 5",
+    "pdf_page": 6,
+    "figure": 1,
+    "pdf_sha256": "835735938688c03e411b23ffd8fff172b3b2db3ad33e29e7d6b567c8b94694a0",
+    "viewed": "2026-12-18",
+    "evidence": "source-inspected",
+    "method": "Read the paper and inspect the rendered p. 6 strip and its surrounding table. The local crop spans x = 119 to 493 and y = 651 to 721 PDF points from bottom left.",
+    "artwork": "Link only. Original artwork rights unverified. The public example uses synthetic profiles.",
+    "font_family": "Three raster panels and a vector panel. The latter uses CMR17 and CMSY10. No family inferred for raster ticks.",
+    "font_size_pt": "Not established for raster ticks.",
+    "role": "Qualitative results",
+    "relationship": "Where does an interval open beyond the observed inputs, and can a poor central estimate hide inside it?",
+    "composition": "Four small frames repeat a blue cubic and red samples. The thin gray left envelope leaves the blue tail behind. Broad gray wedges dominate the far right. A larger vertical span in the final frame compresses the common curve.",
+    "local_detail": "Dots occupy the center only. Compare the last red dot to the continuation of both the blue line and the gray enclosure. Angular turns in that enclosure are visible away from the dots.",
+    "text": "Ticks fill most of the type budget. The external caption maps the panels to configurations and identifies the marks. The table below covers different datasets.",
+    "transfer": "Repeat actual support samples at their coordinates, visually distinct from a reference over the whole domain. Use one physical response scale for width comparisons. Inspect center error separately.",
+    "limit": "Without the sampled inputs, do not infer where training stops. Unequal vertical scales defeat visual width comparison. Enclosing one known curve does not establish calibration."
   }
 }

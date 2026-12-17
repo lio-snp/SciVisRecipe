@@ -1,0 +1,22 @@
+{
+  "E16": {
+    "correspondence": "The same observations anchor every configuration. A mean can diverge from the reference even when a broad band contains it. The cubic is available as a separate reference in our example.",
+    "test": "At the left endpoint, can a reader see that the fourth band includes the truth while its center remains separated from it? Check that all twenty points keep their coordinates across the four views."
+  },
+  "E13": {
+    "correspondence": "The distance between prediction and a shared reference is a function of position. The outermost training inputs provide two landmarks from which to follow that divergence.",
+    "test": "Can the reader trace the truth and the mean separately as they leave the data on either side, without suggesting that either input boundary is a timed intervention?"
+  },
+  "E17": {
+    "correspondence": "An alternative is to emphasize the local width of each envelope and the places where the known response lies beyond it. This can help distinguish left and right extrapolation.",
+    "test": "Can the viewer distinguish the very narrow first band from the second at the right edge and still compare their means to the cubic? Avoid converting a local crossing into an empirical coverage statistic."
+  },
+  "E09": {
+    "correspondence": "A second alternative starts with the distinction between supplied observations and inferred responses. Here all configurations see the same finite sample of one underlying curve.",
+    "test": "At final size, can the viewer locate the observed inputs and the two extrapolation regions without confusing training marks with sampled predictions or implying that the truth stops with the data?"
+  },
+  "E11": {
+    "correspondence": "A near miss concerns local scaling. Enlarging each narrow band independently could improve visibility but erase the very differences in spread that matter across configurations.",
+    "test": "Check that the same vertical interval always occupies the same physical distance, even when one method has much wider tails. Reject a local rescaling that makes unequal spreads appear comparable in size."
+  }
+}

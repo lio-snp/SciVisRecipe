@@ -1,0 +1,57 @@
+{
+  "one": {
+    "idea": "Repeat the raw cubic and all twenty training points in four full-height plots. Read the distance from the dashed truth to the blue mean and compare the blue envelopes in the same units.",
+    "style": "STIXGeneral text and STIX math, 8.3 pt names inside open upper-left regions. A common blue separates the estimates from orange observations across all four plots. The two outer horizontal rules register equal response values.",
+    "cost": "At this scale the central portion of the first interval can be thinner than the mean stroke. Nearly coincident observations overlap.",
+    "sources": [],
+    "focus": [
+      0.52,
+      0.02,
+      0.99,
+      0.84
+    ],
+    "result": [
+      0.971716,
+      0.24992
+    ]
+  },
+  "two": {
+    "idea": "Pair each repeated response plot with its own aligned trace of the predictive half-width. The upper row retains the observations in front of each band. Following the same x down to the lower row separates widening from a shift in the center.",
+    "style": "STIXGeneral numerals and STIX italic variables, 6.65 pt ticks. Dark observation dots repeat over each envelope. Blue, ochre, teal and violet connect the methods to their half-width traces. Method names follow the column order in the caption.",
+    "cost": "The half-width row leaves less height for the means. Small variations near zero are difficult to resolve against the shared scale, and method identification requires the caption.",
+    "sources": [
+      "E16",
+      "E17"
+    ],
+    "focus": [
+      0.525,
+      0.016,
+      0.989,
+      0.89
+    ],
+    "result": [
+      0.971842,
+      0.657413
+    ]
+  },
+  "three": {
+    "idea": "Keep the supplied observations and cubic together at left. In four aligned views subtract the cubic from every response, prediction and band boundary at its own x. The resulting reference is horizontal. The same dots remain visible and the vertical gaps now measure signed departure directly.",
+    "style": "STIXGeneral text and STIX formulas with the residual transformation on the left axis. One dashed reference, orange training points and blue intervals retain their roles across the four plots. The lower whitespace carries regular 7.8 pt method names.",
+    "cost": "Following an estimate in original response units requires consulting the first plot. The four narrower residual plots magnify vertical departures but cluster the training dots along zero.",
+    "sources": [
+      "E11",
+      "E13",
+      "E16"
+    ],
+    "focus": [
+      0.635,
+      0.065,
+      0.983,
+      0.81
+    ],
+    "result": [
+      0.969586,
+      0.497257
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "one": {
+    "pixels": "23dd7783fb1acc781fde411e85e6e9a53c658595586b760599a74d91e01f2585",
+    "size": [
+      1496,
+      280
+    ],
+    "points": [
+      374.0,
+      70.0
+    ],
+    "pdf_faces": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "two": {
+    "pixels": "ed22d2a09d9169f638c8e07646d1908742f0e4febab80fb68c39e70da5ab2326",
+    "size": [
+      1496,
+      280
+    ],
+    "points": [
+      374.0,
+      70.0
+    ],
+    "pdf_faces": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "three": {
+    "pixels": "b64307cec55308dcece39581b56da23861ed46420ac254d4fe6d5d85581d58df",
+    "size": [
+      1496,
+      280
+    ],
+    "points": [
+      374.0,
+      70.0
+    ],
+    "pdf_faces": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  }
+}

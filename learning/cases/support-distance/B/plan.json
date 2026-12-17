@@ -1,0 +1,96 @@
+{
+  "selected": "two",
+  "reverse": {
+    "one": {
+      "alone": "The two named plots retain the cubic, orange observations and both means. At the left edge the dashed line falls clear of the first band and passes through the second. The right band fans out on both sides of the observations.",
+      "removed": "The first two configurations still show how a left-tail mean can miss the cubic. Neither illustrates the much broader interval reaching past the cubic on both sides.",
+      "answers": true,
+      "verdict": "A credible direct comparison in the original coordinates. The narrow band merges into the line across much of the first plot, and steep tails make vertical width harder to judge."
+    },
+    "two": {
+      "alone": "The matching dots and broken cubic establish the common case. The teal and violet means both pull away from the dashed left tail. Only the violet ribbon flares far beyond the reference. Its lower trace turns up on both ends at the very same inputs. The crop loses the method names and numerical scales.",
+      "removed": "The remaining blue and ochre pairs still show a larger separation from the cubic on the left and modest widening on the right. They lose the dramatic two-sided widening despite a displaced center. The surviving ticks alone give no indication of that contrast.",
+      "answers": true,
+      "verdict": "The comparison survives in the geometry of the two rows. The bottom trace makes the size of the widening legible even where the upper band follows a steep curve. All four columns and the caption are needed to assign names and compare the whole set."
+    },
+    "three": {
+      "alone": "The blue means rise away from the dashed horizontal line to the left and fall below it to the right. The much wider final envelope is clear. The crop no longer explains what has been subtracted or shows the original cubic.",
+      "removed": "The raw sample panel, the subtraction label and the first two residual plots remain. These establish the reference and signed displacement but lose the clearest counterexample to equating a wide band with a more accurate center.",
+      "answers": false,
+      "verdict": "The full composition is effective for signed deviation. The isolated pair requires the missing reference panel to recover the response shape and the meaning of zero."
+    }
+  },
+  "consulted": {
+    "E09": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "A bank of miniature airplane views leads to a shared airplane surrounded by cameras, followed by two larger views retaining the same nose and wings.",
+      "principle": "Compress many supplied observations into an acquisition stage when the task is to recognize an object across views.",
+      "where": "A single acquisition panel could have stood before the four estimates. I omitted it and kept the dots locally in every response plot.",
+      "limit": "Viewpoint identity has no direct counterpart here. The training locations must remain legible relative to each estimated range.",
+      "without": "Repeat the fixed sample on each plot so no mental transfer from a separate training view is necessary."
+    },
+    "E11": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "Colored windows on one rising-amplitude signal branch into three extracted waves, then matched rows of intensity maps. The middle maps look very similar.",
+      "principle": "Keep a parent signal beside transformed views when the transformation itself is the point of comparison.",
+      "where": "The third alternative keeps a parent cubic beside four transformed views. The selected figure omits that parent and retains raw response coordinates.",
+      "limit": "Extracting or rescaling intervals separately would make it harder to compare spread in identical response units.",
+      "without": "Preserve the full input grid in every column and use one linear half-width scale across all four."
+    },
+    "E13": {
+      "decision": "reject",
+      "scope": "detail",
+      "observation": "Three traces share a sharp peak and a small strip below marks a short red segment against a dashed baseline.",
+      "principle": "An independently known event can have its own timing mark below aligned trajectories.",
+      "where": "No timing mark or common event strip is included. The lower traces carry continuous predictive spread.",
+      "limit": "The outermost observed inputs have no interpretation as an intervention. A solid central bar would also imply uniform observation within a sparsely sampled range.",
+      "without": "Let the repeated dots locate the sample support directly and leave empty input locations unmarked."
+    },
+    "E16": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "Tiny black points remain visible across pale filled intervals. A crest of points escapes above a broad interval near the top, while a narrow lower interval follows many turns.",
+      "principle": "Place observations in front of each envelope so the reader can follow the same landmarks even inside dense fills.",
+      "where": "The upper plots use dark dots with fine white separation over each colored interval. The same twenty locations recur in the same order.",
+      "limit": "The dots are training data. They cannot measure predictive coverage. I omitted summary values and kept a separate dashed noiseless curve for checking the mean.",
+      "without": "The initial drawing already repeated the observations. It would have retained orange dots against a single blue series instead of a neutral foreground across differently colored series."
+    },
+    "E17": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "In the wind pair, the orange line falls across the left plot while a matching orange line rises on the right. Both plots share the horizontal index, and the vertical quantities differ.",
+      "principle": "When local changes in two quantities are related, preserve method identity and the input coordinate while giving each quantity a scale of its own.",
+      "where": "Turn the horizontal pair into aligned upper and lower views within each method. The upper plot compares the prediction with the cubic. Directly below, the same color traces the half-width at each input.",
+      "limit": "The example provides no rolling coverage or repeated trials. I omitted coverage targets, windows and replicate shading. The lower quantity is three predictive standard deviations.",
+      "without": "The initial full-height response plots would leave readers to infer vertical width from the apparent thickness of an inclined ribbon."
+    }
+  },
+  "scene": {
+    "lead": "E17",
+    "entry": {
+      "source": "Find the orange series in the upper-left wind plot and locate the input range over which it slopes down.",
+      "target": "Start at the common dots in the two upper plots and follow the teal and violet predictions toward the outer inputs."
+    },
+    "operation": {
+      "source": "Carry the same color and horizontal data index to the adjacent width plot, where the orange line rises.",
+      "target": "Move vertically at a fixed input from the mean and ribbon to the same-colored half-width trace below. Compare its height in the neighboring column."
+    },
+    "consequence": {
+      "source": "The paired traces let the reader see decreasing coverage alongside increasing width on this part of the record.",
+      "target": "The violet curve below rises steeply on both ends even though the mean above still separates from the cubic. The neighboring teal trace stays much lower."
+    },
+    "source_box": [0.055, 0.016, 0.998, 0.395],
+    "target_box": [0.525, 0.016, 0.989, 0.89],
+    "without_labels": "The matching dots and broken curves repeat above. The same hue continues down each column, where the two high violet ends coincide with the flared envelope. Method names and the multiplier require the caption and axis.",
+    "secondary_home": "Place method order, the meaning of the marks, the noise model and the synthetic status in the caption. Keep quantitative benchmark comparisons elsewhere."
+  },
+  "preference": null,
+  "preference_reason": "No recorded preference decides between these three regression compositions. The guidance on coverage targets and ordered rankings concerns different quantities. The supplied brief already calls for restrained labels and an inspected publication face.",
+  "first_read": "The four means track the central observations fairly closely. Beyond the observed inputs the dashed cubic and the means separate, most clearly at the left edge. The fourth configuration has much wider tails despite that separation.",
+  "alternative": "Use the full-height plots in one to maximize response detail and keep configuration names in the figure, or use three when the signed departure from the cubic is the main quantity.",
+  "tradeoff": "The paired rows sacrifice some response height and rely on the caption for identities. In return the lower row shows the sharp two-sided increase directly and the more modest right-side rise in the second configuration. Small central differences remain hard to resolve.",
+  "style_evidence": "The 374 by 70 pt PDF embeds STIXGeneral Regular and Italic as CIDFontType2 subsets. Extracted text includes the minus signs, italic variables and sigma. At 1496 by 280 pixels the common dark observations remain visible across the colored ranges and the lower row separates from the response axes. Closely spaced points still overlap. The inspection concerns the exported files, with no physical print test.",
+  "history_delta": "The original proposal already contained four aligned plots, matching observations, shared limits, a dashed cubic and a filled band. E17 suggested making half-width an independent aligned trace, and E16 informed the neutral observation layer. I changed the spacing and placement to fit a shallow strip, dropped the interior names in this version and used color to connect each pair. No historical example supplies evidence about these constructed configurations."
+}

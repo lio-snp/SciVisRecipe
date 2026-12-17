@@ -1,0 +1,28 @@
+{
+  "reading": "Which distinctions among excerpts of one signal disappear after local scaling, and which reappear when the local statistics return?",
+  "move": "Keep a parent record, then follow a colored window through a matched row of maps. Use the same weight range. If exact equality matters, extract a common query for a second reading.",
+  "needs": [
+    "time_index",
+    "values",
+    "axis_indices",
+    "links",
+    "id_map",
+    "shared_frame"
+  ],
+  "limit": "Require three ordered disjoint 24-sample windows of a nonconstant record and comparable normalized weights. A similar texture does not prove equal weights or accuracy.",
+  "roles": [
+    "introduction",
+    "problem_setup",
+    "preliminaries"
+  ],
+  "principles": [
+    "Keep a parent record, then follow a colored window through a matched row of maps. Use the same weight range. If exact equality matters, extract a common query for a second reading."
+  ],
+  "decision": {
+    "problem": "Similar shape can conceal different origins.",
+    "requires": "A sample can be followed across a transformation.",
+    "breaks": "Repeating all numeric details would displace the source signal.",
+    "alternative": "Keep the parent observation visible and show a selected slice. Move lookup values outside the image.",
+    "appearance": "Restrict accents to stable sample identities, let the structure carry the grouping and preserve continuous shading when quantitative."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "E13": {
+    "correspondence": "The same observations must remain recognizable across predictors. A reader has to separate a mean that follows the response from a wide band around a displaced mean. In this task the cubic supplies the reference between and beyond observations.",
+    "test": "Compare its ordering of marks and repetition of the reference against my proposed strip. With the ribbons mentally removed, can a reader still compare the mean with the known curve in both tails? With the ribbons restored, can the same reader see where the two curves separate even inside a band?"
+  },
+  "E14": {
+    "correspondence": "The local contrast between envelope width and a missed reference applies at both extremes of the cubic. This is a near miss for interpretation because these synthetic profiles cannot establish coverage or a rate of failure.",
+    "test": "Check which spatial cue makes a curve outside a narrow band visible without adding a separate rate plot. Retain it only if the cue also works where the band is wide and the mean remains displaced, without suggesting measured coverage."
+  },
+  "E09": {
+    "correspondence": "The distinction between supplied and inferred parts of one object offers an alternative to a separate training-support bar. The observed inputs span only the middle of the domain while all profiles extend beyond it.",
+    "test": "Look for a way to anchor observed positions directly in the repeated object. At final size, could that cue distinguish the sampled span from the two tails without implying every input within the span was sampled or hiding any training point?"
+  },
+  "E12": {
+    "correspondence": "Two profiles can overlap near the center and separate at the edges. Preserving trace identity through that overlap matters here, although the cubic and predicted mean play different roles and the grid is not a set of measured settings.",
+    "test": "Check how line identity survives crossings at small scale. Compare that approach to solid and dashed lines when color is removed, reserving point symbols for the actual supplied observations and avoiding any suggestion of a leaderboard."
+  }
+}

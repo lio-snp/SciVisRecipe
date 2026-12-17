@@ -29,7 +29,15 @@ def caption(plan, used):
             "window size. Overlapping windows are dependent."
         )
     else:
-        parts.append(plan["support"])
+        if "landmarks" in used:
+            data = used["landmarks"]
+            parts.append(
+                f"Crosses mark {len(data['samples'])} separate {data['role']} samples. "
+                "Only evaluation circles enter coverage. Open circles mark misses. "
+                "Width is the mean upper minus lower bound on the evaluation grid."
+            )
+        else:
+            parts.append(plan["support"])
         if not plan["allocation"]["panel_header"]:
             summaries = used["summaries"]
             order = "Top to bottom" if plan["variant"] == "rows" else (
@@ -146,6 +154,19 @@ def prediction_bands(plan, rows, spec):
     first = next(iter(series.values()))
     low = min(first.observed.min(), min(b.lower.min() for b in series.values()))
     high = max(first.observed.max(), max(b.upper.max() for b in series.values()))
+    if "landmarks" in drawing:
+        data = plan["landmarks"]
+        points = data["samples"]
+        if data["facet"] != first.facet or data["unit"] != plan["unit"]:
+            raise ValueError("Match the support facet and unit to the evaluation series.")
+        if {p["id"].strip() for p in points}.intersection(i.strip() for i in first.pair_ids):
+            raise ValueError("Keep support and evaluation IDs disjoint.")
+        tx, ty = zip(*[(p["x"], p["value"]) for p in points])
+        if min(tx) < first.x[0] or max(tx) > first.x[-1]:
+            raise ValueError("Supply support times within the plotted evaluation range.")
+        low, high = min(low, min(ty)), max(high, max(ty))
+        page.used["landmarks"] = data
+        spec["transfer"]["extension"] = plan["lesson"]["extension"]
     margin = 0.075 * (high - low) or 1
     gutter = 27
     w = (width - 52 - (columns - 1) * gutter) / columns
@@ -184,6 +205,9 @@ def prediction_bands(plan, rows, spec):
                 mec=ink,
                 mfc="white" if hollow else ink,
             )
+        if "landmarks" in drawing:
+            style = drawing["landmarks"]
+            ax.plot(tx, ty, "x", ms=style["size_pt"], mew=style["stroke_pt"], color=ink, zorder=3)
         _ticks(ax)
     return page
 

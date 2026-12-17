@@ -1,0 +1,196 @@
+{
+  "study/A/figure.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/A/options/one.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/A/options/three.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/A/options/two.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Bold",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B/figure.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B/options/one.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B/options/three.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B/options/two.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B-old/figure.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B-old/options/one.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B-old/options/three.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/B-old/options/two.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ],
+    "embedded": [
+      "ArialMT",
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "study/C/figure.pdf": {
+    "points": [
+      374.0,
+      70.0
+    ],
+    "extracted": [
+      "Cmr10",
+      "Cmsy10"
+    ],
+    "embedded": [
+      "Cmr10",
+      "Cmsy10"
+    ]
+  }
+}

@@ -233,6 +233,23 @@
       "state": "candidate"
     }
   },
+  "extensions": {
+    "observed-support@1": {
+      "parent": "matched-bands@1",
+      "reference": "deep-ensembles-support",
+      "locator": "Figure 1, p. 6",
+      "url": "https://papers.nips.cc/paper_files/paper/2017/file/9ef2ed4b7fd2c810847ffa5fa85bce38-Paper.pdf#page=6",
+      "requires": [
+        "samples"
+      ],
+      "hold": "Repeat the same training or calibration samples in native coordinates, separate from the evaluation series.",
+      "check": "Find the first and last crosses in every panel. Compare width on common axes, even where the original paper changes scale. Exclude crosses from coverage.",
+      "drawing": {
+        "size_pt": 4.2,
+        "stroke_pt": 0.95
+      }
+    }
+  },
   "decisions": {
     "prediction-bands": {
       "problem": "Filled ranges from different models hide each other.",
@@ -310,6 +327,13 @@
       "breaks": "Subtracting hides absolute levels. A shared inflection can disappear completely. Thin traces may also hide short reversals.",
       "alternative": "When the sign itself matters compare within-condition signed differences against one labeled zero. Protect exceptions with an observed mark.",
       "appearance": "Keep depth hue constant across panels and weight for split. Reconsider pale cyan on white when copying the layout to small print."
+    },
+    "support-distance": {
+      "problem": "See where training inputs end and judge two different distances, the mean to the known response and the mean to the interval edge.",
+      "requires": "Actual support coordinates and comparable response units. A central estimate and known reference are needed to discuss tracking error.",
+      "breaks": "A continuous rug can imply measurements in a gap. A wide interval containing a target need not be centered on it. A sample range alone is insufficient to model density.",
+      "alternative": "With known inputs but no support values mark only sampled positions on the input axis. For small signed errors keep the absolute view and add an explicitly scaled difference view when space permits. Use coverage statistics only with appropriate evaluation outcomes.",
+      "appearance": "Repeat sparse training dots over quiet bands. Allow a thin distinct center trace when it has its own reading. Keep the same physical scale if distance is compared. Keep a single row for shape. For unresolved small spreads compare a second, clearly labeled half-width axis. Use logarithms only for positive values and a multiplicative question. Keep method labels close when names would otherwise be hard to recover."
     }
   },
   "examples": {
@@ -324,6 +348,12 @@
       "image": "learning/cases/depth-contrast/B/figure.png",
       "reading": "Does an intervention reverse the effect of increasing capacity, and do optimization and held-out behavior agree over time?",
       "rendered_example": "Pre-reveal synthetic contrast. This one-axis alternative subtracts matched errors and exposes a single training exception. Consult the paper for the paired raw trajectories and schedule drops."
+    },
+    "support-distance": {
+      "reference": "deep-ensembles-support",
+      "image": "learning/cases/support-distance/A/figure.png",
+      "reading": "Where does an uncertainty envelope expand as a response leaves the sampled region, and does its center still track the known curve?",
+      "rendered_example": "An independent synthetic design pairs matched response axes with log half-width and direct method labels. A reader preferred this for small contrasts. The paper instead uses four full-height plots, changes the last scale and identifies configurations in its caption."
     }
   }
 }

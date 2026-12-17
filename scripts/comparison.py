@@ -117,6 +117,10 @@ def required(c):
             raise ValueError("State the first reading, neighboring caption and verification duty")
         if not isinstance(r.get("panel_header", False), bool):
             raise ValueError("Set reading.panel_header to true or false.")
+        if not isinstance(r.get("observed_support", False), bool):
+            raise ValueError("Set reading.observed_support to true or false.")
+        if r.get("observed_support"):
+            needs.add("observed_support")
         for channel in ("primary", "local", "table"):
             if not isinstance(r.get(channel, []), list) or not all(
                 isinstance(v, str) for v in r.get(channel, [])
@@ -388,6 +392,31 @@ def allocate(c, mark, variant, view, shown, needed, issues):
     return lost, allocation, support
 
 
+def landmark_issues(c):
+    """Require one shared set of actual samples, independent of the evaluation CSV."""
+    record = c.get("landmarks")
+    if (not isinstance(record, dict) or set(record) != {"role", "source", "facet", "unit", "samples"}
+            or record.get("role") not in ("training", "calibration")
+            or record.get("unit") != c["unit"]
+            or not all(isinstance(record.get(k), str) and record[k].strip().casefold()
+                       not in {"", "none", "unknown", "n/a"} for k in ("source", "facet"))):
+        return ["Specify the training or calibration source, facet and matching unit."]
+    samples = record.get("samples")
+    if not isinstance(samples, list) or not samples:
+        return ["Supply observed support samples."]
+    ids, points = set(), set()
+    for p in samples:
+        if (not isinstance(p, dict) or set(p) != {"id", "x", "value"}
+                or not isinstance(p["id"], str) or not p["id"].strip()
+                or not all(type(p[k]) in (int, float) and isfinite(p[k]) for k in ("x", "value"))):
+            return ["Each support sample needs an ID, a finite time and a finite value."]
+        ids.add(p["id"].strip())
+        points.add((p["x"], p["value"]))
+    if len(ids) != len(samples) or len(points) != len(samples):
+        return ["Use distinct support IDs and coordinates."]
+    return []
+
+
 def prediction_issues(c, mark, needed):
     issues = []
     if c["variable"] != "time" or c["pairing"] == "none":
@@ -443,6 +472,9 @@ def decide(task, candidates, blocked, use_feedback):
             issues.append("Pattern cannot serve this relation")
         needs = set(row["requires"])
         shown = set(row["shows"])
+        if mark == "prediction-bands" and "observed_support" in needed:
+            issues.extend(landmark_issues(c))
+            shown.add("observed_support")
         if mark == "lookup":
             if c["uncertainty"] == "none":
                 shown.discard("spread")
@@ -509,6 +541,21 @@ def decide(task, candidates, blocked, use_feedback):
             faults = list(issues)
             version = view.get("lesson", row.get("lesson"))
             lesson = studies.get(version)
+            if lesson and mark == "prediction-bands" and "observed_support" in needed:
+                key = "observed-support@1"
+                ext = load("relationships")["extensions"][key]
+                if ext["parent"] != version:
+                    faults.append("Incompatible support extension.")
+                lesson = dict(
+                    lesson, extension=dict(ext, version=key),
+                    references=[*lesson["references"], ext["reference"]],
+                    inputs=sorted(set(lesson["inputs"]) | set(ext["requires"])),
+                    requires=[*lesson.get("requires", []), *ext["requires"]],
+                    readings=[*lesson["readings"], "observed_support"],
+                    hold=lesson["hold"] + " " + ext["hold"],
+                    check=lesson["check"] + " " + ext["check"],
+                    drawing=dict(lesson["drawing"], landmarks=ext["drawing"]),
+                )
             extra = set(lesson.get("requires", [])) if lesson else set()
             missing_here = sorted(set(missing) | (extra - set(task["inputs"])))
             if (version or row.get("uncertainty_kind") == "prediction") and (

@@ -1,0 +1,22 @@
+{
+  "reading": "Which observations of one object are supplied and which must be inferred? How can a reader tell that the object persists despite a change of vantage point?",
+  "move": "Show many supplied orientations around a single object. Tie the requested views to distinct camera poses and keep an asymmetric landmark identifiable across views.",
+  "needs": [
+    "samples",
+    "sample_ids",
+    "id_map",
+    "representation",
+    "coordinates",
+    "shared_frame",
+    "target"
+  ],
+  "limit": "Call simulated targets requests and reserve ray equations for a methods view. Report angular separation in the caption. The rendering cannot demonstrate reconstruction quality.",
+  "roles": [
+    "teaser",
+    "introduction",
+    "problem_setup"
+  ],
+  "principles": [
+    "Give the test result enough area for viewpoint comparison while compressing acquisition."
+  ]
+}

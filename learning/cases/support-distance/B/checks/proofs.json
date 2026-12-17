@@ -1,0 +1,47 @@
+{
+  "one": {
+    "pixels": "ed30c20dd616bb2b8e40c702fe6fb81d651f1b9bfe80abbf28c30b29f784c8bf",
+    "size": [
+      1496,
+      280
+    ],
+    "points": [
+      374.0,
+      70.0
+    ],
+    "pdf_faces": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "two": {
+    "pixels": "49f6a8f7a147e70675b14f262dd2ba133ee5dcf53c6608f4fa1e6e9cecec6c71",
+    "size": [
+      1496,
+      280
+    ],
+    "points": [
+      374.0,
+      70.0
+    ],
+    "pdf_faces": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  },
+  "three": {
+    "pixels": "23ef2b12c6156e176cf11d7ee8d075e4304aa81c81d3661f1224ecf203256ebc",
+    "size": [
+      1496,
+      280
+    ],
+    "points": [
+      374.0,
+      70.0
+    ],
+    "pdf_faces": [
+      "STIXGeneral-Italic",
+      "STIXGeneral-Regular"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "reading": "Read the cost of a narrower envelope at the same time as its local misses. A pooled rate conceals shortfalls.",
+  "role": "expose_failure",
+  "hold": "Sample grid, window length, inclusive right edge and method identity.",
+  "vary": "Hit rate and mean width have distinct native scales.",
+  "location": "Two aligned traces per method, with a nominal guide only on coverage.",
+  "condition": "Use complete windows over a common clock. Overlapping windows do not provide independent replications.",
+  "check": "Trace a dip across both quantities. Keep the target on coverage alone. Distinguish the window end from the time of the missed observation.",
+  "omit": "Put window alignment and denominator in the caption. Omit replicate shading without trial data.",
+  "drawing": {
+    "window_label": "Window end",
+    "line_pt": 1.18,
+    "target_pt": 0.7,
+    "secondary_dash": [
+      3.0,
+      1.35
+    ]
+  }
+}

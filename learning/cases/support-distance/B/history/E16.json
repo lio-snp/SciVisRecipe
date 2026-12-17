@@ -1,0 +1,23 @@
+{
+  "reading": "Repeat the observations. Readers can distinguish tracking from a wide predictive band by looking for the same bends and escaped points.",
+  "role": "compare_alternatives",
+  "hold": "Observed sample IDs, times, units, lead and axis limits.",
+  "vary": "One forecast system per panel.",
+  "location": "Observations in front of each interval with one common scale.",
+  "condition": "Only compare the same realized outcomes at a common lead. Split other leads into separate comparisons.",
+  "check": "Inspect escapes at transitions. A thinner band can miss more observations.",
+  "omit": "Use the caption for panel order, method names and summary values by default. Reserve a neutral header for an explicit need to read the figure on its own.",
+  "drawing": {
+    "alpha": 0.25,
+    "point_pt": 1.95,
+    "miss": "open",
+    "edge_pt": 0.55
+  },
+  "decision": {
+    "problem": "Filled ranges from different models hide each other.",
+    "requires": "The same samples must remain visible inside each interval.",
+    "breaks": "Two thin lines differ briefly and the distance itself matters. Repeating a whole record costs the important pixels.",
+    "alternative": "Overlay at true duration and expand the difference on a labeled scale.",
+    "appearance": "Carry the quiet observation marks and common limits. Drop the repeated frame if occlusion has gone."
+  }
+}

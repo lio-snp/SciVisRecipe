@@ -1,0 +1,1 @@
+Synthetic example. One warm-up run of a thermocouple, evaluated every second. Forecast lead 1 s. Crosses mark 6 separate calibration samples. Only evaluation circles enter coverage. Open circles mark misses. Width is the mean upper minus lower bound on the evaluation grid. Top to bottom, Constant (29/40 covered, mean width 1.00 °C), Variable (40/40 covered, mean width 1.83 °C).

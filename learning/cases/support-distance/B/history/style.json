@@ -1,0 +1,155 @@
+{
+  "type_profiles": {
+    "scientific": {
+      "body": "sans",
+      "math": "stix",
+      "use": "Compact measured axes and regular direct labels alongside serif variables."
+    },
+    "manuscript": {
+      "body": "paper",
+      "math": "stix",
+      "use": "Match a supplied body family or a Times manuscript. Recheck actual glyph coverage."
+    },
+    "serif": {
+      "body": "book",
+      "math": "stix",
+      "size_add": {
+        "formula": 0.5,
+        "symbol": 0.5
+      },
+      "use": "Keep derivations in the STIX family and give scripts extra room."
+    },
+    "mixed": {
+      "body": "sans",
+      "faces": {
+        "conclusion": "serif_optional",
+        "panel_title": "serif_optional"
+      },
+      "math": "dejavusans",
+      "size_add": {
+        "conclusion": 1.5
+      },
+      "use": "A standalone statement above concise sans object labels. Reserve space for wider math."
+    },
+    "regular": {
+      "body": "historical",
+      "math": "stix",
+      "use": "Weight control for historical examples."
+    },
+    "legacy": {
+      "body": "historical",
+      "math": "stix",
+      "title_weight": 700,
+      "use": "Archived proofs only."
+    },
+    "editorial": {
+      "body": "historical",
+      "math": "stix",
+      "faces": {
+        "panel_title": [
+          "DejaVu Serif"
+        ]
+      },
+      "use": "Reproduce the earlier alternate preset."
+    }
+  },
+  "marks": {
+    "standard": {
+      "stroke_factor": 1,
+      "fill_factor": 1,
+      "transform_head_pt": [
+        3.2,
+        3.2
+      ]
+    },
+    "light": {
+      "stroke_factor": 0.85,
+      "fill_factor": 0.8,
+      "transform_head_pt": [
+        5,
+        4
+      ]
+    }
+  },
+  "palettes": {
+    "evergreen": {
+      "use": "Keep the established green network and orange bridge across revisions.",
+      "colors": {}
+    },
+    "berry": {
+      "use": "Separate a reference path and a competing intervention with cool blue and berry.",
+      "colors": {
+        "anchor": "#224A79",
+        "focal": "#953F67",
+        "jade": "#608DC0",
+        "warm_sand": "#CB83A4"
+      }
+    },
+    "tide": {
+      "use": "Distinguish a field support from a local excursion. Preserve native image channels.",
+      "colors": {
+        "anchor": "#006980",
+        "focal": "#9A4D00",
+        "jade": "#69ABBD",
+        "warm_sand": "#E1AC68"
+      }
+    },
+    "orchard": {
+      "use": "Trace two categories through a permutation. Reinforce green and purple with shapes.",
+      "colors": {
+        "anchor": "#425E22",
+        "focal": "#7346A1",
+        "jade": "#95B574",
+        "warm_sand": "#BCA6DB"
+      }
+    },
+    "mineral": {
+      "use": "Pair opposing directions around a labeled zero. Use position for magnitude.",
+      "colors": {
+        "anchor": "#314B85",
+        "focal": "#A53B2D",
+        "jade": "#89A8CB",
+        "warm_sand": "#DA9486"
+      }
+    },
+    "graphite": {
+      "use": "Print without hue. Differentiate coincident series with shape, dashes and direct labels.",
+      "colors": {
+        "anchor": "#24292F",
+        "focal": "#656970",
+        "jade": "#8F9399",
+        "warm_sand": "#BCBEC0"
+      }
+    }
+  },
+  "families": {
+    "sans": [
+      "Arial",
+      "Helvetica",
+      "Libre Franklin",
+      "DejaVu Sans"
+    ],
+    "math": [
+      "STIX Two Math",
+      "STIXGeneral"
+    ],
+    "book": [
+      "STIXGeneral",
+      "Times New Roman",
+      "DejaVu Serif"
+    ],
+    "paper": [
+      "Times New Roman",
+      "STIXGeneral",
+      "DejaVu Serif"
+    ],
+    "historical": [
+      "DejaVu Sans"
+    ],
+    "serif_optional": [
+      "STIX Two Text",
+      "Georgia",
+      "DejaVu Serif"
+    ]
+  }
+}

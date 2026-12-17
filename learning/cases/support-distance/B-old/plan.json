@@ -1,0 +1,97 @@
+{
+  "selected": "two",
+  "reverse": {
+    "one": {
+      "alone": "At both left ends the solid line rises above the dashed cubic as the black dots run out. The dashed line leaves the slim band at left and stays inside the large fan at right. The crop does not name the configurations.",
+      "removed": "Only the first two profiles and the right part of the fourth survive. Their other tails still show variation, but the third and fourth left ends cannot be compared.",
+      "answers": true,
+      "verdict": "The direct view explains the contrast. At this height, judging smaller changes in vertical width along a steep curve takes care."
+    },
+    "two": {
+      "alone": "Trace the clustered black points outward to the left in each upper view. The dashed line falls below both solid means. It clears the thin ribbon in the first view and lies inside the flared one in the next. Below those same ends, a low trace and a steep rise distinguish the half-widths even without column names.",
+      "removed": "The large right flare of the fourth profile remains, as do the first two profiles. The matched comparison of the third and fourth left tails vanishes in both rows. The surviving right flare cannot establish what happened on the left.",
+      "answers": true,
+      "verdict": "The two aligned readings survive isolation. The full figure supplies both scales and all four configurations, with names assigned in the caption."
+    },
+    "three": {
+      "alone": "The dots cluster along a dashed horizontal guide. Beyond the first vertical guide in each panel, the solid path rises above it, with a visibly wider fan in the second view. The isolated guide does not explain the subtraction of the cubic.",
+      "removed": "The separate cubic view and two complete deviation profiles remain, but the left ends of the last two deviations are gone. The data view alone cannot restore their predictions.",
+      "answers": true,
+      "verdict": "The signed difference is legible once the coordinate change is known. Recovering the original predicted response requires mentally adding the cubic back."
+    }
+  },
+  "consulted": {
+    "E09": {
+      "decision": "reject",
+      "scope": "composition",
+      "observation": "A bank of small aircraft views leads through a single aircraft surrounded by camera positions to two larger views with the same colored wing markings.",
+      "principle": "A distinctive landmark can tie one context view to transformed views when the reader can identify the object in both.",
+      "where": "The third alternative isolates the original data and repeats the points after subtracting the cubic. The selected drawing keeps the cubic in every column.",
+      "limit": "The camera views preserve a visible physical object. Flattening a regression curve changes its coordinates and requires an explanation of the new zero.",
+      "without": "Omit the separate context view and the change of coordinates. Compare the raw response against the cubic in place."
+    },
+    "E12": {
+      "decision": "reject",
+      "scope": "detail",
+      "observation": "Blue squares and red circles identify measured settings along two paths. The two shapes occupy the same position at the right endpoint.",
+      "principle": "Distinct symbols help follow named measured series through a tie when the marker locations are experimental settings.",
+      "where": "No such symbols appear on the mean or cubic. Only the supplied noisy observations receive point marks in the upper row.",
+      "limit": "The evaluation grid is dense and constructed. Marking grid positions would compete with training observations and suggest additional measurements.",
+      "without": "Keep the solid mean and dashed truth from the unaided proposal, with point symbols reserved for the training set."
+    },
+    "E13": {
+      "decision": "use",
+      "scope": "detail",
+      "observation": "Across the framed plots, small dark dots remain visible in front of translucent lavender intervals with fine boundary lines. The crest near index 705 passes above the upper edge in the first panel.",
+      "principle": "Preserve the sample pattern in front of the fill and give an interval a visible edge when a local separation matters.",
+      "where": "The upper row repeats the same points over blue-violet fills with fine outlines. The reference for judging tail separation is the dashed noiseless curve.",
+      "limit": "The points here are training data. Neither the historical coverage headings nor any classification of the dots as held-out misses transfers.",
+      "without": "The unaided proposal already repeated black points over blue bands. It would use open axes and lighter outlines, leaving the narrow band boundaries less distinct."
+    },
+    "E14": {
+      "decision": "use",
+      "scope": "composition",
+      "observation": "In the Wind row, the orange coverage trace dips below the dashed level around index 690. The same orange method is easy to find at that index on the neighboring width plot, where the line slopes down gently.",
+      "principle": "Give a local discrepancy and its associated width separate scales on a common input grid. Preserve the location and method while moving from one quantity to the other.",
+      "where": "Each upper profile is paired vertically with its own 3-sigma half-width. At the left of the last two columns the sampled span ends at the same input, but only the last lower trace rises sharply toward the edge.",
+      "limit": "The upper quantity here is response with a known cubic reference. The lower one is predictive half-width. There are no rolling windows, coverage targets or repeated trials.",
+      "without": "Remove the lower traces and use the full height for response, as in the first alternative. Width must then be estimated between boundaries on a curved path."
+    }
+  },
+  "scene": {
+    "lead": "E14",
+    "entry": {
+      "source": "Find the orange Wind trace near index 690 on the coverage plot, where it falls below the dashed threshold.",
+      "target": "Start where black training points end on the left in each of the last two upper profiles. Both means separate from the descending cubic."
+    },
+    "operation": {
+      "source": "Keep method color and index fixed while looking across to the adjacent width plot on its own scale.",
+      "target": "Keep the column and x position fixed while looking down to the half-width trace. The vertical guides bound the sampled inputs."
+    },
+    "consequence": {
+      "source": "The local dip coincides with only a mild decline in the orange width trace. The depth of the dip cannot be inferred from width alone.",
+      "target": "The third profile stays narrow even as the cubic leaves its band. In the fourth, the half-width rises to 156 at the left edge and the cubic stays inside despite the displaced mean."
+    },
+    "source_box": [
+      0.044,
+      0.007,
+      0.986,
+      0.216
+    ],
+    "target_box": [
+      0.523,
+      0.183,
+      0.888,
+      0.86
+    ],
+    "without_labels": "Each fan sits directly over a profile of its own height. Following the same horizontal location from a flared edge to its lower trace reveals a steep rise, while a narrow edge sits over a low trace. The upper curves still show the separation from truth.",
+    "secondary_home": "The separate caption names columns from left to right, explains the points, cubic, mean, ribbon, lower guides and synthetic status. The paper handles any benchmark scores separately."
+  },
+  "preference": null,
+  "preference_reason": "The supplied coverage and time-series preferences have different study conditions. Their concerns about comparison and unnecessary headings are relevant by analogy, but no preference establishes an approved layout for this synthetic regression example.",
+  "first_read": "In the last two columns both means pull away from the cubic to the left of the data. The last band opens far enough to include the cubic while the preceding one stays narrow. The lower row makes the change in spread independently visible.",
+  "alternative": "The first option retains direct method labels and gives all available height to the original response. It is easier for a reader who needs configuration names without the caption.",
+  "tradeoff": "The second row takes height away from the response and makes the caption necessary for method identity. In return the reader can compare half-widths from a common baseline even on the steepest stretches of the cubic.",
+  "style_evidence": "The upper views show distinct dark points, navy means, rust dashed truth and light blue-violet boundaries. Arial numerals and STIX variables including sigma are embedded in the PDF. The first render placed x between two numeric ticks. Moving it to the left margin separates that label from the tick sequence. The narrowest central bands still approach the mean stroke width.",
+  "history_delta": "The locked idea already used four repeated response views, common scales, black points and a dashed cubic. E14 prompted a second aligned quantity, rotated into a vertical comparison within each method. E13 informed the framed upper views, more explicit ribbon contours and caption-based order. The separate signed-deviation alternative explored a shared context but asked for an extra coordinate transformation."
+}

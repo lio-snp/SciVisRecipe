@@ -1,0 +1,77 @@
+{
+  "coverage-outline": {
+    "lesson": "Make local contributions to the aggregate traceable. Preserve group sizes and the pooling rule. Separate implementation details from the motivating failure.",
+    "applies": {
+      "relation": "aggregate_local"
+    },
+    "exclude": {}
+  },
+  "direct-paper-labels": {
+    "lesson": "For paper figures prefer regular local labels over repeated heavy sentences and gray second lines. Retain useful identifiers, meaningful stage headings and standalone takeaways.",
+    "applies": {
+      "purpose": "research"
+    },
+    "exclude": {}
+  },
+  "habitat-hues": {
+    "lesson": "Retain evergreen hues, disks, markers and connectivity encoding for this comparison. Figure, typography and package acceptance remain open.",
+    "applies": {
+      "objects": [
+        "graph"
+      ]
+    },
+    "exclude": {}
+  },
+  "ordered-effect-loss": {
+    "lesson": "Replace the primary encoding if an ordered effect is reduced to winners, signs or a single target. Keep a map only for a separate support lookup.",
+    "applies": {
+      "duty": "main_results",
+      "question": "ordered",
+      "variable": "coverage_target",
+      "measure": "ratio"
+    },
+    "exclude": {}
+  },
+  "shared-axis-reading": {
+    "lesson": "Prefer aligned coverage axes and a short stable method key when the reader follows a quantitative gap. Preserve genuine gaps.",
+    "applies": {
+      "duty": "main_results",
+      "question": "ordered",
+      "variable": "coverage_target"
+    },
+    "exclude": {}
+  },
+  "trace-continuity": {
+    "lesson": "The owner preferred the original multi-method curves over a changing quotient with repeated strips. Compare the visibility of strong rivals, crossings and the focal trajectory at print size.",
+    "applies": {
+      "question": "ordered",
+      "duty": "main_results",
+      "variable": "coverage_target"
+    },
+    "exclude": {}
+  },
+  "stage-continuity": {
+    "lesson": "The owner preferred the original cumulative process to separate bars. Preserve the terminal state and compare a connected alternative. Recompute adjacent labels on one starting base.",
+    "applies": {
+      "question": "contribution",
+      "duty": "ablation",
+      "variable": "configuration"
+    },
+    "exclude": {}
+  },
+  "neutral-panel-identifiers": {
+    "lesson": "Default to no panel headers. Bind method names and summaries to panel order in the caption. Use neutral text only if a header is explicitly needed. Let the bands carry the method colors.",
+    "applies": {
+      "variable": "time"
+    },
+    "exclude": {}
+  },
+  "compare-before-reveal": {
+    "lesson": "Show materially different early alternatives. Select an actual publication face and inspect the export. Avoid unexplained DejaVu Sans, repeated pastel boxes with darker matching borders, and lookup tables inside motivation or framework artwork. Preserve necessary matrices, meaningful grouping and faithful replications.",
+    "applies": {
+      "purpose": "research",
+      "phase": "first drawing"
+    },
+    "exclude": {}
+  }
+}

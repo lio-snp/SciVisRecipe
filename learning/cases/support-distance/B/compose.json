@@ -1,0 +1,41 @@
+{
+  "action": "Check the selected operation and its actual consequence. Verify the transition from the source, then add secondary readings without displacing it.",
+  "reference": "history/E17.png",
+  "focus": "source-focus.png",
+  "goal": "Follow the observed inputs out toward each tail and compare how the four predictive bands widen and how far their centers depart from the cubic response.",
+  "secondary": "Leave configuration definitions, illustration status and the uncertainty convention in the caption. Keep scores and rankings out of the figure.",
+  "scene": {
+    "lead": "E17",
+    "entry": {
+      "source": "Find the orange series in the upper-left wind plot and locate the input range over which it slopes down.",
+      "target": "Start at the common dots in the two upper plots and follow the teal and violet predictions toward the outer inputs."
+    },
+    "operation": {
+      "source": "Carry the same color and horizontal data index to the adjacent width plot, where the orange line rises.",
+      "target": "Move vertically at a fixed input from the mean and ribbon to the same-colored half-width trace below. Compare its height in the neighboring column."
+    },
+    "consequence": {
+      "source": "The paired traces let the reader see decreasing coverage alongside increasing width on this part of the record.",
+      "target": "The violet curve below rises steeply on both ends even though the mean above still separates from the cubic. The neighboring teal trace stays much lower."
+    },
+    "source_box": [
+      0.055,
+      0.016,
+      0.998,
+      0.395
+    ],
+    "target_box": [
+      0.525,
+      0.016,
+      0.989,
+      0.89
+    ],
+    "without_labels": "The matching dots and broken curves repeat above. The same hue continues down each column, where the two high violet ends coincide with the flared envelope. Method names and the multiplier require the caption and axis.",
+    "secondary_home": "Place method order, the meaning of the marks, the noise model and the synthetic status in the caption. Keep quantitative benchmark comparisons elsewhere."
+  },
+  "check_before_drawing": {
+    "trace": "Follow one actual example through every arrow. Apply only the operation shown. Check identities, units, scale and origin against the destination. Show any extra change of reference explicitly or keep the original scale.",
+    "preserve": "Repeat the exact twenty training pairs, noiseless cubic, evaluation grid, axis limits, and visual encodings in all four views.",
+    "guard_against": "A wider band does not establish a more accurate central estimate or calibrated coverage. These constructed profiles cannot establish model performance."
+  }
+}

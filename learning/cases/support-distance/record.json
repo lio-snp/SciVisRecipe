@@ -1,0 +1,18 @@
+{
+  "sha256": {
+    "choice.md": "8ca2d19f6105db7de0fb06577f82ad26871679a5ca6c1f2126e77d285935a0ae",
+    "data.json": "8c28deddd6cb6c1dce43b2803595000cf2290145143009f8cc0b5b5e6106ffa1",
+    "drafts/pass-1/draw.py": "ec74f9d5f207ba2a739e1761004287e6456055e20a59eb4c55e084bd7952143a",
+    "drafts/pass-1/figure.pdf": "a79bcfaca334ccd1a3362340a856c3bd595ac1426c7e5dcd7af472ed0cebf639",
+    "drafts/pass-1/figure.png": "117192ca9b86e293c87f5a0086bdb18366d5c05e416ea812060e99cbcaa43bab",
+    "drafts/pass-1/figure.svg": "d86377e8dfea027672c98b3dd492f98689d4116080e29d952bba51ef7056d655",
+    "draw.py": "0b0c4fae92361ec1701cc8a91da486ef157a32a3dfbcd36a8b3e1e3d06f42ff0",
+    "figure.pdf": "dab8e935ed398a930da90a64b32072230a0394a46bac16ae98b583b3da9c24a1",
+    "figure.png": "7eeff1a16ab21b2dc0ab70ca15dc5e52fc00986a40a066da18444c3d960a9e9d",
+    "figure.svg": "7d5d00fe058df4cdde73a25c357e296386931c9f8ee6fb427dea5589d9b390a4",
+    "review.json": "9b45fd7f0f90494075e532d7bde53ad01d57e53775bee45a8d6571db8f263c5c"
+  },
+  "manifest": "409ca8845dbc59df1e8cdb01247e0840a3f4045c6d21728eef91dcced3956455",
+  "reveal": "da244c134a321d5c54a4dce2c00410fd45295cf7d608de112a18a789ab09de15",
+  "status": "recorded, no quality or transfer verdict"
+}

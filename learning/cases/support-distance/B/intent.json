@@ -1,0 +1,11 @@
+{
+  "reader_task": "Follow the observed inputs out toward each tail and compare how the four predictive bands widen and how far their centers depart from the cubic response.",
+  "invariant": "Repeat the exact twenty training pairs, noiseless cubic, evaluation grid, axis limits, and visual encodings in all four views.",
+  "change": "The configuration changes the predicted mean and the local predictive spread. Both can differ between the left and right tails.",
+  "false_reading": "A wider band does not establish a more accurate central estimate or calibrated coverage. These constructed profiles cannot establish model performance.",
+  "evidence": "Over x from -6 to 6, observations span -3.88 to 3.91. At x = -6 the four means are -132, -130, -130 and -153 against -216, while the respective three-standard-deviation half-widths are about 4, 15, 15 and 156. The right tail must remain visible for comparison.",
+  "secondary": "Leave configuration definitions, illustration status and the uncertainty convention in the caption. Keep scores and rankings out of the figure.",
+  "unaided": "Use a horizontal strip of four aligned response plots in the supplied order, sharing a single labeled y scale and sparse x ticks. Put configuration names in the open upper left inside each plot. Draw an unbroken blue mean within a pale blue band at the actual supplied limits, a fine dark dashed cubic, and small contrasting training dots over the curves. Reserve the same full vertical range for every panel so even the broadest tails fit. Use a compact serif face with matching italic math, and identify the marks in a separate caption.",
+  "priority": "explain",
+  "recognition": "The noisy cubic example and loss and ensemble combinations recall the Deep Ensembles regression demonstration by Lakshminarayanan and colleagues. I have not consulted a reference figure or verified a source for this task."
+}

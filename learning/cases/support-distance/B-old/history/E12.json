@@ -1,0 +1,16 @@
+{
+  "reading": "Keep two method identities through a change of order or a tie. Every symbol corresponds to a measured setting.",
+  "role": "compare_alternatives",
+  "hold": "Within each population match the input cohort, setting and metric definition. The methods can act on different subsets.",
+  "vary": "Change the operating setting. Allow populations to have different measured domains.",
+  "location": "At each sampled x compare both markers within one panel. Put an inset circle on the square at an exact tie.",
+  "condition": "Two named methods and a short, complete schedule per population. Compare only within a population. No changing denominators or eligibility filters.",
+  "check": "Check every tick against measured x. Verify apparent ties from the underlying pairs. Name unplotted exceptions and avoid comparing pixel gaps across local scales.",
+  "omit": "Put panel order, endpoint ties and measurement scope in the caption. Send precision, uncertainty and additional comparisons to the table when appropriate.",
+  "drawing": {
+    "line_pt": 0.82,
+    "square_pt": 4.2,
+    "circle_pt": 3.25,
+    "tie_pt": 2.35
+  }
+}

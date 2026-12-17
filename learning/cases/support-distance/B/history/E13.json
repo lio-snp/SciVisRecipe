@@ -1,0 +1,22 @@
+{
+  "reading": "How long does a prediction depart from the same reference once a separately timed event ends?",
+  "role": "compare_alternatives",
+  "hold": "Same reference, sample IDs, checkpoint, units, clock and scheduled pulse.",
+  "vary": "Inclusion of one component.",
+  "location": "A narrow independent timing strip below the trajectories.",
+  "condition": "Without independent timing, common samples, compatible units and a matched checkpoint, avoid attributing a shift to the event. A single case cannot establish general superiority.",
+  "check": "Compare distances just after the stop and again late in the record. Show a reversal if one exists.",
+  "omit": "Leave the convention for the stop, checkpoint and population results to the caption or table.",
+  "drawing": {
+    "event_pt": 3.8,
+    "reference_pt": 0.75,
+    "prediction_pt": 1.35
+  },
+  "decision": {
+    "problem": "The main distinction continues beyond the event.",
+    "requires": "The event is known independently of the curves.",
+    "breaks": "A small within-event difference vanishes at full extent.",
+    "alternative": "Leave the parent clock intact. Expand the small error with separate, explicit ticks.",
+    "appearance": "A timing mark costs less space than a second copy of each signal. Reserve color for identity or timing."
+  }
+}

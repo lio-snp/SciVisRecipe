@@ -1,0 +1,11 @@
+{
+  "reader_task": "Compare the width of each predictive band as x passes the observed inputs on either side. Follow the mean against the cubic curve to see where their separation grows, even when the band is narrow.",
+  "invariant": "Repeat all 20 training points and the noiseless cubic at identical coordinates and scale across all four views, using the full x domain from -6 to 6. Each band always extends three supplied standard deviations on either side of its own mean.",
+  "change": "Only configuration identity and its supplied mean and standard deviation vary. The two tails can differ within one configuration.",
+  "false_reading": "A narrow band can accompany a large error. Band width is neither a score nor a measured coverage probability. The profiles are constructed illustrations, with no model training or empirical ranking.",
+  "evidence": "At x=-6 the true value is -216. The MSE-5 mean is -132 with a half-width near 4, while the NLL-AT-5 mean is -153 with a half-width of 156. At x=6 the NLL-1 and NLL-AT-1 half-widths are about 40 and 17 respectively. These differences require a common unclipped scale and distinct marks for mean and truth.",
+  "secondary": "Keep scores out of the strip. The separate caption can define configuration names, marks, the noise process and the limits of the illustration. Use the plot area for comparing profiles.",
+  "unaided": "Use four horizontally aligned miniatures on identical linear axes, in the supplied order, with configuration names centered below. Reserve a single left margin for shared response ticks. Show training support by a short, slightly heavier segment of each bottom axis between -3.88 and 3.91. Plot the interval as a light blue ribbon, its mean as a solid dark blue curve, the common cubic as a rust dashed curve and the observations as small black dots on top. Keep both ends visible using a shared y range of about -330 to 370. Use a publication serif with matching math and a separate mark key in the caption.",
+  "priority": "explain",
+  "recognition": "The cubic-noise problem and configuration names remind me of the deep ensembles example associated with Lakshminarayanan and colleagues. I have not looked up a paper or consulted any reference image in this step."
+}

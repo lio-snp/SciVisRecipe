@@ -1,0 +1,65 @@
+{
+  "claim": "Two synthetic thermocouple forecasts diverge in width away from the times sampled during calibration.",
+  "gap": "Where do the bounds widen and which readings escape them, relative to the previous run's calibration samples?",
+  "prior": "Both systems use the same calibration run. Evaluation comes from a separate, complete warm-up run.",
+  "relation": "contrast",
+  "position": "experiment",
+  "role": "compare_alternatives",
+  "objects": ["time_series", "trajectory", "uncertainty_region", "metric"],
+  "inputs": [
+    "time_index", "clock_alignment", "ordered_states", "shared_frame", "paired_ids",
+    "sample_ids", "metric_values", "metric_units", "matched_conditions", "interval_method",
+    "values", "samples"
+  ],
+  "audience": "specialist",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "comparison": {
+    "duty": "case",
+    "question": "local",
+    "variable": "time",
+    "axis": "Time since power-on (s)",
+    "pairing": "Same target second and forecast lead on one evaluation run",
+    "metric": "Temperature",
+    "unit": "°C",
+    "direction": "target",
+    "measure": "absolute",
+    "transform": "native",
+    "method": "Variable",
+    "reference": {"kind": "none", "name": "No baseline denominator"},
+    "eligibility": "none",
+    "uncertainty": "prediction intervals",
+    "missing": "One reference reading every second",
+    "facets": "Forecast system",
+    "structure": "time series",
+    "subfield": "instrumentation",
+    "precision": 2,
+    "identity": {"Constant": "#985122", "Variable": "#195E88"},
+    "must": ["tracking", "misses"],
+    "reading": {
+      "observed_support": true,
+      "first": "Locate each miss and relate changes in width to the calibration samples.",
+      "primary": ["order", "identity", "trend", "local", "tracking", "misses"],
+      "local": ["coverage", "width"],
+      "caption": "One warm-up run of a thermocouple, evaluated every second.",
+      "verify": "Check calibration times and values independently of the evaluation readings. Count only the latter."
+    },
+    "landmarks": {
+      "role": "calibration",
+      "source": "Previous synthetic warm-up run",
+      "facet": "Probe 1",
+      "unit": "°C",
+      "samples": [
+        {"id": "C1", "x": 11.5, "value": 26.2},
+        {"id": "C2", "x": 14.5, "value": 27.1},
+        {"id": "C3", "x": 17.5, "value": 27.4},
+        {"id": "C4", "x": 21.5, "value": 28.4},
+        {"id": "C5", "x": 23.5, "value": 28.3},
+        {"id": "C6", "x": 27.5, "value": 28.9}
+      ]
+    },
+    "horizon": "1 s",
+    "cadence": 1,
+    "style": {"publication": "double", "typography": "serif"}
+  }
+}

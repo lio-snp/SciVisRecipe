@@ -1,0 +1,56 @@
+{
+  "one": {
+    "idea": "Repeat each full response on the same scale. A thick segment on the x axis spans the extreme sampled inputs. Compare the two left tails of NLL-AT-1 and NLL-AT-5, where both means depart from the cubic but the bands differ.",
+    "style": "STIX General text with STIX math, bottom method names, open axes, a solid blue mean and dashed rust cubic on a light blue ribbon. Black observations with fine white rims stay in front.",
+    "cost": "The range needed for the widest ribbon compresses narrow central intervals below the line weight. Some training symbols overlap at their true positions. The caption must explain the baseline segment.",
+    "sources": [],
+    "focus": [
+      0.524,
+      0.195,
+      0.892,
+      0.738
+    ],
+    "result": [
+      0.776344,
+      0.551571
+    ]
+  },
+  "two": {
+    "idea": "Use E13's repeated observation pattern above a separate half-width profile sharing the horizontal coordinate, adapting E14's paired readings. Follow each left tail from the mean and truth down to the 3-sigma trace. Dashed guides in that trace locate the sampled span.",
+    "style": "Arial ticks with STIX variables and sigma, thin framed response panels, blue-violet ribbons with fine edges, solid navy means and dashed ochre truth. As suggested by the E13 record, the caption identifies columns.",
+    "cost": "The second row takes height from the response and requires a vertical eye movement. The reader needs the caption for configuration order. No rolling coverage, measured misses or calibration target is implied.",
+    "sources": [
+      "E13",
+      "E14"
+    ],
+    "focus": [
+      0.523,
+      0.183,
+      0.888,
+      0.86
+    ],
+    "result": [
+      0.771042,
+      0.68844
+    ]
+  },
+  "three": {
+    "idea": "Start with a shared view of the data and cubic. Following E09's common object across changed views, subtract the exact cubic from the observations, predictions and band endpoints. Repeat the resulting samples in front as in E13. The dashed zero line reveals the sign of the departure directly.",
+    "style": "STIX General text and STIX math, a smaller context plot at left, four aligned teal deviation profiles with a dashed orange reference, local labels below, and light vertical guides through the extreme sampled inputs.",
+    "cost": "The reader must relate a signed difference back to the original response using the first plot. Noise appears small on the common deviation scale, and the individual original-scale predictions cannot be read off directly.",
+    "sources": [
+      "E09",
+      "E13"
+    ],
+    "focus": [
+      0.633,
+      0.048,
+      0.91,
+      0.593
+    ],
+    "result": [
+      0.826287,
+      0.297551
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "choice": "prediction-bands.rows",
+  "why": "Use vertical alignment to compare a single second across both forecasts. The full width separates calibration crosses from the adjacent evaluation circles.",
+  "previews": {
+    "prediction-bands.columns": {
+      "path": "previews/prediction-bands.columns",
+      "observation": "The two tails are easy to compare, but the first cross almost joins the next evaluation circle in grayscale.",
+      "sha256": "e3bbfcf6d79f52fb969b9b65b0e68fca333cb66425607c135d578582dcb0f36b",
+      "proof_sha256": "16774cc046d4608cc4388f8866d5acf26a31bd7b4139695b151069481b65092a"
+    },
+    "prediction-bands.rows": {
+      "path": "previews/prediction-bands.rows",
+      "observation": "Six crosses are distinct in both rows. The last sits on the upper edge near 27.5 s, before the lower blue boundary turns down. The seven late open circles stay visible above the brown band.",
+      "sha256": "9f7677bdf4cf2a2dabb487980ce07f774a1f8e301bd3e462a2ffa21b82e0ae5d",
+      "proof_sha256": "9853f3eb25a6a9034d863fb950864cf8862e095c14932b3e5f5128cd8dc15e5d"
+    }
+  }
+}
