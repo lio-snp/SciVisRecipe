@@ -156,7 +156,7 @@ def draw(plan, rows, spec):
         return dict(marker=shapes[name], ms=5.5 if name == focal else 3.2, mew=0.55)
 
     def frame(names, x, top, h, bottom, cut=None):
-        ax = fig.add_axes([x / width, 1 - (top + h) / height, span / width, h / height])
+        ax = fig.add_axes((x / width, 1 - (top + h) / height, span / width, h / height))
         ax.set_xlim(*limits)
         values = [panel[t, m][0] for t in xs for m in names]
         low, high = min(values), max(values)
@@ -180,12 +180,12 @@ def draw(plan, rows, spec):
         ax.xaxis.set_major_formatter(lambda v, p: f"{v:g}")
         if sampled:
             ax.set_xticks(ticks, [str(v) for v in ticks])
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.spines["bottom"].set_visible(bottom)
+        # An offset eligibility strip or a broken axis needs an open boundary.
+        page.plot_frame(ax, continuous=cut is None and not status_h)
         if bottom:
             ax.spines["bottom"].set_position(("outward", status_h))
-        for side in ("bottom", "left"):
-            ax.spines[side].set(color=ink, lw=strokes["axis"]["width_pt"])
+        elif cut is not None or status_h or "plot_frames" not in spec:
+            ax.spines["bottom"].set_visible(False)
         ax.tick_params(direction="out", colors=ink, length=2, width=0.45, pad=2)
         for label in ax.get_xticklabels() + ax.get_yticklabels():
             label.set(**font("tick"))
@@ -300,11 +300,10 @@ def draw(plan, rows, spec):
     position = (
         (1 - cell / 2 / width, (stride / 2 + 10) / height) if inset else (0.5, 1 - header / 2 / height)
     )
-    fig.legend(
+    page.legend(
         handles=handles,
         loc="center",
         bbox_to_anchor=position,
-        frameon=False,
         ncol=1 if inset else min(len(handles), 4 if width >= 430 else 2),
         prop=font("legend"),
         labelcolor=ink,

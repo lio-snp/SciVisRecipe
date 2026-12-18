@@ -63,10 +63,7 @@ def _axes(page, x, y, w, h, xlabel, ylabel):
     width, height = page.fig.get_size_inches() * 72
     ax = page.fig.add_axes([x / width, 1 - (y + h) / height, w / width, h / height])
     ink, gray = page.colors["ink"], page.colors["slate"]
-    for side, spine in ax.spines.items():
-        spine.set_visible(side in ("left", "bottom"))
-        spine.set_color(gray)
-        spine.set_linewidth(0.5)
+    page.plot_frame(ax, open_color="slate", open_width=0.5)
     ax.set_axisbelow(True)
     ax.grid(axis="y", lw=0.36, color=page.colors["grid"], alpha=0.8)
     tick = page.spec["roles"]["tick"]
@@ -257,13 +254,12 @@ def rolling_pair(plan, rows, spec):
     keys.append(Line2D([], [], color=page.colors["slate"], lw=drawing["target_pt"], ls=(0, (2, 2))))
     role = spec["roles"]["legend"]
     page.record("roles", dict(role="legend", color="ink"))
-    legend = page.fig.legend(
+    legend = page.legend(
         keys,
         [*series, f"{target:g}% target"],
         loc="upper center",
         prop=dict(family=role["family"], size=role["size_pt"], weight=role["weight"]),
         labelcolor=page.colors["ink"],
-        frameon=False,
         ncol=len(keys),
         handlelength=2.1,
     )

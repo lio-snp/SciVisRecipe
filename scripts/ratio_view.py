@@ -16,7 +16,7 @@ def _points(rows, plan):
     """Convert validated comparisons to display coordinates without imputing support."""
     if plan["reference"]["kind"] not in ("fixed", "changing"):
         raise ValueError("A ratio series needs a fixed or changing denominator.")
-    facets = {}
+    facets: dict[str, dict[int, tuple[float | None, str, bool, bool]]] = {}
     fixed = plan["reference"]["kind"] == "fixed"
     for r in rows:
         points = facets.setdefault(r["facet"], {})
@@ -151,7 +151,7 @@ def _callouts(ax, d, marked, width, height, digits, color, font):
 def _tracks(fig, ax, panel, grid, keys, left, bottom, width, height, aw, text):
     for j, (label, fill) in enumerate(keys):
         y = bottom - 5 - j * 7
-        band = fig.add_axes([left / width, (y - 2.25) / height, aw / width, 4.5 / height])
+        band = fig.add_axes((left / width, (y - 2.25) / height, aw / width, 4.5 / height))
         band.set_xlim(ax.get_xlim())
         band.set_ylim(0, 1)
         band.set_axis_off()
@@ -226,11 +226,10 @@ def draw(plan, rows, style):
     keys.extend(
         [Line2D([], [], label="Pass", color=slate, lw=4), Line2D([], [], label="Miss", color=guide, lw=4)]
     )
-    fig.legend(
+    page.legend(
         handles=keys,
         loc="center right",
         bbox_to_anchor=(0.994, 1 - 7 / height),
-        frameon=False,
         ncol=len(keys),
         handlelength=1.45,
         columnspacing=1.8,
@@ -248,7 +247,7 @@ def draw(plan, rows, style):
         top = height - 25 - stride * (i // columns)
         h = 72 if changing else 87
         bottom = top - (22 if changing else 11) - h
-        ax = fig.add_axes([x0 / width, bottom / height, aw / width, h / height])
+        ax = fig.add_axes((x0 / width, bottom / height, aw / width, h / height))
         good = [x for x in grid if d[x][2] and d[x][3]]
         text(x0, top, facet, "panel_label")
         if changing:
@@ -265,9 +264,8 @@ def draw(plan, rows, style):
         ax.tick_params(direction="out", length=2, width=0.5, pad=2, colors=ink)
         for label in ax.get_xticklabels() + ax.get_yticklabels():
             label.set(**font("tick"))
-        ax.spines[["top", "right"]].set_visible(False)
-        for side in ("bottom", "left"):
-            ax.spines[side].set(color=slate, lw=strokes["axis"]["width_pt"])
+        # The bottom axis sits below the qualification rows, outside the data area.
+        page.plot_frame(ax, open_color="slate", continuous=False)
         ax.grid(axis="y", color=guide, lw=strokes["grid"]["width_pt"])
         ax.set_axisbelow(True)
         ax.axhline(1, lw=strokes["reference"]["width_pt"], ls=(0, (3, 2)), color=slate)

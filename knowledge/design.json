@@ -39,6 +39,7 @@
   "marks": {
     "academic": {
       "stroke_factor": 1, "fill_factor": 1, "transform_head_pt": [4, 3.2],
+      "plot_frames": {"axis_pt": 0.48, "legend_edge": "grid", "legend_pad_em": 0.28},
       "strokes": {
         "boundary": {"width_pt": 0.7, "color": "ink"},
         "transform": {"width_pt": 0.75, "color": "ink", "dash_pt": []}

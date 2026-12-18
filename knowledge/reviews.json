@@ -5,9 +5,9 @@
   "proof": "Opened PNG and SVG proofs at 1008 px wide. Opened PDF proofs in color at 144 dpi and grayscale at 96 dpi. Screen review, no physical print or color-vision simulation.",
   "portable_text": "PDF contains embedded TrueType subsets of DejaVu Sans Regular and Bold plus STIXGeneral Regular and Italic. SVG live text caused overlapping math in librsvg. Rebuilt using glyph outlines and rechecked all three SVG proofs.",
   "shared_sha256": {
-    "knowledge/design.json": "bf707f6c072adb6235d4984773d9aad5b3c828629106262e01396bfaf4b4c805",
-    "scripts/render.py": "28ede3094a00e1f157bfff550da199e3dbe0d793e37456275685453cc417d038",
-    "scripts/style.py": "967d55fb1806225a890b1aa635c10018a2811944ba48b3b7db3c1fde47a5e5f8"
+    "knowledge/design.json": "7578861f2d897fad8dd8bb861a60f69db1e90ebe3fe45d8ee2ee57bf6310127c",
+    "scripts/render.py": "361d18fc48c7861a771f6de7b362414f28195794645726177c450c325a5051d1",
+    "scripts/style.py": "912fe12c658935bf8d23f48bfe668e5bc0eff48e6a173180283ff1692321c4f9"
   },
   "examples": {
     "patch-router": {

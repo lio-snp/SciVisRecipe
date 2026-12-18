@@ -103,7 +103,7 @@ def draw(plan, rows, spec):
         left, top = 36 + (i % cols) * (span + 26), 23 + (i // cols) * (h + gap) + 11 * header
         if header:
             page.text(left, top - 8, name, "panel_label")
-        ax = page.fig.add_axes([left / width, 1 - (top + h) / height, span / width, h / height])
+        ax = page.fig.add_axes((left / width, 1 - (top + h) / height, span / width, h / height))
         ax.set_ylim(lo - pad, hi + pad)
         ax.yaxis.set_major_locator(MaxNLocator(5))
         ax.set_yticks([y for y in ax.get_yticks() if lo - pad <= y <= hi + pad])
@@ -111,9 +111,7 @@ def draw(plan, rows, spec):
         ax.tick_params(direction="out", colors=ink, length=2, pad=2, width=0.45)
         for label in ax.get_xticklabels() + ax.get_yticklabels():
             label.set(**font)
-        ax.spines[["top", "right"]].set_visible(False)
-        for side in ("bottom", "left"):
-            ax.spines[side].set(color=ink, lw=spec["strokes"]["axis"]["width_pt"])
+        page.plot_frame(ax)
         ax.grid(axis="y", color=spec["colors"]["grid"], lw=spec["strokes"]["grid"]["width_pt"])
         ax.set_axisbelow(True)
         for j in range(2):
@@ -135,10 +133,9 @@ def draw(plan, rows, spec):
             if i == 0:
                 label = method if by_rule else ["Pointwise best", "Fixed"][j]
                 handles.append(Line2D([], [], label=label, **style))
-    page.fig.legend(
+    page.legend(
         handles=handles,
         loc="upper center",
-        frameon=False,
         ncols=2,
         prop=font,
         labelcolor=ink,

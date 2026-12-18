@@ -22,8 +22,8 @@ def series(plan, rows):
     if issues:
         raise ValueError(issues[0])
     (facet, xs), = plan["settings"].items()
-    observations = {}
-    estimates = {m: {} for m in plan["methods"]}
+    observations: dict[float, tuple[str, float]] = {}
+    estimates: dict[str, dict[float, float]] = {m: {} for m in plan["methods"]}
     for row in rows:
         m, pair = row.get("method"), row.get("pair_id")
         x, y, value = (_number(row, k) for k in ("x", "observed", "value"))
@@ -66,13 +66,17 @@ def draw(plan, rows, spec):
     values = observed + sum(estimates.values(), [])
     margin = (max(values) - min(values)) * 0.085 or 1
     ink = page.colors["ink"]
+    # Leave four points around the end markers. The clock uses the same transform.
+    pad = 4 * (xs[-1] - xs[0]) / (w - 55 - 8) if "plot_frames" in spec else 0
+    limits = (xs[0] - pad, xs[-1] + pad)
     keys = {}
     for i, group in enumerate(groups):
         ax = _axes(page, 43, 19 + i * (h + 10), w - 55, h, "", plan["y"])
-        ax.set_xlim(xs[0], xs[-1])
+        ax.set_xlim(*limits)
         ax.set_ylim(min(values) - margin, max(values) + margin)
         ax.tick_params(bottom=False)
-        ax.spines["bottom"].set_visible(False)
+        if "plot_frames" not in spec:
+            ax.spines["bottom"].set_visible(False)
         for m in group:
             focal = m == plan["method"]
             keys[m], = ax.plot(xs, estimates[m], color=plan["identity"][m], lw=style["prediction_pt"],
@@ -84,14 +88,13 @@ def draw(plan, rows, spec):
         _ticks(ax)
     tick = spec["roles"]["tick"]
     names = ["Observed", *methods]
-    page.fig.legend([keys[n] for n in names], names, ncol=3, loc="upper center",
-                    frameon=False, labelcolor=ink,
-                    prop=dict(size=tick["size_pt"], family=tick["family"]))
+    page.legend([keys[n] for n in names], names, ncol=3, loc="upper center",
+                labelcolor=ink, prop=dict(size=tick["size_pt"], family=tick["family"]))
     # This axis shares time, but has no response coordinates or y ticks.
     clock = _axes(page, 43, bottom + 5, w - 55, 8, plan["x"], "")
-    clock.set_xlim(xs[0], xs[-1])
+    clock.set_xlim(*limits)
     clock.set_yticks([])
-    clock.spines[["left", "bottom"]].set_visible(False)
+    clock.spines[:].set_visible(False)
     clock.set_ylim(0, 1)
     clock.plot([xs[0], xs[-1]], [0, 0], color=page.colors["slate"], lw=0.65, clip_on=False)
     clock.plot([e["onset"], e["stop"]], [0, 0], color=page.colors["violet"],

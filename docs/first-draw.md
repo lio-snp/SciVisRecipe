@@ -24,6 +24,12 @@ The helper applies the resolved font before the first artist. It verifies the Po
 
 The owner also prefers no automatic panel headers, generic pastel modules with a dark matching edge, or detached lookup tables in an opener. Keep units, provenance, node identities and essential local labels. Use ordinary text or a small shared key where unambiguous. A scientific operand can be a matrix. Let the manuscript template place the caption. Preserve a source-specific departure when replicating it and name the reason. The historical gallery preserves the decisions made at the time.
 
+### Frame the measurements and the key
+
+The [displacement example](../learning/cases/translation-probe/sweep.png) uses four 0.48 pt ink spines per plot and a single white legend with a light gray edge. Ticks stay at the left and bottom. The legend identifies the same lines across the row. Use one only when it saves a lookup. Check that samples and endpoints clear the border at publication size. The manuscript owns the caption below the artwork.
+
+The academic marks in [design.json](../knowledge/design.json) supply both the portable settings and the body renderer. For a new body view call `page.plot_frame(ax)` and `page.legend(...)`. Keep a broken scale or a displaced eligibility axis open with `continuous=False`. Leave event clocks and diagrams without coordinate boxes. Both workflows accept `frameon=False` for an explicitly open legend. Existing standard and light marks retain their original treatments.
+
 ## What to remove before showing alternatives
 
 The owner rejected five treatments in the [initial gallery and three more in its revision](../learning/runs/2026-12-18-guide.md#second-gallery-review). The [feedback ledger](../knowledge/feedback.json) records the affected regions and scope. The shared settings send the general preferences to every designer before search, without revealing the source problems. Apply them to every draft, including a reconstruction. When a published figure uses a rejected treatment, record the original choice separately and explain the change.

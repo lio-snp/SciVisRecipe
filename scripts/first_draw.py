@@ -25,6 +25,7 @@ def packet():
                 math=spec["mathtext"], pt={k: r["size_pt"] for k, r in roles.items()},
                 dpi=spec["dpi"], colors={k: spec["colors"][k] for k in
                     ("ink", "paper", "grid", "primary", "auxiliary", "accent")},
+                plot_frames=spec["plot_frames"],
                 boundary_pt=marks["boundary"]["width_pt"],
                 arrow_pt=marks[spec["connectors"]["transform"]["stroke"]]["width_pt"],
                 **policy["shared"])

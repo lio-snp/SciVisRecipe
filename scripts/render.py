@@ -8,7 +8,7 @@ import re
 import runpy
 import shutil
 import tempfile
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 
 def font_cache():
@@ -34,8 +34,10 @@ from matplotlib.figure import Figure
 from matplotlib.patches import FancyArrowPatch
 
 if TYPE_CHECKING or __package__:
+    from .paper import legend_options
     from .style import resolve
 else:
+    from paper import legend_options
     from style import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,12 +50,23 @@ class Page:
     def __init__(self, height, spec):
         self.spec = spec
         self.colors = spec["colors"]
-        self.used: dict[str, list] = {"roles": [], "connectors": [], "markers": [], "line_overrides": []}
+        self.used: dict[str, Any] = {"roles": [], "connectors": [], "markers": [], "line_overrides": []}
         width = spec["width_pt"]
         self.fig = Figure(figsize=(width / 72, height / 72), dpi=144)
         FigureCanvasAgg(self.fig)
         self.ax = self.fig.add_axes((0, 0, 1, 1), xlim=(0, width), ylim=(height, 0))
         self.ax.axis("off")
+
+    def plot_frame(self, ax, *, open_color="ink", open_width=None, continuous=True):
+        """Apply a closed boundary only to a continuous rectangular measurement view."""
+        frame = self.spec.get("plot_frames") if continuous else None
+        color = self.colors["ink" if frame else open_color]
+        width = frame["axis_pt"] if frame else open_width or self.spec["strokes"]["axis"]["width_pt"]
+        for side, spine in ax.spines.items():
+            spine.set(visible=bool(frame) or side in ("bottom", "left"), color=color, lw=width)
+
+    def legend(self, *args, **kwargs):
+        return self.fig.legend(*args, **{**legend_options(self.spec), **kwargs})
 
     def record(self, key, item):
         if item not in self.used[key]:

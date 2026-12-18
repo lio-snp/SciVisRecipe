@@ -61,6 +61,21 @@ class EventTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=key):
                 events.series(plan, [dict(rows[0], **{key: value}), *rows[1:]])
 
+    def test_new_frame_keeps_the_clock_open_and_endpoints_visible(self):
+        render.configure()
+        self.c.pop("style")
+        for item in choices(self.task).values():
+            page = events.draw(item["plan"], self.rows, render.resolve(render.DESIGN, item))
+            *plots, clock = page.fig.axes[1:]
+            self.assertFalse(any(s.get_visible() for s in clock.spines.values()))
+            self.assertTrue(page.fig.legends[0].get_frame_on())
+            for ax in plots:
+                self.assertTrue(all(s.get_visible() for s in ax.spines.values()))
+                self.assertEqual(ax.get_xlim(), clock.get_xlim())
+                lo, hi = ax.get_xlim()
+                self.assertLess(lo, 0)
+                self.assertGreater(hi, 22)
+
     def test_clock_has_no_response_units_and_retains_the_tail(self):
         render.configure()
         for name, item in choices(self.task).items():

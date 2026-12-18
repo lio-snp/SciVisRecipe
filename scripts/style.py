@@ -110,5 +110,6 @@ def resolve(design, recipe, *, family="auto", publication="double", identities=N
                 typography=typography, palette=palette, marks=marks, text=text,
                 mathtext=typ["math"], roles=roles, colors=colors, entities=entities,
                 strokes=strokes, fills=fills, connectors=arrows,
+                **({"plot_frames": deepcopy(style["plot_frames"])} if "plot_frames" in style else {}),
                 states=design["encodings"]["states"], selected=design["markers"]["selected"],
                 importance=design["encodings"]["importance"], scales=design["encodings"]["scales"])

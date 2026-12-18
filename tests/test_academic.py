@@ -43,6 +43,23 @@ class AcademicDefault(unittest.TestCase):
         self.assertEqual(page.text(60, 65, "1", color="white").get_color(), "#FFFFFF")
         self.assertEqual(spec["scales"], DESIGN["encodings"]["scales"])
 
+    def test_frames_belong_to_measurement_axes_and_keys_only(self):
+        from matplotlib.colors import to_rgba
+        for marks, closed in (("academic", True), ("standard", False)):
+            page = Page(160, resolve(DESIGN, TASK, marks=marks))
+            ax = page.fig.add_axes([.1, .1, .8, .6])
+            page.plot_frame(ax)
+            self.assertFalse(page.ax.axison)
+            self.assertTrue(ax.spines["left"].get_visible())
+            self.assertEqual(ax.spines["right"].get_visible(), closed)
+            self.assertEqual(ax.spines["top"].get_visible(), closed)
+            key = page.legend(handles=ax.plot([1, 2], label="Response"))
+            self.assertEqual(key.get_frame_on(), closed)
+            if closed:
+                self.assertEqual(ax.spines["right"].get_linewidth(), .48)
+                self.assertEqual(key.get_frame().get_edgecolor(), to_rgba(page.colors["grid"]))
+                self.assertFalse(page.legend(["Response"], frameon=False).get_frame_on())
+
     def test_explicit_overrides_and_receipts(self):
         source = dict(TASK, appearance=dict(palette="berry", typography="serif", marks="light"))
         self.assertEqual(resolve(DESIGN, source)["typography"], "serif")

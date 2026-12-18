@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "source": "https://github.com/zlab-princeton-internal/figure-guide/blob/26efd48245f8265dc2e8fe7f25e5e66acdbf0ffd/README_CN.md",
   "shared": {
     "before": "Read appearance.json first. For Matplotlib call paper.apply() before making artists. With other tools bind the same resolved values. Check the actual PDF face, not just the requested name.",
@@ -9,6 +9,7 @@
       "Use short, sharp black arrows for actual operations. Keep ordinary adjacency unheaded. Reserve color for stable identity, contrast or an intentional scale.",
       "Do not introduce panel headlines, card shadows, uniform bold or uppercase headings, gray explanatory subtitles, decorative dividers, or a repeated pastel fill with a darker matching outline.",
       "Show the object and consequence without a lookup table. A scientific matrix may be the object. Put evidence notes, prose and qualifications in the manuscript caption.",
+      "Use four thin ink spines on ordinary rectangular plots. Keep ticks on the left and bottom. When a series key is needed, use one compact white legend with a light gray outline. Leave graph scenes, event strips and manuscript captions unboxed. Preserve gaps at axis breaks.",
       "Use a compact axis for a sparse trace. Do not stretch a handful of points to fill the page. Give space to the scientific object and preserve the true sampling interval and scale.",
       "Omit numeric tiles, colored output strips and progress bars from every alternative. Keep a native matrix or graph node when its structure is the evidence.",
       "Avoid number-to-number arrows without the determining operation, detached coefficient plots that require mapping IDs back to an object, and two-point forks that repeat endpoint labels. Omit redundant details instead of converting them into another chart.",

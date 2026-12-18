@@ -111,11 +111,13 @@ class FirstDrawing(unittest.TestCase):
     def test_portable_first_drawing_matches_manuscript(self):
         import importlib.util
         from matplotlib import rc_context
+        from matplotlib.colors import to_rgba
         from matplotlib.figure import Figure
         spec = importlib.util.spec_from_file_location("shared_start", self.run_dir/"A/paper.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        with rc_context():
+        with rc_context({"axes.spines.right": False, "axes.spines.top": False,
+                         "legend.frameon": False, "legend.shadow": True}):
             cfg = module.apply()
             fig = Figure()
             ax = fig.subplots()
@@ -125,6 +127,16 @@ class FirstDrawing(unittest.TestCase):
                 self.assertEqual(ax.plot([1, 2])[0].get_color(), cfg["colors"]["primary"])
                 self.assertEqual(module.block(cfg)["edgecolor"], "#000000")
                 self.assertEqual(module.arrow(cfg)["linewidth"], .75)
+                for spine in ax.spines.values():
+                    self.assertTrue(spine.get_visible())
+                    self.assertEqual(spine.get_linewidth(), .48)
+                self.assertFalse(ax.xaxis.get_major_ticks()[0].tick2line.get_visible())
+                for key in (fig.legend(["Trial"]), ax.legend(["Trial"])):
+                    self.assertTrue(key.get_frame_on())
+                    self.assertFalse(key.shadow)
+                    self.assertEqual(key.get_frame().get_edgecolor(),
+                                     to_rgba(cfg["colors"]["grid"]))
+                self.assertFalse(ax.legend(["Trial"], frameon=False).get_frame_on())
             finally:
                 fig.clear()
 

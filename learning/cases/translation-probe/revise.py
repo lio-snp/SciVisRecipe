@@ -12,7 +12,7 @@ BASE = Path(__file__).resolve().parent
 OUT = BASE / "selected"
 OUT.mkdir(exist_ok=True)
 cfg = paper.apply()
-mpl.rcParams.update({"svg.hashsalt":"pixel-test-18", "axes.linewidth":.48,
+mpl.rcParams.update({"svg.hashsalt":"pixel-test-18",
                      "lines.solid_joinstyle":"round", "lines.solid_capstyle":"round"})
 W, H = 504, 150
 BLACK, BLUE = (cfg["colors"][k] for k in ("ink","auxiliary"))
