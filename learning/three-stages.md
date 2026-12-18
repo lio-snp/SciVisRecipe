@@ -42,6 +42,8 @@ Match model, data, budget, tools and size. A and B initially receive exactly the
 
 ### Three rendered options
 
+Before rendering, ask what each panel would let the reader see that the existing scene or one sentence cannot. A numeric lookup, an isolated conversion or the same endpoints in a second chart adds no independent reading. Drop that panel. Three alternatives are for distinct visual arguments. If a study cannot support three useful ones, report it as incomplete and keep it out of checkpoint counts.
+
 Before freezing each stage inspect all three placed alternatives against the common author checks, including any options you intend to discard. Compare trace size with the input, remove repeated numeric tiles and progress gauges, and follow one route at a time. For C retain the source image in the private comparison and record any simplification of its marks. Keep the exact source observation separate from the adaptation. A later correction stays outside the frozen comparison.
 
 Include an `unaided` proposal in the locked B intent. Match general author constraints and candidate budgets for A and B. Give neither side any target-specific visual hints. Before the reveal both arms render `options/{one,two,three}.{png,pdf}` on the same canvas at the same resolution. Keep editable code. A develops three independent alternatives. B develops its initial proposal, a substantial precedent-led attempt, and a selective synthesis or departure. They should differ in what is followed, how objects are arranged or which evidence leads. Save first proofs before repair. Do not substitute three colorways. Never use invalid science for variety.

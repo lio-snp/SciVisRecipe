@@ -1,5 +1,8 @@
 """The first drawing gets a common, source-free starting point."""
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -33,11 +36,44 @@ class FirstDrawing(unittest.TestCase):
             raw = (self.run_dir/arm/"appearance.json").read_text()
             defaults = " ".join(json.loads(raw)["defaults"]).lower()
             for treatment in ("sparse trace", "numeric tiles", "colored output strips",
-                              "parallel strokes", "progress bars"):
+                              "parallel strokes", "progress bars", "two-point forks",
+                              "detached coefficient plots", "number-to-number arrows"):
                 self.assertIn(treatment, defaults)
             for clue in ("SciVisRecipe-gallery", "translation-probe", "head-join",
                          "Graph Attention", "e887317"):
                 self.assertNotIn(clue, raw)
+
+    def test_revised_gallery_feedback_is_specific_and_unscored(self):
+        from scripts.lineage import feedback_for
+        for pattern, task, ids in (
+            ("operator-map", dict(position="method", objects=["graph"]),
+             {"detached-coefficients", "score-without-context"}),
+            ("sample-correspondence", dict(position="introduction", objects=["image"],
+                                           inputs=["ordered_states"]), {"redundant-endpoints"}),
+        ):
+            matching = {r["id"]: r for r in feedback_for(pattern, task)}
+            for key in ids:
+                self.assertEqual(matching[key]["adjustment"], 0)
+                self.assertIn("SciVisRecipe-gallery-revised.pdf", matching[key]["source"])
+            other = feedback_for(pattern, dict(task, position="appendix"))
+            self.assertTrue(ids.isdisjoint(r["id"] for r in other))
+
+    def test_case_replay_exports_only_the_current_example(self):
+        from scripts.discovery import browse
+        cases = ("translation-probe", "head-join")
+        examples = browse("Which relation needs a drawing?", cases)["inspect"]
+        for name in cases:
+            with self.subTest(name=name):
+                image = rehearse.ROOT / examples[name]["image"]
+                work = self.run_dir.parent / name
+                work.mkdir()
+                for file in ("paper.py", "appearance.json"):
+                    shutil.copy(self.run_dir / "A" / file, work)
+                for file in ("revise.py", "data.json"):
+                    shutil.copy(image.parent / file, work)
+                subprocess.run([sys.executable, "revise.py"], cwd=work, check=True)
+                rendered = {p.name for p in work.glob("*/*") if p.suffix in {".pdf", ".png", ".svg"}}
+                self.assertEqual(rendered, {image.with_suffix(ext).name for ext in (".pdf", ".png", ".svg")})
 
     def test_owner_objections_reach_matching_tasks_without_changing_scores(self):
         from scripts.lineage import feedback_for
@@ -108,7 +144,6 @@ class FirstDrawing(unittest.TestCase):
     def test_reveal_and_close_require_a_complete_c_triplet(self):
         from unittest.mock import patch
         from PIL import Image
-        import shutil
         root = self.run_dir
         expected = json.loads((root/"A/appearance.json").read_text())["regular"]["postscript"]
         page = root/"original.png"

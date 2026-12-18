@@ -26,7 +26,7 @@ The owner also prefers no automatic panel headers, generic pastel modules with a
 
 ## What to remove before showing alternatives
 
-The owner rejected five treatments in the [December gallery](../learning/runs/2026-12-18-guide.md). The [feedback ledger](../knowledge/feedback.json) records the affected regions and scope. The shared settings send the general preferences to every designer before search, without revealing the source problems. Apply them to every draft, including a reconstruction. When a published figure uses a rejected treatment, record the original choice separately and explain the change.
+The owner rejected five treatments in the [initial gallery and three more in its revision](../learning/runs/2026-12-18-guide.md#second-gallery-review). The [feedback ledger](../knowledge/feedback.json) records the affected regions and scope. The shared settings send the general preferences to every designer before search, without revealing the source problems. Apply them to every draft, including a reconstruction. When a published figure uses a rejected treatment, record the original choice separately and explain the change.
 
 | Inspect at manuscript width | Revision |
 |---|---|
@@ -34,7 +34,10 @@ The owner rejected five treatments in the [December gallery](../learning/runs/20
 | Small boxes repeat intermediate and final values | State the operation once in plain notation. Put a full worked example in the surrounding explanation. |
 | Colored cells turn an output into a strip | Use spacing and a single expression. Retain matrix structure only when the indices or entries themselves convey the mechanism. |
 | Parallel strokes and repeated symbols conceal the route | Trace one connection, then separate the views if several routes must be compared. Preserve direction, node identity and meaningful loops. |
-| Each number has its own tiny progress bar | Remove the miniature tracks. For exact comparisons use an ordinary chart on a shared axis or provide a separate table. |
+| Each number has its own tiny progress bar | Remove the miniature tracks. Keep influence on the graph. Leave an exhaustive lookup to a separate table. |
+| Numbers are linked with arrows outside the operation | A softmax coefficient depends on all competing scores. Show the shared normalization if it matters, or state the result in text. |
+| A scatter plot maps coefficients back to vertex numbers | Keep the effect on the edges of the graph. For a separate quantitative analysis, establish an independent scientific question first. |
+| A small two-point fork repeats the sweep or caption | Give the endpoints in prose. Keep a curve when intermediate samples expose recurrence or a reversal. |
 
 Review the exported drawing by eye. The packet delivers these instructions and the ledger carries them across matching tasks. Neither a valid file nor an earlier reader preference makes a rejected treatment eligible for reuse.
 
@@ -53,7 +56,7 @@ The [policy file](../knowledge/first_draw.json) links the three negative example
 
 ## Two decisions after the first read
 
-In the [December trial](../learning/runs/2026-12-18-guide.md#after-the-author-review) even a shortened sweep still made the reader find the decisive pair. The [single-column alternative](../learning/cases/translation-probe/compact.png) shows just those inputs and a split from one starting probability. It can refute invariance for one constructed case. Restore the sweep to claim recurrence.
+Start with the sentence. In a constructed example, moving the digit 3 two pixels along each axis changes the standard probability from 97.8% to 1.8% and the filtered probability from 97.8% to 84.5%. Drawing two segments adds no intermediate observation. The [four-input sweep](../learning/cases/translation-probe/sweep.png) earns its space for a different question. Does the response drop and recover repeatedly, and does the pattern depend on the input?
 
 The [head comparison](../learning/cases/head-join/unboxed.png) borrows the aligned structure of the MoCo comparison. All three views keep the receiving node in the same place. A change in influence is visible before the reader decodes the equation. Exact coordinates and the scoring procedure move out of this overview. Restore one worked edge to explain normalization. Do not turn a scoring comparison like Wanda into a universal instruction to draw cells.
 

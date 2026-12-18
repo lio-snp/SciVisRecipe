@@ -964,7 +964,83 @@
       "inherit": false,
       "adjustment": 0,
       "later_evidence": null,
-      "lesson": "Remove miniature progress bars and per-value tracks. Use the graph itself for influence or a full quantitative axis for precise comparisons. Move exhaustive numerical lookup to a separate table."
+      "lesson": "Remove miniature progress bars and per-value tracks. Use the graph itself for influence. Reserve a quantitative analysis for a separate question. Move exhaustive numerical lookup to a separate table."
+    },
+    {
+      "id": "score-without-context",
+      "targets": [
+        "operator-map",
+        "typed-flow",
+        "indexed-coupling"
+      ],
+      "author": "owner",
+      "revision": "fe803d5",
+      "dimension": "visual relevance",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 1 on SciVisRecipe-gallery-revised.pdf, p. 2, Architecture A3, detached score and coefficient rows.",
+      "applies": {
+        "position": "method",
+        "objects": [
+          "graph"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Avoid rows of scores pointing to weights. One score cannot determine a normalized weight without its competitors. For a mechanism question preserve the competing set at the receiver. For a coefficient lookup use the text."
+    },
+    {
+      "id": "detached-coefficients",
+      "targets": [
+        "operator-map",
+        "structural-contrast",
+        "indexed-coupling",
+        "typed-flow"
+      ],
+      "author": "owner",
+      "revision": "fe803d5",
+      "dimension": "visual relevance",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 2 on SciVisRecipe-gallery-revised.pdf, p. 2, Architecture A1, source IDs and head markers.",
+      "applies": {
+        "position": "method",
+        "objects": [
+          "graph"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Keep influence on the graph when the question is which source contributes. A separate scatter keyed by vertex ID and a head legend makes the reader reconstruct the neighborhood. Move numeric auditing outside the overview."
+    },
+    {
+      "id": "redundant-endpoints",
+      "targets": [
+        "sample-correspondence",
+        "state-sequence",
+        "gallery-pairs"
+      ],
+      "author": "owner",
+      "revision": "fe803d5",
+      "dimension": "visual relevance",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 3 on SciVisRecipe-gallery-revised.pdf, p. 1, Motivation C3, two-position fork.",
+      "applies": {
+        "position": "introduction",
+        "objects": [
+          "image"
+        ],
+        "inputs": [
+          "ordered_states"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Drop a two-point fork that restates endpoint values. Give an isolated contrast in prose. When the intervening behavior matters, show the actual ordered samples with the input and omit the endpoint inset."
     }
   ]
 }

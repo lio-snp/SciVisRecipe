@@ -128,8 +128,8 @@ def browse(question, inspect=(), atlas=False):
             question=question,
             inspect={key: pool[key] for key in inspect},
             next_step="Open each local image or follow the cited paper page. Map the invariant and operation. "
-            "Reject incompatible readings. "
-            "Render an independent, a precedent-led and a combined alternative. Inspect the primary region "
+            "State what a sentence or the existing figure cannot show. Stop if either is sufficient. "
+            "For a new figure compare independent, precedent-led and combined alternatives. Inspect the primary region "
             "alone and removed. Compare style, end result, lost reading and fallback. Protect exact lookup when that is "
             "the primary task. Check evidence separately.",
         )

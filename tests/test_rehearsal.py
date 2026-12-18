@@ -89,7 +89,7 @@ class RehearsalTest(unittest.TestCase):
         self.assertTrue({"depth-contrast", "shared-context"} <= options.keys())
         examples = browse(query, ["depth-contrast", "shared-context",
                                   "translation-probe", "head-join"])["inspect"]
-        revised = {"translation-probe": "compact.png", "head-join": "unboxed.png"}
+        revised = {"translation-probe": "sweep.png", "head-join": "unboxed.png"}
         for key, row in examples.items():
             self.assertFalse(row["evidence_for_claim"])
             self.assertTrue(row["details"]["paper_composition"])
