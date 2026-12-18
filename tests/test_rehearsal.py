@@ -89,10 +89,15 @@ class RehearsalTest(unittest.TestCase):
         self.assertTrue({"depth-contrast", "shared-context"} <= options.keys())
         examples = browse(query, ["depth-contrast", "shared-context",
                                   "translation-probe", "head-join"])["inspect"]
-        for row in examples.values():
+        revised = {"translation-probe": "compact.png", "head-join": "unboxed.png"}
+        for key, row in examples.items():
             self.assertFalse(row["evidence_for_claim"])
             self.assertTrue(row["details"]["paper_composition"])
-            self.assertIn("Pre-reveal", row["details"]["rendered_example"])
+            if key in revised:
+                self.assertEqual(Path(row["image"]).name, revised[key])
+                self.assertIn("Post-feedback", row["details"]["rendered_example"])
+            else:
+                self.assertIn("Pre-reveal", row["details"]["rendered_example"])
             self.assertTrue((rehearse.ROOT / row["image"]).is_file())
         pack = self.prepare("PointNet", "1512.03385", "ResNet", "1710.10903", "zhang19a")
         for row in pack["examples"].values():

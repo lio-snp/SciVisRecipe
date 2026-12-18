@@ -1,19 +1,25 @@
 {
-  "version": 1,
+  "version": 2,
   "source": "https://github.com/zlab-princeton-internal/figure-guide/blob/26efd48245f8265dc2e8fe7f25e5e66acdbf0ffd/README_CN.md",
   "shared": {
     "before": "Read appearance.json first. For Matplotlib call paper.apply() before making artists. With other tools bind the same resolved values. Check the actual PDF face, not just the requested name.",
     "defaults": [
+      "Choose one question the drawing alone can answer. Hold comparable objects in the same places. Make the decisive difference visible first. Omit a step if removing it leaves that inference intact and move its details to the caption.",
       "Use a white ground, regular near-caption-size text and narrow black contours. Keep operation boxes compact. Prefer open labels or white fill. Where identity needs a fill, consider a dark solid with legible white text.",
       "Use short, sharp black arrows for actual operations. Keep ordinary adjacency unheaded. Reserve color for stable identity, contrast or an intentional scale.",
       "Do not introduce panel headlines, card shadows, uniform bold or uppercase headings, gray explanatory subtitles, decorative dividers, or a repeated pastel fill with a darker matching outline.",
       "Show the object and consequence without a lookup table. A scientific matrix may be the object. Put evidence notes, prose and qualifications in the manuscript caption.",
+      "Use a compact axis for a sparse trace. Do not stretch a handful of points to fill the page. Give space to the scientific object and preserve the true sampling interval and scale.",
+      "Omit numeric tiles, colored output strips and progress bars from every alternative. State a result once in plain type or notation. Use a shared quantitative axis when magnitudes matter. Keep a native matrix or graph node when its structure is the evidence.",
+      "Do not bundle parallel strokes to distinguish variants. Keep one legible path or separate the views. Remove repeated symbols and put secondary definitions in the caption.",
       "Make three distinct first drawings at the same placement. Vary the question answered first, spatial organization or correspondence. Do not count a recoloring. Keep drafts and inspect the placed result."
     ],
     "review": [
+      "Hide the caption and secondary labels. What can a reader point to that explains the change? If the drawing needs a full calculation to identify the contrast, simplify it or show the calculation separately. Keep a necessary scientific label.",
       "Repair unexplained substitutions, clipped or illegible labels, false arrows, inconsistent identities and flattened vector text before selection.",
       "Choose useful ticks and units. Prefer simple integer labels where precision permits. Check collection size and visual center in the actual paper before accepting a narrow panel.",
-      "Record any purposeful departure with its scope. A reproduction may keep the original visual syntax. Never attribute the common settings to retrieval."
+      "Inspect every candidate at final size before selection. Reject ornamental cells, miniature gauges, redundant number displays and crowded routes. If a reference uses them, describe that departure and preserve the underlying relation in the redraw.",
+      "Record any purposeful departure with its scope. Never attribute the common settings to retrieval."
     ]
   },
   "negative_examples": [

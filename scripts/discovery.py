@@ -122,6 +122,8 @@ def browse(question, inspect=(), atlas=False):
         return dict(
             first_drawing=dict(command="python3 scripts/first_draw.py NEW_FOLDER",
                                source=policy["source"], compare=policy["composition"],
+                               author_defaults=policy["shared"]["defaults"],
+                               before_selection=policy["shared"]["review"],
                                review=policy["negative_examples"]),
             question=question,
             inspect={key: pool[key] for key in inspect},

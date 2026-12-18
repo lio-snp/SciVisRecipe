@@ -11,6 +11,8 @@ For a learning study, follow [the three stages](learning/three-stages.md) **befo
 
 Before the first mark follow [the common author defaults](docs/first-draw.md). For a new free-form drawing run `python3 scripts/first_draw.py NEW_FOLDER`, work next to the two emitted files and apply the resolved settings before creating artists. Ordinary renderers use the same default through the resolver. For a staged study use `prepare` instead. The coordinator alone reads the guide and the target until disclosure. Do not send source examples or guide links in the control packet. Never count the shared visual baseline as a benefit of retrieval.
 
+Apply the author checks to every candidate before selection. Fit sparse traces to the input, state each output once and separate competing routes. Replace decorative cells and gauges with direct notation or one shared scale. Preserve a scientific matrix when its structure is the question.
+
 ## 1. Read the paper and decide whether a figure is needed
 
 Read the surrounding text, experiment plan, available outputs, captions and existing figures. For each claim, state the reader's prior belief, one missing visible relationship, what the section needs to establish and what can be assumed familiar. Check sample IDs, units, transformations, denominators, available inputs and evidence class. Record placement and physical width. Separate calculations, measurements, illustrations and hypotheses.

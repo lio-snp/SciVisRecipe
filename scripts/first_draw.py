@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def packet():
     design = json.loads((ROOT / "knowledge/design.json").read_text())
     policy = json.loads((ROOT / "knowledge/first_draw.json").read_text())
-    # Only physical attributes cross this boundary. Never give A a paper ID or a layout.
+    # Share physical settings and general author checks. Keep precedents and task-specific layouts out.
     spec = resolve(design, dict(id="anonymous", profile="motivation", layout="concept_inset"),
                    family="academic-default")
     marks = spec["strokes"]

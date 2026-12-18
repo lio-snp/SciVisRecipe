@@ -28,6 +28,39 @@ class FirstDrawing(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Changed input"):
             rehearse.checked(root)
 
+    def test_author_constraints_precede_history_without_case_hints(self):
+        for arm in ("A", "B"):
+            raw = (self.run_dir/arm/"appearance.json").read_text()
+            defaults = " ".join(json.loads(raw)["defaults"]).lower()
+            for treatment in ("sparse trace", "numeric tiles", "colored output strips",
+                              "parallel strokes", "progress bars"):
+                self.assertIn(treatment, defaults)
+            for clue in ("SciVisRecipe-gallery", "translation-probe", "head-join",
+                         "Graph Attention", "e887317"):
+                self.assertNotIn(clue, raw)
+
+    def test_owner_objections_reach_matching_tasks_without_changing_scores(self):
+        from scripts.lineage import feedback_for
+        cases = [
+            ("sample-correspondence", "introduction", "image", {"sparse-trace-scale"}),
+            ("operator-map", "method", "graph", {"unboxed-results", "no-output-strips",
+                                                 "no-progress-cells"}),
+            ("structural-contrast", "method", "graph", {"separate-dense-paths"}),
+        ]
+        for pattern, position, obj, expected in cases:
+            task = dict(position=position, objects=[obj], inputs=["ordered_states"])
+            notes = {r["id"]: r for r in feedback_for(pattern, task)}
+            self.assertTrue(expected <= notes.keys())
+            for key in expected:
+                self.assertEqual(notes[key]["author"], "owner")
+                self.assertEqual(notes[key]["adjustment"], 0)
+                self.assertIn("SciVisRecipe-gallery.pdf", notes[key]["source"])
+            # A static image or a non-graph module has no such case-specific objection.
+            unrelated = dict(task, inputs=[]) if obj == "image" else dict(task, objects=["model_module"])
+            self.assertTrue(expected.isdisjoint(r["id"] for r in feedback_for(pattern, unrelated)))
+            later = feedback_for(pattern, dict(task, position="appendix"))
+            self.assertTrue(expected.isdisjoint(r["id"] for r in later))
+
     def test_all_fonts_need_an_explanation(self):
         folder = self.run_dir/"A"
         (folder/"options").mkdir()
@@ -64,6 +97,9 @@ class FirstDrawing(unittest.TestCase):
         live = browse("Where did the change occur?", ["shared-context"])
         self.assertTrue(live["first_drawing"]["compare"])
         self.assertEqual(len(live["first_drawing"]["review"]), 3)
+        common = json.loads((self.run_dir / "A/appearance.json").read_text())
+        self.assertEqual(live["first_drawing"]["author_defaults"], common["defaults"])
+        self.assertEqual(live["first_drawing"]["before_selection"], common["review"])
         for arm in ("A", "B"):
             appearance = (self.run_dir/arm/"appearance.json").read_text()
             self.assertNotIn("examples/", appearance)

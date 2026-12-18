@@ -22,7 +22,21 @@ The helper applies the resolved font before the first artist. It verifies the Po
 
 [Zhuang Liu's Figure Guide](https://github.com/zlab-princeton-internal/figure-guide/blob/26efd48245f8265dc2e8fe7f25e5e66acdbf0ffd/README_CN.md) recommends regular Arial or Helvetica near caption size, black type, crisp arrows, thin black outlines, close fits, sparing emphasis and several parallel layouts. Its three suggested colors are available as purple, blue and peach. We assign the color functions, STIX math, the explicit Liberation Sans fallback, 0.70 pt contour, 0.75 pt operation arrow and white starting fill locally. Actual images retain their colors. Use a meaningful continuous scale for a field. Distinguish heads or methods by position or shape as well as color. Avoid small white text on peach. A dark solid with white text can identify a dominant operation.
 
-The owner also prefers no automatic panel headers, generic pastel modules with a dark matching edge, or detached lookup tables in an opener. Keep units, provenance, node identities and essential local labels. Use ordinary text or a small shared key where unambiguous. A scientific operand can be a matrix. Let the manuscript template place the caption. Preserve a source-specific departure when replicating it and name the reason. The historical gallery is a replay, not the active default.
+The owner also prefers no automatic panel headers, generic pastel modules with a dark matching edge, or detached lookup tables in an opener. Keep units, provenance, node identities and essential local labels. Use ordinary text or a small shared key where unambiguous. A scientific operand can be a matrix. Let the manuscript template place the caption. Preserve a source-specific departure when replicating it and name the reason. The historical gallery preserves the decisions made at the time.
+
+## What to remove before showing alternatives
+
+The owner rejected five treatments in the [December gallery](../learning/runs/2026-12-18-guide.md). The [feedback ledger](../knowledge/feedback.json) records the affected regions and scope. The shared settings send the general preferences to every designer before search, without revealing the source problems. Apply them to every draft, including a reconstruction. When a published figure uses a rejected treatment, record the original choice separately and explain the change.
+
+| Inspect at manuscript width | Revision |
+|---|---|
+| A sparse trace overwhelms its input | Reduce the plot footprint while keeping scales, samples and labels readable. Let a dense trajectory dominate when its shape carries the argument. |
+| Small boxes repeat intermediate and final values | State the operation once in plain notation. Put a full worked example in the surrounding explanation. |
+| Colored cells turn an output into a strip | Use spacing and a single expression. Retain matrix structure only when the indices or entries themselves convey the mechanism. |
+| Parallel strokes and repeated symbols conceal the route | Trace one connection, then separate the views if several routes must be compared. Preserve direction, node identity and meaningful loops. |
+| Each number has its own tiny progress bar | Remove the miniature tracks. For exact comparisons use an ordinary chart on a shared axis or provide a separate table. |
+
+Review the exported drawing by eye. The packet delivers these instructions and the ledger carries them across matching tasks. Neither a valid file nor an earlier reader preference makes a rejected treatment eligible for reuse.
 
 ## How to choose the first three designs
 
@@ -39,7 +53,9 @@ The [policy file](../knowledge/first_draw.json) links the three negative example
 
 ## Two decisions after the first read
 
-The [December trial](../learning/runs/2026-12-18-guide.md) preserves two conditional examples. For a perturbation, compare a pair of outcomes with the zoom in [translation-probe](../learning/cases/translation-probe/figure.png). Check whether the magnifier competes with the response. For several views feeding one representation, inspect [head-join](../learning/cases/head-join/figure.png). Check that an arrow reaches its intended group of cells. Inspect the whole plate as well as the declared detail. A failed crop identifies a lost cue. State whether readers need that crop to stand alone.
+In the [December trial](../learning/runs/2026-12-18-guide.md#after-the-author-review) even a shortened sweep still made the reader find the decisive pair. The [single-column alternative](../learning/cases/translation-probe/compact.png) shows just those inputs and a split from one starting probability. It can refute invariance for one constructed case. Restore the sweep to claim recurrence.
+
+The [head comparison](../learning/cases/head-join/unboxed.png) borrows the aligned structure of the MoCo comparison. All three views keep the receiving node in the same place. A change in influence is visible before the reader decodes the equation. Exact coordinates and the scoring procedure move out of this overview. Restore one worked edge to explain normalization. Do not turn a scoring comparison like Wanda into a universal instruction to draw cells.
 
 ## What can be checked
 

@@ -844,6 +844,127 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "Show materially different early alternatives. Select an actual publication face and inspect the export. Avoid unexplained DejaVu Sans, repeated pastel boxes with darker matching borders, and lookup tables inside motivation or framework artwork. Preserve necessary matrices, meaningful grouping and faithful replications."
+    },
+    {
+      "id": "sparse-trace-scale",
+      "targets": [
+        "sample-correspondence",
+        "state-sequence",
+        "gallery-pairs"
+      ],
+      "author": "owner",
+      "revision": "e887317",
+      "dimension": "visual hierarchy",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 1 on SciVisRecipe-gallery.pdf, p. 1, Motivation A1, lower trace.",
+      "applies": {
+        "position": "introduction",
+        "objects": [
+          "image"
+        ],
+        "inputs": [
+          "ordered_states"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Keep a sparse response plot compact beside the object that changes. Preserve the data range and sampling positions. A long or dense quantitative series can occupy the full axis when its trajectory is the main claim."
+    },
+    {
+      "id": "unboxed-results",
+      "targets": [
+        "operator-map",
+        "typed-flow"
+      ],
+      "author": "owner",
+      "revision": "e887317",
+      "dimension": "notation",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 2 on SciVisRecipe-gallery.pdf, p. 2, Architecture A2, intermediate pairs and repeated output.",
+      "applies": {
+        "position": "method",
+        "objects": [
+          "graph"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Remove rows of boxed numbers. Name each result once and show the operation in plain notation. When exact values matter, move the worked calculation to an adjacent explanation."
+    },
+    {
+      "id": "no-output-strips",
+      "targets": [
+        "operator-map",
+        "indexed-coupling",
+        "typed-flow"
+      ],
+      "author": "owner",
+      "revision": "e887317",
+      "dimension": "color and grouping",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 3 on SciVisRecipe-gallery.pdf, p. 2, Architecture B row, colored cells across B1, B2 and B3.",
+      "applies": {
+        "position": "method",
+        "objects": [
+          "graph"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Remove colored output strips and tiled operands. Let spacing and notation express membership. Reserve color for the scientific change. Preserve a native matrix only when its entries or indices are part of the argument."
+    },
+    {
+      "id": "separate-dense-paths",
+      "targets": [
+        "structural-contrast",
+        "indexed-coupling",
+        "typed-flow"
+      ],
+      "author": "owner",
+      "revision": "e887317",
+      "dimension": "routing and notation",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 4 on SciVisRecipe-gallery.pdf, p. 2, Architecture C1, overlaid paths and labels.",
+      "applies": {
+        "position": "method",
+        "objects": [
+          "graph"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Keep one clear connection per relation. Separate competing routes when they converge along the same path and omit repeated subscripts. Retain node identity, direction and essential loops."
+    },
+    {
+      "id": "no-progress-cells",
+      "targets": [
+        "operator-map",
+        "indexed-coupling"
+      ],
+      "author": "owner",
+      "revision": "e887317",
+      "dimension": "quantitative encoding",
+      "decision": "rejected treatment",
+      "source": "Owner annotation 5 on SciVisRecipe-gallery.pdf, p. 2, Architecture C2, small bars beneath values.",
+      "applies": {
+        "position": "method",
+        "objects": [
+          "graph"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Remove miniature progress bars and per-value tracks. Use the graph itself for influence or a full quantitative axis for precise comparisons. Move exhaustive numerical lookup to a separate table."
     }
   ]
 }
