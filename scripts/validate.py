@@ -13,6 +13,7 @@ import lineage
 import library
 import planning
 import references
+import reuse
 from style import resolve
 
 if TYPE_CHECKING:
@@ -232,6 +233,7 @@ def main():
     library.check_library()
     comparison.validate(planning.PATTERNS, planning.INPUTS)
     lineage.validate()
+    reuse.validate()
     check_applied_studies()
     references.validate()
     seeds = records(read("recipes.json"))

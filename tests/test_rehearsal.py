@@ -92,13 +92,15 @@ class RehearsalTest(unittest.TestCase):
         revised = {"translation-probe": "sweep.png", "head-join": "unboxed.png"}
         for key, row in examples.items():
             self.assertFalse(row["evidence_for_claim"])
-            self.assertTrue(row["details"]["paper_composition"])
             if key in revised:
+                self.assertTrue(row["details"]["paper_composition"])
                 self.assertEqual(Path(row["image"]).name, revised[key])
                 self.assertIn("Post-feedback", row["details"]["rendered_example"])
+                self.assertTrue((rehearse.ROOT / row["image"]).is_file())
             else:
-                self.assertIn("Pre-reveal", row["details"]["rendered_example"])
-            self.assertTrue((rehearse.ROOT / row["image"]).is_file())
+                self.assertIsNone(row["image"])
+                self.assertNotIn("rendered_example", row["details"])
+                self.assertEqual(row["reuse"]["use"], "logic")
         pack = self.prepare("PointNet", "1512.03385", "ResNet", "1710.10903", "zhang19a")
         for row in pack["examples"].values():
             self.assertNotIn(row["name"], examples)
@@ -199,6 +201,16 @@ class RehearsalTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed input"):
                 rehearse.checked(self.root)
 
+    def test_withheld_art_is_not_a_composition(self):
+        pack = self.prepare("unseen problem")
+        key = next(k for k, row in pack["examples"].items() if row["name"] == "shared-context")
+        self.intent()
+        self.request(key)
+        self.assertFalse((self.root / "B/history" / (key + ".png")).exists())
+        self.choose(key, transfer=True)
+        with self.assertRaisesRegex(ValueError, "Logic only"):
+            rehearse.plan(self.root, "B")
+
     def test_unavailable_reference_never_unlocks_artwork(self):
         self.prepare("TimesNet")
         self.intent()
@@ -290,6 +302,9 @@ class RehearsalTest(unittest.TestCase):
             rehearse.compare(self.root, "B")
         (folder / "options/three.pdf").write_bytes(b"%PDF-1.4\n/BaseFont /ABCDEF+DejaVuSans")
         with self.assertRaisesRegex(ValueError, "Unexplained"):
+            rehearse.compare(self.root, "B")
+        (folder / "font-exception.md").write_text("DejaVuSans was in an earlier rendering.")
+        with self.assertRaisesRegex(ValueError, "Only C"):
             rehearse.compare(self.root, "B")
 
     def test_compare_preserves_all_options_even_when_history_loses(self):

@@ -142,7 +142,7 @@ def inspect(root, arm):
     )
     for key, reason in requests.items():
         require(key in packet["examples"], f"Unknown example {key}")
-        require(not (folder / "history" / f"{key}.png").exists(), f"Already opened {key}")
+        require(not (folder / "history" / f"{key}.json").exists(), f"Already opened {key}")
         nonempty(reason, ["correspondence", "test"])
     history = folder / "history"
     if number == 1:
@@ -151,8 +151,14 @@ def inspect(root, arm):
         save(history / "style.json", packet["style"])
     for key in requests:
         save(history / f"{key}.json", packet["examples"][key])
-        (history / f"{key}.png").write_bytes((pool / f"{key}.png").read_bytes())
+        if packet["examples"][key]["reuse"]["use"] == "visual":
+            (history / f"{key}.png").write_bytes((pool / f"{key}.png").read_bytes())
     save(root / f"{arm}.step-{name}.json", dict(files=snapshot(folder), requested=list(requests)))
+
+
+def requested(root, arm):
+    return {key for receipt in root.glob(f"{arm}.step-request-*.json")
+            for key in json.loads(receipt.read_text())["requested"]}
 
 
 def region(box):
@@ -198,9 +204,9 @@ def candidate_proofs(folder):
         names = [face.decode("ascii") for face in faces]
         require(pdf.startswith(b"%PDF-") and names, "Export a PDF with inspectable font resources")
         if any("dejavusans" in face.lower() for face in names):
-            require((folder / "font-exception.md").is_file()
+            require(folder.name == "C" and (folder / "font-exception.md").is_file()
                     and (folder / "font-exception.md").read_text().strip(),
-                    "Unexplained DejaVu Sans. Resolve substitution or document a deliberate exception")
+                    "Unexplained DejaVu Sans. Resolve substitution before selection. Only C may document source fidelity")
         appearance = folder / "appearance.json"
         if appearance.exists():
             face = json.loads(appearance.read_text())["regular"]["postscript"]
@@ -235,7 +241,7 @@ def compare(root, arm):
     require(set(rows) == set(OPTIONS), "Supply three alternatives")
     require(not (root / f"{arm}.step-compare.json").exists(), "Comparison already locked")
     proofs = candidate_proofs(folder)
-    opened = {p.stem for p in (folder / "history").glob("*.png")}
+    opened = requested(root, arm)
     for name, row in rows.items():
         nonempty(row, ["idea", "style", "cost"])
         refs = row["sources"]
@@ -340,16 +346,18 @@ def plan(root, arm):
     preference = design["preference"]
     require(preference is None or preference in packet["preferences"], "Unknown preference")
     consulted = design["consulted"]
-    opened = {path.stem for path in (folder / "history").glob("*.png")}
+    opened = requested(root, arm)
     require(
         isinstance(consulted, dict) and set(consulted) == opened,
-        "Account for every requested image and only those images",
+        "Account for every requested record and only those records",
     )
     routes = {}
     for key, choice in consulted.items():
         require(choice["decision"] in ("use", "reject"), "Choose use or reject")
         nonempty(choice, ["observation", "principle", "where", "limit", "without"])
         require(choice["scope"] in ("composition", "detail"), "Distinguish layout from local reuse")
+        if packet["examples"][key]["reuse"]["use"] == "logic" and choice["decision"] == "use":
+            require(choice["scope"] == "detail", "Logic only. Do not use withheld artwork for composition")
         routes[key] = dict(decision=choice["decision"], scope=choice["scope"])
     if competing(root):
         require((root / f"{arm}.step-compare.json").exists(), "Compare candidates before selection")

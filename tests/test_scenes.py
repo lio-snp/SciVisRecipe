@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from scripts import reuse
 from scripts.planning import select
 from scripts.portfolio import plan
 from scripts.relief import Relief
@@ -66,8 +67,14 @@ class PresentationTests(unittest.TestCase):
         for brief in sorted((ROOT / "scenes").glob("*/*brief.json")):
             raw = subprocess.check_output([sys.executable, "scripts/find.py", "--task", str(brief), "--json"],
                                           cwd=ROOT)
-            self.assertEqual(json.loads(raw), json.loads(brief.with_name(
-                brief.name.replace("brief", "selection")).read_text()))
+            current = json.loads(raw)
+            archived = json.loads(brief.with_name(brief.name.replace("brief", "selection")).read_text())
+            self.assertEqual(current["task"], archived["task"])
+            self.assertEqual(current, reuse.guide_task(archived))
+            self.assertEqual(current["presentation"]["lettering"], archived["presentation"]["lettering"])
+            for view in current["presentation"]["views"]:
+                self.assertEqual(bool(view["example"]), view["reuse"]["use"] == "visual")
+                self.assertEqual(view["layers"]["L1"], ["academic"])
         self.assertEqual(select(load("paired-runs"))["presentation"]["lettering"], {"callout": "open"})
         self.assertEqual(select(load("readout"))["presentation"]["lettering"]["formula"], "dashed")
 

@@ -26,9 +26,9 @@ Each run uses the same manually encoded task and catalog. A shows the first rank
 
 ## Feedback switch
 
-A [purpose-built probe](feedback-probe.json) isolates the tentative compression rule. Within each row only the feedback switch changes. The control keeps the audience but removes prior familiarity. A changed rank measures execution of a rule. Its value to a reader remains untested.
+At d893df0 the [familiarity probe](feedback-probe.json) applied a reviewer’s two-point penalty to scale-expansion, moving indexed-coupling ahead only in the familiar case. This recorded a rule firing, with no evidence of reader benefit. The penalty is retired. The current replay below checks that neither row changes rank. Scoped owner vetoes for body comparisons are tested separately.
 
 | Operation familiar | Feedback off | Feedback on |
 | --- | --- | --- |
-| Yes | scale-expansion, indexed-coupling | indexed-coupling, scale-expansion |
+| Yes | scale-expansion, indexed-coupling | scale-expansion, indexed-coupling |
 | No | scale-expansion, indexed-coupling | scale-expansion, indexed-coupling |

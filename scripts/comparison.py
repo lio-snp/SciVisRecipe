@@ -5,9 +5,11 @@ from math import isclose, isfinite
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
+    from . import reuse
     from .library import applied_studies, load
     from .lineage import feedback_for
 else:
+    import reuse
     from library import applied_studies, load
     from lineage import feedback_for
 
@@ -218,6 +220,7 @@ def event_issues(c):
     start, stop = event.get("onset"), event.get("stop")
     settings = c.get("settings")
     if (not valid_settings(settings) or len(settings) != 1
+            or start is None or stop is None
             or not all(type(t) in (int, float) and isfinite(t) for t in (start, stop))):
         return ["Declare one sample schedule, onset and exclusive stop."]
     xs = next(iter(settings.values()))
@@ -354,7 +357,8 @@ def allocate(c, mark, variant, view, shown, needed, issues):
             issues.append("Normalize original levels before comparing contributions")
         shown.clear()
         shown.update({"identity", "order", "levels", "terminal", "magnitude"})
-    if mark == "ratio-series" and c.get("annotations"):
+    if (mark == "ratio-series" and c.get("annotations")
+            and (c["reference"]["kind"] == "fixed" or "anchor_ratio" in needed)):
         # A numeric label at a specified measured condition is stronger than a ratio axis.
         shown.add("anchor_ratio")
     if mark == "ratio-series":
@@ -451,6 +455,7 @@ def decide(task, candidates, blocked, use_feedback):
     prior = c.get("current")
     layouts = "reading" in c
     studies = applied_studies()
+    reviewed = reuse.screen(reuse.current())
     for mark, row in VIEWS.items():
         if mark == "event-response" and (not layouts or "event_timing" not in needed):
             continue
@@ -541,6 +546,8 @@ def decide(task, candidates, blocked, use_feedback):
             faults = list(issues)
             version = view.get("lesson", row.get("lesson"))
             lesson = studies.get(version)
+            if lesson and mark not in reviewed:
+                faults.append("Review the changed lesson before using its rendering settings")
             if lesson and mark == "prediction-bands" and "observed_support" in needed:
                 key = "observed-support@1"
                 ext = load("relationships")["extensions"][key]

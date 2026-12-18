@@ -12,6 +12,8 @@ Each row below has a fixed [before and after search log](checks.json). In each f
 
 ## Replay from the repository root
 
+Replay preserves historical typography. Reuse the scientific relationship for new work and start the artwork with `python3 scripts/first_draw.py NEW_FOLDER`. Fresh replay receipts identify the historical style in `resolved.json`. The original receipts remain unchanged.
+
 Use the repository rendering environment. The reviewed run used Python 3.11 with Matplotlib 3.9.2, NumPy, Pillow and fontTools on macOS. Only local fonts were used. A substitute face on another machine needs a fresh placement review. Use new output folders to preserve the reviewed proofs.
 
 ```sh
@@ -21,7 +23,7 @@ for name in cycle-fold posed-views crop-join
 do
     task=research/scene-transfer/$name
     python3 scripts/find.py --task "$task/brief.json" --json > "$out/$name.json"
-    python3 scripts/scene.py "$task/brief.json" "$task/data.json" --out "$out/$name"
+    python3 scripts/scene.py --replay "$task/brief.json" "$task/data.json" --out "$out/$name"
     python3 learning/cases/$name/draw.py "$out/$name-study"
     python3 learning/cases/$name/draw.py "$out/$name-draft" --draft
 done
@@ -30,7 +32,7 @@ python3 scripts/find.py --query "Show spatial alignment of the encoder and decod
 python3 scripts/find.py --layer L5 --query cycle-fold
 ```
 
-`find.py --query` searches for a relationship and its limits. `find.py --task` ranks eligible general compositions before matching unranked views. `scene.py` accepts a single eligible synthetic view, validates its data and calls the same editable renderer as the study. It writes the CLI decision in `selection.json`, derived coordinates in `resolved.json` and source and output digests in `proof.json`. The external caption is a companion file. The design review concerns the figures and the original `reviewed-caption.txt` of each task. The final captions add the reader's missing checks. The compositor has no general natural language parser or measurement path.
+`find.py --query` searches for a relationship and its limits. `find.py --task` ranks eligible general compositions before matching unranked views. `scene.py --replay` accepts a single eligible synthetic view, validates its data and calls the same editable renderer as the study. It writes the CLI decision in `selection.json`, derived coordinates in `resolved.json` and source and output digests in `proof.json`. The external caption is a companion file. The design review concerns the figures and the original `reviewed-caption.txt` of each task. The final captions add the reader's missing checks. The compositor has no general natural language parser or measurement path.
 
 ## Data, counterexamples and remaining losses
 

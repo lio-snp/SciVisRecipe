@@ -1,5 +1,7 @@
 # What should a figure let a reader check?
 
+Apply the [current reuse rules](../docs/reuse.md) before opening past work or admitting a new example. The studies below document historical designs. Only reviewed features can guide a fresh drawing.
+
 See the [two six-option comparisons](runs/2026-12-17-choices.md) and [two cross-field probes](../research/reading-probes/README.md). A visible transfer in one case and a rejected analogy in another call for different conclusions.
 
 On [17 December](runs/2026-12-17-01.md) an opening kept the parent series, a model enlargement separated two arithmetic outputs and a paired ablation kept the event clock independent. Compare the three frozen alternatives and source-guided corrections [by reading task](runs/2026-12-17-01.md#decisions).

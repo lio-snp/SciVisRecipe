@@ -4,9 +4,16 @@
     "reviewed": "A rendered version has a dated visual review with limitations.",
     "accepted": "Requires an explicit owner decision on that version for that use."
   },
+  "uses": {
+    "owner": "Author feedback for the stated targets and scope. A scoped reselect decision can veto an encoding. Acceptance stays on its named version.",
+    "check": "A conditional review question. It cannot establish a preference, change a score or veto a proposal.",
+    "local": "An observation about a particular version. Keep it with that version and out of transferable preferences.",
+    "retired": "Historical evidence only. Consult the reason and any replacement before reusing its scientific content."
+  },
   "records": [
     {
       "id": "coverage-outline",
+      "use": "owner",
       "targets": [
         "controlled-contrast@1",
         "group-comparison",
@@ -29,6 +36,7 @@
     },
     {
       "id": "forecast-link",
+      "use": "check",
       "targets": [
         "error-geometry",
         "residual-shell@1"
@@ -56,6 +64,7 @@
     },
     {
       "id": "residual-shell-v1",
+      "use": "local",
       "targets": [
         "residual-shell@1"
       ],
@@ -73,6 +82,7 @@
     },
     {
       "id": "spectral-filter-v1",
+      "use": "local",
       "targets": [
         "spectral-filter@1"
       ],
@@ -90,6 +100,7 @@
     },
     {
       "id": "patch-router-v1",
+      "use": "local",
       "targets": [
         "patch-router@1"
       ],
@@ -107,6 +118,7 @@
     },
     {
       "id": "style-shortfall",
+      "use": "owner",
       "targets": [
         "residual-shell@1",
         "patch-router@1",
@@ -126,6 +138,9 @@
     },
     {
       "id": "compress-familiar-detail",
+      "use": "retired",
+      "retired_reason": "A reviewer inferred a preference from familiarity. The owner did not request a ranking penalty.",
+      "former_adjustment": -2,
       "targets": [
         "scale-expansion"
       ],
@@ -153,7 +168,7 @@
         "role": "define_task"
       },
       "inherit": false,
-      "adjustment": -2,
+      "adjustment": 0,
       "later_evidence": null
     },
     {
@@ -163,6 +178,7 @@
       "exclude": {},
       "adjustment": 0,
       "id": "graph-threshold-readout",
+      "use": "check",
       "targets": [
         "habitat-links@1",
         "filtration"
@@ -190,6 +206,7 @@
       "exclude": {},
       "adjustment": 0,
       "id": "habitat-b-label",
+      "use": "local",
       "targets": [
         "habitat-links@1"
       ],
@@ -208,6 +225,7 @@
       "adjustment": 0,
       "later_evidence": "stylebook/index.html#controls",
       "id": "direct-paper-labels",
+      "use": "owner",
       "targets": [
         "habitat-links@2",
         "residual-shell@1",
@@ -230,6 +248,7 @@
       "adjustment": 0,
       "later_evidence": "stylebook/index.html#controls",
       "id": "habitat-hues",
+      "use": "local",
       "targets": [
         "habitat-links@2"
       ],
@@ -245,6 +264,7 @@
     },
     {
       "id": "close-ranks",
+      "use": "check",
       "author": "local agent",
       "revision": "seed-sensitivity@1",
       "source": "research/seed-sensitivity/README.md",
@@ -268,6 +288,7 @@
     },
     {
       "id": "error-geometry-placement",
+      "use": "check",
       "targets": [
         "error-geometry@2"
       ],
@@ -291,6 +312,7 @@
     },
     {
       "id": "channel-sum-placement",
+      "use": "check",
       "targets": [
         "channel-sum@2"
       ],
@@ -315,6 +337,7 @@
     },
     {
       "id": "drainage-ridge-placement",
+      "use": "check",
       "targets": [
         "drainage-ridge@2"
       ],
@@ -338,6 +361,7 @@
     },
     {
       "id": "dual-head-loss-placement",
+      "use": "check",
       "targets": [
         "dual-head-loss@2"
       ],
@@ -364,6 +388,7 @@
     },
     {
       "id": "image-row-direction",
+      "use": "check",
       "targets": [
         "error-geometry",
         "error-geometry@2"
@@ -392,6 +417,7 @@
     },
     {
       "id": "window-center",
+      "use": "check",
       "targets": [
         "rim@1"
       ],
@@ -419,6 +445,7 @@
     },
     {
       "id": "relief-distance",
+      "use": "check",
       "targets": [
         "rim@1"
       ],
@@ -445,6 +472,7 @@
     },
     {
       "id": "fraction-clearance",
+      "use": "check",
       "targets": [
         "readout@1"
       ],
@@ -467,6 +495,7 @@
     },
     {
       "id": "ordinal-cost",
+      "use": "check",
       "targets": [
         "seed-crossing@1"
       ],
@@ -490,6 +519,7 @@
     },
     {
       "id": "ordered-effect-loss",
+      "use": "owner",
       "targets": [
         "metric-profile"
       ],
@@ -518,6 +548,7 @@
     },
     {
       "id": "shared-axis-reading",
+      "use": "owner",
       "targets": [
         "paired-effects",
         "metric-profile"
@@ -544,6 +575,7 @@
     },
     {
       "id": "interval-label-clearance",
+      "use": "check",
       "targets": [
         "evidence-forest"
       ],
@@ -566,6 +598,7 @@
     },
     {
       "id": "support-segments",
+      "use": "check",
       "targets": [
         "paired-effects"
       ],
@@ -590,6 +623,7 @@
     },
     {
       "id": "trace-continuity",
+      "use": "owner",
       "targets": [
         "metric-profile"
       ],
@@ -614,6 +648,7 @@
     },
     {
       "id": "stage-continuity",
+      "use": "owner",
       "targets": [
         "ablation-ladder"
       ],
@@ -638,6 +673,9 @@
     },
     {
       "id": "aligned-status-review",
+      "use": "retired",
+      "retired_reason": "Repeated status rows conflict with the owner's preference for continuous method traces in trace-continuity.",
+      "replaced_by": "trace-eligibility",
       "targets": [
         "metric-profile"
       ],
@@ -662,6 +700,7 @@
     },
     {
       "id": "update-path-ties",
+      "use": "check",
       "targets": [
         "metric-profile"
       ],
@@ -686,6 +725,9 @@
     },
     {
       "id": "stage-label-ownership",
+      "use": "retired",
+      "retired_reason": "A facet title and rows of values assume a layout the owner has not requested. Keep the stage comparison independent of typography.",
+      "replaced_by": "stage-base-and-sign",
       "targets": [
         "ablation-ladder"
       ],
@@ -709,6 +751,7 @@
     },
     {
       "id": "width-comparator-switch",
+      "use": "check",
       "targets": [
         "metric-profile"
       ],
@@ -736,6 +779,7 @@
     },
     {
       "id": "overlapping-local-rates",
+      "use": "check",
       "targets": ["time-alignment"],
       "encodings": ["rolling-pair"],
       "author": "local agent review",
@@ -752,6 +796,7 @@
     },
     {
       "id": "neutral-panel-identifiers",
+      "use": "owner",
       "targets": ["time-alignment"],
       "encodings": ["prediction-bands"],
       "author": "owner",
@@ -768,6 +813,9 @@
     },
     {
       "id": "trace-membership-before-span",
+      "use": "retired",
+      "retired_reason": "Filling a strip prescribes a treatment even when the question only needs reachability and input identity.",
+      "replaced_by": "causal-membership",
       "targets": [
         "causal-path@1"
       ],
@@ -787,6 +835,7 @@
     },
     {
       "id": "return-to-parent-window",
+      "use": "check",
       "targets": [
         "window-collapse@1"
       ],
@@ -806,6 +855,7 @@
     },
     {
       "id": "audit-both-outputs",
+      "use": "check",
       "targets": [
         "nested-forecast@1"
       ],
@@ -825,6 +875,7 @@
     },
     {
       "id": "compare-before-reveal",
+      "use": "owner",
       "author": "owner",
       "targets": [
         "window-collapse@1",
@@ -847,6 +898,7 @@
     },
     {
       "id": "sparse-trace-scale",
+      "use": "owner",
       "targets": [
         "sample-correspondence",
         "state-sequence",
@@ -874,6 +926,7 @@
     },
     {
       "id": "unboxed-results",
+      "use": "owner",
       "targets": [
         "operator-map",
         "typed-flow"
@@ -897,6 +950,7 @@
     },
     {
       "id": "no-output-strips",
+      "use": "owner",
       "targets": [
         "operator-map",
         "indexed-coupling",
@@ -921,6 +975,7 @@
     },
     {
       "id": "separate-dense-paths",
+      "use": "owner",
       "targets": [
         "structural-contrast",
         "indexed-coupling",
@@ -945,6 +1000,7 @@
     },
     {
       "id": "no-progress-cells",
+      "use": "owner",
       "targets": [
         "operator-map",
         "indexed-coupling"
@@ -968,6 +1024,7 @@
     },
     {
       "id": "score-without-context",
+      "use": "owner",
       "targets": [
         "operator-map",
         "typed-flow",
@@ -992,6 +1049,7 @@
     },
     {
       "id": "detached-coefficients",
+      "use": "owner",
       "targets": [
         "operator-map",
         "structural-contrast",
@@ -1017,6 +1075,7 @@
     },
     {
       "id": "redundant-endpoints",
+      "use": "owner",
       "targets": [
         "sample-correspondence",
         "state-sequence",
@@ -1044,6 +1103,7 @@
     },
     {
       "id": "in-panel-samples",
+      "use": "owner",
       "targets": [
         "sample-correspondence",
         "state-sequence",
@@ -1071,6 +1131,7 @@
     },
     {
       "id": "head-identifiers-above",
+      "use": "owner",
       "targets": [
         "operator-map",
         "structural-contrast",
@@ -1092,6 +1153,75 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "When aligned attention heads feed a shared output, place their short identifiers above the corresponding neighborhoods and keep the join below. Leave unrelated panels untitled."
+    },
+    {
+      "id": "trace-eligibility",
+      "targets": [
+        "metric-profile"
+      ],
+      "encodings": [
+        "absolute-series"
+      ],
+      "author": "local reviewer",
+      "revision": "d893df0",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "Review of aligned-status-review in knowledge/feedback.json at d893df0. Original context in docs/body.md.",
+      "applies": {
+        "question": "ordered",
+        "duty": "main_results",
+        "variable": "coverage_target"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "When traces coincide, verify which method meets the eligibility rule at each observed setting. Check that crossings, gaps and changes of eligibility remain visible at placement size.",
+      "use": "check"
+    },
+    {
+      "id": "stage-base-and-sign",
+      "targets": [
+        "ablation-ladder"
+      ],
+      "encodings": [
+        "stage-levels"
+      ],
+      "author": "local reviewer",
+      "revision": "d893df0",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "Review of stage-label-ownership in knowledge/feedback.json at d893df0. Original context in docs/body.md.",
+      "applies": {
+        "question": "contribution",
+        "duty": "ablation"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Check that the reader can distinguish each adjacent change from its cumulative level, recover the common base and sign, and follow a near-zero step to the terminal state.",
+      "use": "check"
+    },
+    {
+      "id": "causal-membership",
+      "targets": [
+        "causal-path@1"
+      ],
+      "author": "local reviewer",
+      "revision": "d893df0",
+      "dimension": "implementation",
+      "decision": "conditional guidance",
+      "source": "Review of trace-membership-before-span in knowledge/feedback.json at d893df0. Original context in learning/cases/causal-path/review.md.",
+      "applies": {
+        "view": "causal-path"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Trace one distant reachable input and one deliberately skipped index. Distinguish observed gaps from padded taps. Verify that both inputs to the sum end at the same address.",
+      "use": "check"
     }
   ]
 }

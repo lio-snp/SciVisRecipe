@@ -63,17 +63,59 @@ def in_scope(scope, task):
     return True
 
 
+OWNER_SOURCES = {"owner", "owner via task", "owner via audit", "owner via project audit"}
+
+
+def _active(row):
+    """Fail closed when a daily addition has not been reviewed for its intended use."""
+    use = row.get("use")
+    owner = row.get("author") in OWNER_SOURCES
+    decision = row.get("decision")
+    scoped = bool(row.get("applies"))
+    if not all(row.get(field) for field in ("author", "source", "revision", "targets")):
+        return False
+    if row.get("adjustment") != 0 or "retired_reason" in row or "replaced_by" in row:
+        return False
+    if use == "local":
+        return (not row["inherit"] and all(target in NODES for target in row["targets"])
+                and decision == ("positive partial feedback" if owner else "local repair"))
+    if use == "check":
+        return not owner and scoped and decision == "conditional guidance"
+    if use != "owner" or not owner:
+        return False
+    if decision == "accepted":
+        return scoped and row["author"] == "owner" and not row["inherit"]
+    if decision == "reselect":
+        return scoped and bool(row.get("encodings"))
+    if decision == "unmet preference":
+        return True
+    return scoped and decision in {"rejected composition", "scoped preference", "conditional guidance",
+                                   "rejected treatment", "requested placement"}
+
+
+def owner_preferences(records=None):
+    """Carry current, scoped owner preferences into a new task or a historical replay."""
+    rows = FEEDBACK["records"] if records is None else records
+    return [row for row in rows if _active(row) and row["use"] == "owner"
+            and row["applies"] and row["decision"] != "accepted"]
+
+
 def feedback_for(key, task, records=None):
     key = CURRENT.get(key, key)
     family = ancestry(key) if key in NODES else {key}
     result = []
     for f in FEEDBACK["records"] if records is None else records:
+        if not _active(f):
+            continue
         targets = set(f["targets"])
         if not (targets & family if f["inherit"] else key in targets):
             continue
         if not in_scope(f["applies"], task) or (f["exclude"] and in_scope(f["exclude"], task)):
             continue
-        result.append({**f, "via": sorted(targets & family)})
+        # Policy metadata stays in the ledger. Preserve the selection format used by archived replays.
+        note = {**f, "via": sorted(targets & family)}
+        del note["use"]
+        result.append(note)
     return result
 
 
@@ -123,10 +165,14 @@ def validate():
         seen.add(f["id"])
         if not all(f.get(field) for field in ("dimension", "decision", "source", "lesson", "author", "revision")):
             raise ValueError(f["id"])
-        if not isinstance(f["inherit"], bool) or not -3 <= f["adjustment"] <= 3:
+        if not isinstance(f["inherit"], bool) or f["adjustment"] != 0:
             raise ValueError(f["id"])
-        if f["adjustment"] and not f["applies"]:
-            raise ValueError("Ranking changes must have a scope")
+        if f.get("use") == "retired":
+            if not f.get("retired_reason"):
+                raise ValueError(f["id"])
+            continue
+        if not _active(f):
+            raise ValueError(f"Invalid feedback use or authority: {f['id']}")
         if f["decision"] == "accepted" and (
                 not f["applies"] or f["author"] != "owner" or f["inherit"]
                 or any(t not in NODES or NODES[t]["state"] != "accepted" for t in f["targets"])):

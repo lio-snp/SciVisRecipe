@@ -7,9 +7,13 @@ from functools import lru_cache
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
+    from . import library, lineage, reuse
     from .discovery import collect
     from .library import ROOT
 else:
+    import library
+    import lineage
+    import reuse
     from discovery import collect
     from library import ROOT
 
@@ -63,36 +67,40 @@ def export_history(folder, revision, exclude):
             if blocked(name, row["image"], ref, family, paper, papers.get(family, {}).get("title", "")):
                 hidden.update(filter(None, (family, paper)))
 
+    @lru_cache(maxsize=None)
+    def artifact(path):
+        return git("show", f"{revision}:{path}")
+
+    # Derive holdouts above from the original records, even when their art is withheld.
+    released = reuse.screen(records, artifact)
     folder.mkdir()
     catalog = {}
     origins: dict[str, dict] = {}
-    for name, row in records.items():
+    for name, row in released.items():
         refs = row["references"]
         if any(
             source["family"] in hidden or atlas.get(ref, {}).get("paper") in hidden
             for ref, source in refs.items()
         ):
             continue
-        if blocked(row["reading"], row["details"]):
+        if blocked(row["reading"], records[name]["details"], row["reuse"]):
             continue
         key = f"E{len(origins) + 1:02}"
         path = row["image"]
-        (folder / f"{key}.png").write_bytes(git("show", f"{revision}:{path}"))
-        catalog[key] = dict(reading=row["reading"], **row["details"])
-        origins[key] = dict(name=name, references=list(refs), image=path)
+        if path:
+            (folder / f"{key}.png").write_bytes(artifact(path))
+        # Describe the released artifact. Manuscript observations belong to source inspection.
+        details = {k: v for k, v in row["details"].items() if k not in ("paper_composition", "paper_text")}
+        catalog[key] = dict(reading=row["reading"], reuse=row["reuse"], **details)
+        origins[key] = dict(name=name, references=list(refs), image=path, use=row["reuse"]["use"])
 
     taste = {}
-    for row in read("knowledge/feedback.json")["records"]:
-        if (
-            row["author"].startswith("owner")
-            and row["applies"]
-            and not blocked(row["targets"], row["lesson"], row["applies"], row["exclude"])
-        ):
+    for row in lineage.owner_preferences():
+        if not blocked(row["targets"], row["lesson"], row["applies"], row["exclude"]):
             taste[row["id"]] = {k: row[k] for k in ("lesson", "applies", "exclude")}
-    design = read("knowledge/design.json")
-    # Preserve real project choices without exporting the target manuscript.
-    style = {k: design[k] for k in ("type_profiles", "marks", "palettes")}
-    style["families"] = design["typography"]["families"]
+    design = library.load("design")
+    style = {k: {"academic": design[k]["academic"]} for k in ("type_profiles", "marks", "palettes")}
+    style["families"] = {"academic": design["typography"]["families"]["academic"]}
     packet = dict(examples=catalog, preferences=taste, style=style)
     (folder / "index.json").write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n")
     return dict(revision=revision, examples=origins, excluded_families=sorted(hidden))

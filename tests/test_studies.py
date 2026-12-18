@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import numpy as np
 
-from scripts import library
+from scripts import library, reuse
 from scripts.lineage import ancestry
 from scripts.planning import select
 
@@ -83,7 +83,10 @@ class Retrieval(unittest.TestCase):
         self.assertEqual(second['visual_guidance']['studies'][0]['version'], 'error-geometry@2')
         note = second['feedback'].pop()
         self.assertEqual((note['id'], note['adjustment']), ('image-row-direction', 0))
-        self.assertEqual(initial, current)
+        study = second['visual_guidance']['studies'][0]
+        self.assertIsNone(study['figure'])
+        self.assertEqual(study['reuse']['use'], 'logic')
+        self.assertEqual(reuse.guide_task(initial), current)
         task = current["task"]
         task["inputs"].remove('id_map')
         self.assertFalse(recommendations(task))

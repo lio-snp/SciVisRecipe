@@ -1,4 +1,4 @@
-"""Render an eligible synthetic scene through the ordinary planning entry point."""
+"""Replay a historical synthetic scene. For new artwork use scripts/first_draw.py NEW_FOLDER."""
 
 import argparse
 import hashlib
@@ -105,7 +105,12 @@ def explain(key, module, data):
     )
 
 
-def render(task, data, out):
+def render(task, data, out, *, replay=False):
+    if replay is not True:
+        raise ValueError(
+            "Use --replay only to reconstruct a study with historical typography. "
+            "For new figures reuse the visual logic and run python3 scripts/first_draw.py NEW_FOLDER."
+        )
     result = select(task)
     views = result.get("presentation", {}).get("views", [])
     if len(views) != 1 or views[0]["view"] not in FIELDS:
@@ -129,6 +134,10 @@ def render(task, data, out):
     module.draw(out, **params)
     (out / "caption.txt").write_text(caption + "\n")
     receipt = dict(
+        replay=True,
+        reuse="logic_only",
+        typography="historical",
+        style_default=False,
         version=view["version"],
         via=view["via"],
         reference=view["references"],
@@ -169,7 +178,9 @@ def render(task, data, out):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--replay", action="store_true",
+                        help="Reconstruct the study with its original style and supplied data.")
     parser.add_argument("brief", type=Path)
     parser.add_argument("data", type=Path)
     parser.add_argument("--out", type=Path, required=True)
@@ -180,6 +191,7 @@ if __name__ == "__main__":
                 json.loads(args.brief.read_text()),
                 json.loads(args.data.read_text()),
                 args.out,
+                replay=args.replay,
             )
         )
     except (ValueError, TypeError, KeyError, OSError) as error:

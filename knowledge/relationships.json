@@ -43,7 +43,7 @@
       ],
       "relationship": "Does an advantage require choosing a new configuration at each setting? Compare the best eligible value and a named fixed alternative on the same scale.",
       "inspection": "learning/cases/selection-scope/README.md#reading",
-      "image": "learning/cases/selection-scope/full/figure.png"
+      "image": "learning/cases/selection-scope/current/figure.png"
     },
     "selectivenet-f2": {
       "any_of": [
@@ -58,19 +58,19 @@
       ],
       "relationship": "Compare two named methods at each measured setting. Follow each across settings and check convergence using the native values.",
       "inspection": "learning/cases/operating-points/README.md#reading",
-      "image": "learning/cases/operating-points/full/figure.png"
+      "image": "learning/cases/operating-points/current/figure.png"
     },
     "spci-f4": {
       "any_of": [["time", "coverage", "width"], ["time", "paired_measures"], ["time", "quality", "cost"]],
       "relationship": "Pair two measurements within each dataset. Follow the same method at matching times across the two plots. Check the window length and alignment before comparing changes.",
       "inspection": "learning/cases/width-at-target/spci/README.md#fig-4",
-      "image": "learning/cases/width-at-target/spci/fig4/figure.png"
+      "image": "learning/cases/width-at-target/spci/current/rolling-pair/figure.png"
     },
     "spci-f5": {
       "any_of": [["observations", "bands", "methods"], ["observations", "bands", "horizons"], ["observations", "forecast", "interval", "horizons"]],
       "relationship": "Hold the observed trace fixed and compare prediction bands across methods or horizons. Match the timestamps and restrict contrasts to available combinations.",
       "inspection": "learning/cases/width-at-target/spci/README.md#fig-5",
-      "image": "learning/cases/width-at-target/spci/fig5/figure.png"
+      "image": "learning/cases/width-at-target/spci/current/prediction-bands/figure.png"
     }
   },
   "lessons": {
@@ -312,7 +312,7 @@
       "requires": "Channel concatenation and the correspondence of individual items are known.",
       "breaks": "Summation removes identity, or a global descriptor has no spatial address of its own.",
       "alternative": "For broadcasting, show one shared descriptor reused at several different addresses. Drop any invented spatial crop.",
-      "appearance": "Use width or adjoining strips for channel provenance. Separate an unchanged copy from a learned transform by line semantics."
+      "appearance": "Align the two operands at the join and identify their origins directly. Omit segmented output bars. Separate an unchanged copy from a learned transform by line semantics."
     },
     "window-collapse": {
       "problem": "Similar shape can conceal different origins.",

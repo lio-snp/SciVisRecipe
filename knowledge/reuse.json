@@ -1,0 +1,171 @@
+{
+  "policy": "cc3808f516a67c83acfc193a7e05974cdfa7e5c2c6e37fc9f4cd6d6bf74f2b97",
+  "rejections": [
+    "sparse-trace-scale",
+    "unboxed-results",
+    "no-output-strips",
+    "separate-dense-paths",
+    "no-progress-cells",
+    "score-without-context",
+    "detached-coefficients",
+    "redundant-endpoints"
+  ],
+  "cases": {
+    "sample-first": {
+      "use": "visual",
+      "transfer": "Follow a real landmark into a magnified crop and register both moves to the same starting pixel.",
+      "avoid": "Borrow the photo and crop geometry only. Do not transfer bold tags, a summary column or a numeric sidebar.",
+      "fingerprint": "94f4d68e517c27e01e2a598e29d8cdea5f09162e95e6f223bf667a0459326a0f"
+    },
+    "surface-first": {
+      "use": "visual",
+      "transfer": "Relate the same moves on one image to a measured response surface. Keep the sampling origin and scale.",
+      "avoid": "Use only the spatial correspondence. Rebuild labels and guides. Do not copy the top heading or treat depth as data.",
+      "fingerprint": "59c1d76d7df6b4175c6547e5b902547f15a1082b90d99f0a70ba94825d504bae"
+    },
+    "ideal-landmark": {
+      "use": "logic",
+      "transfer": "Compare tangent and normal displacement at a single ideal boundary. Separate symmetry from empirical evidence.",
+      "avoid": "Avoid a banner over the construction and repeated thumbnail labels.",
+      "fingerprint": "b3a79e60b2cf26828d452fa3927d113f9b714144ff88d38337989873457a129f"
+    },
+    "coordinate-check": {
+      "use": "logic",
+      "transfer": "Resolve each observed displacement along the same axes before comparing cost.",
+      "avoid": "Use the current quantitative frame. Do not import the old heading or open axes.",
+      "fingerprint": "cf8d2046da0f4c0a97fed13dfca74233f54b014fb6fc4b3f857adeb3145ae3d9"
+    },
+    "local-operation": {
+      "use": "logic",
+      "transfer": "Bind the signed inputs to the operation that erases the distinction, then expose the identical output.",
+      "avoid": "Avoid a titled dashboard. Show a matrix only if its entries determine the reading.",
+      "fingerprint": "f267b253d56d85cc7924a0f72496af2f346de4e3913720428120c73a41473de5"
+    },
+    "paired-order": {
+      "use": "logic",
+      "transfer": "Follow each member of a matched pair before and after a condition change.",
+      "avoid": "Do not attach another lookup table below the rank comparison.",
+      "fingerprint": "c7fa7fa62e04927f7a5ba048e1612072cb2889109dd03ba95403ba99dd6987b2"
+    },
+    "cycle-fold": {
+      "use": "logic",
+      "transfer": "Trace one indexed point into two coordinate systems. Identify its new within-cycle and across-cycle neighbors.",
+      "avoid": "Do not copy the bold display face or decorative cells. Use a real coordinate grid only when the lattice is being read.",
+      "fingerprint": "b01ff2d292389f613f588642121cf6116eefb595e3afe6dbd0ec488012613223"
+    },
+    "crop-join": {
+      "use": "logic",
+      "transfer": "Map the same source extent through the crop to the join. Preserve each operand when channels concatenate.",
+      "avoid": "Drop the block palette and segmented channel bar. Distinguish unchanged copies from transformations.",
+      "fingerprint": "93dbab046bdca26b349b08fd557debfe7ce112cfb6f3a8c20300cb3ee4e0d335"
+    },
+    "posed-views": {
+      "use": "logic",
+      "transfer": "Register supplied views to a single object and separate the requested viewpoint from its inferred image.",
+      "avoid": "Do not propagate column headlines or specialize the type system to one paper.",
+      "fingerprint": "4bd2a99e1502466d9c1b03a7552e4f36d335b9ccc3645a8220d8b80039abf628"
+    },
+    "causal-path": {
+      "use": "logic",
+      "transfer": "Trace one output backwards to actual reachable inputs. Keep holes, identity edges and padding distinct from theoretical span.",
+      "avoid": "Avoid stacked routes, pastel modules and an ornamental row of tokens. Retain a discrete grid only to expose reachability.",
+      "fingerprint": "1c6f5930fd5c8189bcba6f2d6681c4b41d55b0b1a2cf823788aafbabbcfd6ebb"
+    },
+    "window-collapse": {
+      "use": "logic",
+      "transfer": "Follow the same disjoint windows through normalization and compare the corresponding attention entries.",
+      "avoid": "Avoid repeated colored grids when a few linked positions suffice. Use the full matrix for a genuine joint pattern.",
+      "fingerprint": "32dfb25571351edfedc666b60e7783f392cd83d8e74fb9c9e759b3eb6539e084"
+    },
+    "nested-forecast": {
+      "use": "logic",
+      "transfer": "Follow one residual subtraction on the input domain and a separate accumulation on the forecast domain.",
+      "avoid": "Replace colored stacks and value tiles with the affected signal and its changed residual.",
+      "fingerprint": "ed22c6d232a5cff1fc4048deab948ca45f88b372cd6a870e83a7f56feafac193"
+    },
+    "event-response": {
+      "use": "logic",
+      "transfer": "Compare onset, reference, end of exposure and duration of recovery on a common time scale.",
+      "avoid": "Do not use a different hue for every decoration or stretch a few events to fill a page.",
+      "fingerprint": "9f0e5104cec99e36cfbaa5db11d77296f33bfaeec46924bcdfd7d3bae74e90e1"
+    },
+    "selection-scope": {
+      "use": "visual",
+      "transfer": "Keep family identity across pointwise and fixed choices. Separate the intermediate choice only when it exists.",
+      "avoid": "The three conditions require caption identification. Do not imply independent runs or extend support beyond the cutoff.",
+      "fingerprint": "cc47b0abf5c7c3065a2561d0a85d37649c2a1740c4de771ef343001b9437c35b"
+    },
+    "absolute-series": {
+      "use": "visual",
+      "transfer": "Preserve paired samples and exact ties at the same operating points. Read each panel on its own scale.",
+      "avoid": "Do not compare slopes across unequal scales. Avoid claiming behavior between observations.",
+      "fingerprint": "5ccc01882d3e093f424942251c9a6f9e95a01012097f0e3633b4f3d8ab0e86e5"
+    },
+    "prediction-bands": {
+      "use": "visual",
+      "transfer": "Repeat identical observations at matched times with common limits. Locate the misses relative to each interval boundary.",
+      "avoid": "Identify row order, trial and summary in the caption. Do not turn one interval example into an aggregate claim.",
+      "fingerprint": "470d2369d9758b9d9a6219a02b8f7f3f27887462075729aaf2a425c99fabca9b"
+    },
+    "rolling-pair": {
+      "use": "visual",
+      "transfer": "Align rolling coverage and cost by the same window ends. Keep the target on its own metric.",
+      "avoid": "Keep the denominator and window convention in the caption. Do not infer independent windows or uncertainty from one sequence.",
+      "fingerprint": "5e19d72342f8e2cbfe5aca990fdc291c6ee33903b1bff0a9840c53ec887b944b"
+    },
+    "error-geometry": {
+      "use": "logic",
+      "transfer": "Track one signed error into a common coordinate system and test region membership.",
+      "avoid": "Use precise geometry for analysis. Do not let a generic pipeline or an axis explanation replace an opening scene.",
+      "fingerprint": "8d3349220173f7497f30601a432cec1d0fe32c4e29173552391780b8ab45581a"
+    },
+    "channel-sum": {
+      "use": "logic",
+      "transfer": "Preserve pixel addresses through signed channel reduction. Test one cancellation and one retained peak.",
+      "avoid": "Keep a matrix when entries are material evidence. Do not convert the output into a colored result strip.",
+      "fingerprint": "9192e26a78eddf8579d7916bf02f38cbe50de29172d410a006b202646276ab0c"
+    },
+    "drainage-ridge": {
+      "use": "logic",
+      "transfer": "Identify divergent paths on one field despite a shared potential history. Keep initial conditions registered.",
+      "avoid": "Use the field as the main object. Rebuild subsidiary axes and delegate repeated formulas to the caption.",
+      "fingerprint": "699006f1c44dfa5fa029999ef30c4cf3bde31cb0255336e342b24d3db3410f4e"
+    },
+    "dual-head-loss": {
+      "use": "logic",
+      "transfer": "Separate inference from the loss that needs an extra target. Trace one input to both uses.",
+      "avoid": "Remove the segmented count strip. Do not imply that a training-only target is available at inference.",
+      "fingerprint": "60aafd8c3f59f568f11217fb207d9aaae73ba88e9347cecbf3a90434c87ed42f"
+    },
+    "translation-probe": {
+      "use": "visual",
+      "transfer": "Compare matched response traces in one row. Nest small samples in clear corners of nearly square panels with one shared key.",
+      "avoid": "Never obscure an extremum or extend a sparse trace to imitate the aspect. A crowded placement needs reflow.",
+      "fingerprint": "e655b147fd39a61a7a2f904659207f1ee72b3dd20230c4bf0c3b3c8cd6d74928"
+    },
+    "head-join": {
+      "use": "visual",
+      "transfer": "Hold the local graph fixed, center short neutral identifiers above it and accent each principal contributor. Join the outputs once.",
+      "avoid": "No colored vector cells, parallel bundles, score arrows or detached ID plot. A peak cue cannot answer an exact weight query.",
+      "fingerprint": "fe7523330b4db1574e4856674b7714157e326cc96e37fa38a4cc5b54e7461ae6"
+    },
+    "shared-context": {
+      "use": "logic",
+      "transfer": "Keep a shared summary fixed while tracing the distinct local operand at each output address.",
+      "avoid": "Do not copy colored tensor strips or give every task a pastel panel.",
+      "fingerprint": "5c266e39f541e373fad32f1a12ac6df30fd0e9dc65f5f757c26cdd82538ad4b4"
+    },
+    "depth-contrast": {
+      "use": "logic",
+      "transfer": "Cross capacity with a fixed intervention. Distinguish training trajectories from held-out outcomes.",
+      "avoid": "Do not promote the pre-reveal palette, type or open axes. Two endpoints alone may need only a sentence.",
+      "fingerprint": "44b54fa13e6d10ba631f084996358e0bd5c5e5fd0de81335b31c468b00bff5e6"
+    },
+    "support-distance": {
+      "use": "logic",
+      "transfer": "Track the envelope against distance to observed support with a shared reference scale.",
+      "avoid": "Avoid a repeated row of headers over five small plots. Separate sample support from predictive uncertainty.",
+      "fingerprint": "4534e28cbc3bb533253c9c4d9b47c82b2263632c3a5a21b7669e0ed1cbc07584"
+    }
+  }
+}

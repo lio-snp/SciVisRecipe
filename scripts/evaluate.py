@@ -51,10 +51,11 @@ def report():
         rows.append(f"| [{key}]({path}) | {case['expected_action']} | {b['action']} "
                     f"| {choices(a, 1)} | {choices(b, 2)} |")
     rows.extend(["", "## Feedback switch", "",
-                 "A [purpose-built probe](feedback-probe.json) isolates the tentative compression rule. "
-                 "Within each row only the feedback switch changes. The control keeps the audience "
-                 "but removes prior familiarity. A changed rank measures execution of a rule. "
-                 "Its value to a reader remains untested.", "",
+                 "At d893df0 the [familiarity probe](feedback-probe.json) applied a reviewer’s "
+                 "two-point penalty to scale-expansion, moving indexed-coupling ahead only in "
+                 "the familiar case. This recorded a rule firing, with no evidence of reader benefit. "
+                 "The penalty is retired. The current replay below checks that neither row changes "
+                 "rank. Scoped owner vetoes for body comparisons are tested separately.", "",
                  "| Operation familiar | Feedback off | Feedback on |", "| --- | --- | --- |"])
     probe = read("feedback-probe.json")
     for label, brief in [("Yes", probe), ("No", {**probe, "known": []})]:

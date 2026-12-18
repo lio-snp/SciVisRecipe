@@ -2,9 +2,11 @@
 
 ## Resume here
 
-- [Second gallery review](runs/2026-12-18-guide.md#second-gallery-review) supersedes the standalone split and the detached attention comparisons. Use prose for an isolated pair. Retrieve the full sweep only for recurrence and the aligned neighborhoods for sender identity. The retained examples have no owner endorsement.
+- Read [the current reuse limits](../docs/reuse.md) before the next study and before writeback. Check the live inventory and reject drift. A and both B arms share today's author constraints. A text-only record can supply a relation but cannot lead a visual composition. Preserve incompatible C choices in the private comparison. Verify one real use and one exclusion on a new problem. The library cleanup and four refreshed previews have no checkpoint credit.
 
-- [Feedback on the two 18 December galleries](runs/2026-12-18-guide.md#after-the-author-review) changed the shared first-drawing checks and both retrieved examples. The revisions are exposed, pending author assessment and ineligible for checkpoint credit.
+- [Second gallery review](runs/2026-12-18-guide.md#second-gallery-review) supersedes the standalone split and the detached attention comparisons. Use prose for an isolated pair. Retrieve the full sweep only for recurrence and the aligned neighborhoods for sender identity. The author liked the latest direction and requested framed axes and a framed series key. That preference does not approve an entire recipe family.
+
+- [Feedback on the two 18 December galleries](runs/2026-12-18-guide.md#after-the-author-review) changed the shared first-drawing checks and both retrieved examples. The exposed revisions are ineligible for checkpoint credit. The later scoped feedback above supersedes the initial objections only for the revised arrangements.
 
 - [Manual first-drawing trial](runs/2026-12-18-guide.md) on 18 December. The new common appearance applies before retrieval. Inspect `translation-probe` and `head-join` for conditional alternatives and reader objections. No checkpoint credit.
 

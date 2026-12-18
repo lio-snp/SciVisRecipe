@@ -13,14 +13,15 @@ def legend_options(spec):
                 borderpad=frame["legend_pad_em"], framealpha=1, fancybox=False, shadow=False)
 
 
-def apply():
+def apply(cfg=None):
     """Apply author defaults before constructing any Matplotlib artists."""
     import matplotlib as mpl
     from matplotlib import font_manager
     from matplotlib.ft2font import FT2Font
     from matplotlib.rcsetup import cycler
 
-    cfg = json.loads(Path(__file__).with_name("appearance.json").read_text())
+    if cfg is None:
+        cfg = json.loads(Path(__file__).with_name("appearance.json").read_text())
     colors, sizes = cfg["colors"], cfg["pt"]
     name = cfg["regular"]["family"]
     path = font_manager.findfont(font_manager.FontProperties(family=[name]), fallback_to_default=False)

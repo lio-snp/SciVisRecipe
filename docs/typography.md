@@ -1,5 +1,7 @@
 # Controlled type and label proofs
 
+These are historical controls. Start a new manuscript with [the current first drawing](first-draw.md). The original proofs below preserve the exact type, palette and grouping under study.
+
 ## Mechanism traced at 7a0907d
 
 The CLI and resolver selected legacy. Its 700 title override replaced the role weight. The other ordinary roles read a single DejaVu Sans setting, bypassing the Survey candidate families. The habitat SVG includes DejaVuSans-Bold, DejaVuSans and STIXGeneral outlines. The drawing source explicitly supplied two 9.5 pt sentences and slate notes. Page.text placed each requested label. It generated no header. Other sources reused the title role for stage names, selected objects, totals and a takeaway. Switching to editorial would also change palette, line widths, arrowheads and fills.
@@ -12,8 +14,8 @@ The CLI and resolver selected legacy. Its 700 title override replaced the role w
 |---|---|---|
 | [A](../examples/habitat-links/figure.pdf) | `--style legacy` | Two bold sentences compete with the bridge. Original in-place export retained. |
 | [B](../stylebook/weight/habitat-links/figure.pdf) | `--style legacy --typography regular` | Only heading weight changes from 700 to 400. The repeated sentence and second line still lead each view. |
-| [C](../stylebook/local/habitat-links/figure.pdf) | `--typography regular --text local` | Keep DejaVu Sans and STIX. Single-line map condition and sample note use existing top space. The shaded interval carries its formula. L–M carries the connection event. |
-| [D](../stylebook/auto/habitat-links/figure.pdf) | `--typography scientific --text local` | Keep label geometry and math. The first available sans face here is Arial. It opens space around the joining label. This is the suggested paper trial. |
+| [C](../stylebook/local/habitat-links/figure.pdf) | `--style legacy --typography regular --text local` | Keep DejaVu Sans and STIX. Single-line map condition and sample note use existing top space. The shaded interval carries its formula. L–M carries the connection event. |
+| [D](../stylebook/auto/habitat-links/figure.pdf) | `--style previous-auto --typography scientific --text local` | Keep label geometry and math. The first available sans face here is Arial. It opens space around the joining label. This was the preferred trial in that comparison. |
 
 On the first local proof a short phrase above the inequality duplicated both plateaus. A separate connection note also crowded the baseline. The revision removed the phrase and merged the connection note with the L–M event between counts 1 and 2. The graph still shows the whole visible range 128–264 m, with the interval 140 ≤ r < 240 m and a filled point at the connection. The standalone proof adds one takeaway and retains the synthetic qualifier. The independent variable remains a range throughout.
 

@@ -2,8 +2,9 @@
 import json
 import re
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT: Path = Path(__file__).resolve().parents[1]
 LAYERS = {"L2": "primitives", "L3": "micro", "L4": "compositions", "L5": "applications"}
 
 
@@ -27,10 +28,18 @@ def catalog(layer):
                 for key, record in load("paper_roles").items()}
     if layer == "L1":
         design = load("design")
-        return {key: dict(row, image=f"stylebook/{path}/figure.svg", status="rendered")
+        profiles = {key: dict(row, image=f"stylebook/{path}/figure.svg", status="rendered")
                 for group in ("palettes", "type_profiles") for key, row in design[group].items()
                 for path in ["palettes" if group == "palettes" else f"type/{key}"]
                 if (ROOT / "stylebook" / path / "figure.svg").is_file()}
+        profiles["academic"] = dict(design["type_profiles"]["academic"],
+                                    palette=design["palettes"]["academic"],
+                                    marks=design["marks"]["academic"],
+                                    faces=design["typography"]["families"]["academic"],
+                                    image=load("relationships")["examples"]["translation-probe"]["image"],
+                                    status="rendered")
+        profiles["legacy"] = dict(design["type_profiles"]["legacy"], image=None, status="archive")
+        return profiles
     if layer == "studies":
         return studies()
     if layer == "atlas":
@@ -160,9 +169,18 @@ def relationship_matches(query, index):
     return matches
 
 
+def review_rules():
+    if TYPE_CHECKING or __package__:
+        from . import reuse
+    else:
+        import reuse
+    return reuse, reuse.by_image()
+
+
 def precedents(query):
     """Legacy lexical audit only. Agent discovery does not call this matcher."""
     index = load("relationships")
+    reuse, rules = review_rules()
     matches = relationship_matches(query, index)
     bindings = applied_studies()
     scenes = load("views")
@@ -176,13 +194,16 @@ def precedents(query):
                           for key, row in bindings.items() if row["reference"] == item["id"]]
             applicable.extend(dict(version=view["version"], mark=name, condition=view["avoid"])
                               for name, view in scenes.items() if item["id"] in view["references"])
-            yield dict(id=item["id"], paper=paper, locator=item["locator"], url=source["url"],
-                       applications=applicable,
-                       matched=groups, relationship=route["relationship"], limit=item["limits"],
-                       image=route["image"], inspection=route["inspection"], evidence_for_claim=False)
+            result = dict(id=item["id"], paper=paper, locator=item["locator"], url=source["url"],
+                          applications=applicable, matched=groups, relationship=route["relationship"],
+                          limit=item["limits"], image=route["image"], inspection=route["inspection"],
+                          evidence_for_claim=False)
+            reuse.restrict(result, rules)
+            yield result
 
 
 def search(layer, query, role=None, perspective=None):
+    reuse, rules = review_rules()
     links: dict[str, list[dict]] = {}
     if layer == "papers" and query:
         for match in precedents(query):
@@ -197,6 +218,16 @@ def search(layer, query, role=None, perspective=None):
             if value and value not in (tags if isinstance(tags, list) else [tags]):
                 break
         else:
+            reuse.restrict(row, rules)
+            if layer == "L1":
+                if key == "academic":
+                    row["reuse"] = {"use": "default", "preview": row["reuse"]["use"]}
+                else:
+                    row["reuse"] = {"use": "archive"}
+            else:
+                row.setdefault("reuse", {"use": "observation" if layer in ("papers", "atlas") else "structure"})
+                if "style" in row:
+                    row["historical_style"] = row.pop("style")
             yield dict(row, id=key, layer=layer)
 
 

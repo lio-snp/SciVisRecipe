@@ -18,7 +18,7 @@ q='Which differences disappear when offsets are removed from the sensor segments
 python3 scripts/find.py --query "$q"
 python3 scripts/find.py --query "$q" --inspect window-collapse --inspect cycle-fold
 python3 scripts/find.py --task "$p/brief.json" --json
-python3 scripts/scene.py "$p/brief.json" "$p/data.json" --out "$(mktemp -d)"
+python3 scripts/scene.py --replay "$p/brief.json" "$p/data.json" --out "$(mktemp -d)"
 ```
 
 Read the [external caption](applied/caption.txt) together with the figure. The [case review](../../../learning/cases/window-collapse/review.md) distinguishes reconstruction from this new exercise. No reader benefit has been established.

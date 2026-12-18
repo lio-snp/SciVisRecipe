@@ -1,5 +1,7 @@
 # The first drawing
 
+Resolve [which earlier choices still apply](reuse.md) first. Carry forward the scientific relation even when its old treatment is withheld. Current explicit author feedback applies within its stated scope.
+
 Use [the paper defaults](../knowledge/design.json) before any layout work. For an open-ended design run the following from the checkout and write the drawing next to the resulting files.
 
 ```sh

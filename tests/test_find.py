@@ -106,7 +106,8 @@ class CatalogSearch(unittest.TestCase):
         picks = search("--query", question, "--inspect", "cycle-fold", "--inspect", "channel-sum")
         self.assertEqual(list(picks["inspect"]), ["cycle-fold", "channel-sum"])
         for case in picks["inspect"].values():
-            self.assertTrue((ROOT / case["image"]).is_file())
+            self.assertIsNone(case["image"])
+            self.assertEqual(case["reuse"]["use"], "logic")
             self.assertTrue(case["references"])
             self.assertFalse(case["evidence_for_claim"])
         source = search("--query", question, "--source-notes", "--inspect", "timesnet-fold")
@@ -142,7 +143,9 @@ class CatalogSearch(unittest.TestCase):
                     self.assertFalse(row["evidence_for_claim"])
                     base = "learning/cases/width-at-target/spci/"
                     self.assertEqual(row["inspection"], base + f"README.md#fig-{figure}")
-                    self.assertEqual(row["image"], base + f"fig{figure}/figure.png")
+                    mark = "rolling-pair" if figure == 4 else "prediction-bands"
+                    self.assertEqual(row["image"], base + f"current/{mark}/figure.png")
+                    self.assertTrue((ROOT / base / f"fig{figure}/figure.png").is_file())
                     self.assertTrue((ROOT / row["image"]).is_file())
                     doc = ROOT / row["inspection"].split("#")[0]
                     self.assertIn(f"## Fig. {figure}\n", doc.read_text())

@@ -33,9 +33,9 @@ q="Which sites can reach the far end of a scan, and where does the unchanged sig
 python3 scripts/find.py --query "$q" --json
 python3 scripts/find.py --query "$q" --inspect causal-path --inspect crop-join --inspect channel-sum --json
 python3 scripts/find.py --task "$d/brief.json" --json
-python3 scripts/scene.py "$d/brief.json" "$d/data.json" --out "$out/strip"
+python3 scripts/scene.py --replay "$d/brief.json" "$d/data.json" --out "$out/strip"
 python3 scripts/find.py --task "$d/missing.json" --json
-python3 scripts/scene.py "$d/missing.json" "$d/data.json" --out "$out/unsupported"
+python3 scripts/scene.py --replay "$d/missing.json" "$d/data.json" --out "$out/unsupported"
 ```
 
 This task was used during integration. Exclude it and near copies from independent evaluation.

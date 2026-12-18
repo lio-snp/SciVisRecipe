@@ -9,8 +9,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
+    from . import reuse
     from .library import ROOT
 else:
+    import reuse
     from library import ROOT
 
 
@@ -109,11 +111,11 @@ def browse(question, inspect=(), atlas=False):
     if atlas:
         # Open manuscript work only. An inspection is not redistributed artwork.
         pool = {
-            key: dict(reading=row["relationship"], notes=row, evidence_for_claim=False)
+            key: dict(reading=row["relationship"], notes=row, reuse={"use": "observation"}, evidence_for_claim=False)
             for key, row in read("knowledge/inspections.json").items()
         }
     else:
-        pool = collect(read)
+        pool = reuse.screen(collect(read))
     if inspect:
         missing = set(inspect) - pool.keys()
         if missing:
@@ -121,13 +123,15 @@ def browse(question, inspect=(), atlas=False):
         policy = read("knowledge/first_draw.json")
         return dict(
             first_drawing=dict(command="python3 scripts/first_draw.py NEW_FOLDER",
+                               precedence=policy["shared"]["precedence"],
                                source=policy["source"], compare=policy["composition"],
                                author_defaults=policy["shared"]["defaults"],
                                before_selection=policy["shared"]["review"],
                                review=policy["negative_examples"]),
             question=question,
             inspect={key: pool[key] for key in inspect},
-            next_step="Open each local image or follow the cited paper page. Map the invariant and operation. "
+            next_step="Transfer only the reviewed features. Logic has no visual template. Paper notes are observations. "
+            "Map the invariant and operation. "
             "State what a sentence or the existing figure cannot show. Stop if either is sufficient. "
             "For a new figure compare independent, precedent-led and combined alternatives. Inspect the primary region "
             "alone and removed. Compare style, end result, lost reading and fallback. Protect exact lookup when that is "
@@ -139,6 +143,7 @@ def browse(question, inspect=(), atlas=False):
         "Compare the unranked cases by that logic, including a competing explanation. "
         "Request candidates with --inspect ID (repeatable). "
         "Use --source-notes to explore inspected papers separately. Abstain when none apply.",
-        collection="paper observations" if atlas else "rendered examples",
+        collection="paper observations" if atlas else "reviewed precedents",
+        reuse={key: record["reuse"]["use"] for key, record in pool.items()},
         unranked={key: record["reading"] for key, record in pool.items()},
     )

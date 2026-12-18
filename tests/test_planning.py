@@ -131,7 +131,7 @@ class History(unittest.TestCase):
         def top(t, enabled):
             return select(t, use_feedback=enabled)["candidates"][0]["id"]
 
-        self.assertNotEqual(top(brief, True), top(brief, False))
+        self.assertEqual(top(brief, True), top(brief, False))
         for condition in [dict(known=[]), dict(purpose="teaching"), dict(audience="general")]:
             probe = dict(brief, **condition)
             self.assertEqual(top(probe, True), top(probe, False))
@@ -139,6 +139,7 @@ class History(unittest.TestCase):
     def test_simulated_owner_decision_stays_on_version_and_use(self):
         brief = read("evals/feedback-probe.json")
         decision = dict(id="fixture", decision="accepted", targets=["patch-router@1"], inherit=False,
+                        use="owner", author="owner", adjustment=0, source="fixture", revision="fixture",
                         applies={"purpose": "research"}, exclude={"audience": "general"})
         self.assertFalse(feedback_for("patch-router@2", brief, [decision]))
         with patch.dict(PROOFS["patch-router"], state="accepted"), patch.dict(

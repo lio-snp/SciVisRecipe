@@ -1,8 +1,10 @@
 # How live sketches use the type system
 
+Live SVG means editable text. The sketches explain geometry and bindings. For manuscript typography and color use the [current first drawing](first-draw.md) and consult [reuse limits](reuse.md).
+
 The [symbol catalog](../stylebook/primitives/index.html), [local relationships](../stylebook/micro/index.html), [compositions](../stylebook/compositions/index.html) and [proposed plans](../stylebook/recipes/index.html) use editable, live SVGs. Open an item marked **In context** to see the related scientific task, its local construction and the [complete figure](../stylebook/studies/index.html). The **Scope and gaps** links describe what each older miniature actually shows.
 
-For a manuscript, start with the editable source beside a placed proof. The four previously worked cases in the Recipe gallery now display the current `stylebook/auto` SVGs. Their PDF, SVG and PNG downloads and font reports use the same directory. The archived link opens the earlier drawing. See the [placed typography comparison](typography.md) for the independent checks of these exports.
+For a manuscript, start with the editable source beside a placed proof. The four previously worked cases in the Recipe gallery now display the historical `stylebook/auto` SVGs. Their PDF, SVG and PNG downloads and font reports use the same directory. The archived link opens the earlier drawing. See the [placed typography comparison](typography.md) for the independent checks of these exports.
 
 ## From point sizes to SVG coordinates
 

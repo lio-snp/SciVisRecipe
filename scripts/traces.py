@@ -90,7 +90,11 @@ def draw(plan, rows, spec):
     if variant not in ("overlay", "aligned", "sampled"):
         raise ValueError("Unknown series layout.")
     sampled = variant == "sampled"
-    caption_only = sampled and not plan["reading"].get("panel_header", False)
+    replay = spec["style"] in ("auto", "legacy", "previous-auto")
+    # Sampled captions already name every panel in order. Other multi-panel
+    # views need a short ID to match each curve to its condition or table row.
+    identify = plan.get("reading", {}).get("panel_header", False)
+    caption_only = not identify and (sampled or (not replay and len(panels) == 1))
     strip = variant == "aligned" and qualified
     split = variant == "aligned" and not qualified
     width = spec["width_pt"]
@@ -124,6 +128,8 @@ def draw(plan, rows, spec):
 
     marks = sorted(anchors | {min(xs, key=lambda t: abs(t - v)) for v in ticks})
     page.used.update(method_order=methods, marked_conditions=marks, variant=variant, breaks=[])
+    if not replay:
+        page.used["panel_order"] = list(panels)
 
     def font(role):
         style = spec["roles"][role]
@@ -214,7 +220,7 @@ def draw(plan, rows, spec):
         if caption_only:
             top -= 13
         else:
-            page.text(x, top - 10, facet, "panel_label")
+            page.text(x, top - 10, facet, "panel_label" if replay else "condition")
         ranges = _ranges(panel, methods, xs)
         if split:
             groups = [

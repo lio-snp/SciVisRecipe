@@ -34,7 +34,7 @@ footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px
 <div class="kicker">SciVisRecipe &nbsp; / &nbsp; v0.1 working edition</div>
 <h1>What does the reader need to see?</h1>
 <p>Follow an object, isolate a change or compare evidence. Start with the relationship. Then choose the few labels and marks that let a reader recover it.</p>
-<nav><a href="#first">First drawing</a><a href="#scenes">Opening scenes</a><a href="#groups">Text groups</a><a href="studies/index.html">Case studies</a><a href="studies/audit.html">Scope and gaps</a><a href="#controls">Text experiment</a><a href="#type">Type &amp; math</a><a href="#color">Color</a><a href="#marks">Marks</a><a href="#transfer">Worked figures</a><a href="#evidence">Evidence</a></nav>
+<nav><a href="#first">First drawing</a><a href="#current">Current comparisons</a><a href="#scenes">Opening scenes</a><a href="#groups">Text groups</a><a href="studies/index.html">Case studies</a><a href="studies/audit.html">Scope and gaps</a><a href="#controls">Text experiment</a><a href="#type">Type &amp; math</a><a href="#color">Color</a><a href="#marks">Marks</a><a href="#transfer">Worked figures</a><a href="#evidence">Evidence</a></nav>
 <div class="links">
 <a href="primitives/index.html"><small>L2</small><span>Primitives ↗</span>Which object carries the evidence?</a>
 <a href="micro/index.html"><small>L3</small><span>Micro-patterns ↗</span>How can one detail stay identifiable?</a>
@@ -46,13 +46,27 @@ footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px
 <section id="first">
 <small>First drawing &nbsp; / &nbsp; a common starting point</small>
 <h2>What changes before the reader sees a formula?</h2>
-<p>Start with regular type, black contours, white space and colors that retain one meaning. The <a href="../docs/first-draw.md">paper defaults</a> also apply to independent first drafts. Compare several ways to reveal the change. These synthetic revisions respond to the author's objections. They have not received author approval.</p>
+<p>Start with regular type, black contours, white space and colors that retain one meaning. The <a href="../docs/first-draw.md">paper defaults</a> also apply to independent first drafts. Compare several ways to reveal the change. The author liked the revised layouts and the framed axes and series key. Use the two arrangements within their stated scope.</p>
 <p>For two values a sentence can suffice. In this synthetic example, shifting the digit 3 two pixels along both axes reduces its probability from 97.8% to 1.8% with standard sampling and to 84.5% with filtering.</p>
 <figure><img src="../learning/cases/translation-probe/sweep.png" alt="Four plots in one row, each with its sample at lower right and all 32 positions. The standard response to 3 has repeated deep drops.">
 <figcaption><strong>Does the drop recur?</strong> Each axis has a thin closed frame. One outlined legend serves all four plots. The traces reveal dips and recoveries at different positions. Keep the whole sequence for that question. Selected synthetic examples cannot establish population accuracy.</figcaption></figure>
 <figure class="single"><img src="../learning/cases/head-join/unboxed.png" alt="Head labels above three aligned neighborhoods, each emphasizing a different sender for node 1, with the concatenation below">
 <figcaption><strong>Which sender matters most?</strong> The nodes stay in place. Blue identifies the strongest sender in each view. Three outputs join in one expression. An ID plot would force readers to reconstruct the neighborhood.</figcaption></figure>
-<p><a href="../learning/runs/2026-12-18-guide.md">Sources, alternatives and reproduction</a>. The following earlier studies retain their original settings for comparison.</p>
+<p><a href="../learning/runs/2026-12-18-guide.md">Sources, alternatives and reproduction</a>. See <a href="../docs/reuse.md">what can travel to another figure</a>.</p>
+</section>
+<section id="current">
+<small>Current comparisons &nbsp; / &nbsp; synthetic evidence</small>
+<h2>What can an average hide?</h2>
+<p>The next two figures use the same 151 synthetic observations. A shared key names the marks. The caption supplies the order, sampling rule and limits of the comparison.</p>
+<figure><img style="width:432pt" src="../learning/cases/width-at-target/spci/current/prediction-bands/figure.png" alt="Identical observations in a broad band and a changing band, with open circles at misses">
+<figcaption><strong>Which points are missed?</strong> EnbPI above and SPCI below both cover 140 of 151 points. Their mean widths are 6.32 and 2.56 in the same units. The open circles occur at different times. This view holds the lead at one step. <a href="../learning/cases/width-at-target/spci/current/README.md">Scope and source</a> · <a href="../learning/cases/width-at-target/spci/current/prediction-bands/figure.pdf">PDF</a> · <a href="../learning/cases/width-at-target/spci/current/prediction-bands/figure.svg">SVG</a></figcaption></figure>
+<figure><img style="width:432pt" src="../learning/cases/width-at-target/spci/current/rolling-pair/figure.png" alt="Matched rolling hit rates and mean widths on common window ends">
+<figcaption><strong>When does coverage fall?</strong> Each 50-point window ends at the plotted index. At 720 the dashed and solid series cover 41 and 42 points respectively. The right axis shows the associated cost. One trial cannot show variation across trials. <a href="../learning/cases/width-at-target/spci/current/README.md">Scope and source</a> · <a href="../learning/cases/width-at-target/spci/current/rolling-pair/figure.pdf">PDF</a> · <a href="../learning/cases/width-at-target/spci/current/rolling-pair/figure.svg">SVG</a></figcaption></figure>
+<figure><img style="width:440pt" src="../learning/cases/operating-points/current/figure.png" alt="Risk and coverage at seven and five sampled settings">
+<figcaption><strong>Do the methods meet?</strong> In populations A and B, the two methods tie at full coverage. The nested marks preserve the tie. Compare within each plot because the axes differ. <a href="../learning/cases/operating-points/current/README.md">Scope and source</a> · <a href="../learning/cases/operating-points/current/figure.pdf">PDF</a> · <a href="../learning/cases/operating-points/current/figure.svg">SVG</a></figcaption></figure>
+<figure><img style="width:504pt" src="../learning/cases/selection-scope/current/figure.png" alt="Certified accuracy across radii using progressively narrower choices of run">
+<figcaption><strong>When must a run be chosen?</strong> From left to right, choose anew at each radius, choose within each scale, or commit to a run for each scale. The two families retain their line identities. The middle view needs a genuine intermediate decision. <a href="../learning/cases/selection-scope/current/README.md">Scope and source</a> · <a href="../learning/cases/selection-scope/current/figure.pdf">PDF</a> · <a href="../learning/cases/selection-scope/current/figure.svg">SVG</a></figcaption></figure>
+<p>The older galleries below document the original decisions. Use their scientific bindings with the <a href="../knowledge/reuse.json">reviewed limits</a>. Start fresh artwork with the <a href="../docs/first-draw.md">current profile</a>.</p>
 </section>
 <section id="scenes">
 <small>Fig. 1 &nbsp; / &nbsp; A photographed edge</small>
@@ -108,15 +122,15 @@ footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px
 <p><a href="studies/audit.html">Review all 60 compositions and recipes</a> for intended use, visible content and specific gaps. Live previews use <a href="../docs/preview-type.md">role-based SVG lettering</a>. Each formal study includes the actual face report and a screen review.</p>
 </section>
 <section id="controls">
-<small>L1 &nbsp; / &nbsp; controlled comparison</small>
+<small>L1 &nbsp; / &nbsp; historical comparison</small>
 <h2>Read the bridge before the explanation</h2>
 <p>Switch versions in place. Compare A to B for weight, B to C for organization, C to D for ordinary type. Every graph uses the same 24 synthetic centers, disks, edges, endpoint rules and colors. The snapshot is at 140 m. The chart sweeps 128–264 m.</p>
 <div id="chooser"></div>
 <div id="proofs" aria-live="polite">
 <figure data-tab="A · Original"><img src="../examples/habitat-links/figure.svg" alt="Original network and connectivity chart with two bold sentence headings"><figcaption>A &nbsp; Two 9.5 pt DejaVu Sans headings at 700 repeat facts already visible below. <a href="../examples/habitat-links/figure.pdf">PDF</a></figcaption></figure>
 <figure data-tab="B · Weight"><img src="weight/habitat-links/figure.svg" alt="Original labels at regular weight"><figcaption>B &nbsp; Change only title weight to 400. Both introductory blocks still ask to be read first. <a href="weight/habitat-links/figure.pdf">PDF</a> · <a href="weight/habitat-links/figure.png">PNG</a> · <a href="weight/habitat-links/figure.svg">SVG</a> · <a href="weight/habitat-links/resolved.json">Type report</a></figcaption></figure>
-<figure data-tab="C · Organization"><img src="local/habitat-links/figure.svg" alt="Map condition beside the sample size, interval above the shaded span"><figcaption>C &nbsp; Keep DejaVu Sans regular and STIX. Move the joining event to its step. The interval and the map condition have different scopes. <a href="local/habitat-links/figure.pdf">PDF</a> · <a href="local/habitat-links/figure.png">PNG</a> · <a href="local/habitat-links/figure.svg">SVG</a> · <a href="local/habitat-links/resolved.json">Type report</a></figcaption></figure>
-<figure data-tab="D · Pairing"><img src="auto/habitat-links/figure.svg" alt="Arial map and step chart with STIX variables"><figcaption>D &nbsp; Arial leaves more room around the event label. MathText retains STIX. This working choice awaits the owner's review. <a href="auto/habitat-links/figure.pdf">PDF</a> · <a href="auto/habitat-links/figure.png">PNG</a> · <a href="auto/habitat-links/figure.svg">SVG</a> · <a href="auto/habitat-links/resolved.json">Type report</a></figcaption></figure>
+<figure data-tab="C · Organization"><img src="local/habitat-links/figure.svg" alt="Map condition beside the sample size, interval above the shaded span"><figcaption>C &nbsp; The archived proof uses DejaVu Sans regular and STIX. Move the joining event to its step. The interval and the map condition have different scopes. <a href="local/habitat-links/figure.pdf">PDF</a> · <a href="local/habitat-links/figure.png">PNG</a> · <a href="local/habitat-links/figure.svg">SVG</a> · <a href="local/habitat-links/resolved.json">Type report</a></figcaption></figure>
+<figure data-tab="D · Pairing"><img src="auto/habitat-links/figure.svg" alt="Arial map and step chart with STIX variables"><figcaption>D &nbsp; Arial leaves more room around the event label. MathText retains STIX. This was an earlier alternative. <a href="auto/habitat-links/figure.pdf">PDF</a> · <a href="auto/habitat-links/figure.png">PNG</a> · <a href="auto/habitat-links/figure.svg">SVG</a> · <a href="auto/habitat-links/resolved.json">Type report</a></figcaption></figure>
 </div>
 <p><em>Example paper caption.</em> Every synthetic patch has a neighbor at 140 m. Two components remain until the L–M edge enters at 240 m. Open markers show left limits and solid markers show attained counts. Disks have radius <i>r</i>/2.</p>
 <p>The journal template owns the caption. Inside the figure, keep the condition, evidence status and rule beside the marks. Give a stand-alone teaser one claim when it must travel alone.</p>
@@ -133,7 +147,7 @@ footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px
 </section>
 <section id="color"><small>L1 &nbsp; / &nbsp; palettes</small>
 <h2>Keep identity across a change</h2>
-<figure><img src="palettes/figure.svg" alt="Six palette families illustrate a reference series and an excursion above a threshold"><figcaption>Schematic. Circles trace the reference and diamonds trace the comparison. Only the final two diamonds exceed the dashed threshold. The tinted strip identifies the excursion region. <a href="palettes/figure.pdf">Print proof</a> · <a href="palettes/figure.png">PNG</a> · <a href="palettes/figure.svg">SVG</a> · <a href="palettes/resolved.json">Type report</a></figcaption></figure>
+<figure><img src="palettes/figure.svg" alt="Six historical palette families illustrate a reference series and an excursion above a threshold"><figcaption>Schematic. Circles trace the reference and diamonds trace the comparison. Only the final two diamonds exceed the dashed threshold. The tinted strip identifies the excursion region. <a href="palettes/figure.pdf">Print proof</a> · <a href="palettes/figure.png">PNG</a> · <a href="palettes/figure.svg">SVG</a> · <a href="palettes/resolved.json">Type report</a></figcaption></figure>
 <dl><dt>Evergreen</dt><dd>Preserve the habitat map’s green links and orange unresolved bridge.</dd>
 <dt>Berry</dt><dd>Contrast two intervention paths. Reinforce with a broken or intact edge.</dd>
 <dt>Tide</dt><dd>Separate a field from an excursion without tinting source imagery.</dd>
@@ -159,7 +173,7 @@ footer{padding-bottom:4rem}code{font-size:.92em}a:focus,button:focus{outline:3px
 <nav><a href="../docs/progress.md">Scope and gaps</a><a href="../docs/atlas.md">Figure readings</a><a href="../docs/typography.md">Proof notes</a><a href="../golden/README.md">Agent runs</a><a href="../scripts/stylebook.py">Editable plates</a></nav>
 </section>
 </main>
-<footer>SciVisRecipe &nbsp; / &nbsp; 12 December 2026</footer>
+<footer>SciVisRecipe &nbsp; / &nbsp; 18 December 2026</footer>
 <script>
 function compare(container, chooser, initial) {
   const figures = [...document.querySelectorAll(container + ' figure')];

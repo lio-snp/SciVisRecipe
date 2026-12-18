@@ -7,6 +7,7 @@ from lineage import feedback_for
 import library
 import comparison
 import discovery
+import reuse
 from planning import (COMPONENTS, INDEX, INPUTS, PATTERNS, PROOFS, RELATIONS, VOCAB, coverage,
                       read, requirements, select, tags)
 
@@ -37,6 +38,7 @@ def matches(filters):
 def print_task(result):
     print(result["action"].upper(), result["reason"])
     print(result["task"]["claim"])
+    print("  First drawing", result["drawing_policy"]["command"], result["drawing_policy"]["scope"])
     print("  Evidence", result["evidence"], "·", result["status"])
     if "comparison_needed" in result:
         print(" ", result["comparison_needed"])
@@ -57,7 +59,8 @@ def print_task(result):
         print("  Lettering", proposal["lettering"])
         for item in proposal["views"]:
             print("  View", item["view"], "via", item["via"], item["expand"])
-            print("   ", item["example"], "from", *item["references"])
+            print("   ", item["example"] or "Relation only", "from", *item["references"])
+            print("   ", item.get("reuse", {}))
             print("   ", " → ".join(k + " " + ", ".join(v) for k, v in item["layers"].items()))
             print("   ", item["loss"], *item["checks"])
         print(" ", proposal["scope"])
@@ -104,7 +107,7 @@ def print_task(result):
 def print_precedent(row):
     print(row["id"], row["locator"], row["url"])
     print(" ", row["relationship"])
-    print(" ", row["inspection"], row["image"])
+    print(" ", row["inspection"], row["image"], row.get("reuse", {}))
     print(" ", row["limit"])
     for item in row["applications"]:
         print(" ", item["version"], "→", item["mark"], item["condition"])
@@ -148,7 +151,7 @@ def main():
         else:
             for row in rows:
                 print(row["id"], row.get("status", row.get("state", row.get("evidence"))),
-                      row.get("image", row.get("locator")))
+                      row.get("image", row.get("locator")), row["reuse"]["use"])
                 print(" ", row.get("purpose") or row.get("use") or row.get("relationship") or row.get("claim"))
                 print(" ", row.get("combine") or row.get("transfer") or row.get("lesson") or row.get("math", ""))
                 print(" ", row.get("avoid") or row.get("limit", ""))
@@ -200,6 +203,7 @@ def main():
             parser.error(str(exc))
         if "comparison" not in result:
             library.attach_examples(result["candidates"], result["task"])
+        reuse.guide_task(result)
         if args.discover or args.inspect or args.source_notes:
             try:
                 result["discovery"] = discovery.browse(result["task"]["gap"], args.inspect, args.source_notes)

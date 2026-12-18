@@ -1,5 +1,7 @@
 # SciVisRecipe
 
+See [which earlier decisions still apply](docs/reuse.md). The [current examples](stylebook/index.html#current) show how to keep a scientific comparison while replacing a dated treatment.
+
 Use [the skill](SKILL.md) to find a relationship missing from a paper, choose how a reader can verify it and produce an editable figure. A section supplies a question. The available objects and evidence determine what can be shown.
 
 Start a new drawing with [the shared paper style](docs/first-draw.md). New studies give the same resolved type, palette and strokes to each designer before the first candidate. Historical examples retain their original versions.

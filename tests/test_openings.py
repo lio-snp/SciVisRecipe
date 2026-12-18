@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 
+from scripts import reuse
 from scripts.planning import select
 from scripts.library import precedents
 from scripts.scene import render
@@ -46,8 +47,19 @@ class OpeningTests(unittest.TestCase):
                 view, = after["presentation"]["views"]
                 self.assertEqual((view["view"], view["via"], view["references"]), (key, pattern, [reference]))
                 self.assertEqual(view["version"], key + "@1")
-                self.assertEqual(view["example"], f"learning/cases/{key}/full/figure.svg")
-                self.assertEqual(after, read(folder / "applied/selection.json"))
+                self.assertIsNone(view["example"])
+                self.assertEqual(view["reuse"]["use"], "logic")
+                self.assertEqual(view["layers"]["L1"], ["academic"])
+                snapshot = read(folder / "applied/selection.json")
+                reuse.guide_task(snapshot)
+                self.assertEqual(after["candidates"], snapshot["candidates"])
+                before_checks = snapshot["presentation"]["views"][0]
+                if key == "causal-path":
+                    self.assertIn("padded taps", view["checks"][0])
+                    before_checks["checks"] = view["checks"]
+                self.assertEqual(after, snapshot)
+                self.assertEqual(read(folder / "applied/selection.json")["presentation"]["views"][0]["example"],
+                                 f"learning/cases/{key}/full/figure.svg")
 
     def test_generic_composition_survives_without_the_local_evidence(self):
         for key, (pattern, _, extra) in ROUTES.items():
@@ -133,6 +145,39 @@ class OpeningTests(unittest.TestCase):
                         self.assertFalse(item["evidence_for_claim"])
                         self.assertIn(key + "@1", [v["version"] for v in item["applications"]])
 
+    def test_scene_replay_requires_explicit_opt_in(self):
+        case = CASES / "cycle-fold"
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d) / "out"
+            cmd = [sys.executable, "scripts/scene.py", str(case / "brief.json"),
+                   str(case / "data.json"), "--out", str(dest)]
+            for option in ([], ["--rep"]):
+                rejected = subprocess.run(cmd + option, cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(rejected.returncode, 2)
+                self.assertIn("--replay", rejected.stderr)
+                if not option:
+                    self.assertIn("first_draw", rejected.stderr)
+                self.assertFalse(dest.exists())
+            with self.assertRaisesRegex(ValueError, "--replay"):
+                render(read(case / "brief.json"), read(case / "data.json"), dest)
+            self.assertFalse(dest.exists())
+
+    def test_scene_replay_marks_historical_style_and_repeats_the_binding(self):
+        case = CASES / "cycle-fold"
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d) / "out"
+            subprocess.check_output([sys.executable, "scripts/scene.py", "--replay",
+                                     str(case / "brief.json"), str(case / "data.json"),
+                                     "--out", str(dest)], cwd=ROOT)
+            resolved = read(dest / "resolved.json")
+            self.assertEqual(resolved["binding"], read(case / "applied/resolved.json")["binding"])
+            self.assertTrue(resolved["replay"])
+            self.assertEqual(resolved["reuse"], "logic_only")
+            self.assertEqual(resolved["typography"], "historical")
+            self.assertFalse(resolved["style_default"])
+            digest = hashlib.sha256((dest / "resolved.json").read_bytes()).hexdigest()
+            self.assertEqual(read(dest / "proof.json")["files"]["resolved.json"], digest)
+
     def test_drawing_stops_without_evidence_or_for_an_incompatible_operation(self):
         with tempfile.TemporaryDirectory() as d:
             dest = Path(d) / "out"
@@ -141,16 +186,16 @@ class OpeningTests(unittest.TestCase):
                 data = read(CASES / key / "data.json")
                 brief["inputs"].remove(missing)
                 with self.assertRaisesRegex(ValueError, "complete evidence"):
-                    render(brief, data, dest)
+                    render(brief, data, dest, replay=True)
                 self.assertFalse(dest.exists())
             task = read(CASES / "crop-join/brief.json")
             params = read(CASES / "crop-join/data.json")
             with self.assertRaisesRegex(ValueError, "concatenation"):
-                render(task, dict(params, merge="add"), dest)
+                render(task, dict(params, merge="add"), dest, replay=True)
             task = read(CASES / "posed-views/brief.json")
             params = read(CASES / "posed-views/data.json")
             with self.assertRaisesRegex(ValueError, "distinct"):
-                render(task, dict(params, targets=[[0, 12], [360, 12]]), dest)
+                render(task, dict(params, targets=[[0, 12], [360, 12]]), dest, replay=True)
             self.assertFalse(dest.exists())
 
     def test_application_artifacts_and_binding(self):

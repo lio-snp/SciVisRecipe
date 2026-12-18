@@ -12,6 +12,13 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import NullLocator
 
 
+def _direct_ratio(plan):
+    reading = plan.get("reading", {})
+    return any("anchor_ratio" in needs for needs in (
+        plan.get("must", []), reading.get("primary", []), reading.get("local", [])
+    ))
+
+
 def _points(rows, plan):
     """Convert validated comparisons to display coordinates without imputing support."""
     if plan["reference"]["kind"] not in ("fixed", "changing"):
@@ -59,14 +66,7 @@ def _points(rows, plan):
         raise ValueError("Unknown landmark facet.")
     if not set(plan["annotations"]).issubset(grid):
         raise ValueError("Annotate measured conditions only.")
-    if any(
-        "anchor_ratio" in needs
-        for needs in (
-            plan.get("must", []),
-            plan.get("reading", {}).get("primary", []),
-            plan.get("reading", {}).get("local", []),
-        )
-    ):
+    if _direct_ratio(plan):
         if any(
             not (series[x][2] and series[x][3]) for series in facets.values() for x in plan["annotations"]
         ):
@@ -174,10 +174,16 @@ def draw(plan, rows, style):
     focal = identities[method]
     strokes = style["strokes"]
     marks = plan["annotations"]
-    ranges = plan.get("show_ranges", "reading" not in plan)
+    replay = style["style"] in ("auto", "legacy", "previous-auto")
+    identify = replay or len(facets) > 1 or plan.get("reading", {}).get("panel_header", False)
+    ranges = plan.get("show_ranges", replay and "reading" not in plan)
+    # Reserve a line only when it carries a distinction the reader needs.
+    header = 11 * (int(identify) + int(ranges))
+    if replay:
+        header = 22 if changing else 11
     digits = plan["precision"]
     columns = min(3 if changing else 2, len(facets))
-    stride = 134 if changing else 137
+    stride = (112 if changing else 126) + header
     width = plan.get("width_pt", style["width_pt"])
     height = 36 + stride * ceil(len(facets) / columns)
     page = Page(height, style)
@@ -193,7 +199,7 @@ def draw(plan, rows, style):
     def text(x, y, label, role="annotation", color=ink, align="left"):
         fig.text(x / width, y / height, label, ha=align, va="center", color=color, **font(role))
 
-    text(1, height - 7, f"{method} / {ref}", "axis_label", focal)
+    text(1, height - 7, f"{method} / {ref}", "axis_label", focal if replay else ink)
     ylabel = plan["y"] + (" (log scale)" if changing else "")
     fig.text(
         5.5 / width, 0.49, ylabel, rotation=90, va="center", ha="center", color=ink, **font("axis_label")
@@ -246,17 +252,27 @@ def draw(plan, rows, style):
         x0 = left + (aw + gap) * (i % columns)
         top = height - 25 - stride * (i // columns)
         h = 72 if changing else 87
-        bottom = top - (22 if changing else 11) - h
+        bottom = top - header - h
         ax = fig.add_axes((x0 / width, bottom / height, aw / width, h / height))
         good = [x for x in grid if d[x][2] and d[x][3]]
-        text(x0, top, facet, "panel_label")
-        if changing:
+        if identify:
+            text(x0, top, facet, "panel_label" if replay else "condition")
+        if replay and changing:
             if ranges:
                 text(x0, top - 10, f"Both pass  {_ranges(good)}", color=slate)
             notes = [f"{x}: {_ratio(d[x][0], digits)}" if x in good else f"{x}: no pair" for x in marks]
             text(x0 + aw, top, ", ".join(notes), color=focal, align="right")
-        elif ranges:
+        elif replay and ranges:
             text(x0 + aw, top, f"Both pass  {_ranges(good)}", color=focal, align="right")
+        elif not replay:
+            if ranges:
+                text(x0 + aw, top - (header - 11), f"Both pass  {_ranges(good)}", align="right")
+            page.used.setdefault("support", {})[facet] = dict(
+                focal=_ranges([x for x in grid if d[x][2]]),
+                reference=_ranges([x for x in grid if d[x][3]]),
+                joint=_ranges(good),
+                anchors={str(x): d[x][0] if x in good else None for x in marks},
+            )
         ax.set_xlim(grid[0] - 0.5, grid[-1] + 0.5)
         _limits(ax, [d[x][0] for x in good] if changing else shared, changing)
         ax.spines["bottom"].set_position(("outward", 17))
@@ -297,5 +313,7 @@ def draw(plan, rows, style):
         extra = plan.get("landmarks", {}).get(facet, []) if changing else marks
         if any(x not in good for x in extra):
             raise ValueError("Only annotate eligible effects")
-        _callouts(ax, d, extra, aw, h, digits, focal, font("annotation"))
+        if changing and not replay and _direct_ratio(plan):
+            extra = list(dict.fromkeys([*extra, *marks]))
+        _callouts(ax, d, extra, aw, h, digits, focal if replay else ink, font("annotation"))
     return page
