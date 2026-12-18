@@ -30,17 +30,31 @@ def resolve(design, recipe, *, family="auto", publication="double", identities=N
     if layout not in rhetoric["layouts"]:
         raise ValueError(f"Undeclared layout {layout} for profile {profile}")
     context = design["publication_profiles"][publication]
-    preset = design["style_families"][family]
+    families = design["style_families"]
+    appearance = {}
+    reported = family
     if family == "auto":
-        preset = {**preset, **recipe.get("appearance", {})}
-    paper_font = paper_font or preset.get("paper_font")
+        appearance = recipe.get("appearance", {})
+        family = appearance.get("family", "auto")
+        pins = families["auto"]["previous_versions"]
+        if family == "auto" and recipe["id"] in pins and pins[recipe["id"]] == recipe.get("version"):
+            family = "previous-auto"  # Keep the archived "auto" receipt for pinned studies.
+        else:
+            family = families["auto"]["default"] if family == "auto" else family
+            reported = family
+    preset = families[family]
+    if paper_font and not typography:
+        typography = "manuscript"
+    paper_font = paper_font or appearance.get("paper_font")
+    preset = {**preset, **appearance}
     standalone = profile in ("slides", "teaser")
     text = text or preset.get("text") or ("standalone" if standalone else "local")
     if text not in design["text_strategies"]:
         raise ValueError(f"Unknown text strategy {text}")
     default = ("manuscript" if paper_font else "mixed" if text == "standalone"
                else "serif" if profile == "theory" else "scientific")
-    typography = typography or preset.get("typography", default)
+    typography = typography or appearance.get("typography") or (
+        "manuscript" if paper_font else preset.get("typography", default))
     palette = palette or preset["palette"]
     marks = marks or preset["marks"]
     style = design["marks"][marks]
@@ -83,12 +97,16 @@ def resolve(design, recipe, *, family="auto", publication="double", identities=N
     strokes = deepcopy(design["strokes"])
     for stroke in strokes.values():
         stroke["width_pt"] *= style["stroke_factor"]
+    for name, override in style.get("strokes", {}).items():
+        strokes[name] = {**strokes.get(name, {}), **override}
+    if "transform" in strokes:
+        arrows["transform"]["stroke"] = "transform"
     fills = deepcopy(design["fills"])
     for fill in fills.values():
         if fill["color"] is not None:
             fill["opacity"] *= style["fill_factor"]
     return dict(recipe=recipe["id"], profile=profile, layout=layout, publication=publication,
-                style=family, width_pt=context["width_pt"], dpi=design["render"]["dpi"],
+                style=reported, width_pt=context["width_pt"], dpi=design["render"]["dpi"],
                 typography=typography, palette=palette, marks=marks, text=text,
                 mathtext=typ["math"], roles=roles, colors=colors, entities=entities,
                 strokes=strokes, fills=fills, connectors=arrows,

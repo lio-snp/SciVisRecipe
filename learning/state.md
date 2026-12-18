@@ -2,6 +2,8 @@
 
 ## Resume here
 
+- [Manual first-drawing trial](runs/2026-12-18-guide.md) on 18 December. The new common appearance applies before retrieval. Inspect `translation-probe` and `head-join` for conditional alternatives and reader objections. No checkpoint credit.
+
 - **Checkpoint 10 processed on 18 December.** [Run](runs/2026-12-18-01.md) · [qualitative regression](cases/support-distance/README.md) · [instrument application](cases/support-distance/probe/README.md). Eleven distinct learning cases remain. Next checkpoint 15. The two historical designs both kept the older paired reading. An independent alternative was easier for one model reader to use for small contrasts. Preserve the failure and the source correction. Exclude Deep Ensembles, the cubic demonstration and close variants, the thermocouple case and its probes from future independent tasks.
 - **Next regular day.** Begin with a new opener and method overview from different papers. Return to the [17 December extension](runs/2026-12-17-choices.md) exclusions. PointNet and the ResNet family, their tasks, the station and solver probes and close relatives are exposed. Test whether a reader needs a specific operation or a traceable route. Recheck any transferred trend at the identical sample before accepting the analogy. For a later results slot test the empty eligible set, or a band that reaches zero where log width cannot work.
 

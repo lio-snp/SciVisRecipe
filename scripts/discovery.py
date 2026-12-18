@@ -118,7 +118,11 @@ def browse(question, inspect=(), atlas=False):
         missing = set(inspect) - pool.keys()
         if missing:
             raise ValueError(f"Unknown precedents {sorted(missing)}")
+        policy = read("knowledge/first_draw.json")
         return dict(
+            first_drawing=dict(command="python3 scripts/first_draw.py NEW_FOLDER",
+                               source=policy["source"], compare=policy["composition"],
+                               review=policy["negative_examples"]),
             question=question,
             inspect={key: pool[key] for key in inspect},
             next_step="Open each local image or follow the cited paper page. Map the invariant and operation. "

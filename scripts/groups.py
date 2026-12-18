@@ -11,14 +11,16 @@ def _frame(p, bounds, appearance, color, spacing):
 
     left, top, right, bottom = bounds
     style = GROUPS["appearances"][appearance]
+    neutral = color is None and p.spec["marks"] == "academic" and appearance in ("panel", "outline")
+    color = color or ("ink" if neutral else "slate")
     edge = p.colors[color]
-    stroke = p.spec["strokes"].get(style["stroke"])
+    stroke = p.spec["strokes"].get("boundary" if neutral else style["stroke"])
     lw = stroke["width_pt"] if stroke else 0
     dash = stroke["dash_pt"] if stroke else []
-    face = "none"
+    face: str | tuple = "none"
     if style["fill"]:
         paper = p.spec["fills"][style["fill"]]
-        mix = p.spec["fills"][GROUPS["tint_mix"]]["opacity"]
+        mix = 0 if neutral else p.spec["fills"][GROUPS["tint_mix"]]["opacity"]
         rgb = zip(to_rgb(p.colors[paper["color"]]), to_rgb(edge))
         face = (*[a + mix*(b-a) for a, b in rgb], paper["opacity"])
     if appearance in ("side", "bracket"):
@@ -35,7 +37,7 @@ def _frame(p, bounds, appearance, color, spacing):
                 dash_pt=dash, fill=face, bounds_pt=[round(float(v), 3) for v in bounds])
 
 
-def group(p, x, y, rows, *, meaning, appearance, color="slate", anchor=None,
+def group(p, x, y, rows, *, meaning, appearance, color=None, anchor=None,
           align="center", max_width=None, formula_appearance=None):
     """Place (text, role[, color]) rows. Return left, top, right, bottom in page points.
 
@@ -48,7 +50,7 @@ def group(p, x, y, rows, *, meaning, appearance, color="slate", anchor=None,
         raise ValueError(f"Unknown text group {meaning}/{appearance}")
     page_width = p.spec["width_pt"]
     page_height = p.fig.get_figheight()*72
-    if color not in p.colors:
+    if color is not None and color not in p.colors:
         raise ValueError(f"Unknown group color {color}")
     if anchor is not None and (meaning != "callout" or not 0 <= anchor[0] <= page_width
                                or not 0 <= anchor[1] <= page_height):
@@ -69,7 +71,7 @@ def group(p, x, y, rows, *, meaning, appearance, color="slate", anchor=None,
         mx, my = inner["pad_x_pt"], inner["pad_y_pt"]
 
     # Measure the exact artists used for export, including MathText extents.
-    labels = []
+    labels: list = []
     prior_roles = len(p.used["roles"])
 
     def rollback():
@@ -103,7 +105,7 @@ def group(p, x, y, rows, *, meaning, appearance, color="slate", anchor=None,
 
     if anchor is not None:
         end = (min(max(anchor[0], left), right), min(max(anchor[1], top), bottom))
-        p.connector(anchor, end, GROUPS["anchor"], color=color)
+        p.connector(anchor, end, GROUPS["anchor"], color=color or "slate")
         p.ax.lines[-1].set_zorder(6)
     record = _frame(p, bounds, appearance, color, spacing)
     cursor = top + py

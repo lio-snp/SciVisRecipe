@@ -87,13 +87,14 @@ class RehearsalTest(unittest.TestCase):
         query = "Which changes persist on a new clock?"
         options = browse(query)["unranked"]
         self.assertTrue({"depth-contrast", "shared-context"} <= options.keys())
-        examples = browse(query, ["depth-contrast", "shared-context"])["inspect"]
+        examples = browse(query, ["depth-contrast", "shared-context",
+                                  "translation-probe", "head-join"])["inspect"]
         for row in examples.values():
             self.assertFalse(row["evidence_for_claim"])
             self.assertTrue(row["details"]["paper_composition"])
             self.assertIn("Pre-reveal", row["details"]["rendered_example"])
             self.assertTrue((rehearse.ROOT / row["image"]).is_file())
-        pack = self.prepare("PointNet", "1512.03385", "ResNet")
+        pack = self.prepare("PointNet", "1512.03385", "ResNet", "1710.10903", "zhang19a")
         for row in pack["examples"].values():
             self.assertNotIn(row["name"], examples)
 
@@ -267,7 +268,8 @@ class RehearsalTest(unittest.TestCase):
             stem = folder / "options" / name
             Image.new("RGB", (32, 24), (i * 60, 0, 0)).save(stem.with_suffix(".png"))
             # An export-header fixture tests the same limited resource check as render.py.
-            stem.with_suffix(".pdf").write_bytes(b"%PDF-1.4\n/MediaBox [0 0 32 24] /BaseFont /ABCDEF+Fixture\n")
+            stem.with_suffix(".pdf").write_bytes(b"%PDF-1.4\n/MediaBox [0 0 32 24] /BaseFont /ABCDEF+" + json.loads(
+                (folder/"appearance.json").read_text())["regular"]["postscript"].encode() + b"\n")
             options[name] = dict(idea=name, cost="duration", style="stroke encodes split",
                                  sources=[key] if i else [], focus=[.25, 0, .75, 1], result=[.5, .6])
         rehearse.save(folder / "options.json", options)

@@ -49,9 +49,12 @@ def export_history(folder, revision, exclude):
     papers = read("knowledge/paper_roles.json")
     # A source cited by an older study can have a different local ID from
     # the same paper in the newer paper-role inventory. Follow both aliases.
-    hidden = {entry["paper"] for ref, entry in atlas.items() if blocked(ref, entry["paper"])}
+    hidden = {
+        entry["paper"] for ref, entry in atlas.items()
+        if blocked(ref, entry["paper"], entry.get("source", ""))
+    }
     for family, paper in papers.items():
-        if blocked(family, paper.get("title", ""), [item["id"] for item in paper["items"]]):
+        if blocked(family, paper.get("title", ""), paper.get("url", ""), [item["id"] for item in paper["items"]]):
             hidden.add(family)
     for name, row in records.items():
         for ref, source in row["references"].items():

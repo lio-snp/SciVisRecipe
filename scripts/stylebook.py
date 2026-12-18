@@ -18,7 +18,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 def specimen(typography):
     """Vary only the type profile. The palette plate handles color comparisons."""
     recipe = dict(id="glyph-proof", profile="theory", layout="equation_map")
-    page = Page(98, resolve(DESIGN, recipe, typography=typography, palette="evergreen"))
+    page = Page(98, resolve(DESIGN, recipe, family="previous-auto", typography=typography, palette="evergreen"))
     page.text(8, 13, "a", "panel_label")
     page.text(24, 13, "Half the speed, same direction", "conclusion")
     page.text(8, 36, r"Step $i$    ·    $\alpha = 0.5$", "condition")
@@ -43,9 +43,10 @@ def specimen(typography):
 
 def swatches():
     """A matched threshold exercise where all families need redundant cues."""
-    page = Page(204, resolve(DESIGN, dict(id="contrast", profile="empirical", layout="matched_series")))
-    for i, key in enumerate(DESIGN["palettes"]):
-        spec = resolve(DESIGN, dict(id=key, profile="empirical", layout="matched_series"), palette=key)
+    recipe = dict(id="contrast", profile="empirical", layout="matched_series")
+    page = Page(204, resolve(DESIGN, recipe, family="previous-auto"))
+    for i, key in enumerate(("evergreen", "berry", "tide", "orchard", "mineral", "graphite")):
+        spec = resolve(DESIGN, recipe, family="previous-auto", palette=key)
         c = spec["colors"]
         x, y = 13+166*(i % 3), 10+100*(i//3)
         page.text(x, y, key.capitalize(), "object")
@@ -64,7 +65,8 @@ def swatches():
 
 
 def routes():
-    page = Page(133, resolve(DESIGN, dict(id="routes", profile="architecture", layout="operator_zoom")))
+    recipe = dict(id="routes", profile="architecture", layout="operator_zoom")
+    page = Page(133, resolve(DESIGN, recipe, family="previous-auto"))
     for i, name in enumerate(DESIGN["arrows"]):
         x, y = 10 + (i//4)*130, 18 + 30*(i%4)
         page.connector((x,y), (x+37,y), name)
@@ -106,12 +108,12 @@ def main():
         source = ROOT / "examples" / name
         draw = runpy.run_path(str(source / "draw.py"))["draw"]
         recipe = json.loads((source / "recipe.json").read_text())
-        variants = {"auto": {}}
+        variants: dict[str, dict] = {"auto": {}}
         if name == "habitat-links":
             variants.update(weight=dict(family="legacy", typography="regular"),
                             local=dict(typography="regular"), standalone=dict(text="standalone"))
         for folder, overrides in variants.items():
-            spec = resolve(DESIGN, recipe, **overrides)
+            spec = resolve(DESIGN, recipe, **{"family": "previous-auto", **overrides})
             save(draw(partial(Page, spec=spec), {**DESIGN, **spec}), out / folder / name)
 
 

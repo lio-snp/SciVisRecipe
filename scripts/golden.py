@@ -37,7 +37,7 @@ def main():
             options = {item["id"]: item for item in decision["candidates"]}
             chosen = options[run["pattern"]]
             recipe = dict(chosen, id=name)
-            spec = resolve(DESIGN, recipe, publication="single", **run["appearance"])
+            spec = resolve(DESIGN, recipe, publication="single", family="previous-auto", **run["appearance"])
             page = Page(run["height_pt"], spec)
             draw = runpy.run_path(str(source / name / "draw.py"))["draw"]
             values = draw(page, decision["task"]["material"]["source"])

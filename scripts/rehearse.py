@@ -11,8 +11,10 @@ from typing import TYPE_CHECKING
 from PIL import Image
 
 if TYPE_CHECKING or __package__:
+    from . import first_draw
     from .history_packet import ROOT, commit, export_history
 else:
+    import first_draw
     from history_packet import ROOT, commit, export_history
 
 
@@ -56,6 +58,8 @@ def prepare(root, brief, exclude, at="HEAD", old=None, data=None, *, competition
     if data:
         require(data.suffix in (".json", ".csv"), "Use neutral JSON or CSV")
         inputs["data" + data.suffix] = data.read_bytes()
+    if competition:
+        inputs.update(first_draw.inputs())
     manifest = {}
     for arm, revision in arms.items():
         folder = root / arm
@@ -113,7 +117,7 @@ def search_step(root, arm, stage):
 
 
 def intent(root, arm):
-    """Record the inference before showing any candidate, style or example."""
+    """Record the inference before releasing historical styles or examples."""
     folder, _, packet = search_step(root, arm, "intent")
     reasoning = json.loads((folder / "intent.json").read_text())
     nonempty(reasoning, ["reader_task", "invariant", "change", "false_reading", "evidence", "secondary"])
@@ -197,6 +201,15 @@ def candidate_proofs(folder):
             require((folder / "font-exception.md").is_file()
                     and (folder / "font-exception.md").read_text().strip(),
                     "Unexplained DejaVu Sans. Resolve substitution or document a deliberate exception")
+        appearance = folder / "appearance.json"
+        if appearance.exists():
+            face = json.loads(appearance.read_text())["regular"]["postscript"]
+            unexpected = [n for n in names if n != face and not n.startswith(("STIX", face + "-"))]
+            if unexpected or face not in names:
+                note = folder / "font-exception.md"
+                reasons = note.read_text().strip() if note.is_file() else ""
+                require(reasons and all(n in reasons for n in unexpected),
+                        f"{name}: expected {face}, explain actual PDF faces {names} in font-exception.md")
         boxes = re.findall(rb"/MediaBox\s*\[([^\]]+)\]", pdf)
         require(len(boxes) == 1, "Use individual single-page PDF exports with a direct MediaBox")
         x0, y0, x1, y1 = map(float, boxes[0].split())
@@ -354,7 +367,7 @@ def proof(folder):
         image.verify()
     require(
         any(
-            p.suffix in (".py", ".svg", ".tex", ".R", ".drawio", ".blend")
+            p.name != "paper.py" and p.suffix in (".py", ".svg", ".tex", ".R", ".drawio", ".blend")
             for p in folder.iterdir()
             if p.is_file()
         ),
@@ -395,6 +408,9 @@ def reveal(root, original, locator):
         require(len(sizes) == 1, "Match physical placement across arms")
     source = dict(locator=locator, original_sha256=digest(original))
     (root / "C").mkdir()
+    if "appearance.json" in arms["A"]["inputs"]:
+        for key in ("paper.py", "appearance.json"):
+            (root / "C" / key).write_bytes((root / "A" / key).read_bytes())
     save(root / "reveal.json", source)
 
 
@@ -416,9 +432,23 @@ def close(root):
             *arms,
         ],
     )
+    selection = {}
+    if "appearance.json" in arms["A"]["inputs"]:
+        for key in ("paper.py", "appearance.json"):
+            require(digest(folder/key) == arms["A"]["inputs"][key], "Changed C defaults")
+        choices = review["choices"]
+        require(set(choices) == set(OPTIONS), "Explain all three post-reveal alternatives")
+        for option in choices.values():
+            nonempty(option, ["change", "cost"])
+        require(review["selected"] in OPTIONS, "Choose the post-reveal representative")
+        selection = representative(folder, review["selected"])
+        prior = json.loads((root / "A.frozen.json").read_text())["candidates"]["one"]
+        require(selection["candidates"]["one"]["points"] == tuple(prior["points"]),
+                "Match C to the original placement")
     save(
         root / "record.json",
         dict(
+            **selection,
             sha256=proof(folder),
             manifest=digest(root / "manifest.json"),
             reveal=digest(root / "reveal.json"),

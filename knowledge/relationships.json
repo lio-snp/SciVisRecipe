@@ -251,6 +251,20 @@
     }
   },
   "decisions": {
+    "translation-probe": {
+      "problem": "A one-position check can hide the sensitivity of the same object to a small displacement.",
+      "requires": "Link two actual positions to one invariant object and its complete ordered response.",
+      "breaks": "The reader needs prevalence across a population, or the zoom distracts from the response. If the key falls outside the crop the methods are anonymous.",
+      "alternative": "Pair two aligned frames with directly named outcomes, then show the sweep. For heterogeneity, use a grid of examples with common limits.",
+      "appearance": "Keep the local window fixed in canvas coordinates and the same magnification. Give movement and rule identity different marks. Verify the tie before nesting symbols."
+    },
+    "head-join": {
+      "problem": "Several operators read the same neighborhood and write distinct slices of one output.",
+      "requires": "Preserve sender identity and the correct normalization set. Each slice needs an unambiguous source.",
+      "breaks": "The graph changes, heads are averaged, or weak weights must be read precisely. A pointer landing on an internal cell boundary can imply a different operation.",
+      "alternative": "Try one shared graph with separate weight profiles for precision. For topology, repeat fixed positions with inward arrows and a width key.",
+      "appearance": "Keep the vertex locations stable. Reserve width for coefficients and color for heads. Aim each join at a complete pair, using a spanning bracket or whitespace if needed."
+    },
     "prediction-bands": {
       "problem": "Filled ranges from different models hide each other.",
       "requires": "The same samples must remain visible inside each interval.",
@@ -337,6 +351,18 @@
     }
   },
   "examples": {
+    "translation-probe": {
+      "reference": "diagonal-shift",
+      "image": "learning/cases/translation-probe/figure.png",
+      "reading": "What does a near-identical input change at a neighboring position when a single check suggests agreement?",
+      "rendered_example": "Pre-reveal synthetic B3, a rejected alternative. Fixed pixel windows reveal motion but the isolated response lacks a method key. Prefer a simpler event pair if response is the point."
+    },
+    "head-join": {
+      "reference": "neighbor-attention",
+      "image": "learning/cases/head-join/figure.png",
+      "reading": "How do simultaneous views of one neighborhood each contribute to the same final object?",
+      "rendered_example": "Pre-reveal synthetic B3. Each view feeds two adjacent cells. A reader found the arrow landing between the cells ambiguous and preferred the independent drawing."
+    },
     "shared-context": {
       "reference": "pointnet-set",
       "image": "learning/cases/shared-context/B/figure.png",

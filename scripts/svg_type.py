@@ -23,6 +23,8 @@ def _browser(candidates, weight):
 
 def _stack(names):
     families = DESIGN["typography"]["families"]
+    if names == families["academic"]:
+        return ", ".join(names)
     generic = "sans-serif" if names in (families["sans"], families["historical"]) else "serif"
     return ", ".join([*names, generic])
 
@@ -62,9 +64,12 @@ def _expression(node):
 def preview(svg, *, profile="diagnostic", typography=None, placement="single", fraction=1):
     """Scale the chosen role sizes to the sketch's slot in a publication-width page."""
     recipe = dict(id="preview", profile=profile, layout=DESIGN["profiles"][profile]["layouts"][0])
-    spec = resolve(DESIGN, recipe, publication=placement, typography=typography, face_lookup=_browser)
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
     root = ET.fromstring(svg, parser=parser)
+    # Re-edits preserve the face recorded on an existing proof. Untyped sketches
+    # use the same first-drawing profile as manuscript figures.
+    spec = resolve(DESIGN, recipe, publication=placement,
+                   typography=typography or root.get("data-typography"), face_lookup=_browser)
     slot_pt = spec["width_pt"] * fraction
     units_per_pt = float(root.attrib["viewBox"].split()[2]) / slot_pt
     root.attrib.update({"data-profile": profile, "data-typography": spec["typography"],
@@ -89,7 +94,7 @@ def preview(svg, *, profile="diagnostic", typography=None, placement="single", f
 @lru_cache(maxsize=1)
 def _studies_by_asset():
     """Reverse the same links that appear on the placed recipe."""
-    index = {}
+    index: dict[tuple[str, str], list[str]] = {}
     for name, recipe in studies().items():
         parents = [ref.partition("@")[0] for ref in recipe["parents"]]
         for layer, keys in [("L2", recipe["primitives"]), ("L3", recipe["micro"]),

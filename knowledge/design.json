@@ -1,7 +1,8 @@
 {
-  "version": 3,
+  "version": 4,
   "status": "Design proposals. Verify each adaptation at its actual placement size.",
   "provenance": {
+    "academic": "House default adapted from zlab-princeton-internal/figure-guide. The stroke dimensions, role aliases and compatible fallback are local implementation choices.",
     "survey": "Scientific Figure Design Survey, Design Foundation and Seed Figure Recipes. Source of palette, preferred families, four single-column type scales and composition heuristics.",
     "audit": "Alignment and Visual Design Audit (2026-12-12), sections 4, 6 and 7. Source of double-column prototype ranges and transfer constraints.",
     "local": "Resolved renderer choices, component dimensions and additional profiles are local defaults. No source fonts, strokes or spacing were measured."
@@ -14,7 +15,7 @@
   },
   "brand": {"ut_burnt_orange": "focal", "hku_green": "anchor"},
   "render": {
-    "sans": "DejaVu Sans", "math": "stix",
+    "sans": "Arial", "math": "stix",
     "dpi": 300, "width_pt": 504
   },
   "publication_profiles": {
@@ -22,15 +23,41 @@
     "single": {"width_pt": 252, "role_source": "single_column_ranges_pt"}
   },
   "style_families": {
-    "auto": {"palette": "evergreen", "marks": "standard"},
+    "auto": {
+      "default": "academic-default",
+      "previous_versions": {
+        "channel-sum": 2, "dual-head-loss": 2, "readout": 1, "seed-crossing": 1,
+        "rim": null, "error-geometry": null, "drainage-ridge": null,
+        "seed-sensitivity": null, "spot-registration": null
+      }
+    },
+    "academic-default": {"palette": "academic", "marks": "academic", "typography": "academic"},
+    "previous-auto": {"palette": "evergreen", "marks": "standard"},
     "legacy": {"palette": "evergreen", "marks": "standard", "typography": "legacy", "text": "original"},
     "editorial": {"palette": "berry", "marks": "light", "typography": "editorial", "text": "original"}
   },
   "marks": {
+    "academic": {
+      "stroke_factor": 1, "fill_factor": 1, "transform_head_pt": [4, 3.2],
+      "strokes": {
+        "boundary": {"width_pt": 0.7, "color": "ink"},
+        "transform": {"width_pt": 0.75, "color": "ink", "dash_pt": []}
+      }
+    },
     "standard": {"stroke_factor": 1, "fill_factor": 1, "transform_head_pt": [3.2, 3.2]},
     "light": {"stroke_factor": 0.85, "fill_factor": 0.8, "transform_head_pt": [5, 4]}
   },
   "palettes": {
+    "academic": {
+      "use": "Use black for text and structure on white. Assign purple to the primary relation, blue to supporting detail and peach to a selected mark. Keep quantitative scales and image intensities intact.",
+      "colors": {
+        "ink": "#000000", "black": "#000000", "paper": "#FFFFFF",
+        "primary": "#483E8C", "auxiliary": "#1B76D2", "accent": "#DC8969",
+        "anchor": "#483E8C", "blue": "#1B76D2", "focal": "#DC8969",
+        "jade": "#1B76D2", "warm_sand": "#DC8969"
+      },
+      "text_colors": {"accent": "ink", "focal": "ink"}
+    },
     "evergreen": {"use": "Keep the established green network and orange bridge across revisions.", "colors": {}},
     "berry": {"use": "Separate a reference path and a competing intervention with cool blue and berry.", "colors": {"anchor": "#224A79", "focal": "#953F67", "jade": "#608DC0", "warm_sand": "#CB83A4"}},
     "tide": {"use": "Distinguish a field support from a local excursion. Preserve native image channels.", "colors": {"anchor": "#006980", "focal": "#9A4D00", "jade": "#69ABBD", "warm_sand": "#E1AC68"}},
@@ -39,6 +66,7 @@
     "graphite": {"use": "Print without hue. Differentiate coincident series with shape, dashes and direct labels.", "colors": {"anchor": "#24292F", "focal": "#656970", "jade": "#8F9399", "warm_sand": "#BCBEC0"}}
   },
   "type_profiles": {
+    "academic": {"body": "academic", "math": "stix", "use": "Regular module names and local labels on white. Use STIX for mathematics."},
     "scientific": {"body": "sans", "math": "stix", "use": "Compact measured axes and regular direct labels alongside serif variables."},
     "manuscript": {"body": "paper", "math": "stix", "use": "Match a supplied body family or a Times manuscript. Recheck actual glyph coverage."},
     "serif": {"body": "book", "math": "stix", "size_add": {"formula": 0.5, "symbol": 0.5}, "use": "Keep derivations in the STIX family and give scripts extra room."},
@@ -70,6 +98,7 @@
   },
   "typography": {
     "families": {
+      "academic": ["Arial", "Helvetica", "Liberation Sans"],
       "sans": ["Arial", "Helvetica", "Libre Franklin", "DejaVu Sans"],
       "math": ["STIX Two Math", "STIXGeneral"],
       "book": ["STIXGeneral", "Times New Roman", "DejaVu Serif"],

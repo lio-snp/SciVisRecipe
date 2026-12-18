@@ -19,7 +19,7 @@ class StyleTests(unittest.TestCase):
     def test_placement_and_section(self):
         self.assertTrue(all("layout" not in pos for pos in DESIGN["positions"].values()))
         source = recipe("spectral-filter")
-        single = resolve(DESIGN, source, publication="single")
+        single = resolve(DESIGN, source, publication="single", family="previous-auto")
         self.assertEqual(single["width_pt"], 252)
         self.assertEqual(single["roles"]["formula"]["size_pt"], 11.5)
         base = resolve(DESIGN, source, publication="single", typography="scientific")
@@ -88,7 +88,7 @@ class ControlledProofs(unittest.TestCase):
         draw = runpy.run_path(str(ROOT / "examples/habitat-links/draw.py"))["draw"]
         rendered = []
         for options in (dict(family="legacy"), dict(family="legacy", typography="regular"),
-                        dict(typography="regular"), {}):
+                        dict(family="previous-auto", typography="regular"), dict(family="previous-auto")):
             spec = resolve(DESIGN, source, **options)
             page = draw(partial(Page, spec=spec), {**DESIGN, **spec})
             page.fig.canvas.draw()
@@ -113,7 +113,7 @@ class ControlledProofs(unittest.TestCase):
         from functools import partial
         import runpy
         source = recipe("residual-shell")
-        spec = resolve(DESIGN, source, text="standalone")
+        spec = resolve(DESIGN, source, family="previous-auto", text="standalone")
         draw = runpy.run_path(str(ROOT / "examples/residual-shell/draw.py"))["draw"]
         page = draw(partial(Page, spec=spec), {**DESIGN, **spec})
         page.fig.canvas.draw()

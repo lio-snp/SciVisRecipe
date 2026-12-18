@@ -48,11 +48,11 @@ class Page:
     def __init__(self, height, spec):
         self.spec = spec
         self.colors = spec["colors"]
-        self.used = {"roles": [], "connectors": [], "markers": [], "line_overrides": []}
+        self.used: dict[str, list] = {"roles": [], "connectors": [], "markers": [], "line_overrides": []}
         width = spec["width_pt"]
         self.fig = Figure(figsize=(width / 72, height / 72), dpi=144)
         FigureCanvasAgg(self.fig)
-        self.ax = self.fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
+        self.ax = self.fig.add_axes((0, 0, 1, 1), xlim=(0, width), ylim=(height, 0))
         self.ax.axis("off")
 
     def record(self, key, item):
@@ -63,6 +63,8 @@ class Page:
         if role not in self.spec["roles"]:
             raise ValueError(f"No {role} role at this placement and profile")
         style = self.spec["roles"][role]
+        # A light accent identifies a mark. Use readable ink for its small label.
+        color = DESIGN["palettes"][self.spec["palette"]].get("text_colors", {}).get(color, color)
         self.record("roles", {"role": role, "color": color})
         return self.ax.text(x, y, value, fontsize=style["size_pt"], color=self.colors[color],
                             family=style["family"], math_fontfamily=self.spec["mathtext"],
@@ -81,7 +83,7 @@ class Page:
         stroke = self.spec["strokes"][arrow["stroke"]]
         color, width = color or stroke["color"], width or stroke["width_pt"]
         self.record("connectors", dict(kind=kind, color=color, width_pt=width))
-        kwargs = {"ls": (0, stroke["dash_pt"])} if stroke["dash_pt"] else {}
+        kwargs: dict = {"ls": (0, stroke["dash_pt"])} if stroke["dash_pt"] else {}
         if arrow["head"] == "none":
             self.line([start, *via, end], color, width, **kwargs)
             return
@@ -123,13 +125,18 @@ class Page:
             "pdf_faces": sorted(set(re.findall(r"/BaseFont /(?:[A-Z]+\+)?([^\s/]+)", pdf.decode("latin1")))),
             "svg_outlines": sorted(set(re.findall(r'<path id="(.+?)-[0-9a-f]+"', svg.read_text()))),
         }
+        if self.spec["typography"] == "academic":
+            for names in report["export"].values():
+                if any(name.startswith("DejaVu") for name in names):
+                    raise ValueError(f"Unexpected academic font substitution: {names}")
         (folder / "resolved.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 def configure():
     os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
     mpl.rcdefaults()
-    mpl.rcParams.update({"font.family": DESIGN["render"]["sans"], "mathtext.fontset": DESIGN["render"]["math"],
+    mpl.rcParams.update({"font.family": DESIGN["typography"]["families"]["academic"],
+                         "mathtext.fontset": DESIGN["render"]["math"],
                          "pdf.fonttype": 42, "svg.fonttype": "path", "svg.hashsalt": "scivisrecipe",
                          "lines.scale_dashes": False})
 
@@ -138,7 +145,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("example", nargs="?", choices=EXAMPLES + ["all"], default="all")
     parser.add_argument("--out", type=Path, default=ROOT / "proofs")
-    parser.add_argument("--style", choices=DESIGN["style_families"], default="auto")
+    parser.add_argument("--style", choices=DESIGN["style_families"], default="auto",
+                        help="Auto uses academic-default for new work. Use previous-auto to replay the gallery.")
     for flag, key in (("typography", "type_profiles"), ("palette", "palettes"),
                       ("marks", "marks"), ("text", "text_strategies")):
         parser.add_argument("--"+flag, choices=DESIGN[key])

@@ -2,6 +2,8 @@
 
 Use [the skill](SKILL.md) to find a relationship missing from a paper, choose how a reader can verify it and produce an editable figure. A section supplies a question. The available objects and evidence determine what can be shown.
 
+Start a new drawing with [the shared paper style](docs/first-draw.md). New studies give the same resolved type, palette and strokes to each designer before the first candidate. Historical examples retain their original versions.
+
 Use [agent-led search](docs/selection.md#find-a-precedent-by-the-readers-question) to compare prior work across fields. The agent requests images by the relationship it needs to explain. The [learning workflow](learning/three-stages.md) locks that inference before exposing candidates. For older scripts that expect keyword results, add `--lexical` to standalone `--query`.
 
 ## Open the working edition

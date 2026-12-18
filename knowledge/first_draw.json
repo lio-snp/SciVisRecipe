@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "source": "https://github.com/zlab-princeton-internal/figure-guide/blob/26efd48245f8265dc2e8fe7f25e5e66acdbf0ffd/README_CN.md",
+  "shared": {
+    "before": "Read appearance.json first. For Matplotlib call paper.apply() before making artists. With other tools bind the same resolved values. Check the actual PDF face, not just the requested name.",
+    "defaults": [
+      "Use a white ground, regular near-caption-size text and narrow black contours. Keep operation boxes compact. Prefer open labels or white fill. Where identity needs a fill, consider a dark solid with legible white text.",
+      "Use short, sharp black arrows for actual operations. Keep ordinary adjacency unheaded. Reserve color for stable identity, contrast or an intentional scale.",
+      "Do not introduce panel headlines, card shadows, uniform bold or uppercase headings, gray explanatory subtitles, decorative dividers, or a repeated pastel fill with a darker matching outline.",
+      "Show the object and consequence without a lookup table. A scientific matrix may be the object. Put evidence notes, prose and qualifications in the manuscript caption.",
+      "Make three distinct first drawings at the same placement. Vary the question answered first, spatial organization or correspondence. Do not count a recoloring. Keep drafts and inspect the placed result."
+    ],
+    "review": [
+      "Repair unexplained substitutions, clipped or illegible labels, false arrows, inconsistent identities and flattened vector text before selection.",
+      "Choose useful ticks and units. Prefer simple integer labels where precision permits. Check collection size and visual center in the actual paper before accepting a narrow panel.",
+      "Record any purposeful departure with its scope. A reproduction may keep the original visual syntax. Never attribute the common settings to retrieval."
+    ]
+  },
+  "negative_examples": [
+    {
+      "source": "examples/bad_yaxis_ticks.png",
+      "scope": "quantitative axis",
+      "action": "Prefer round ticks at a scientifically meaningful interval. Retain necessary decimals."
+    },
+    {
+      "source": "examples/bad_sparse_figure.png",
+      "scope": "page placement",
+      "action": "Reflow the isolated narrow plot or supply relevant neighboring evidence. Do not enlarge empty space."
+    },
+    {
+      "source": "examples/bad_box_no_boundary.png",
+      "scope": "paginated text box",
+      "action": "Close both fragments at the page break. Keep open annotations open."
+    }
+  ],
+  "composition": [
+    {
+      "example": "examples/dyt_diagram.png",
+      "when": "A replacement changes one operation while the surrounding computation stays fixed.",
+      "try_first": "Align the unchanged paths. Enlarge only the operands and result of the replaced operation.",
+      "stop": "A changed interface or downstream path would disappear."
+    },
+    {
+      "example": "examples/moco_fig2.png",
+      "when": "The reader must locate a difference between systems.",
+      "try_first": "Hold the common end point and comparable stages in register. Name a detail that can move to the caption.",
+      "stop": "Alignment suggests stages or dependencies that do not correspond."
+    },
+    {
+      "example": "examples/moco_fig1.png",
+      "when": "The reader must follow a mechanism, including a state that persists.",
+      "try_first": "Restore the state and follow one query and its counterparts to the outcome.",
+      "stop": "An omitted update changes what can be inferred."
+    },
+    {
+      "example": "examples/wanda_fig1.png",
+      "when": "A local computation reverses a decision.",
+      "try_first": "Trace the same item through the two rules. Distinguish the score from the value that survives.",
+      "stop": "A numerical example implies an unsupported general effect, or unrelated changes are attributed to one intervention."
+    },
+    {
+      "example": "examples/colorbox_example.png",
+      "when": "Readers need to see what an input or output actually looks like.",
+      "try_first": "Give representative samples room. Group related evidence spatially before adding dividers.",
+      "stop": "A sample lacks provenance or is mistaken for an aggregate."
+    }
+  ]
+}
