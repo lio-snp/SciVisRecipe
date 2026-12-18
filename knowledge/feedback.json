@@ -1041,6 +1041,57 @@
       "adjustment": 0,
       "later_evidence": null,
       "lesson": "Drop a two-point fork that restates endpoint values. Give an isolated contrast in prose. When the intervening behavior matters, show the actual ordered samples with the input and omit the endpoint inset."
+    },
+    {
+      "id": "in-panel-samples",
+      "targets": [
+        "sample-correspondence",
+        "state-sequence",
+        "gallery-pairs"
+      ],
+      "author": "owner",
+      "revision": "821e64b",
+      "dimension": "layout",
+      "decision": "requested placement",
+      "source": "Owner annotation 1 on SciVisRecipe-selected.pdf, p. 1, upper displacement plots.",
+      "applies": {
+        "position": "introduction",
+        "objects": [
+          "image"
+        ],
+        "inputs": [
+          "ordered_states"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "For four comparable sample responses at full width, prefer one row with square or slightly wider axes. Reduce and place the actual samples in clear corners, checking against all curves and markers. Reflow at narrow widths."
+    },
+    {
+      "id": "head-identifiers-above",
+      "targets": [
+        "operator-map",
+        "structural-contrast",
+        "typed-flow"
+      ],
+      "author": "owner",
+      "revision": "821e64b",
+      "dimension": "layout",
+      "decision": "requested placement",
+      "source": "Owner annotation 2 on SciVisRecipe-selected.pdf, p. 1, three head identifiers.",
+      "applies": {
+        "position": "method",
+        "objects": [
+          "graph"
+        ]
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "When aligned attention heads feed a shared output, place their short identifiers above the corresponding neighborhoods and keep the join below. Leave unrelated panels untitled."
     }
   ]
 }

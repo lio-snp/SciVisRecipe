@@ -256,14 +256,14 @@
       "requires": "Use the same sample for both rules at each displacement. Preserve the complete ordered observations on common axes.",
       "breaks": "Two isolated values do not justify a sweep. A few selected inputs cannot establish average performance.",
       "alternative": "For one change, give both endpoints and the conditions in one sentence. For an existing sweep, refer to the relevant positions in its caption.",
-      "appearance": "Keep each input beside its trace. Use identical scales and retain intermediate observations. Omit a second two-point diagram."
+      "appearance": "When four traces fit across the page, use one row of near-square panels with the same limits and a shared legend. Place the actual sample in a clear corner of each plot. Test all markers and lines for occlusion. Reflow if the final width is too narrow."
     },
     "head-join": {
       "problem": "Several operators read the same neighborhood and write distinct slices of one output.",
       "requires": "Keep sources fixed across views. Normalize within each head, including self once. Show one distinct output per head and the actual operation joining them.",
       "breaks": "The heads are averaged, the neighborhood changes or weak weights must be compared precisely. Parallel routes can hide the source of a message.",
       "alternative": "If the normalization is the question, show the competing sources and their shared receiver. Put exact arithmetic in the text. Omit a disconnected score conversion or ID plot.",
-      "appearance": "Draw one edge per sender in each view. Use one accent for the strongest sender. Separate heads by position. State the join once below the views. Omit duplicate values, colored cells and miniature bars."
+      "appearance": "Hold sender positions fixed. Use one accent for the strongest source. Center each short head identifier above its neighborhood, then give one join below. Omit duplicate values and miniature bars."
     },
     "prediction-bands": {
       "problem": "Filled ranges from different models hide each other.",
@@ -355,13 +355,13 @@
       "reference": "diagonal-shift",
       "image": "learning/cases/translation-probe/sweep.png",
       "reading": "Does the response vary repeatedly as the same object moves, and does that pattern differ across objects?",
-      "rendered_example": "Post-feedback selection of existing synthetic C1. Four glyphs share a displacement range. Repeated dips and recoveries are the reason to show this figure. A two-value comparison belongs in prose. No author acceptance."
+      "rendered_example": "Post-feedback synthetic recurrence comparison. Read across four aligned plots. Each input stays inside its lower-right corner, clear of both traces. The full sequence shows repeated drops and recoveries. No author acceptance."
     },
     "head-join": {
       "reference": "neighbor-attention",
       "image": "learning/cases/head-join/unboxed.png",
       "reading": "How do simultaneous views of one neighborhood each contribute to the same final object?",
-      "rendered_example": "Post-feedback synthetic comparison. Fixed positions let readers follow the dominant sender and compare its influence across heads. Show the join once. Node IDs on a separate axis would discard that correspondence. No author acceptance."
+      "rendered_example": "Post-feedback synthetic comparison. Read each head identifier above the same neighborhood. Trace each dominant edge to its receiver, then read the single concatenation below. No author acceptance."
     },
     "shared-context": {
       "reference": "pointnet-set",

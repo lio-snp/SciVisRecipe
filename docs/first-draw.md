@@ -56,9 +56,9 @@ The [policy file](../knowledge/first_draw.json) links the three negative example
 
 ## Two decisions after the first read
 
-Start with the sentence. In a constructed example, moving the digit 3 two pixels along each axis changes the standard probability from 97.8% to 1.8% and the filtered probability from 97.8% to 84.5%. Drawing two segments adds no intermediate observation. The [four-input sweep](../learning/cases/translation-probe/sweep.png) earns its space for a different question. Does the response drop and recover repeatedly, and does the pattern depend on the input?
+Start with the sentence. In a constructed example, moving the digit 3 two pixels along each axis changes the standard probability from 97.8% to 1.8% and the filtered probability from 97.8% to 84.5%. Drawing two segments adds no intermediate observation. The [four-input sweep](../learning/cases/translation-probe/sweep.png) earns its space for a different question. Does the response drop and recover repeatedly, and does the pattern depend on the input? At full width compare the four inputs in a single row of nearly square axes. Keep the input inside a clear corner. Check the line segments between markers as well as the markers themselves.
 
-The [head comparison](../learning/cases/head-join/unboxed.png) borrows the aligned structure of the MoCo comparison. All three views keep the receiving node in the same place. A change in influence is visible before the reader decodes the equation. Exact coordinates and the scoring procedure move out of this overview. Restore one worked edge to explain normalization. Do not turn a scoring comparison like Wanda into a universal instruction to draw cells.
+The [head comparison](../learning/cases/head-join/unboxed.png) borrows the aligned structure of the MoCo comparison. All three views keep the receiving node in the same place. The requested head identifiers go above their neighborhoods, leaving the output expression below. This placement is specific to the comparison. Other panels remain untitled by default. A change in influence is visible before the reader decodes the equation. Exact coordinates and the scoring procedure move out of this overview. Restore one worked edge to explain normalization. Do not turn a scoring comparison like Wanda into a universal instruction to draw cells.
 
 ## What can be checked
 

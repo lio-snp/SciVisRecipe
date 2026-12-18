@@ -83,12 +83,12 @@ def loop(ax, x, y, r, weight, color):
 
 def lead(ax):
     """Compare aligned heads. One mathematical join replaces three output routes."""
-    offsets = [[-24,17],[-25,-7],[0,-23],[25,-7],[24,17]]
+    offsets = np.array([[-24,17],[-25,-7],[0,-23],[25,-7],[24,17]])
     for k,x in enumerate([38,118,198]):
-        center = np.array([x, 66])
+        center = np.array([x, 53])
         a = weights[k]
         peak = int(a.argmax())
-        loop(ax, x, 66, 4.4, .48 + 3*a[0], G)
+        loop(ax, center[0], center[1], 4.4, .48 + 3*a[0], G)
         for j,offset in enumerate(offsets, 1):
             end = center + offset
             unit = offset / np.linalg.norm(offset)
@@ -98,9 +98,9 @@ def lead(ax):
                                 fc=color, ec='none', zorder=4))
             if j == peak:
                 label = end + ([9, 0] if j == 3 else unit*9.4)
-                text(ax, *label, str(j+1), 9.2, B)
-        ring(ax,x,66,'1',4.9,solid=True,size=7.2)
-        text(ax,x,26, f"Head {k+1}",9.2)
+                text(ax, label[0], label[1], str(j+1), 9.2, B)
+        ring(ax, center[0], center[1], '1', 4.9, solid=True, size=7.2)
+        text(ax, x, 92, f"Head {k+1}", 9.2)
     text(ax,118,10,r"$h^{\prime}_{1}= u^{(1)}\,\Vert\,u^{(2)}\,\Vert\,u^{(3)}$",13.8)
 
 
