@@ -1,0 +1,54 @@
+{
+  "before_revision": "c956681aef20251fd1183d223770b5c22a52b3f8",
+  "brief_sha256": "debf5e1b4f5fdf03bde2ce0b9a64f4e5cae04546927061f9007c115464ec0826",
+  "before": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "reverse-coupling"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Incomplete or invalid samples ('pilot_out')."
+  }
+}

@@ -1,0 +1,1 @@
+Synthetic displays on one clock. Empty and filled circles show levels immediately before and after each report. Vertical strokes mark corrections. Each connecting path follows the supplied piecewise linear model, including its interior samples.

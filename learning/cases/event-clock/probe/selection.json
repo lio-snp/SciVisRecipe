@@ -1,0 +1,54 @@
+{
+  "before_revision": "c956681aef20251fd1183d223770b5c22a52b3f8",
+  "brief_sha256": "421ec67c904143d6bb815e97dcb23908971b28077e279a7bf3a746465c53423d",
+  "before": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "event-clock"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Missing within-interval state."
+  }
+}

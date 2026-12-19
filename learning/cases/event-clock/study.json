@@ -1,0 +1,272 @@
+{
+  "revision": "c956681aef20251fd1183d223770b5c22a52b3f8",
+  "holdouts": [
+    "Latent ODE",
+    "Neural Ordinary",
+    "Real NVP",
+    "RealNVP",
+    "1907.03907",
+    "1605.08803",
+    "depth-contrast",
+    "shared-context",
+    "causal-path",
+    "head-join"
+  ],
+  "source": {
+    "locator": "Latent ODEs for Irregularly-Sampled Time Series, arXiv 1907.03907v1 Fig 1 p1",
+    "original_sha256": "c96b987ad0669927f130fdfb879b2ceaee2f3eb5aff877157120c8a481e2c347"
+  },
+  "status": "Synthetic study. Model review only. Private artwork stays outside the library.",
+  "intent": {
+    "reader_task": "Distinguish evolution during elapsed time from an immediate response at an observation. Which models show both, and what does each do through the long silence?",
+    "invariant": "All four models share the same initial three-component state, time scale and observation times 1.6, 2.9 and 8.1. The three resetting models also share the supplied post-event states.",
+    "change": "Standard RNN holds then jumps. RNN-Decay decays towards zero then jumps. Neural ODE flows continuously through every event. ODE-RNN follows smooth dynamics between jumps.",
+    "false_reading": "The three curves are coordinates of one hidden state, not trials or uncertainty. An observation need not cause a jump, and a long interval without observations need not mean a frozen state.",
+    "evidence": "Trace each coordinate from just after 2.9 to just before 8.1 on a common time axis, then inspect its left and right limits at 8.1. Decay and ODE-RNN both evolve and reset. These paths are deterministic synthetic illustrations only.",
+    "secondary": "Allow inspection of the shorter intervals and shared reset destinations without requiring exact value lookup.",
+    "priority": "explain",
+    "unaided": "Stack four thin, matched trajectory plots on a common horizontal time scale. Align three faint vertical event guides with a single observation strip. Preserve the full width of the 2.9 to 8.1 interval. Use consistent colors for the three state coordinates with one shared key. Connect pre- and post-event values vertically only at actual resets and let the Neural ODE curves run through the guides. Identify models directly beside their traces."
+  },
+  "requests": {
+    "E12": {
+      "correspondence": "An independently timed event is a landmark against which to read subsequent dynamics. Here the reader must also resolve the instantaneous reset at that landmark.",
+      "test": "Can an event be located independently of a bend or jump, and can the full elapsed duration of the quiet gap be read across all four trajectories?"
+    },
+    "E09": {
+      "correspondence": "Separate supplied observations from what persists between them. The three state coordinates retain their identities despite sparse sampling and a change of model.",
+      "test": "Can a sparse observation cue remain distinct from the continuously drawn state without implying that hidden values at the event times were measured?"
+    },
+    "E20": {
+      "correspondence": "Compare the shapes of several responses along a common continuous independent variable. Here the models share time and differ in their between-event dynamics.",
+      "test": "Does matching the scales reveal a held level, decay and smooth nonmonotone motion through the same gap without obscuring the event discontinuities?"
+    },
+    "E15": {
+      "correspondence": "A near-miss uses repeated observations across matched traces. Its uncertainty interpretation would be false for our three coordinates.",
+      "test": "Can the repeated timing serve as a common anchor while keeping three equally meaningful state coordinates distinct from a center line and bounds?"
+    }
+  },
+  "routes": {
+    "E20": {
+      "decision": "use",
+      "scope": "composition"
+    },
+    "E15": {
+      "decision": "use",
+      "scope": "detail"
+    },
+    "E09": {
+      "decision": "reject",
+      "scope": "detail"
+    },
+    "E12": {
+      "decision": "reject",
+      "scope": "detail"
+    }
+  },
+  "reverse": {
+    "one": {
+      "alone": "The middle trajectory passes continuously through the guide while the bottom one jumps. Only part of the decaying row remains, and the observation triangles are outside the crop.",
+      "removed": "The full held path remains, but all three evolving paths lose almost the entire long interval.",
+      "verdict": "The paths convey the contrast, but the isolated guides lack independent event markers and some jump strokes obscure one another.",
+      "answers": true
+    },
+    "two": {
+      "alone": "The triangles and dotted guides delimit the same long gap in both plots. The left paths pass through the last guide. The right purple path curves through the gap, terminates below zero and resumes higher at that guide.",
+      "removed": "Hold versus decay remains above. The comparison of uninterrupted flow with resetting flow disappears almost completely.",
+      "verdict": "The paired crop shows both elapsed-time motion and the separate event response while preserving all three coordinates through the gap.",
+      "answers": true
+    },
+    "three": {
+      "alone": "Two coordinate columns independently reveal smooth motion above and jumps below at identical triangles.",
+      "removed": "The entire third coordinate survives. Its smaller jump at the final event still shows a weak version of the comparison, with opposite jump directions no longer visible together.",
+      "verdict": "The separated curves resolve jump direction well, but the cropped comparison splits one state and repeats much of the evidence.",
+      "answers": true
+    }
+  },
+  "A": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "6af0c37738efb76599864849d9f7036ebf35d9148223e3dcee7290ab99a7e618",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "da56756906d3408c1c875fd45383f685422162b90a7d80a136d65b313d5cac77",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "3358e00cf943247cd7267b5fda8da31fffe96d68699f6d9efe08c9f5c2ce3ca8",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "source_sha256": "6a6a57761f7a754ac9bb9a75af4151b9b0c4ad64d4ba43c649838e6b98596fe7"
+  },
+  "B": {
+    "selected": "two",
+    "candidates": {
+      "one": {
+        "pixels": "d3bdffd1611933e438ac8d7b6c5ebefa5a4dfc938864c2f68b7d39d334aa2a0f",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "7217aad0f49e9aac192cbfa4cbf094b911100fe68501fe26f9a4ca314383f801",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "72d79129b7519bf0b7752b3fa7a48ce0db14068fa1dc7267f0696f3f678c379c",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "source_sha256": "4816e4ec8ac9105ea0086f3a2e4f8730d08c8c0e4ed9b9ff8031095cb4d29b8c"
+  },
+  "C": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "0cae53d2032500f53dfa7fd1b1aa613ff826f5a3a3b3f6e84c59a87dca5d27e5",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "TimesNewRomanPSMT"
+        ]
+      },
+      "two": {
+        "pixels": "afdc2c7de7d1a90e6ba3454fbce526c931ef00d86789c01d19a1729214f0074a",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "5925fb94332af923310b705f54a096aa41ca0734be45578fc717129843d901c3",
+        "size": [
+          540,
+          570
+        ],
+        "points": [
+          180.0,
+          190.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "source_sha256": "bcadfb398870720931d38b022a4f0cd2ef23e3131a2b68b82e61d54274636f6a"
+  },
+  "review": {
+    "A": "A1 uses four framed panels and vertical resets. The reader preferred it both times. A2 already used a stack.",
+    "B": "B2 reflows E20 paired sweeps and repeats cues informed by E15. Open and solid limits are a new encoding. The crop loses scales. A already achieved paired comparison.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Four synchronized unframed shape strips, source order, decay zero and serif identifiers.",
+        "cost": "Local amplitude ranges cannot support magnitude claims."
+      },
+      "two": {
+        "change": "Compare common units and show both event limits on a shared clock.",
+        "cost": "Dense hollow and solid marks near zero."
+      },
+      "three": {
+        "change": "Group all methods by coordinate.",
+        "cost": "Overlapping resets and three lookups to reconstruct a state."
+      }
+    },
+    "first_read": "Anonymous B, A, C1, source. The reader favored A for tracing the blue component. B helps for exact sides but markers compete. C1 aligns the clock best. A repeated upward shape in the original may be mistaken for a rule.",
+    "scientific_check": "At 8.1, the second hybrid coordinate goes from 1.0696 to 0.72. The ODE passes through -0.4551 without a jump. Not inferable exactly from a cropped trace. The source shows an illustrative state, not these values.",
+    "gap_to_original": "Preserve the paper’s single clock in a narrow introduction. The new paths overlap more. C1 answers a qualitative question only. C2 is preferable for common magnitudes. The paper uses Nimbus Roman. The private substitute is Times New Roman.",
+    "writeback": "event-clock retains one time coordinate and requires explicit intermediate dynamics.",
+    "new_task_probe": "Matched tank displays have 7 L and 2 L just before hour 7, then both report 9 L. Missing interior evidence blocks drawing.",
+    "exposure": "Two separate fresh design contexts. Coordinator knew the target. A third context received only shuffled anonymous PNGs before its first reading, then caption, source page and numerical check. No code or expected winner. Separate implementation context knew sources but had no designer access.",
+    "limits": "Procedural isolation. Model familiarity possible. The two informed variants had local inspection only. No user approval or physical print. Synthetic evidence only."
+  }
+}

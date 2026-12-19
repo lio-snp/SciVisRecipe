@@ -4,11 +4,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
-    from . import comparison, library
+    from . import bindings, comparison, library
     from .presentation import choose
     from .lineage import NODES, feedback_for
 else:
-    import comparison, library
+    import bindings, comparison, library
     from presentation import choose
     from lineage import NODES, feedback_for
 
@@ -47,7 +47,7 @@ def requirements(pattern, relation):
 def coverage():
     """Keep catalog availability distinct from proof of transfer or acceptance."""
     refs = {r["id"] for r in read("references")["records"] if r["publication_view"]}
-    result = {}
+    result: dict[str, dict] = {}
     for dim in ("perspective", "profile"):
         result[dim] = {}
         for value in VOCAB[dim]:
@@ -199,7 +199,8 @@ def select(task, *, use_feedback=True, diversify=True):
     # Retain all viable alternatives. Promote distinct ways of reading the relationship.
     if diversify:
         seen = set()
-        first, repeat = [], []
+        first: list[dict] = []
+        repeat: list[dict] = []
         for entry in eligible:
             (repeat if entry["perspective"] in seen else first).append(entry)
             seen.add(entry["perspective"])
@@ -235,6 +236,16 @@ def select(task, *, use_feedback=True, diversify=True):
                                             state=proof["state"], evidence_for_claim=False,
                                             feedback=[f for f in lessons if f["inherit"]]))
     if "presentation" in task:
-        result["presentation"] = choose(task, eligible, use_feedback)
+        proposal = choose(task, eligible, use_feedback)
+        if "samples" in task["presentation"]:
+            try:
+                view = bindings.bind(task, eligible)
+            except ValueError as error:
+                proposal["scope"] = f"Withhold the bound drawing. {error}"
+            else:
+                if view:
+                    proposal["views"].append(view)
+                    proposal["scope"] = "Synthetic binding only. Verify the rendered relationships at placement."
+        result["presentation"] = proposal
     result["illustrations"].sort(key=lambda item: not item["accepted_here"])
     return result

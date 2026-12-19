@@ -348,6 +348,20 @@
       "breaks": "A continuous rug can imply measurements in a gap. A wide interval containing a target need not be centered on it. A sample range alone is insufficient to model density.",
       "alternative": "With known inputs but no support values mark only sampled positions on the input axis. For small signed errors keep the absolute view and add an explicitly scaled difference view when space permits. Use coverage statistics only with appropriate evaluation outcomes.",
       "appearance": "Repeat sparse training dots over quiet bands. Allow a thin distinct center trace when it has its own reading. Keep the same physical scale if distance is compared. Keep a single row for shape. For unresolved small spreads compare a second, clearly labeled half-width axis. Use logarithms only for positive values and a multiplicative question. Keep method labels close when names would otherwise be hard to recover."
+    },
+    "event-clock": {
+      "problem": "Locate changes attributable to a report separately from evolution in the quiet gap.",
+      "requires": "The same irregular clock, both event limits, commensurate scales and an explicit model path inside every interval.",
+      "breaks": "Joining isolated readings invents off-clock behavior. Uniform spacing hides elapsed time. Changed units break amplitude comparisons.",
+      "alternative": "With readings alone, show discrete marks at the observation times and leave gaps empty.",
+      "appearance": "Align compact strips on real times with one vertical scale. Distinguish before and after by open and solid endpoints. Use short direct model names."
+    },
+    "reverse-coupling": {
+      "problem": "Follow the unchanged component to both operators and recover the second value without a saved gain or offset.",
+      "requires": "A preserved first value, deterministic settings computed solely from that value, strictly positive gain and a scale followed by an offset.",
+      "breaks": "Zero gain destroys information. A changed pilot or a hidden dependency invalidates this recovery. Undoing scale first also changes the offset.",
+      "alternative": "When settings must be transmitted, draw a separate side channel. For a scalar identity with no dependencies keep the equation alone.",
+      "appearance": "Branch twice from the unchanged value. Bind each incoming setting to its operation and traverse the return path in reverse order."
     }
   },
   "examples": {
@@ -380,6 +394,18 @@
       "image": "learning/cases/support-distance/A/figure.png",
       "reading": "Where does an uncertainty envelope expand as a response leaves the sampled region, and does its center still track the known curve?",
       "rendered_example": "An independent synthetic design pairs matched response axes with log half-width and direct method labels. A reader preferred this for small contrasts. The paper instead uses four full-height plots, changes the last scale and identifies configurations in its caption."
+    },
+    "event-clock": {
+      "reference": "irregular-state",
+      "reading": "If two displays agree at every report, how can their behavior in the quiet gaps differ?",
+      "rendered_example": "Synthetic tank estimates share uneven report times. Compare the two approaches to the same correction at hour seven.",
+      "image": "learning/cases/event-clock/probe/figure.png"
+    },
+    "reverse-coupling": {
+      "reference": "affine-pair",
+      "reading": "Which retained reading lets a receiver undo two dependent operations in the correct order?",
+      "rendered_example": "A synthetic pilot controls the gain and offset on the signal. The receiver recomputes them from the transmitted pilot.",
+      "image": "learning/cases/reverse-coupling/probe/figure.png"
     }
   }
 }

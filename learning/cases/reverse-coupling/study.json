@@ -1,0 +1,270 @@
+{
+  "revision": "c956681aef20251fd1183d223770b5c22a52b3f8",
+  "holdouts": [
+    "Latent ODE",
+    "Neural Ordinary",
+    "Real NVP",
+    "RealNVP",
+    "1907.03907",
+    "1605.08803",
+    "depth-contrast",
+    "shared-context",
+    "causal-path",
+    "head-join"
+  ],
+  "source": {
+    "locator": "Density Estimation Using Real NVP, arXiv 1605.08803v3 Fig 2 p4",
+    "original_sha256": "473f2e2aa09f0482f79e74b52a42ed5ef3974d42f5e948b528eb5599fcae3da3"
+  },
+  "status": "Synthetic study. Model review only. Private artwork stays outside the library.",
+  "intent": {
+    "reader_task": "Trace how to recover both inputs from the outputs and identify which known component supplies each scale and shift.",
+    "invariant": "The first component passes through unchanged. Its value c = x1 = y1 lets either direction evaluate the same a = exp(s(c)) > 0 and b = t(c).",
+    "change": "On the second component, multiply by a then add b. Starting from y2, subtract b first and divide by a to recover x2, componentwise for vectors.",
+    "false_reading": "The reader might think decoding needs the unknown x2 to compute the coefficients, or requires solving for the inputs of s and t.",
+    "evidence": "A visible connection from the preserved first component to both pairs of operations establishes availability. Opposite traversal through paired operations establishes cancellation. For the synthetic check, c = 2 gives a = 2 and b = 1, so 3 becomes 6 then 7 and returns through 6 to 3.",
+    "secondary": "Keep the numeric check in the caption or verification notes. Only positivity of the scale and the reused conditioning value are needed inside the scene.",
+    "priority": "explain",
+    "unaided": "Use one reversible circuit with x on the left and y on the right. Put the unchanged first component across the center, with two branches for the positive scale and shift. Align the upper forward route from left to right and the lower inverse route from right to left so multiplication sits above division and addition above subtraction. Connect each coefficient to its own two operations and use the real endpoints and arrowheads to show where tracing begins."
+  },
+  "requests": {
+    "E10": {
+      "correspondence": "A transform can be undone by retaining the information that sets its scale and shift. Here both coefficients are recomputed from the preserved first component.",
+      "test": "Can the reader point to the source of both inverse coefficients without mistaking them for extra saved outputs or statistics extracted from y2?"
+    },
+    "E08": {
+      "correspondence": "A branch preserves part of an earlier object while another branch uses that part to modify a second quantity. The path of the surviving part determines what can be recovered.",
+      "test": "Do the connections distinguish passing the first component through intact from using it as an operand, without suggesting the two components merge into one output?"
+    },
+    "E11": {
+      "correspondence": "Paired subtraction and addition across stages suggest a way to register operations with their undoing in reverse stage order.",
+      "test": "Can a reader trace the reverse route starting at y2 and see that the shift is removed before rescaling, without reading both routes in forward order?"
+    },
+    "E05": {
+      "correspondence": "A near miss is a many-to-one operation on the main path that destroys recoverability. Here the many-to-one functions are confined to a conditioning branch.",
+      "test": "Does the scene make it impossible to confuse evaluating s and t on a known value with trying to invert them to reconstruct a lost value?"
+    }
+  },
+  "routes": {
+    "E10": {
+      "decision": "reject",
+      "scope": "detail"
+    },
+    "E08": {
+      "decision": "reject",
+      "scope": "detail"
+    },
+    "E11": {
+      "decision": "reject",
+      "scope": "detail"
+    },
+    "E05": {
+      "decision": "reject",
+      "scope": "detail"
+    }
+  },
+  "reverse": {
+    "one": {
+      "alone": "The crop retains y1 equal to x1, both coefficient definitions, strict positivity and the complete y2 to x2 route. All inputs required at decoding are visible.",
+      "removed": "Only the multiplication and addition survive. Their incoming coefficient arrows have no visible source, and the inverse route disappears.",
+      "verdict": "Choose this circuit. The focus explains why recovery works and the upper path provides the requested forward check.",
+      "answers": true
+    },
+    "two": {
+      "alone": "The changing coordinate goes from 3 through 6 to 7 and returns while 2 persists. The origin of a and b is missing.",
+      "removed": "The coefficient evaluations at 2 remain, but the transformed component and both operations on it disappear.",
+      "verdict": "A check on one pair cannot establish that the conditioning functions can always be evaluated during recovery.",
+      "answers": false
+    },
+    "three": {
+      "alone": "The algebra recovers x2 by subtracting b and dividing by a. The source of the coefficients and the guarantee that division is valid are outside the crop.",
+      "removed": "The first-component identity and both definitions survive without any equation for x2 or y2.",
+      "verdict": "The derivation is sound, but the focus leaves unexplained why both coefficients are known from the outputs.",
+      "answers": false
+    }
+  },
+  "A": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "2d4c90667e73f300573b9a5fbe451e6dde1cd306adfd88ec5e617e9237c2113b",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "a8143c6f3249f9fd6f87d2c3c8590fe7b3b83ec0d1988cd7a67a4efbdc9ea6ad",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "8f57963bd3746555f5818b49a3501fc0f853d863d7c0cce70c6c7c09226c3702",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "source_sha256": "b3b907c5b398b597726769ce55c39a3f88810378e69db1b4359636eb92227f17"
+  },
+  "B": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "4d8257426ee4d55f466dc3d4707c165a50683c1ed965a248a1521fd2059fa1f8",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "5a98e2b8a62434d2a883f1fcad64ed03552322364dae8c08c94f52f3c048c660",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "a4b6240cf6ac66cf401a75ca9d7924cace94af50266e6daa06079a6eb9c761c5",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "source_sha256": "eb1edb979540ddf435d4d46d0aa93a6de148842ae3b2d4b11edd3c8bd3d04d97"
+  },
+  "C": {
+    "selected": "two",
+    "candidates": {
+      "one": {
+        "pixels": "020b74feaa4fbeb24ccfcc2b6dba2d3986f1e130f8af2dcd306a9701aadebc52",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "two": {
+        "pixels": "108f02f36ef92b1a51f9f10a80f5a54eab76a4fb892e0754c3a892f130baa649",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "448fcb9a4b2726ab2ae6995e7e3020907fd144875f520b984a65f033d0cd540d",
+        "size": [
+          750,
+          372
+        ],
+        "points": [
+          250.0,
+          124.0
+        ],
+        "pdf_faces": [
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "source_sha256": "d067cd49cd1233c0df6ca8f51636f3e0dc51ef8f35ed4e6dbbd778d9b5cd2848"
+  },
+  "review": {
+    "A": "A1 puts paired operations in a loop around shared settings. The reader saw potential recurrence.",
+    "B": "B1 was the initial proposal. Four logic records helped test the problem without contributing a scene. The intermediate expressions improve the recovery trace.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Mirror the up and down dependency graphs with unchanged endpoint locations.",
+        "cost": "Scale shorthand needs its equation and orientation relies on arrows."
+      },
+      "two": {
+        "change": "Align operations across two opposing rows and print the actual gain on both branches.",
+        "cost": "Repetition costs space."
+      },
+      "three": {
+        "change": "Make the shared intermediate the center of a symmetric derivation.",
+        "cost": "The branching dependency disappears and the opposing arrows are less direct."
+      }
+    },
+    "first_read": "Anonymous C1, A, B, source. The reader kept B through both readings. The paper subcaptions resolved direction. The source and C1 need the positive gain definition.",
+    "scientific_check": "Equations 4–5 and 7–8 agree. With first component 2, log-gain ln 2 and offset 1, the changed value follows 3 to 6 to 7 then 7 to 6 to 3. The inverse crop preserves settings but omits the forward pass.",
+    "gap_to_original": "The paper distinguishes variables and operations economically. B spells out positivity. Select C2 for the explicit conditioning links with exponentiation. Only C1 was in the anonymous set.",
+    "writeback": "reverse-coupling requires the receiver to compute both settings from the retained component.",
+    "new_task_probe": "Pilot 3 implies gain 2.5 and offset 6. Check the round trip 8 to 20 to 26 to 20 to 8. Missing received pilot withholds the drawing.",
+    "exposure": "Two separate fresh design contexts. Coordinator knew the target. A third context received only shuffled anonymous PNGs before its first reading, then caption, source page and numerical check. No code or expected winner. Separate implementation context knew sources but had no designer access.",
+    "limits": "Procedural isolation. Model familiarity possible. The two informed variants had local inspection only. No user approval or physical print. Synthetic evidence only."
+  }
+}

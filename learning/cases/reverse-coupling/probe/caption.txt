@@ -1,0 +1,1 @@
+Synthetic dimensionless pilot p and signal x. The transmitter (upper path) scales then shifts x. The receiver (lower path, right to left) recomputes both settings from the transmitted p, subtracts the offset and divides by the gain. Positivity is checked at the supplied pilot only.

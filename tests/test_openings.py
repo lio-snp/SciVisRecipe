@@ -104,7 +104,11 @@ class OpeningTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "knot counts"):
             stacks(**dict(data, knot_counts=[5, 5, 192]))
         total = stacks(**data)[1]["forecast"]
-        self.assertEqual(total, list(map(sum, zip(*data["contributions"]))))
+        # Python and NumPy may accumulate the same stack in different orders.
+        expected = list(map(sum, zip(*data["contributions"])))
+        self.assertEqual(len(total), len(expected))
+        for actual, value in zip(total, expected):
+            self.assertAlmostEqual(actual, value, delta=1e-14)
 
     def test_causal_reach_preserves_gaps_and_stops_at_padding(self):
         from importlib import import_module

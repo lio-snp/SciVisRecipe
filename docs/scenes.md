@@ -15,6 +15,26 @@ An opening can introduce an unfamiliar coordinate system, show the task's missin
 
 These declarations describe available quantities. The existing inputs, material, role, placement, evidence and component checks still apply. Free-text search supplies precedents only. The drawing command accepts a single supported view and its matching data. Use a separate output directory. Check the rendering, application limits and external caption before use. Document substitutions for small type, irregular time samples, a changing scene or a different network. Do not carry over a method label that implies training when only a target was simulated.
 
+## Bind a new synthetic example
+
+Start with the reading, then inspect the available evidence. Use `find.py --query` to compare questions before requesting an example. A question alone cannot supply a trajectory or a missing signal. Pass the measured or simulated quantities through the normal task selection process. The following renderers support explicit synthetic constructions only.
+
+| Reader question | Required evidence in the brief | What earns space |
+| --- | --- | --- |
+| Do equal reports imply equal behavior in silence? | [Matched records](../learning/cases/event-clock/probe/brief.json) with irregular report times, both limits, interior samples and a piecewise linear rule. | Keep a shared clock and scale. Compare an explicit hold with a moving estimate. Leave gaps in a log of isolated values. |
+| Can the receiver recover the original amplitude? | [Retained channel](../learning/cases/reverse-coupling/probe/brief.json), both settings as functions of it and the applied order. | Show the branch from the available input twice. Reverse the operation order and check the round trip. A changed pilot invalidates this explanation. |
+
+Use a fresh output folder. The example IDs occur in the catalog, never as choices in the input. The same commands work with the other brief. Compare the returned composition with the evidence-bound view and read its limits. The bindings use structured fields and explicit arithmetic. They cannot infer missing assumptions from prose.
+
+```sh
+p=learning/cases/event-clock/probe
+python3 scripts/find.py --task "$p/brief.json" --json
+python3 scripts/transfer.py "$p/brief.json" --out "$(mktemp -d)/proof"
+python3 scripts/find.py --task "$p/missing.json" --json
+```
+
+Inspect the three exports, resolved values and separate caption at single-column width. Check for overlapping event marks, crowding at extreme times or unreadable operands. The state label defaults to Level and can be set with `presentation.samples.state_label`. If there is no supported view, keep the generic plan for reasoning. Do not convert a selection score into permission to draw. See the [timing study](../learning/cases/event-clock/README.md) and [inverse study](../learning/cases/reverse-coupling/README.md) for failed transfers.
+
 ## Decide whether the opening earns space
 
 Read the inventory first. A table can answer a lookup. A diagram that already reveals the missing relation can be cited. If the photograph or paired observation is absent, ask what can still be defended. Use a separate conceptual brief for a limiting case. Never turn an illustrative value into a result.

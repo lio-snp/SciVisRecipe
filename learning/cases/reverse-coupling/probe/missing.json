@@ -1,0 +1,52 @@
+{
+  "claim": "An instrument receiver can recover an input signal from the transmitted pair without saving the transmitter settings.",
+  "prior": "The receiver needs the original signal or two additional calibration fields.",
+  "gap": "Which channel supplies the receiver settings, and what must be undone first to recover the original amplitude?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "model_module",
+    "representation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "id_map"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "A pair of dimensionless pilot and signal readings.",
+    "tension": "Both transmitter settings depend on the pilot. Their order matters.",
+    "basis": "The pilot channel passes through unchanged. The gain is one plus a multiple of the pilot. The offset is a second multiple.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "channel_identity",
+      "gain_from_pilot",
+      "offset_from_pilot",
+      "operation_order"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "node",
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "pilot_in": 3,
+      "signal_in": 8,
+      "gain_slope": 0.5,
+      "offset_slope": 2,
+      "order": [
+        "multiply",
+        "add"
+      ]
+    }
+  }
+}

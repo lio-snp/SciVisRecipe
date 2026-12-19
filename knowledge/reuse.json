@@ -166,6 +166,18 @@
       "transfer": "Track the envelope against distance to observed support with a shared reference scale.",
       "avoid": "Avoid a repeated row of headers over five small plots. Separate sample support from predictive uncertainty.",
       "fingerprint": "4534e28cbc3bb533253c9c4d9b47c82b2263632c3a5a21b7669e0ed1cbc07584"
+    },
+    "event-clock": {
+      "use": "visual",
+      "transfer": "Stack commensurate paths on the actual irregular report clock. Compare the approach to each report with the correction marked by open and filled endpoints.",
+      "avoid": "Withhold connecting segments for isolated observations. Keep the supplied trajectory law, both report limits and interior values. The example does not establish accuracy.",
+      "fingerprint": "44e03c59b46d7a73f6ad7dc45166d79f7a6e2039740e97c962dca6417981dcea"
+    },
+    "reverse-coupling": {
+      "use": "visual",
+      "transfer": "Place the retained channel alongside the signal. Branch from it at each operator and align the reverse operations under their forward counterparts.",
+      "avoid": "Do not silently reuse stored parameters, apply the same order twice or imply a general inverse from a single example. Require the same pilot and a positive gain.",
+      "fingerprint": "d532592a4409a3a7614f19e742def86ae17f638c586c2ee8f8c788247581408b"
     }
   }
 }

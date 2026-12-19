@@ -1,0 +1,12 @@
+{
+  "status": "Synthetic deterministic illustrative scalar pair",
+  "map": [
+    "y1=x1",
+    "y2=x2 * exp(s(x1)) + t(x1)"
+  ],
+  "inverse": [
+    "x1=y1",
+    "x2=(y2-t(y1)) * exp(-s(y1))"
+  ],
+  "check": "x=(2,3), s(2)=ln(2), t(2)=1, y=(2,7). Functions s,t can both be many-to-one. exp(s) is positive."
+}

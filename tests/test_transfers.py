@@ -1,0 +1,131 @@
+"""Regression tests for eligibility and arithmetic, independent of visual review."""
+from copy import deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import discovery, transfer
+from scripts.planning import ROOT, select
+
+
+CASES = ("event-clock", "reverse-coupling")
+
+
+def folder(case):
+    return ROOT / "learning" / "cases" / case / "probe"
+
+
+def brief(case):
+    return json.loads((folder(case) / "brief.json").read_text())
+
+
+def views(task):
+    return select(task).get("presentation", {}).get("views", [])
+
+
+class TransferTests(unittest.TestCase):
+    def test_owner_entry_preserves_compositions_and_exposes_reviewed_art(self):
+        for key in CASES:
+            root = folder(key)
+            record = json.loads((root / "selection.json").read_text())
+            self.assertEqual(record["before"]["views"], [])
+            self.assertEqual(sha256((root / "brief.json").read_bytes()).hexdigest(), record["brief_sha256"])
+            for name, state in (("brief", "after"), ("missing", "missing")):
+                out = json.loads(subprocess.check_output(
+                    [sys.executable, "scripts/find.py", "--task", root / (name + ".json"), "--json"], cwd=ROOT))
+                options = [{"id": c["id"], "score": c["score"]} for c in out["candidates"]]
+                self.assertEqual(options, record["before"]["candidates"])
+                choices = out["presentation"]["views"]
+                self.assertEqual([v["view"] for v in choices], record[state]["views"])
+                if state == "after":
+                    view, = choices
+                    self.assertEqual(view["via"], options[0]["id"])
+                    inspected = discovery.browse("How is this possible?", [key])["inspect"][key]
+                    self.assertEqual(inspected["image"], view["example"])
+                    self.assertEqual(inspected["reuse"]["use"], "visual")
+                    self.assertTrue(inspected["reuse"]["avoid"])
+                    self.assertNotIn(key, json.dumps(out["task"]))
+                else:
+                    self.assertFalse(choices)
+                    with tempfile.TemporaryDirectory() as tmp:
+                        dest = Path(tmp) / "new"
+                        with self.assertRaises(ValueError):
+                            transfer.render(out["task"], dest)
+                        self.assertFalse(dest.exists())
+
+    def test_no_inference_from_prose_or_missing_observables(self):
+        for key in CASES:
+            task = brief(key)
+            task["claim"] = task["gap"] = task["prior"] = "Unrelated vocabulary"
+            self.assertEqual(views(task)[0]["view"], key)
+            self.assertFalse(views(dict(task, evidence="observed_data")))
+            self.assertFalse(views(dict(task, position="appendix")))
+            spec = task["presentation"]
+            for item in spec["observables"]:
+                changed = deepcopy(task)
+                changed["presentation"]["observables"].remove(item)
+                self.assertFalse(views(changed))
+            del spec["samples"]
+            self.assertFalse(views(task))
+
+    def test_no_invented_limits_or_interpolation(self):
+        task = brief("event-clock")
+        for field in ("before", "after", "inside"):
+            changed = deepcopy(task)
+            del changed["presentation"]["samples"]["models"][1][field]
+            self.assertFalse(views(changed))
+        for change in (dict(trajectory="unknown"), dict(report_times=[0, 2, 4, 6]),
+                       dict(interior_times=[[1], [3, 2, 6], [8, 9]]),
+                       dict(interior_times=[[1], [], [8, 9]])):
+            altered = deepcopy(task)
+            altered["presentation"]["samples"].update(change)
+            self.assertFalse(views(altered))
+        task["presentation"]["samples"]["models"][1]["inside"][1][0] = 5.2
+        self.assertEqual(views(task)[0]["binding"]["models"][1]["inside"][1][0], 5.2)
+
+    def test_recompute_from_the_preserved_channel(self):
+        task = brief("reverse-coupling")
+        for change in (dict(pilot_out=4), dict(gain_slope=-1/3), dict(gain_slope=-1),
+                       dict(gain_slope=float("nan")), dict(offset_slope=0), dict(order=["add", "multiply"])):
+            altered = deepcopy(task)
+            altered["presentation"]["samples"].update(change)
+            self.assertFalse(views(altered))
+        task["presentation"]["samples"].update(pilot_in=2, pilot_out=2, signal_in=5)
+        b = views(task)[0]["binding"]
+        self.assertEqual((b["gain"], b["offset"], b["scaled"], b["signal_out"]), (2, 4, 10, 14))
+        self.assertEqual((b["inverse_gain"], b["inverse_offset"], b["centered"], b["recovered"]),
+                         (2, 4, 10, 5))
+
+    def test_suspended_example_cannot_render(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("scripts.reuse.policy_id", return_value="changed"):
+            for key in CASES:
+                out = Path(tmp) / key
+                with self.assertRaisesRegex(ValueError, "visual review"):
+                    transfer.render(brief(key), out)
+                self.assertFalse(out.exists())
+
+    def test_rebuild_from_selected_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for key in CASES:
+                out = Path(tmp) / key
+                selected = subprocess.check_output(
+                    [sys.executable, "scripts/transfer.py", folder(key) / "brief.json", "--out", out],
+                    cwd=ROOT, text=True)
+                self.assertEqual(selected.strip(), key)
+                record = json.loads((out / "resolved.json").read_text())
+                self.assertEqual(record["binding"], views(brief(key))[0]["binding"])
+                self.assertEqual(record["appearance"]["family"], "academic-default")
+                for ext in ("png", "pdf", "svg"):
+                    self.assertGreater((out / f"figure.{ext}").stat().st_size, 1000)
+                self.assertNotIn(b"DejaVuSans", (out / "figure.pdf").read_bytes())
+                with self.assertRaises(FileExistsError):
+                    transfer.render(brief(key), out)
+
+
+if __name__ == "__main__":
+    unittest.main()

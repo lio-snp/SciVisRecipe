@@ -1,0 +1,124 @@
+{
+  "claim": "Two tank estimators can agree at every level check and still disagree about the level between checks.",
+  "prior": "Matching the logged levels means the displays behave alike.",
+  "gap": "Which display changes while the gauge is offline and which changes only when the gauge reports?",
+  "position": "introduction",
+  "role": "compare_alternatives",
+  "relation": "state_change",
+  "audience": "general",
+  "purpose": "research",
+  "objects": [
+    "time_series",
+    "event",
+    "state"
+  ],
+  "inputs": [
+    "time_index",
+    "clock_alignment",
+    "ordered_states",
+    "shared_frame",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "A tank gauge reports at uneven intervals.",
+    "tension": "Consumption and corrections both change displayed levels.",
+    "basis": "Both synthetic displays record levels on each side of the same report. Piecewise linear segments between reports are supplied by the simulator.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "report_times",
+      "pre_report",
+      "post_report",
+      "between_report_states"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "callout"
+    ],
+    "placement": "single",
+    "samples": {
+      "time_unit": "h",
+      "state_unit": "L",
+      "report_times": [
+        0,
+        2,
+        7,
+        10
+      ],
+      "interior_times": [
+        [
+          1
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "trajectory": "piecewise_linear",
+      "models": [
+        {
+          "name": "Last reading",
+          "before": [
+            9,
+            10,
+            7,
+            9
+          ],
+          "after": [
+            10,
+            7,
+            9,
+            4
+          ],
+          "inside": [
+            [
+              10
+            ],
+            [
+              7,
+              7,
+              7
+            ],
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "name": "Flow estimate",
+          "before": [
+            9,
+            8,
+            2,
+            6
+          ],
+          "after": [
+            10,
+            7,
+            9,
+            4
+          ],
+          "inside": [
+            [
+              9
+            ],
+            [],
+            [
+              8,
+              7
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

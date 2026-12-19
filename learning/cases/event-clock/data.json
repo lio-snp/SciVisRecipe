@@ -1,0 +1,44 @@
+{
+  "status": "Synthetic deterministic, no randomness",
+  "time": [
+    0,
+    1.6,
+    2.9,
+    8.1,
+    10
+  ],
+  "events": [
+    1.6,
+    2.9,
+    8.1
+  ],
+  "initial": [
+    0.75,
+    -0.48,
+    -0.15
+  ],
+  "post_event_states": [
+    [
+      0.31,
+      -0.18,
+      0.28
+    ],
+    [
+      -0.4,
+      0.52,
+      0.11
+    ],
+    [
+      0.45,
+      0.72,
+      -0.1
+    ]
+  ],
+  "models": {
+    "Standard RNN": "hold each state fixed until the next event, then set to supplied post_event_states",
+    "RNN-Decay": "between events multiply last state by exp(-0.72 * elapsed time), set at events as above",
+    "Neural ODE": "Use initial + f(t)-f(0) throughout, no resets at events",
+    "ODE-RNN": "each interval starting at a uses state(a+) + f(t)-f(a), reset at events as above"
+  },
+  "f": "[0.41*sin(1.17*t), 0.38*sin(0.83*t + 1.2), -0.32*cos(1.04*t + 0.2)] with t in radians for trig functions"
+}
