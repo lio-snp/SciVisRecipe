@@ -170,8 +170,8 @@
     "event-clock": {
       "use": "visual",
       "transfer": "Stack commensurate paths on the actual irregular report clock. Compare the approach to each report with the correction marked by open and filled endpoints.",
-      "avoid": "Withhold connecting segments for isolated observations. Keep the supplied trajectory law, both report limits and interior values. The example does not establish accuracy.",
-      "fingerprint": "44e03c59b46d7a73f6ad7dc45166d79f7a6e2039740e97c962dca6417981dcea"
+      "avoid": "Withhold connecting segments for isolated observations. Keep both limits and interior samples. Use the external caption for top and bottom display names when order suffices.",
+      "fingerprint": "66383fbd8a19a299bfb7e099713481d4d5182006a0821cb5e0b6f6277d131274"
     },
     "reverse-coupling": {
       "use": "visual",

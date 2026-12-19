@@ -19,10 +19,9 @@ def traces(fig, d, cfg):
     times = d["report_times"]
     colors = cfg["colors"]
     axes = fig.subplots(2, 1, sharex=True, sharey=True)
-    fig.subplots_adjust(left=.13, right=.97, top=.89, bottom=.19, hspace=.4)
+    fig.subplots_adjust(left=.13, right=.97, top=.965, bottom=.19, hspace=.16)
     for ax, model in zip(axes, d["models"]):
         pre, post = model["before"], model["after"]
-        ax.text(0, 1.06, model["name"], transform=ax.transAxes, va="bottom")
         for t in times:
             ax.axvline(t, color=colors["grid"], lw=.7, ls="--", zorder=0)
         for i, xs in enumerate(d["interior_times"]):
@@ -39,7 +38,9 @@ def traces(fig, d, cfg):
         ax.set_ylabel(f"{d.get('state_label', 'Level')} ({d['state_unit']})")
         ax.tick_params(length=2, pad=2)
     axes[-1].set_xlabel(f"Time ({d['time_unit']})")
-    return ("Synthetic displays on one clock. Empty and filled circles show levels immediately "
+    top, bottom = d["models"]
+    return (f"Synthetic displays on one clock. {top['name']} (top) and {bottom['name']} (bottom) "
+            "share the same reports. Empty and filled circles show levels immediately "
             "before and after each report. Vertical strokes mark corrections. Each connecting "
             "path follows the supplied piecewise linear model, including its interior samples.")
 

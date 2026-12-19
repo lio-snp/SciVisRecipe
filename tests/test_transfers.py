@@ -109,6 +109,23 @@ class TransferTests(unittest.TestCase):
                     transfer.render(brief(key), out)
                 self.assertFalse(out.exists())
 
+    def test_clock_names_belong_to_the_caption_in_display_order(self):
+        from matplotlib.figure import Figure
+        from scripts import first_draw
+
+        data = views(brief("event-clock"))[0]["binding"]
+        data["models"].reverse()
+        fig = Figure()
+        caption = transfer.traces(fig, data, first_draw.packet())
+        upper, lower = (m["name"] for m in data["models"])
+        self.assertIn(f"{upper} (top) and {lower} (bottom)", caption)
+        self.assertEqual(len(fig.axes), 2)
+        for ax in fig.axes:
+            self.assertFalse(ax.get_title())
+            self.assertFalse(ax.texts)
+            self.assertEqual(ax.get_ylabel(), "Level (L)")
+        self.assertEqual(fig.axes[-1].get_xlabel(), "Time (h)")
+
     def test_rebuild_from_selected_binding(self):
         with tempfile.TemporaryDirectory() as tmp:
             for key in CASES:
