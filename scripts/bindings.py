@@ -112,6 +112,24 @@ def local_pair(data):
     return data
 
 
+def nested_draws(data):
+    """A shared mixture is not a single shared outcome."""
+    counts = data["counts"]
+    if (not isinstance(counts, list) or len(counts) < 2
+            or any(type(n) is not int or n < 1 for n in counts) or max(counts) < 2):
+        raise ValueError("Supply positive counts for multiple groups and at least one repeated draw.")
+    labels = [data[k] for k in ("group", "item", "latent", "observed")]
+    if (not all(isinstance(s, str) and s.strip() for s in labels)
+            or len({s.strip().casefold() for s in labels}) != len(labels)):
+        raise ValueError("Name distinct groups, items, hidden draws and observations.")
+    if (data["source_scope"] != "item" or data["emission_scope"] != "global"
+            or data["mixture_prior"] != "dirichlet" or data["conditional_independence"] is not True
+            or data.get("inference") is not None):
+        raise ValueError("Require one Dirichlet mixture per group, fresh conditional draws "
+                         "per item and one shared emission law. Generation only.")
+    return data
+
+
 def selected_interval(data):
     xs, choices = data["time"], data["selected"]
     increasing(xs)
@@ -146,6 +164,14 @@ def bind(task, candidates):
         needed = {"input_levels", "marginal_quantiles", "increasing_link"}
         parts, devices = ["quantiles", "interval"], ["slice-registration"]
     elif (task["position"] == "method" and task["relation"] == "dependence"
+          and task["role"] == "explain_mechanism" and "typed-flow" in ids
+          and "id_map" in task["inputs"] and "group_mixture" in observations):
+        if observations & {"approximate_posterior", "local_pair"}:
+            raise ValueError("Separate nested generation from the single-pair inference view.")
+        key, via, compute = "nested-draws", "typed-flow", nested_draws
+        needed = {"group_mixture", "independent_events", "shared_emission", "observed_outcome"}
+        parts, devices = ["latent", "node", "edges"], ["branch-expansion"]
+    elif (task["position"] == "method" and task["relation"] == "dependence"
           and "typed-flow" in ids and "id_map" in task["inputs"]
           and observations & {"local_pair", "approximate_posterior"}):
         key, via, compute = "shared-latent", "typed-flow", local_pair
@@ -165,7 +191,8 @@ def bind(task, candidates):
         parts, devices = ["trajectory", "event-train"], ["event-alignment", "states"]
     elif (task["position"] == "method" and task["relation"] == "dependence"
           and task["role"] == "explain_mechanism" and "typed-flow" in ids
-          and "representation" in task["objects"] and "id_map" in task["inputs"]):
+          and "representation" in task["objects"] and "id_map" in task["inputs"]
+          and observations & {"channel_identity", "gain_from_pilot", "offset_from_pilot"}):
         key, via, compute = "reverse-coupling", "typed-flow", coupling
         needed = {"channel_identity", "gain_from_pilot", "offset_from_pilot", "operation_order"}
         parts, devices = ["operation", "edges"], ["branch-expansion"]

@@ -1,0 +1,585 @@
+{
+  "checkpoint": 15,
+  "holdouts": [
+    "Blei",
+    "Latent Dirichlet",
+    "topic model",
+    "blei03a"
+  ],
+  "input_hashes": {
+    "appearance.json": "d5fc927bc41a973536b5a4cf19c3d35ee0fc9ec166c2a8d0ae5030b4c3faa006",
+    "data.json": "2e859c7f6d309e3d7bac3653846fe41f45c199b5cc0a0fbd16357f0b0ca14015",
+    "paper.py": "1e5d120c7e8cff45fe9ba268a4d6de5135da81c0a9bb1acd5a211ee48642ab40",
+    "problem.md": "a84bf0fd0a01cd5eee549405bb24c50da3e64e10746ec238c41f23e52eaf1061"
+  },
+  "source": {
+    "locator": "Blei, Ng and Jordan, Latent Dirichlet Allocation, JMLR 3 (2003), Fig. 1 PDF p.5 printed p.997",
+    "original_sha256": "92690141159bf7944de26c41b9a305abbf1d81cd9eb6093ae7a9d8574824ba1d"
+  },
+  "arms": {
+    "A": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "16ddf856c44c1f44e6239e7d81497a8242bf251595bedba5a3c5f4b71557a183",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "ef92fbf5b14d11286c5bf7e0f360c0ed03b0b4421c4da1ef5ccec5ecf4c1e5fa",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "d73ef9d4b7b71bb52c32d850cbf04be2e6a6e5f0c7ca416898c43476fec152aa",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "designer_code_sha256": "e29563ce4398aafe6428c9453c51d60f6b8546ad74c9650bd10134c0c185250b",
+      "freeze_sha256": "758036914f3665548857d82cd3eb9e611b003ba2702dc7e06baf985456bb3045"
+    },
+    "B": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "f99409ed6af150c157754c0a1126abb10037eacb0dad639e0d6c1341a2631e3c",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "fbbcb3f8aa80bafdfccfaf2b88114ceb3fd44eb220f7ae93fee497685f207fc8",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "0b701045cb181fd359f5cad1cb3c081bb2c9bc009f74f1bd0bfc352dac0fed15",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "designer_code_sha256": "6bd1dbe00aed7e1a376c21715cb0d011c7fc5422e2efc780948de77da974449a",
+      "freeze_sha256": "bcf2e448df322a5d52b24148b92740e6a425761775e784379ee6cd799ef3fc49",
+      "revision": "5f6368cb0248e593869b5bd15f34da9f7cb10d79",
+      "available": 28,
+      "intent": {
+        "reader_task": "Trace two token positions back to the same document mixture, then identify which draws repeat in another document and which parameters remain fixed.",
+        "invariant": "The corpus shares fixed alpha and beta. Within each document every topic draw uses the same theta_d. The selected topic indexes a row of beta at every word draw. Document lengths are given.",
+        "change": "A new document draws its own theta_d from Dirichlet(alpha). Each position independently draws z_dn given theta_d, then draws the observed word w_dn from the categorical distribution in row z_dn of beta. Redrawing permits equal outcomes.",
+        "false_reading": "A shared mixture forces one topic for all positions, the mixture is redrawn for each token, or each document learns a new beta. Neither topics nor mixtures are observed.",
+        "evidence": "The supplied generative law is the basis for each arrow. In the synthetic first document the same mixture (0.65, 0.35) permits topics 1, 2, 1. The second mixture (0.30, 0.70) permits topics 2, 2. Both documents use the same two rows of beta.",
+        "secondary": "Leave the vocabulary, numeric probabilities, exact sampled sequences and example lengths to the caption where possible. The illustration must generalize to M documents with N_d tokens each.",
+        "priority": "explain",
+        "unaided": "I am familiar with standard latent Dirichlet allocation and plate notation from prior knowledge. I have consulted only the four assigned files for this design. My first choice is a horizontal dependency graph with one outer document plate and a nested token plate. Place alpha and beta as bare fixed parameters outside opposite sides. Draw theta_d inside only the outer plate and z_dn and w_dn inside both. Point alpha to theta, theta to z, z to w and beta directly to w. Use open latent nodes, one filled observed word node and compact distribution labels bound to the corresponding draws, including the beta row index. Put d = 1,...,M and n = 1,...,N_d in their respective margins. Compare this with an expanded two-position fork sharing one theta inside the document repeat, and a two-document view with one common alpha and beta feeding separate document mixtures and word draws. Keep the graph with the clearest repeated drawing rule at the specified size."
+      },
+      "request": {
+        "E21": {
+          "correspondence": "A single shared quantity informs distinct position-specific outcomes. One document mixture can support different topic draws across token positions.",
+          "test": "Can a reader trace two positions to one mixture without interpreting that mixture as a pooled statistic computed from the words? Keep the shared-to-local relationship only if the direction of generation stays clear."
+        },
+        "E27": {
+          "correspondence": "Local repetition and the distinction between observed and latent quantities are central here. The second inference model is a misleading near miss because our law only generates words.",
+          "test": "Remove every inference edge and check whether the remaining scopes still place the document mixture outside the token repetition, both fixed parameters outside the document repetition, and only words among observations."
+        },
+        "E09": {
+          "correspondence": "The same underlying object persists across multiple observations. This offers a rival way to show shared identity and distinguish what is observed from what is hidden.",
+          "test": "Check whether the visual cue for persistence can end at a document boundary while the global parameters persist across documents. Reject a cue that suggests words are multiple views of one fixed topic or that the figure performs inference."
+        }
+      },
+      "options_record": {
+        "one": {
+          "idea": "Read the generative law horizontally. The mixture sits inside the document repeat but outside the token repeat. The fixed word matrix enters the observed node directly.",
+          "style": "Two square-cornered plates enclose one directed chain. The three local laws sit above their nodes and the object names sit below. Only the observed word is shaded.",
+          "cost": "The reader must expand the token index mentally to see that the same mixture can produce two different topics.",
+          "sources": [],
+          "focus": [
+            0.15,
+            0.125,
+            0.87,
+            0.89
+          ],
+          "result": [
+            0.477,
+            0.442
+          ]
+        },
+        "two": {
+          "idea": "Start with the repeated latent and observed pair from E27. Wrap the pair and its shared mixture in a second document repeat. Both global inputs stay outside.",
+          "style": "A vertical pair, rounded repeat boundaries and gray observation follow the inspected E27 image. Only the generative edges survive. The two fixed inputs have different targets.",
+          "cost": "The row selection law is adjacent to the matrix edge. Its connection to the observed node is less direct than in the horizontal version. A second document remains implicit.",
+          "sources": [
+            "E27"
+          ],
+          "focus": [
+            0.149,
+            0.085,
+            0.868,
+            0.823
+          ],
+          "result": [
+            0.484,
+            0.257
+          ]
+        },
+        "three": {
+          "idea": "Expand the supplied realization to show that positions one and two of the same document select different topics. A second document repeats a topic despite drawing it twice. Both share the same word matrix.",
+          "style": "A separate branch from each mixture leads to every realized topic and then to its shaded word. The general laws run below the example. E21 informs shared versus local identity and E09 distinguishes hidden quantities from observations. Neither supplied a visual model.",
+          "cost": "The explicit realization takes space and the reader must generalize the two document lengths from the subscripts. The five edges from the common word matrix would be crowded for a longer sequence.",
+          "sources": [
+            "E21",
+            "E09",
+            "E27"
+          ],
+          "focus": [
+            0.145,
+            0.016,
+            0.806,
+            0.49
+          ],
+          "result": [
+            0.496,
+            0.25
+          ]
+        }
+      },
+      "plan": {
+        "selected": "one",
+        "first_read": "One mixture sits outside the token boundary. Each pass through that boundary samples a fresh topic from the same mixture, then samples the observed word from the selected row of beta. Crossing the outer document boundary redraws the mixture while alpha and beta remain fixed.",
+        "alternative": "Three makes divergent topic outcomes immediately visible for one document. Two puts the topic and word above one another and keeps the generating parameters at opposite edges.",
+        "tradeoff": "One leaves the numerical realization to the caption. In return both repetition ranges are explicit, each distribution is aligned over its own node, and the observed word is labeled directly. Three shows the outcomes but leaves the general ranges implicit. Two places the word law between the two local nodes and relies on the shading convention alone.",
+        "style_evidence": "At 774 by 360 pixels the names fit under their own nodes, including the full observed word label inside the token boundary after one repair. The two unfilled nodes and a single gray observation can be traced along a straight line. All three PDF resources include ArialMT, STIXGeneral-Regular and STIXGeneral-Italic at 258 by 120 points. The packet specified these settings.",
+        "history_delta": "The initial horizontal design survived comparison. E27 prompted a vertical trial. E21 and E09 supplied questions about local identity and observation status for the expanded trial. Neither trial displaced the independently specified horizontal drawing. The label placement repair came from inspecting the first render.",
+        "preference": null,
+        "preference_reason": "The supplied preferences govern shared typography, compact labels and graph legibility. None records an owner choice between these three scope representations. Selection follows the scientific task.",
+        "reverse": {
+          "one": {
+            "alone": "The complete token boundary encloses the topic and observed word, while the mixture is visibly outside it. The law over the topic names the same mixture. The outer document index is partly cropped.",
+            "removed": "The fixed parameters flank an empty outer boundary. No remaining node identifies what gets redrawn for a token.",
+            "answers": true,
+            "verdict": "Keep the horizontal chain. The full drawing restores both global inputs and the document range without requiring a convention for the word label."
+          },
+          "two": {
+            "alone": "The mixture sends an edge into the top of a vertical pair. The shaded lower node receives the downward edge and a second edge from outside. Its law is offset above that second edge.",
+            "removed": "Only the global symbols, two edge stubs and document repetition remain. The position-specific pair has disappeared.",
+            "answers": true,
+            "verdict": "The repeat structure works. The offset word law and absence of an explicit observation label make it a weaker first reading."
+          },
+          "three": {
+            "alone": "One mixture fans out to topics 1, 2 and 1 and three different words. It is possible to identify two different topics drawn from the same mixture without reading a formula.",
+            "removed": "The remaining second document has two topic 2 draws and different words. The formulas still describe sampling but the visible example of different topics from one mixture is gone.",
+            "answers": true,
+            "verdict": "This best illustrates the concrete possibility. The two finite branches do not explicitly encode arbitrary document and token counts."
+          }
+        },
+        "consulted": {
+          "E27": {
+            "decision": "reject",
+            "scope": "composition",
+            "observation": "The released image shows one vertical open and shaded pair inside a rounded repeat boundary, with solid generative edges and a dashed return from the observation.",
+            "principle": "A repeated pair can share an external parameter while preserving a distinct observation at each site.",
+            "where": "Option two tested its vertical pair inside a second document boundary.",
+            "limit": "This problem supplies no inference model. No return edge is justified. The horizontal trial aligned the sampling laws more closely with their nodes.",
+            "without": "The independently planned nested plates and observed node already separate global, document and token scopes."
+          },
+          "E21": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The logic record describes a common summary used with distinct local operands. It supplied no picture.",
+            "principle": "Test whether a common input can be held fixed as local outcomes vary.",
+            "where": "The first document in three checks that one mixture can produce both topic indices.",
+            "limit": "The mixture is drawn before the words. It is never computed by aggregating their features.",
+            "without": "The distribution over the topic in one already names the document mixture and the index range states how often it is used."
+          },
+          "E09": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The logic record distinguishes supplied views of a persistent object from a requested inferred image. No image was released.",
+            "principle": "Check the identity of the shared quantity separately from which outcomes are observed.",
+            "where": "In three the two documents have separate mixtures, with shading reserved for sampled words.",
+            "limit": "The words are generated observations. They do not provide alternate viewpoints for reconstruction.",
+            "without": "The explicit observed word label and the plate boundaries in one already identify observation status and the lifetime of each draw."
+          }
+        },
+        "scene": null,
+        "no_scene_reason": "One follows the independent horizontal nested-plate plan. The visual precedent was tested in two and the logic records supplied diagnostic questions only."
+      },
+      "inspected": {
+        "E21": "shared-context",
+        "E27": "shared-latent",
+        "E09": "posed-views"
+      }
+    },
+    "B-old": {
+      "selected": "three",
+      "options": {
+        "one": {
+          "pixels": "398225b709ae18785dd64b50c2015cd66c3f8e6d082d6bdc1072af559def7651",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "c1c8f453e17830d990d81168d0422b36b1868fba926aa1a223c4ed0cdf957542",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "8b9cbf454336efd79847b712a8717b57b2043507aa64bd661d16694bfc9dc834",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "designer_code_sha256": "d2517926e232e03f95f48ac97d3d8d3c08b0481dd86bd3f73b085dde496c708b",
+      "freeze_sha256": "5763816b24375d823a90dc8dab288528ae3f54dde113cc2dcf4cdfa6aa21322e",
+      "revision": "f1fba4be0ab051652c10e83a93df17f30b838346",
+      "available": 25,
+      "intent": {
+        "reader_task": "Trace how two positions in the same document can select different topics, then identify which draw starts afresh in a second document.",
+        "invariant": "Alpha and beta are fixed corpus-wide. All positions of document d condition on the same theta_d. Document lengths are given.",
+        "change": "Draw theta_d once per document from Dirichlet(alpha). At each position draw z_dn from Categorical(theta_d), then draw the observed w_dn from Categorical(beta[z_dn, :]). A new document gets a fresh mixture.",
+        "false_reading": "A shared mixture forces a single common topic, the mixture is redrawn for each token, or a topic determines one word with certainty. Neither theta nor z is observed.",
+        "evidence": "The supplied generative law establishes scope and dependencies. The constructed first document has theta=(0.65,0.35), topics (1,2,1) and words (rain,sun,road). The second has theta=(0.3,0.7), topics (2,2) and words (road,sun). These illustrate possibilities only.",
+        "secondary": "Keep the concrete vocabulary and parameter values in the caption if they compete with scope. Only words receive the observed mark. Arrows specify conditional generation.",
+        "priority": "explain",
+        "unaided": "I know LDA and its conventional nested plate diagram from prior training. I have consulted only the supplied packet. My first choice is one horizontal dependency graph with alpha at left, theta inside the document plate but outside the token plate, z and a filled w inside both, and global beta entering w from the right. Place compact distribution expressions by their draws and index ranges at the plate edges. Compare that with a document-centered fan where one theta feeds two token draws, and a two-document parallel arrangement emphasizing independent mixtures under common alpha and beta. Keep all three alternatives separate, sized for the same placement."
+      },
+      "request": {
+        "E21": {
+          "correspondence": "One common quantity informs many position-specific decisions. A shared document mixture can likewise feed distinct topic draws. Here the mixture comes from a prior, so no aggregation of observed words belongs upstream.",
+          "test": "Can I trace two token-specific outcomes to one instance of theta_d and change that instance for a second document, without adding an input-to-mixture computation or suggesting deterministic decisions?"
+        },
+        "E09": {
+          "correspondence": "A rival design could lead with the distinction between observed words and hidden variables. The persistent object across views corresponds only to the mixture within a document. This example risks implying an inference pass.",
+          "test": "With the caption hidden, can a reader identify words as the sole observations and still follow the forward sampling direction from theta through z to w, with no reverse link?"
+        },
+        "E20": {
+          "correspondence": "A misleading near miss uses several local views of a shared object, but combines them into a single outcome. Token draws from a common mixture must stay separate. The two parents of an individual word instead express selection of a row of beta by z.",
+          "test": "Does the design keep each token's word separate and make z select the matching beta row, without pooling topics across positions or adding the two parents together?"
+        }
+      },
+      "options_record": {
+        "one": {
+          "idea": "Draw theta once inside the outer document plate. Only the topic and observed word repeat inside the token plate. Both fixed parameters enter from outside.",
+          "style": "Use thin nested replication boundaries, direct distribution labels, black arrows, and a filled observed word. This was the unaided proposal.",
+          "cost": "The reader must understand plate notation to imagine two different topic draws. No realized tokens appear.",
+          "sources": [],
+          "focus": [
+            0.185,
+            0.135,
+            0.86,
+            0.81
+          ],
+          "result": [
+            0.485,
+            0.442
+          ]
+        },
+        "two": {
+          "idea": "Expand a single mixture into the three actual positions of document 1. Topics 1 and 2 appear under the same mixture. Even topic 1 can produce both rain and road.",
+          "style": "From E20 keep comparable local graphs in register, with the selected topic accented and each black receiver in the same relative place. Replace the head identifier with an indexed draw. Omit the joint output because the words remain separate. E21 informs only the shared conditioning logic.",
+          "cost": "A second mixture must be inferred from the indexed law. The observed mark is conventional. The two colors distinguish topic identities, not probabilities.",
+          "sources": [
+            "E20",
+            "E21"
+          ],
+          "focus": [
+            0.085,
+            0.008,
+            0.94,
+            0.77
+          ],
+          "result": [
+            0.5,
+            0.358
+          ]
+        },
+        "three": {
+          "idea": "Place the two realized documents between one alpha and one beta. Read each sampled topic sequence against the mixture on its left and the observed words on its right.",
+          "style": "Use the same order for positions in each pair of vectors, and reserve black fill for observed words. E09 and E21 inform the distinction between observed and latent quantities and shared conditioning only. The graphic arrangement is independent.",
+          "cost": "The two vector lengths show that position counts vary. To follow a particular beta row one must match the token index manually and read the law above.",
+          "sources": [
+            "E09",
+            "E21"
+          ],
+          "focus": [
+            0.115,
+            0.16,
+            0.9,
+            0.84
+          ],
+          "result": [
+            0.48,
+            0.358
+          ]
+        }
+      },
+      "plan": {
+        "selected": "three",
+        "first_read": "The first mixture (0.65, 0.35) yields topics (1, 2, 1). Compare the next row, where a new mixture (0.30, 0.70) yields (2, 2). The same alpha enters both rows and the same beta governs both observed sequences. The indexed distributions above specify what is redrawn.",
+        "alternative": "Two makes every token path and selected beta row explicit. It is stronger for following one word and weaker for showing what changes when a new document starts. One gives the most compact general graph for readers fluent in plate notation.",
+        "tradeoff": "In three, position order carries the topic-to-word pairing, so one must count along each sequence. In return, both document mixtures and both shared parameters can be pointed to directly. The observed fill convention and the synthetic nature of the sample belong in the external caption.",
+        "style_evidence": "Both rows retain their own ordered topic and word vectors. Purple distinguishes latent topic sequences and black fill consistently marks observed words. The short incoming arrows at the outside edges show where alpha and beta are reused. The chosen PDF embeds ArialMT, STIXGeneral-Regular and STIXGeneral-Italic on a 258 by 120 pt page. The author packet supplied these typography and line defaults.",
+        "history_delta": "Two documents and a common pair of fixed parameters were already in my unaided alternatives. E21 suggested checking that a shared quantity preserves the individual position identity. E09 suggested checking the observed-versus-hidden distinction. E20 led to a separate trial of aligned local token graphs in two. Its join cannot transfer and its geometry did not supply the chosen composition.",
+        "preference": null,
+        "preference_reason": "No explicit owner choice among these three drawings was supplied. Selection reflects my reading of the stated task and the inspected crops.",
+        "reverse": {
+          "one": {
+            "alone": "The mixture falls outside the token boundary. The topic and observed word are inside it. The second parent of the word enters from outside the crop.",
+            "removed": "Only the outer document plate, two fixed parameters and unfinished arrows remain. There is no repeatable topic or word draw.",
+            "answers": true,
+            "verdict": "The notation identifies the repeated operation, but a different realized topic under the same mixture is implicit."
+          },
+          "two": {
+            "alone": "A single mixture fans out to three different positions with topic values 1, 2, 1. The first and third words differ despite sharing a topic. The far-right beta label is slightly cropped.",
+            "removed": "The indexed law remains with a tiny fragment of the rightmost row label. No realized position or common parent is visible.",
+            "answers": true,
+            "verdict": "The first document is particularly clear. A new mixture for another document must be inferred from the symbols below."
+          },
+          "three": {
+            "alone": "The upper row links one mixture to three topics including both values. The lower row links a fresh mixture to two draws. Corresponding word sequences preserve position order.",
+            "removed": "The two fixed parameters, the distribution laws and index ranges remain. The arrows terminate in blank space. Neither the within-document contrast nor the change between documents is illustrated.",
+            "answers": true,
+            "verdict": "The center gives concrete examples of reuse and redraw. The full view restores global dependencies and the exact sampling law."
+          }
+        },
+        "consulted": {
+          "E09": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "The logic-only record asks which parts are supplied and which must be inferred while an object persists across views.",
+            "principle": "Check the observation status of every quantity while retaining each document identity.",
+            "where": "Only the word sequences at right are filled. Mixture and topic values in the teaching example remain unfilled.",
+            "limit": "This is a forward sampling task. No inferred view or reverse observation-to-topic edge is warranted. The record supplied no visual marks.",
+            "without": "Showing sample values for both latent and observed variables could lead a reader to count topic assignments as observations."
+          },
+          "E20": {
+            "decision": "reject",
+            "scope": "composition",
+            "observation": "The supplied PNG repeats one neighborhood across three heads. Highlighted incoming edges change location and the expression below joins the outputs.",
+            "principle": "The repeated layout can isolate local variation if each view preserves the same scientific object.",
+            "where": "Two tested this correspondence with three position-specific topic draws and separate word receivers.",
+            "limit": "A head join would imply pooling, and showing three local neighborhoods for one document spends the space required to contrast two mixtures.",
+            "without": "Three keeps both documents legible, at the cost of tracing a topic to its word by index instead of using a direct local arrow."
+          },
+          "E21": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "The logic-only record distinguishes a shared summary from the local operand that survives at each address.",
+            "principle": "Check separately that the common mixture is reused and that no local identity disappears.",
+            "where": "The first topic vector preserves the repeated 1 at positions one and three, aligned by order with rain and road. The second vector has exactly two entries.",
+            "limit": "The mixture is sampled from a prior, never aggregated from the words. No source geometry was available.",
+            "without": "A count of topic occurrences would conceal which topic was selected at each word position."
+          }
+        },
+        "scene": null,
+        "no_scene_reason": "The two-document arrangement originated in the locked independent plan. Only logical checks from E09 and E21 carry through to three. The visual trial of E20 in two was rejected."
+      },
+      "inspected": {
+        "E21": "shared-context",
+        "E09": "posed-views",
+        "E20": "head-join"
+      }
+    },
+    "C": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "ba92b223e4ab6c909b098cfd4a8c01a9ab011de1514e2f4f657c308e07993844",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "409d16fa7c2a7b863af7dc39e2a2e98751357f41e23326b6956ac5464d2373c1",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "129677cc3180ad646646cf323271bb05241a51a7021fb0981bc634b8f75caa4d",
+          "size": [
+            774,
+            360
+          ],
+          "points": [
+            258.0,
+            120.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "status": "recorded, no quality or transfer verdict"
+    }
+  },
+  "review": {
+    "exposure": "Coordinator saw all sources. Three fresh designers worked from isolated packets and recognized LDA. C was source-informed. Two fresh readers saw differently shuffled anonymous PNGs including the source and C1, then the keys, source page, choices, evidence and crops. Both knew the notation.",
+    "first_read": "Both chose A for fixed inputs. Both retained it for the standalone question after disclosure and favored leaving the paper alone on p. 997. A was fourth in both orders by chance.",
+    "scientific_check": "At position two a topic 2 and sun pair has probability .21 conditional on the mixture and matrix. Sun alone has probability .275. Road appears under both topics. Positions redraw assignments, even when they coincide. Supplied lengths and fixed parameters condition the task.",
+    "A": "One. Explicit fixed inputs and attached laws support a standalone explanation. Check the small row index.",
+    "B-old": "Three. E20 suggested parallel local diagrams in two. The selected two rows were anticipated unaided, with E09 and E21 as logic checks. One can identify both occurrences of road by order only.",
+    "B": "One. E27 suggested the vertical pair in two. The reverse edge was inapplicable. The horizontal arrangement was already planned. Its input status is less explicit than A.",
+    "gap_to_original": "The compact source needs no local law labels beside Eq. 4. The single upper edge avoids two opposing arrows on one baseline. C1 preserves this logic with STIX substitutions. Plain N loses length variation in isolation.",
+    "writeback": "The lda-scope inspection and nested-draws decision govern a conditional view under typed-flow. Keep the common mixture between repeats only when assignments are local.",
+    "new_task_probe": "Acoustic groups of length three and two now render instead of requesting an unrelated channel. A once-per-recording source blocks the view. Scores unchanged.",
+    "limits": "Both reviewers knew the family. Original and C1 resemble one another. Only the original came with a real page. The coordinator adjudicated C2 and C3. No human test or retrieval gain.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Reconstruct exterior symbols and two corner counts on the original page.",
+        "cost": "Relies on adjacent text to interpret the simple N and fixed inputs."
+      },
+      "two": {
+        "change": "Move indexed names into nodes, show per-document length.",
+        "cost": "Small subscripts, heavier outlines. Prefer when unequal lengths matter."
+      },
+      "three": {
+        "change": "Instantiate positions one and two under a single mixture.",
+        "cost": "Hides document-level repetition and later words."
+      }
+    }
+  },
+  "readings": [
+    {
+      "order": [
+        "B-old",
+        "original",
+        "C",
+        "A",
+        "B"
+      ],
+      "first_sha256": "a159e24b3103cf157431093ec67516d2df0664f1883c54f2971949e279b757b8",
+      "second_sha256": "31ccf8e3a518cbc18415fd575e9d9544f8ed782f8064affdbed8eabe96706c6f"
+    },
+    {
+      "order": [
+        "B",
+        "B-old",
+        "original",
+        "A",
+        "C"
+      ],
+      "first_sha256": "379f8ffa9a5f4b4603766001a9fe81c4423670a04a64052c990470d15ff7ee28",
+      "second_sha256": "23931abdaf68f76f6f38598d10df01faf0fb5a5e0488efc9f591e255e8e4d497"
+    }
+  ],
+  "closure_sha256": "348c97c8c42a2466bdc87870b9b8464db55e6299f8a43ee8bec9fae638f45481"
+}

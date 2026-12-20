@@ -1,0 +1,54 @@
+{
+  "before_revision": "5f6368cb0248e593869b5bd15f34da9f7cb10d79",
+  "brief_sha256": "d250220a7ff1bea11176d68df69257dd738c56146723f58dae532c9aa5cbdb28",
+  "before": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Missing observables: channel_identity, gain_from_pilot, offset_from_pilot, operation_order"
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "nested-draws"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Require one Dirichlet mixture per group, fresh conditional draws per item and one shared emission law. Generation only."
+  }
+}

@@ -196,6 +196,12 @@
       "transfer": "Place the independently selected stops on both evaluation traces. Share time and separate physical scales if their intersection has no meaning.",
       "avoid": "Do not infer validation choices from test extrema. Shading marks a decision interval, not uncertainty or a causal effect.",
       "fingerprint": "a9358d010ddd65099396fd9c77b97135e5da0959d72b1101912fb4180b95acae"
+    },
+    "nested-draws": {
+      "use": "visual",
+      "transfer": "Place the group mixture between the boundaries. Keep one assignment and its observed consequence inside both. Global inputs enter only their own targets.",
+      "avoid": "If one assignment governs a whole group, move it outside the inner repeat. A posterior update or correlated draws require other edges.",
+      "fingerprint": "8683b2ae923d8bfdf815d4c7c2b51538243ee90fd173937f1c21c68da2031f9d"
     }
   }
 }

@@ -145,6 +145,36 @@ def plate(fig, d, cfg):
             "Both parameter sets are global. The two laws give separate readings of the pair.")
 
 
+def nested(fig, d, cfg):
+    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
+
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 252), ylim=(0, 117))
+    ax.set_axis_off()
+    ink = cfg["colors"]["ink"]
+    groups = len(d["counts"])
+    extent = "$d=1,2$" if groups == 2 else rf"$d=1,\ldots,{groups}$"
+    for x, y, w, h, label in [
+        (32, 5, 214, 80, extent),
+        (96, 23, 137, 51, r"$n=1,\ldots,N_d$"),
+    ]:
+        ax.add_patch(Rectangle((x, y), w, h, fill=False, ec=ink, lw=.6))
+        ax.text(x+w-5, y+3, label, ha="right", va="bottom", fontsize=9)
+    for x, label, fill in [(64, r"$\theta_d$", "paper"), (128, "$z_{dn}$", "paper"),
+                           (196, "$x_{dn}$", "grid")]:
+        ax.add_patch(Circle((x, 54), 13, fc=cfg["colors"][fill], ec=ink, lw=.75))
+        ax.text(x, 54, label, va="center", ha="center", fontsize=12)
+    for x, y, label in [(12, 54, r"$\alpha$"), (149, 104, r"$\beta$")]:
+        ax.text(x, y, label, va="center", ha="center", fontsize=13)
+    for start, end in [((19, 54), (51, 54)), ((77, 54), (115, 54)),
+                       ((141, 54), (183, 54)), ((155, 98), (187, 63.5))]:
+        ax.add_patch(FancyArrowPatch(start, end, **paper.arrow(cfg)))
+    counts = ", ".join(map(str, d["counts"]))
+    return (f"Synthetic model, conditional on counts ({counts}) in group order. "
+            f"Each {d['group']} d draws one mixture θ from Dirichlet(α). Each {d['item']} n "
+            f"independently draws a {d['latent']} z given that mixture. Row z of the shared "
+            f"matrix β generates the observed {d['observed']} x (shaded). Repeated draws may agree.")
+
+
 def window(fig, d, cfg):
     axes = registered_axes(fig)
     c = cfg["colors"]
@@ -167,7 +197,7 @@ def render(task, out):
     views = proposal.get("views", [])
     artists = {"event-clock": (traces, 184), "reverse-coupling": (circuit, 152),
                "linked-quantiles": (response, 184), "shared-latent": (plate, 130),
-               "decision-window": (window, 184)}
+               "decision-window": (window, 184), "nested-draws": (nested, 117)}
     if (result["action"] != "propose" or len(views) != 1 or views[0]["view"] not in artists):
         raise ValueError("No unique supported drawing. " + proposal.get("scope", result["reason"]))
     view = views[0]

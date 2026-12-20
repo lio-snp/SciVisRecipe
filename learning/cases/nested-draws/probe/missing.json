@@ -1,0 +1,57 @@
+{
+  "claim": "One source generates every sound within a recording.",
+  "prior": "One fixed mixture means all sounds in a recording come from one source.",
+  "gap": "Can a single source explain multiple sound classes?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "graph",
+    "representation",
+    "sample"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "id_map"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "Acoustic events in two recordings, with three and two events respectively.",
+    "tension": "Reported classes vary despite one common source.",
+    "basis": "The source is drawn once per recording, with a fresh emission at each event.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "group_mixture",
+      "independent_events",
+      "shared_emission",
+      "observed_outcome"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "node",
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "group": "recording",
+      "item": "event",
+      "latent": "source",
+      "observed": "sound class",
+      "counts": [
+        3,
+        2
+      ],
+      "mixture_prior": "dirichlet",
+      "source_scope": "group",
+      "emission_scope": "global",
+      "conditional_independence": true
+    }
+  }
+}

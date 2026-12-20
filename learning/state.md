@@ -2,6 +2,11 @@
 
 ## Resume here
 
+- **21 December · 16 complete cases. Checkpoints 5, 10 and 15 processed. Next at 20.** [Checkpoint 15](runs/2026-12-21-01.md) · [Two repeat scopes](cases/nested-draws/README.md). One method verification, no new regular case. Both history arms rejected the borrowed compositions. The updated library supplied a useful alternative but no demonstrated advantage over A. Keep the scope check conditional.
+- **Next regular day.** Start with an opener and a method overview from separate, unexposed teams. Retain outstanding work on an empty eligible interval. Exclude Blei, Ng and Jordan's LDA, the paired document task, the acoustic task, their variants and packet checks along with all previous exposures. Try a method where the operation cannot be recognized from standard notation. Check that labels respect the same boundaries as the variables. No new author preference.
+
+### Superseded checkpoint instruction
+
 - **20 December · 16 complete cases. Checkpoint 15 pending.** [Manual daily run](runs/2026-12-20-01.md) · [reading ledger](runs/2026-12-20-reading.md). Checkpoints 5 and 10 processed. Run the dedicated comparison next. Use the pre-change revision f1fba4be0ab051652c10e83a93df17f30b838346 for B-old. Prefer a fresh method question that tests shared versus repeated variables. Freeze A, B-old and B before revealing the target. Exclude all exposed papers and their variants, the actuator, soil and cooling tasks, negative probes and packet checks. Verify the old and new pools differ in the intended evidence after filtering. Never count the checkpoint as another case.
 - The [response](cases/linked-quantiles/README.md), [inference](cases/shared-latent/README.md) and [decision](cases/decision-window/README.md) studies reached the entry point. No owner approval or independent transfer. Keep the occupancy and spatial prediction studies as observations. The empty eligible interval from the previous backlog remains open for a regular day.
 

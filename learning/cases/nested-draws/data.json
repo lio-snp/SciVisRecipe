@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "rule": "One hand-constructed possible realization, no random seed. Two topics and three word types. Topic and position indices start at one.",
+  "alpha": [2, 2],
+  "vocabulary": ["rain", "road", "sun"],
+  "beta": [[0.7,0.2,0.1],[0.1,0.3,0.6]],
+  "documents": [
+    {"theta":[0.65,0.35],"z":[1,2,1],"w":["rain","sun","road"]},
+    {"theta":[0.3,0.7],"z":[2,2],"w":["road","sun"]}
+  ]
+}

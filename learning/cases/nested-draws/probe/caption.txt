@@ -1,0 +1,1 @@
+Synthetic model, conditional on counts (3, 2) in group order. Each recording d draws one mixture θ from Dirichlet(α). Each event n independently draws a source z given that mixture. Row z of the shared matrix β generates the observed sound class x (shaded). Repeated draws may agree.

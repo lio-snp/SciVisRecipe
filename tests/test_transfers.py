@@ -13,7 +13,8 @@ from scripts import discovery, transfer
 from scripts.planning import ROOT, select
 
 
-CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window")
+CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window",
+         "nested-draws")
 
 
 def folder(case):
@@ -95,6 +96,18 @@ class TransferTests(unittest.TestCase):
         bound = views(task)[0]["binding"]
         self.assertEqual(bound["bounds"], [15, 45])
         self.assertEqual(bound["selected"], [45, 15])
+
+    def test_two_repeat_scopes_need_distinct_evidence(self):
+        for change in (dict(source_scope="group"), dict(emission_scope="group"),
+                       dict(conditional_independence=False), dict(counts=[1, True]),
+                       dict(counts=[1, 1]), dict(mixture_prior="fixed"),
+                       dict(observed="source"), dict(inference="approximate")):
+            task = brief("nested-draws")
+            task["presentation"]["samples"].update(change)
+            self.assertFalse(views(task), change)
+        task = brief("nested-draws")
+        task["presentation"]["observables"].append("approximate_posterior")
+        self.assertFalse(views(task))
 
     def test_no_invented_limits_or_interpolation(self):
         task = brief("event-clock")

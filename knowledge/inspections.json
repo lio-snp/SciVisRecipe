@@ -2844,5 +2844,26 @@
     "artwork": "Link only. Third-party artwork rights unverified.",
     "font_family": "unmeasured",
     "font_size_pt": "unmeasured"
+  },
+  "lda-scope": {
+    "paper": "Latent Dirichlet Allocation",
+    "source": "https://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf",
+    "locator": "PDF p. 5, Fig. 1",
+    "pdf_page": 5,
+    "figure": 1,
+    "pdf_sha256": "4667de63545b57d55d6c43e5af6f3429edfaac9472ed9eff68fdf43572735dd9",
+    "role": "Method",
+    "relationship": "How can successive choices differ under one shared mixture, and what resets for the next group?",
+    "composition": "A left-to-right chain crosses the outer boundary before the inner one. A diagonal input from above meets only the final, shaded observation.",
+    "local_detail": "The mixture is in the space between the two boundaries. Only the assignment and observed outcome repeat at each position.",
+    "text": "Variable names sit outside circles. Counts occupy separate lower corners. The paper sets the caption separately and gives the sampling laws in prose.",
+    "transfer": "Place the group mixture between the boundaries. Keep one assignment and its observed consequence inside both. Global inputs enter only their own targets.",
+    "limit": "If one assignment governs a whole group, move it outside the inner repeat. A posterior update or correlated draws require other edges.",
+    "viewed": "2026-12-21",
+    "evidence": "source-inspected",
+    "method": "Opened the paper page and crop and checked graphic boundaries against PDF resources.",
+    "artwork": "Link only. Third-party artwork rights unverified.",
+    "font_family": "Symbol and Times-Italic",
+    "font_size_pt": 11.93
   }
 }

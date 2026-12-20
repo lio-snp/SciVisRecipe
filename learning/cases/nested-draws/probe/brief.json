@@ -1,0 +1,57 @@
+{
+  "claim": "Distinct sound sources can occur within the same recording while their mixture stays fixed.",
+  "prior": "One fixed mixture means all sounds in a recording come from one source.",
+  "gap": "Which quantities are sampled per recording and which change from sound to sound?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "graph",
+    "representation",
+    "sample"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "id_map"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "Acoustic events in two recordings, with three and two events respectively.",
+    "tension": "The same sensor can report different sound classes within one recording.",
+    "basis": "Each recording draws a source mixture from a common Dirichlet prior. Conditional on that mixture every event independently draws a source and emits an observed class from the same source-specific sensor law.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "group_mixture",
+      "independent_events",
+      "shared_emission",
+      "observed_outcome"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "node",
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "group": "recording",
+      "item": "event",
+      "latent": "source",
+      "observed": "sound class",
+      "counts": [
+        3,
+        2
+      ],
+      "mixture_prior": "dirichlet",
+      "source_scope": "item",
+      "emission_scope": "global",
+      "conditional_independence": true
+    }
+  }
+}

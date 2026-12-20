@@ -383,6 +383,13 @@
       "breaks": "Do not infer validation choices from test extrema. Shading marks a decision interval, not uncertainty or a causal effect.",
       "alternative": "With no design selections show ordinary traces without a window. With only two readings report the contrast in prose.",
       "appearance": "Carry a quiet interval through two aligned axes. Mark the same two times in both rows."
+    },
+    "nested-draws": {
+      "problem": "How can successive choices differ under one shared mixture, and what resets for the next group?",
+      "requires": "Known group sizes, a Dirichlet mixture per group, fresh conditionally independent assignments and one fixed emission matrix.",
+      "breaks": "If one assignment governs a whole group, move it outside the inner repeat. A posterior update or correlated draws require other edges.",
+      "alternative": "Expand two draws if the actual change matters. Use a single boundary for only one repeated level.",
+      "appearance": "Reserve shading for observations. Put the fixed emission input above the chain and use distinct indices for unequal group lengths."
     }
   },
   "examples": {
@@ -445,6 +452,12 @@
       "reading": "How do two held-out measures move between decisions made using different criteria?",
       "rendered_example": "Synthetic cooling measurements show opposite directions between two preselected stops. No relative scale factor is needed.",
       "image": "learning/cases/decision-window/probe/figure.png"
+    },
+    "nested-draws": {
+      "reference": "lda-scope",
+      "reading": "How can successive choices differ under one shared mixture, and what resets for the next group?",
+      "rendered_example": "Synthetic recordings of lengths three and two. Each event draws its source anew from the recording mixture and produces a sound class.",
+      "image": "learning/cases/nested-draws/probe/figure.png"
     }
   }
 }
