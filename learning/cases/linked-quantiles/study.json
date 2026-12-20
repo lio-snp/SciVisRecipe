@@ -1,0 +1,392 @@
+{
+  "revision": "f1fba4be0ab051652c10e83a93df17f30b838346",
+  "holdouts": [
+    "1506.02142",
+    "1312.6114",
+    "1706.04599",
+    "Gal and Ghahramani",
+    "Kingma",
+    "Guo et",
+    "support-distance",
+    "event-clock",
+    "reverse-coupling",
+    "depth-contrast",
+    "Auto-Encoding",
+    "Dropout as"
+  ],
+  "excluded_families": [
+    "Deep Residual Learning for Image Recognition",
+    "Density estimation using Real NVP",
+    "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "Latent ODEs for Irregularly-Sampled Time Series",
+    "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles"
+  ],
+  "source": {
+    "locator": "Gal and Ghahramani arXiv:1506.02142v6 Fig.1 PDF p.2",
+    "original_sha256": "16a99f26999a2d495c81851bf00200a1ad049bd4f132daaaf4662c7043e2f922"
+  },
+  "stages": {
+    "A": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "7b3dc1aac9448d4530709588af7d9f7f90d4a79e335c9399750e83eb3d9d9839",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "392062d678563f5814686b43d0e9c48c1f3f4a87d8f42f217f3017ae49070ccc",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "ae949598d74aeac8aef50d1735cad561099927bca5e3cff5875d8b1158be7940",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "receipt": "a59973ff5b00c84246d273ed41bbf149e7c8a64c08fc7b057319e3bd4d910983",
+      "caption_and_choice": "# Choice\n\nI selected **one**. Both views use the same horizontal domain. Find the dot at 4.5 in each view. On the score scale the dot sits halfway up its orange interval. On the probability scale it is at the very top of an interval that reaches almost to zero. This is the contrast I wanted a reader to find without a caption. The two views form one figure and share one caption.\n\n## What changes across the three designs\n\n- **One** follows the transformation from score to probability. Comparing the two lower boundaries reveals that score uncertainty grows well before it becomes conspicuous on the probability scale. Reading across separate axes costs a second lookup of the input. The ribbon does not tell us how probability mass is distributed inside it.\n- **Two** starts with the probability curve and shows the Gaussian score density specifically at the marked input. The area on the negative side is about 6.3% of the marginal distribution. This makes the threshold crossing tangible, but sacrifices the domain-wide change in score dispersion. The two horizontal axes also have different meanings.\n- **Three** aligns the score standard deviation directly over the probability intervals on a shared input axis. It makes the delay between rising score dispersion and visible probability spread easy to locate. The lower whiskers are shown every fifth grid point to keep them distinct. The shallow upper axis loses score location and the whiskers can look like observations.\n\n## Inspection and limits\n\nI inspected the three first PNGs, preserved them with their PDFs and source under `first/`, and made one repair pass. An input label touched the lower edge, and the third option had a malformed axis label and a callout over whiskers. The input symbol now sits in the support bracket. The third view marks the probe on the axis. The second has a direct plug-in label. I inspected all revised PNGs and 108 dpi PDF proofs in `review/`. The final labels clear the frames and the probe remains visible at the reduced scale. All pages measure 486 by 104 points, all PNG exports measure 1458 by 312 pixels at 216 dpi, and all three PDFs contain ArialMT, STIXGeneral-Regular and STIXGeneral-Italic subsets. Rebuild the alternatives with `python3 draw.py`. The two `figure` files are byte copies of option one.\n\nThis is a designer's inspection. No reader test or physical print proof was performed. A narrow band can disappear beneath the point curve. The upper probability endpoint at the probe and the plug-in value are indistinguishable at this scale. The shaded intervals have pointwise meaning only. No dependence across inputs was supplied.\n\n## External caption\n\nSynthetic binary classification example. The brackets mark the fitted input range [−2.65, 2.5]. At each input the score F has a Gaussian marginal with center f and standard deviation s. Left, the score center and central 95% interval. Right, the logistic map g(v) = 1/(1 + exp(−v)) applied to the center and both interval endpoints. Orange segments mark the intervals at x* = 4.5, where f = 13.1 and s = 8.54. The plug-in probability g(f) is approximately 0.999998, while the central 95% interval for g(F) runs from about 0.026 to nearly 1. The plug-in value is the marginal median here. It does not measure classification accuracy or average over score uncertainty."
+    },
+    "B": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "c60dbc0d1301d7b788d1e50d8549a49df24b77899baa007f0a7a0f9d9d0200c6",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "649577490fa20413eb9fbb43c6ea0aae82867918910704570a9b18acfd5ebbe1",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "2945d29df096a20f3b998a44b3a43d562430528a48f91e09369a4146a0072e9e",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "receipt": "d0da2ad8fb1a2dfefc949cc243cca595bea80ae8c2875dddc3fed9d8e8b63254",
+      "caption_and_choice": "## Caption\n\nA confident plug-in probability can conceal score uncertainty in this synthetic binary classification example. The left plot shows Gaussian score marginals and the right plot shows their images under the sigmoid g(v) = 1/(1 + exp(−v)). Curves trace the score center f and plug-in g(f). Shading spans the pointwise fifth to 95th percentiles. At x* = 4.5 the center (circle) remains at 13.1 while the score standard deviation has risen from 0.14 at x = 2.5 to 8.54. The plug-in is 0.999998, yet the fifth percentile (diamond) is 0.279, below the dashed half-probability line. The 95th percentile (square) and the center are visually inseparable on the probability scale.\n\n## Choice\n\nTwo preserves the entire input range twice so that the onset of widening in score space can be compared with its much later appearance on the probability scale. One gives more space to the lower tail but hides the score fan. Three makes sigmoid saturation explicit at the probe and omits the score sweep.\n\n## Recognition\n\nThe isolated right frame still shows the fitted span, threshold, near-one plug-in and low diamond. Removing that frame leaves the spread in scores but loses the visual probability contrast. This was a designer inspection of the supplied masks, without a human reader study.\n\nThe side-by-side scales adapt E17 and the translucent interval treatment adapts E16. E02 informed the unselected sigmoid alternative. E05 was available as a reasoning note only. ArialMT and STIXGeneral were verified in the PDFs. Each exported canvas measures 486 by 104 points, with a 1458 by 312 pixel PNG at 216 dpi. The original and first revision are in drafts. The final key clears the sharp rise and the fitted boundary.\n\n## Limits\n\nThe curves describe marginal quantities. They do not specify joint function draws or a simultaneous band. The plug-in equals the transformed median here and must be distinguished from the mean of the transformed score and classification accuracy. This synthetic construction supplies no empirical performance result. The close transformed values remain mathematically distinct even when they occupy the same pixel."
+    },
+    "C": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "3022ad3eb5d9287801cc9ba9b077bf32549f9df189134e7104153501bae5e781",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "2f893bc74035e47bcaf8e1eded988713a87a1ad8807f46fb96900e06141a9a9d",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "be30fd94d7041f26cc082823f851473cc55d62e7fc7442a8fc4a297b2f930023",
+          "size": [
+            1458,
+            312
+          ],
+          "points": [
+            486.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "receipt": "2ed25ec1300cb6c60c6c6dcd55707f74fe85c2792f0c6f61b08785f3992152bc",
+      "caption_and_choice": "# C2 for percentile reading\n\nUse proof.tex for C1 and run sh proof.sh to vary only the subcaption. Run python3 draw.py here to generate all options and separate score and probability panels for C1 and C2. The axes of C1 reproduce the original limits and clip roughly one fifth of the synthetic upper score tail at the probe. The probability calculation uses the full scores. The independent draws are marginal samples, not function paths. The first lighter cloud was difficult to see at placement. The revision increases opacity and dot area.\n\nC2 caption. Synthetic score (left) and transformed score (right). Dark and pale bands span the central 50 and 90 percent at each input. The black curves show the medians. Gray verticals delimit the fitting region. Red marks the remote probe. The horizontal guides mark the same decision threshold. C3 replaces the left-hand context with a right-side CDF at that probe."
+    }
+  },
+  "intent": {
+    "reader_task": "At x* = 4.5, can the plug-in rule stay near one while plausible values of the class probability fall below one half?",
+    "invariant": "The right plateau holds the central score f at 13.1 from the end of the fitted interval to the probe. The same monotone sigmoid maps the center and every marginal quantile.",
+    "change": "The score standard deviation rises from 0.14 at x = 2.5 to 8.54 at x* = 4.5. The transformed lower tail moves away from the plug-in curve.",
+    "false_reading": "The plug-in is the transformed median here. It would be misleading to read it as the mean probability, classifier accuracy or certainty about the score. Marginal quantiles imply no joint sample paths.",
+    "evidence": "At x* the plug-in is 0.999998 and the fifth percentile of g(F) is 0.2795. The supplied synthetic Gaussian assigns about 6.25% probability to F below zero, equivalently g(F) below one half.",
+    "secondary": "Show both transitions inside the fitted interval and its true endpoints. Leave precision, the tail calculation and the synthetic scope to the caption.",
+    "priority": "explain",
+    "unaided": "Use one wide probability plot over the full domain. Lay a fine dark g(f) curve over a blue pointwise central 90% band for g(F). Mark the fitted span below the axis and leave a little plotting room above one and below zero. At the probe draw a contrasting capped segment from the fifth percentile to the plug-in dot. Place its x* tick directly under it. A faint horizontal half-probability reference makes the lower tail crossing visible under the level upper plateau."
+  },
+  "requested": {
+    "E02": {
+      "correspondence": "At the probe the lower and upper Gaussian quantiles lie equally far from the central score. The sigmoid sends the upper quantile almost onto the plug-in and the lower one below 0.5. This is a local example of a response changing over a sweep.",
+      "test": "Locate the same x* in any score and probability views. Reject the transfer if the figure suggests a symmetric probability interval, or shifts the quantiles along x as if the input were perturbed."
+    },
+    "E16": {
+      "correspondence": "A trace can hug a plateau while an envelope expands far from it. The common input coordinates let the reader compare the plug-in to marginal spread at the same location.",
+      "test": "Hide the caption and compare the segment from x = 2.5 to x* = 4.5. The center must stay visibly flat while the lower edge falls below one half. Reject any encoding that requires invented observations or implies individual sampled trajectories."
+    },
+    "E17": {
+      "correspondence": "A local gap matters more than an aggregate in this task. The interval at the distant input must be legible in the context of its changing width across the domain.",
+      "test": "Remove any auxiliary width display. If the main scene still shows where the lower edge crosses 0.5 and its distance from the plug-in at x*, leave that display out. Reject a comparison of empirical misses because labels are unavailable."
+    },
+    "E05": {
+      "correspondence": "Counterexample. A nearly saturated sigmoid can hide large score differences in the drawn line, but the mathematical map is strictly increasing. Reading only the center discards dispersion before the sigmoid is applied.",
+      "test": "Pass both endpoint scores at the probe through the map. The lower probability is about 0.2795 while the upper is almost one. Reject any merged output symbol that would make these quantiles identical or represent the plug-in as an average."
+    }
+  },
+  "precedents": {
+    "E02": {
+      "name": "surface-first",
+      "references": [
+        "aapb-1",
+        "policy-1"
+      ],
+      "image": "scenes/rim/relief/figure.png",
+      "use": "visual"
+    },
+    "E05": {
+      "name": "local-operation",
+      "references": [
+        "policy-1",
+        "nestor-1"
+      ],
+      "image": null,
+      "use": "logic"
+    },
+    "E16": {
+      "name": "prediction-bands",
+      "references": [
+        "spci-f5"
+      ],
+      "image": "learning/cases/width-at-target/spci/current/prediction-bands/figure.png",
+      "use": "visual"
+    },
+    "E17": {
+      "name": "rolling-pair",
+      "references": [
+        "spci-f4"
+      ],
+      "image": "learning/cases/width-at-target/spci/current/rolling-pair/figure.png",
+      "use": "visual"
+    }
+  },
+  "plan": {
+    "selected": "two",
+    "first_read": "The score interval fans out about a flat center. At the same distant input the plug-in probability still hugs one, yet the fifth percentile falls below one half.",
+    "alternative": "One makes the lower endpoint especially easy to read. Three locates the same score quantiles on the sigmoid and explains the asymmetry at a single input.",
+    "tradeoff": "Two uses half the width for each input sweep, so the probability tail looks narrower. It alone shows the growth in score dispersion over the whole domain with the complete probability scale still legible beside it.",
+    "style_evidence": "The actual PNGs and PDF renders show the fitted endpoints, open space above the plateau, a distinct lower diamond and readable framed keys. The first narrow probability key touched the rising edge. After clarifying the percentile notation and tightening the key, both the transition and the support boundary are unobstructed. PDF faces are ArialMT and STIXGeneral regular and italic, as set by the supplied common defaults.",
+    "history_delta": "The initial drawing used the probability domain alone. E17 prompted the matched pair on native vertical scales. The score-only removal check showed precisely what the second frame supplies. E16 informed how to keep the center visible above a translucent interval. The fitted-span bracket and probe segment were in the original intent.",
+    "preference": null,
+    "preference_reason": "The supplied general preferences guide all three drawings. No prior author choice resolves this particular comparison of Gaussian scores with transformed marginal probabilities.",
+    "reverse": {
+      "one": {
+        "alone": "The probe, its labeled 0.279 endpoint and the upper plateau survive. The full probability ticks and the fitted-span bracket disappear.",
+        "removed": "The transitions through the fitting region remain, with no distant probe or falling right-hand edge.",
+        "answers": true,
+        "verdict": "The local contrast survives, but an independent reading of the probability scale is weaker."
+      },
+      "two": {
+        "alone": "The isolated probability frame retains its full scale, fitted span, point rule, percentile key, probe and lower endpoint well below 0.5.",
+        "removed": "The score fan survives with its median fixed and lower end below zero. The near-one probability and the size of its lower-tail excursion are no longer visible.",
+        "answers": true,
+        "verdict": "The right frame answers the opening question by itself. The left frame supplies the widening uncertainty in the score that the probability plateau obscures."
+      },
+      "three": {
+        "alone": "The circle and diamond at the distant input can be matched to the center and lower quantile on the sigmoid, while the upper quantile stays near one.",
+        "removed": "The plateau, fitted region and legend remain, but both the probe and its mapping disappear.",
+        "answers": true,
+        "verdict": "This is a strong local explanation. The reader must switch horizontal variables, and the growth of score spread before the probe remains implicit."
+      }
+    },
+    "consulted": {
+      "E02": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The cup detail and response surface repeat the same origin, circle and diamond across two coordinate systems.",
+        "principle": "Repeated positions can tie a local operation to a response on a different axis.",
+        "where": "Three tested this by repeating the probe's circle and diamond on a sigmoid section.",
+        "limit": "Switching from input to score makes the reader reconstruct the changing spread elsewhere in the domain.",
+        "without": "Keeping the input axis in both frames permits a direct comparison from the fitted boundary through the probe."
+      },
+      "E05": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic-only note describes a many-to-one operation that discards a sign. No image was provided for this item.",
+        "principle": "Check whether the operation really merges values before sharing a mark.",
+        "where": "The upper quantile and plug-in are visually inseparable in the probability view at this size.",
+        "limit": "The sigmoid remains strictly increasing. An exact equality or a common output node would misstate the mechanism.",
+        "without": "The caption can explain the plotting resolution while the score panel preserves the distinct upper quantile."
+      },
+      "E16": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The two stacked wind-speed plots show the same black observations in front of translucent blue intervals. Open circles identify observations outside a boundary.",
+        "principle": "An interval boundary remains legible behind its reference trace when fill contrast stays modest.",
+        "where": "Both plots put the central trace over a translucent blue interval and use a fine line for the lower edge.",
+        "limit": "There are no observed outcomes or misses here. The marks encode calculated marginal quantities at one input.",
+        "without": "Three nearly coincident lines would make the narrow interval harder to distinguish from additional score functions."
+      },
+      "E17": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "The side-by-side coverage and width plots share a window-end span but use different vertical scales. Only coverage has a horizontal target guide.",
+        "principle": "Hold the horizontal coordinate fixed across two quantities and keep a decision guide on the scale where the reader needs it.",
+        "where": "The equal-width score and probability frames share input limits, fitted span and probe. Only the probability frame has a dashed half-probability guide.",
+        "limit": "These are two deterministic views of the same marginal specifications. No window, competing method, empirical coverage or target is being inferred.",
+        "without": "The single probability plot in one hides the symmetric score spread and how early it begins to grow."
+      }
+    },
+    "scene": {
+      "lead": "E17",
+      "entry": {
+        "source": "Find the common window-end coordinate in the two equal-width frames.",
+        "target": "Find the fitted right endpoint and the same distant input in both frames."
+      },
+      "operation": {
+        "source": "Follow the same method at matched window ends from coverage to width, reading each native scale.",
+        "target": "Read the score center and pointwise quantiles at the probe, then identify their sigmoid images at the same input."
+      },
+      "consequence": {
+        "source": "The width view shows the interval cost at a time when the companion coverage trace dips.",
+        "target": "The probability view shows a lower quantile below one half while the plug-in remains close to one."
+      },
+      "source_box": [
+        0.504,
+        0.074,
+        0.999,
+        0.997
+      ],
+      "target_box": [
+        0.503,
+        0.01,
+        0.999,
+        0.995
+      ],
+      "without_labels": "The shared right-hand slice shows a symmetric fan on the left and a flat upper trace with a deep lower excursion on the right. Axis labels are still necessary to identify the units.",
+      "secondary_home": "The left frame carries the score spread across inputs. The caption gives the sigmoid, quantile values and the reason two transformed marks cannot be resolved."
+    }
+  },
+  "review": {
+    "A": "A1 already paired the levels. Its central 95 percent differs from the 90 percent in B2.",
+    "B": "B2 changed from response alone to a paired native-scale reading via rolling-pair. Prediction-bands informed the translucent layer. The upper square merges with the circle.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Align score and response clouds across the same support and probe.",
+        "cost": "The source score window clips some simulated tails."
+      },
+      "two": {
+        "change": "Keep the paired axes and transform central 50 and 90 percent intervals.",
+        "cost": "Boundaries replace density and tail detail."
+      },
+      "three": {
+        "change": "Give the remote score CDF a dedicated axis.",
+        "cost": "The score trend across all inputs disappears."
+      }
+    },
+    "first_read": "C1, A, B, paper. Reader preferred B in both passes for the corresponding lower endpoint and half threshold. The isolated probability view loses the reason for the spread.",
+    "scientific_check": "At 4.5 f=13.1 and sd=8.54. Logistic center 0.999998. Gaussian probability below zero about 0.0625, while 41 of 560 draws in C1 are negative. Neither quantity measures errors. The original is a sketch.",
+    "gap_to_original": "The original point cloud gives the uncertainty more presence. The synthetic spread grows gradually and shows a left tail as well. Favor C2 for untruncated interval endpoints and avoid interpreting the cloud as paths.",
+    "writeback": "linked-quantiles requires an increasing link and supplied marginal quantiles.",
+    "new_task_probe": "At 8 kPa the median maps to 0.993 and the lower decile to 0.119. Withhold the band without the decile.",
+    "exposure": "Six fresh designer contexts with separate packets. Coordinator saw papers and created the first study reconstruction. Two separate builders saw sources for the other studies. Each new reader received four shuffled art-only PNGs without code or key, then page, choices, evidence and focus tests. See first.md and second.md in the private reader directory.",
+    "limits": "Procedural isolation only. Prior familiarity and artwork cues possible. Synthetic studies. C2 and C3 inspected locally. No physical print or owner verdict."
+  },
+  "anonymous_order": [
+    "x/C/options/one.png",
+    "x/A/figure.png",
+    "x/B/figure.png",
+    "ref/x.png"
+  ],
+  "reader_records": {
+    "first": "7bc32c69afddd66dad3a65295ece66115904d4a14a267819ebfeb40abdde3e64",
+    "second": "2e3548c15878a8508bd2823adda80a95cc321a26661003c4ff09b83496ec52be"
+  }
+}

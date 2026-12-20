@@ -362,6 +362,27 @@
       "breaks": "Zero gain destroys information. A changed pilot or a hidden dependency invalidates this recovery. Undoing scale first also changes the offset.",
       "alternative": "When settings must be transmitted, draw a separate side channel. For a scalar identity with no dependencies keep the equation alone.",
       "appearance": "Branch twice from the unchanged value. Bind each incoming setting to its operation and traverse the return path in reverse order."
+    },
+    "linked-quantiles": {
+      "problem": "Can a saturated central response conceal large uncertainty in the underlying score?",
+      "requires": "Ordered levels and pointwise deciles and median of a dimensionless score. This renderer supports the increasing logistic link.",
+      "breaks": "Mapping the center does not give the expectation. A marginal band supplies neither sample paths nor simultaneous coverage.",
+      "alternative": "If only a center exists, show the point response without a band and request spread evidence.",
+      "appearance": "Align levels vertically in a single column. Keep the median dark and the tails light at both stages."
+    },
+    "shared-latent": {
+      "problem": "Which variables repeat locally when a second model infers the hidden cause of an observation?",
+      "requires": "Independent local pairs, common prior and likelihood parameters, separate approximate estimator and known count.",
+      "breaks": "A posterior approximation is not a deterministic inverse or a causal feedback step. A fixed prior cannot inherit the parameter arrow.",
+      "alternative": "For coupled sites draw the cross-site links. For exact recovery verify invertibility before showing reverse operations.",
+      "appearance": "Shade only the observed variable. Keep the two parameter sets outside the plate and trace inference back to the same latent."
+    },
+    "decision-window": {
+      "problem": "How do two held-out measures move between decisions made using different criteria?",
+      "requires": "Two distinct design selections on a common held-out time grid with paired measures and units.",
+      "breaks": "Do not infer validation choices from test extrema. Shading marks a decision interval, not uncertainty or a causal effect.",
+      "alternative": "With no design selections show ordinary traces without a window. With only two readings report the contrast in prose.",
+      "appearance": "Carry a quiet interval through two aligned axes. Mark the same two times in both rows."
     }
   },
   "examples": {
@@ -406,6 +427,24 @@
       "reading": "Which retained reading lets a receiver undo two dependent operations in the correct order?",
       "rendered_example": "A synthetic pilot controls the gain and offset on the signal. The receiver recomputes them from the transmitted pilot.",
       "image": "learning/cases/reverse-coupling/probe/figure.png"
+    },
+    "linked-quantiles": {
+      "reference": "dropout-link",
+      "reading": "Can a saturated central response conceal large uncertainty in the underlying score?",
+      "rendered_example": "A synthetic valve drive plateaus while its lower decile falls. Opening can be small even at the final input.",
+      "image": "learning/cases/linked-quantiles/probe/figure.png"
+    },
+    "shared-latent": {
+      "reference": "aevb-plate",
+      "reading": "Which variables repeat locally when a second model infers the hidden cause of an observation?",
+      "rendered_example": "A synthetic soil model generates a reading for each core and infers moisture from that same reading.",
+      "image": "learning/cases/shared-latent/probe/figure.png"
+    },
+    "decision-window": {
+      "reference": "validation-stops",
+      "reading": "How do two held-out measures move between decisions made using different criteria?",
+      "rendered_example": "Synthetic cooling measurements show opposite directions between two preselected stops. No relative scale factor is needed.",
+      "image": "learning/cases/decision-window/probe/figure.png"
     }
   }
 }

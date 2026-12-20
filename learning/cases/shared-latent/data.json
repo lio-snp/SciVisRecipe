@@ -1,0 +1,16 @@
+{
+ "synthetic": true,
+ "N": "arbitrary",
+ "example": "i=2 when N is at least 2",
+ "global_parameters": [
+  "theta",
+  "phi"
+ ],
+ "observed": "x_i",
+ "latent": "z_i",
+ "generative": [
+  "p_theta(z_i)",
+  "p_theta(x_i|z_i)"
+ ],
+ "approximation": "q_phi(z_i|x_i)"
+}

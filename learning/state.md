@@ -2,6 +2,11 @@
 
 ## Resume here
 
+- **20 December · 16 complete cases. Checkpoint 15 pending.** [Manual daily run](runs/2026-12-20-01.md) · [reading ledger](runs/2026-12-20-reading.md). Checkpoints 5 and 10 processed. Run the dedicated comparison next. Use the pre-change revision f1fba4be0ab051652c10e83a93df17f30b838346 for B-old. Prefer a fresh method question that tests shared versus repeated variables. Freeze A, B-old and B before revealing the target. Exclude all exposed papers and their variants, the actuator, soil and cooling tasks, negative probes and packet checks. Verify the old and new pools differ in the intended evidence after filtering. Never count the checkpoint as another case.
+- The [response](cases/linked-quantiles/README.md), [inference](cases/shared-latent/README.md) and [decision](cases/decision-window/README.md) studies reached the entry point. No owner approval or independent transfer. Keep the occupancy and spatial prediction studies as observations. The empty eligible interval from the previous backlog remains open for a regular day.
+
+### Earlier resume notes
+
 - **19 December · 13 complete cases.** [Daily results](runs/2026-12-19-01.md) · [sources](runs/2026-12-19-reading.md). Checkpoints 5 and 10 processed. No pending milestone. At 15 queue a dedicated comparison. The [common clock](cases/event-clock/README.md) needs evidence inside each interval. The [inverse](cases/reverse-coupling/README.md) needs the same available setting on receipt. Both now have reviewed visual examples and negative probes. Neither study establishes a benefit from retrieval.
 - Next regular day, start with a different opener and method overview. Reserve a third slot for how a results panel should show an interval with no eligible comparison. Distinguish absent measurements from failed eligibility using the underlying records. Exclude the 19 December sources, their close relatives, the tank and pilot applications, and all packet checks from independent verification. Earlier exclusions still apply.
 
@@ -42,7 +47,7 @@
 
 The [13 December transit exercise](../research/transit-forecast/README.md) connected two SPCI readings to selection and rendering. Exclude the stellar transit task, the sensor replay and hydrology wording probe from independent checks. Neither the case count nor the milestone changed. Use the [integration procedure](../docs/body.md#apply-a-lesson-to-a-new-comparison) for the next source. Track any unimplemented reading and its missing evidence or adapter here.
 
-- Thirteen completed distinct cases — `width-at-target`, `operating-points`, `selection-scope`, `cycle-fold`, `posed-views`, `crop-join`, `window-collapse`, `nested-forecast`, `event-tail`, `shared-context`, `depth-contrast`, `event-clock` and `reverse-coupling`. Count each once even across days.
+- Sixteen completed distinct cases — `width-at-target`, `operating-points`, `selection-scope`, `cycle-fold`, `posed-views`, `crop-join`, `window-collapse`, `nested-forecast`, `event-tail`, `shared-context`, `depth-contrast`, `event-clock`, `reverse-coupling`, `linked-quantiles`, `shared-latent` and `decision-window`. Count each once even across days.
 - **Checkpoint 5 processed** on 16 December after the count rose from 3 to 6. Checkpoint 10 was processed on 18 December after the count reached eleven. The earlier checkpoint comparison adds no case. Prior recognition and ambient context limit attribution. No independent efficacy or owner verdict.
 - Also exclude every paper in the [scale](runs/2026-12-15-scale.md) and [sequence](runs/2026-12-15-sequence.md) ledgers, the three Fig. 1 sources, blind materials, vibration trace, biplane, telescope, land map and related search or negative probes from held-out use.
 - Exposed during learning: SPCI, EnbPI, Adaptive Conformal Inference, Beyond Exchangeability, CopulaCPTS, ConForME and the synthetic crop-yield probe. The case is already related to a prior coverage example. See the dated ledgers for abstract-only screening. Exclude exposed tasks and close variants from independent verification. No held-out evaluation task was spent on 13 December.

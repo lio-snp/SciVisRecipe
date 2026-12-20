@@ -1,4 +1,4 @@
-"""Bind two synthetic examples to actual values after generic composition selection."""
+"""Bind synthetic examples to actual values after generic composition selection."""
 import math
 from typing import TYPE_CHECKING
 
@@ -74,6 +74,63 @@ def coupling(data):
                 centered=centered, recovered=recovered)
 
 
+def increasing(xs):
+    if not isinstance(xs, list):
+        raise ValueError("Supply a numeric grid.")
+    finite(xs)
+    if len(xs) < 3 or any(a >= b for a, b in zip(xs, xs[1:])):
+        raise ValueError("Supply a strictly increasing grid with at least three samples.")
+
+
+def quantile_map(data):
+    xs = data["level"]
+    increasing(xs)
+    if data["link"] != "logistic" or not isinstance(data["unit"], str) or not data["unit"].strip():
+        raise ValueError("This example requires a logistic response and input units.")
+    curves = [data[k] for k in ("q10", "q50", "q90")]
+    for series in curves:
+        finite(series)
+        if not isinstance(series, list) or len(series) != len(xs):
+            raise ValueError("Every level needs all three marginal quantiles.")
+    if any(not lo <= mid <= hi for lo, mid, hi in zip(*curves)):
+        raise ValueError("Quantiles are out of order.")
+
+    def logistic(v):
+        return 1 / (1 + math.exp(-v)) if v >= 0 else math.exp(v) / (1 + math.exp(v))
+
+    return dict(data, mapped=[[logistic(v) for v in series] for series in curves])
+
+
+def local_pair(data):
+    if (type(data["count"]) is not int or data["count"] < 2 or data["independent"] is not True
+            or data["inference"] != "approximate" or data["prior"] != data["likelihood"]
+            or data["prior"] == data["posterior"]):
+        raise ValueError("Require independent pairs, shared generative settings and a distinct estimator.")
+    names = [data[k] for k in ("observed", "latent", "prior", "posterior")]
+    if not all(isinstance(s, str) and s.strip() for s in names) or len(set(names)) != 4:
+        raise ValueError("Distinguish both variables and both parameter sets.")
+    return data
+
+
+def selected_interval(data):
+    xs, choices = data["time"], data["selected"]
+    increasing(xs)
+    finite(choices)
+    if (not isinstance(choices, list) or len(choices) != 2 or choices[0] == choices[1] or any(t not in xs for t in choices)
+            or data["selection_set"] != "design" or data["measurement_set"] != "evaluation"):
+        raise ValueError("Require two distinct design decisions located on the held-out grid.")
+    if (any(not isinstance(data[k], list) or len(data[k]) != 2 for k in ("names", "units"))
+            or not all(isinstance(v, str) and v.strip() for v in
+                       [*data["names"], *data["units"], data["time_unit"]])
+            or data["names"][0] == data["names"][1]):
+        raise ValueError("Name both measures and their units.")
+    for key in ("first", "second"):
+        finite(data[key])
+        if not isinstance(data[key], list) or len(data[key]) != len(xs):
+            raise ValueError("Require paired measurements across the sweep.")
+    return dict(data, bounds=sorted(choices))
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -81,7 +138,26 @@ def bind(task, candidates):
             or "vector" not in spec["materials"]):
         return None
     ids = {c["id"] for c in candidates}
-    if (task["position"] == "introduction" and task["relation"] == "state_change"
+    observations = set(spec.get("observables", []))
+    if (task["position"] == "introduction" and task["relation"] == "transformation"
+            and "operator-map" in ids and "values" in task["inputs"]
+            and "marginal_quantiles" in observations):
+        key, via, compute = "linked-quantiles", "operator-map", quantile_map
+        needed = {"input_levels", "marginal_quantiles", "increasing_link"}
+        parts, devices = ["quantiles", "interval"], ["slice-registration"]
+    elif (task["position"] == "method" and task["relation"] == "dependence"
+          and "typed-flow" in ids and "id_map" in task["inputs"]
+          and observations & {"local_pair", "approximate_posterior"}):
+        key, via, compute = "shared-latent", "typed-flow", local_pair
+        needed = {"local_pair", "generative_factors", "approximate_posterior", "shared_parameters"}
+        parts, devices = ["latent", "node", "edges"], ["branch-expansion"]
+    elif (task["position"] == "analysis" and task["relation"] == "contrast"
+          and "time-alignment" in ids and "metric-profile" in ids
+          and "independent_choices" in observations):
+        key, via, compute = "decision-window", "time-alignment", selected_interval
+        needed = {"evaluation_grid", "paired_metrics", "independent_choices"}
+        parts, devices = ["trajectory", "event-train"], ["linked-event"]
+    elif (task["position"] == "introduction" and task["relation"] == "state_change"
             and task["role"] == "compare_alternatives" and "time-alignment" in ids
             and {"event", "state"} <= set(task["objects"]) and "values" in task["inputs"]):
         key, via, compute = "event-clock", "time-alignment", clock
@@ -95,7 +171,7 @@ def bind(task, candidates):
         parts, devices = ["operation", "edges"], ["branch-expansion"]
     else:
         return None
-    missing = needed - set(spec.get("observables", []))
+    missing = needed - observations
     if missing:
         raise ValueError("Missing observables: " + ", ".join(sorted(missing)))
     try:

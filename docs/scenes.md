@@ -23,8 +23,11 @@ Start with the reading, then inspect the available evidence. Use `find.py --quer
 | --- | --- | --- |
 | Do equal reports imply equal behavior in silence? | [Matched records](../learning/cases/event-clock/probe/brief.json) with irregular report times, both limits, interior samples and a piecewise linear rule. | Keep a shared clock and scale. Compare an explicit hold with a moving estimate. Leave gaps in a log of isolated values. |
 | Can the receiver recover the original amplitude? | [Retained channel](../learning/cases/reverse-coupling/probe/brief.json), both settings as functions of it and the applied order. | Show the branch from the available input twice. Reverse the operation order and check the round trip. A changed pilot invalidates this explanation. |
+| Can a saturated response hide a tail? | [Input levels, marginal quantiles and logistic link](../learning/cases/linked-quantiles/probe/brief.json). | Register the levels. Map both tails as well as the median. Samples at one input do not define a path. |
+| Does inference invert a sensor? | [Independent observations and shared parameters](../learning/cases/shared-latent/probe/brief.json) for the prior, likelihood and approximate estimator. | Put shared settings outside the repeated pair. Read the dashed path separately. A fixed prior needs different edges. |
+| Do the two decision criteria agree? | [Design selections and held-out measurements](../learning/cases/decision-window/probe/brief.json) on the same grid. | Shade the interval on two aligned scales and retain both endpoints. Do not select on evaluation extrema. |
 
-Use a fresh output folder. The example IDs occur in the catalog, never as choices in the input. The same commands work with the other brief. Compare the returned composition with the evidence-bound view and read its limits. The bindings use structured fields and explicit arithmetic. They cannot infer missing assumptions from prose.
+Use a fresh output folder. The example IDs occur in the catalog, never as choices in the input. The same commands work with each brief. Compare the returned composition with the evidence-bound view and read its limits. The bindings use structured fields and explicit arithmetic. They cannot infer missing assumptions from prose.
 
 ```sh
 p=learning/cases/event-clock/probe

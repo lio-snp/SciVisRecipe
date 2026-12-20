@@ -1,0 +1,346 @@
+{
+  "revision": "f1fba4be0ab051652c10e83a93df17f30b838346",
+  "holdouts": [
+    "1506.02142",
+    "1312.6114",
+    "1706.04599",
+    "Gal and Ghahramani",
+    "Kingma",
+    "Guo et",
+    "support-distance",
+    "event-clock",
+    "reverse-coupling",
+    "depth-contrast",
+    "Auto-Encoding",
+    "Dropout as"
+  ],
+  "excluded_families": [
+    "Deep Residual Learning for Image Recognition",
+    "Density estimation using Real NVP",
+    "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "Latent ODEs for Irregularly-Sampled Time Series",
+    "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles"
+  ],
+  "source": {
+    "locator": "Guo et al arXiv:1706.04599v2 Fig.3 PDF p.4",
+    "original_sha256": "989e58257ab28beccbff9ee99303fdd63964f00e0d771f9ea736942f9d09562f"
+  },
+  "stages": {
+    "A": {
+      "selected": "three",
+      "options": {
+        "one": {
+          "pixels": "88ffd560c3335020475458586b98aa72ed7189978d8af091da3508292fea1688",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "541a55c86f7261b71620dde796dd0960e06bd87ea2cb5d9d0da359ee469bd3dd",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "d7ee183bc598d8b2fa7d5dd78d922e7e1434dd8d3fc220ede651193fd98a6d77",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "receipt": "3875d4993bb39ee47cb6e22ef82f5d86a7e9c78103d16535d601facdf4530acb",
+      "caption_and_choice": "# Choice\n\nI selected **three**, a single composite with a common key and aligned epoch axes. Both test scores fall at epoch 375. Over the longer interval from the circle to the square the two scores move in opposite directions. The expanded right column makes the intervening rise, drop and renewed rise in NLL legible in its original units. The left column keeps the much larger early fluctuations in view.\n\n## Alternatives and costs\n\n- **One** gives each 500-epoch history the full width and labels the selected values directly. The small NLL reversal near 375 and the intervening error fluctuations occupy very little height.\n- **Two** puts the relative changes against each metric’s own epoch-258 value on a shared zero line. The two paths diverge clearly after epoch 375. Overlap obscures early differences and the reader must distinguish relative change in error from a percentage-point difference. The reference circle represents both metrics at zero.\n- **Three** keeps the overview and enlarges epochs 250–425 independently for each score. It costs horizontal resolution in the overview. Slopes cannot be compared across columns because both axes change scale. The blue interval defines the extent of the enlargement. It carries no uncertainty information.\n\n## Recognition and checks\n\nWith the caption hidden, the open circles and filled squares identify the same fixed choices across the two rows. The square is lower for error and higher for NLL. Without the key a reader can see this reversal but cannot identify the selection criteria. Dashed guides locate the two scheduled rate changes. They do not establish why either curve moves.\n\nI inspected all three original and all three revised PNGs at 708 × 531 pixels. The repair moved left labels away from the edge and cleared overlapping annotations in two. The original renders and source are in `first/`. Each final PDF uses a 236 × 177 pt page and embedded ArialMT. The assessment is a designer’s visual check. Recognition by independent readers and legibility of a physical print remain untested.\n\nRun `python3 draw.py` beside the four input files to regenerate `options/`. The two files named `figure` are byte copies of option three. Each alternative uses one common key and jointly labeled axes, with no independent subcaptions.\n\n## External manuscript caption\n\nSynthetic test histories for 500 training epochs. The top row shows the percentage of misclassified examples and the bottom row shows mean negative log likelihood (NLL) in nats per example. Lower is better for both. The right column enlarges the shaded interval at left. Dashed lines mark tenfold learning-rate reductions at the start of epochs 250 and 375. The validation NLL minimum selects epoch 258 (circle) and the validation error minimum selects epoch 410 (square), independently of the test traces. The later choice lowers test error from 26.037% to 24.795% but raises test NLL from 1.24177 to 1.46942. NLL briefly falls at epoch 375 before rising again. Validation histories are unavailable. This illustration establishes no causal effect or general performance claim."
+    },
+    "B": {
+      "selected": "three",
+      "options": {
+        "one": {
+          "pixels": "fbd8dd5cb8b116ef7691fbfdc12a07016b8e01c0c2f64b66e13864befbf17c05",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "6322a3d24b5be37da16ba171b825aca7b7c11d2d8e9407729d087d6e0bd23181",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "15f5780ead721eb10588387c427a2d2d21cf7f106d9448b0665b6ff87e46fee9",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "receipt": "1923731cd8dbc4a1d18c1c805371b4d62d89e77ce5421e7552b22d0ec527076f",
+      "caption_and_choice": "# Caption\n\nTest misclassification rate (top) and negative log likelihood (bottom, nats per example) for a synthetic training run. The left column shows all 500 epochs. The right column enlarges the blue rectangles covering epochs 250 through 425. Validation NLL selected epoch 258 (circle) and validation error selected epoch 410 (square), independently of the test traces. Between these choices test error falls from 26.04% to 24.80% while NLL rises from 1.242 to 1.469 nats per example. Both measures dip at epoch 375 before NLL resumes its rise. Dashed lines mark tenfold learning rate reductions at the start of epochs 250 and 375. This illustration does not establish a causal effect.\n\n# Choice\n\nThree preserves the full record and gives the small late changes enough room to be read directly. One is useful for looking up rounded values but compresses the later fluctuations. Two follows the side-by-side views seen in E17. It places the first selection very close to the guide at 250. Only three keeps the identity and unit of each outcome together with the selection key in the isolated comparison.\n\n# Recognition\n\nI inspected the three complete PNGs, the three isolated regions and the three corresponding masks. In the isolated right column of three the square sits below the circle on error and above it on NLL. The temporary improvement in both outcomes around 375 is visible between them. Removing the right column leaves the full trajectories and interval bounds with no way to identify which epochs the validation criteria selected. E14 and E17 were available as images. E06 and E13 were reasoning records only.\n\n# Limits\n\nThe early trajectory is dense in the overview. The dashed lines need a caption to identify the schedule. Validation measurements and counterfactual runs are unavailable. The comparison is a designer inspection of one synthetic case. It supplies no independent evidence about reader recognition, preferences or design effectiveness."
+    },
+    "C": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "d974d25656f5311cf6a4ab4678d3891a936e101abd2b52a748f2759bf7d5581e",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "TimesNewRomanPSMT"
+          ]
+        },
+        "two": {
+          "pixels": "d8ceb7e5a417181299ebc368c54d1297fa36fd6783e0693e55073b058e40ad21",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "4b1d1d3d7ceee8b7e84879d3053fbdd8480f1dabb3f9de84688648ff28e2c26c",
+          "size": [
+            708,
+            531
+          ],
+          "points": [
+            236.0,
+            177.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "receipt": "b8ce67b407b45526f1a7d924d7220f9dbc93cd693e5f8dde485e839b83e05607",
+      "caption_and_choice": "# Synthetic training diagnostic\n\nRun `python3 draw.py` here with NumPy, Matplotlib, Arial and Times New Roman installed. All alternatives use the 500 observations in `data.json` without smoothing or subsampling. Each is one figure. The rows in two share an epoch axis and caption.\n\n## Caption shared by all three\n\nSynthetic test trajectories over 500 epochs. The shaded interval begins at the minimum validation negative log likelihood (NLL, epoch 258) and ends at the minimum validation classification error (epoch 410). These selections were supplied independently of the test traces. Test error falls from 26.037% to 24.795%, while test NLL rises from 1.24177 to 1.46942 nats per example. Neither change is monotone. Both measures dip at epoch 375 and NLL subsequently rises again. The learning rate drops tenfold at the start of epochs 250 and 375. Lower values are preferable within each measure. The illustration contains no validation traces and establishes no causal effect.\n\n## Per-figure caption additions and tradeoffs\n\n1. **One.** Red shows misclassification in percent. Blue shows 20 times test NLL for this synthetic overlay. The multiplier only positions the curves. Their crossing has no scientific meaning.  \n   The single field makes the common step and subsequent separation easy to follow, at the cost of mixing units. The schedule is documented in the caption. The reference study retains its embedded title. Use `bare/one` to omit it.\n2. **Two.** The upper trace shows misclassification in percent and the lower trace shows NLL in nats per example. Dots mark the selected epochs on each test trace. Dashed vertical lines mark the learning-rate changes.  \n   Aligned rows retain the original units and avoid overlap. Shorter axes compress the small fluctuations in error. The two slopes have different units.\n3. **Three.** Each series reports 100 times its fractional change from its own value at epoch 258. The two dots at this baseline coincide. By epoch 410, error is down 4.77% relative to baseline and NLL is up 18.33%. Dashed lines mark learning-rate changes.  \n   The zero line makes opposite directions visible. Original levels require the caption and the early traces overlap. The relative change in error differs from the 1.242 percentage point drop.\n\n## Reference and inspection\n\nI opened the supplied crop of Guo et al., *On Calibration of Modern Neural Networks*, Figure 3, page 4, before drawing. It places noisy red and blue traces on one open frame, with inward ticks, a gray interval, a white key at upper right and a centered title. One preserves these features and extends the vertical ceiling to 47 to show the 46.047% peak. Its new title identifies synthetic data. Neither the numeric multiplier nor the new trajectories are measurements recovered from the paper. No source pixels are included here. Two and three restore the author’s four-sided axes, light key where needed, regular Arial and title-free layout.\n\nI inspected all three 708 × 531 PNGs in each of two passes. The first key in three interrupted the second schedule marker. The shorter key now clears both markers. All series peaks and axis labels fit. One also has a title-free copy checked separately. PDF MediaBoxes and SVG dimensions measure 236 × 177 pt throughout. The first pass is in `drafts/first`. Inspection was on screen, without a printed proof or reader test. No candidate ranking is implied."
+    }
+  },
+  "intent": {
+    "reader_task": "Locate the two epochs selected on validation data and trace how the test outcomes diverge between them. Does the later choice classify more examples correctly while assigning worse probabilities by NLL?",
+    "invariant": "Both test series describe one synthetic run over the same 500 epochs. Each validation criterion selects one fixed checkpoint for both test outcomes. Lower values are better within each metric.",
+    "change": "Moving from the validation NLL choice at 258 to the validation error choice at 410 lowers test error from 26.037% to 24.795% and raises test NLL from 1.24177 to 1.46942 nats per example. Both traces dip at 375 and fluctuate across the interval.",
+    "false_reading": "Avoid implying that the test minima determined the checkpoints, that the tradeoff developed monotonically, that absolute levels across units are comparable, or that the learning rate changes caused the observed shifts.",
+    "evidence": "The supplied synthetic test traces include all 500 observations each. At epochs 374 and 375 error falls from 26.750% to 24.655% and NLL falls from 1.48853 to 1.38980. The supplied validation epochs are independent of these traces. No validation trajectories or causal comparisons are available.",
+    "secondary": "Retain early training fluctuations, the two tenfold learning rate drops at epochs 250 and 375, and follow both outcomes after the later choice through epoch 500.",
+    "priority": "explain",
+    "unaided": "Stack the full unsmoothed test error and NLL curves on vertically aligned epoch axes with separate native units. Give both traces the same dark stroke. At 258 and 410 place contrasting circle and square markers on each curve, keyed once by validation criterion and epoch in the empty upper right of the error plot. Mark 250 and 375 with restrained dashed vertical lines distinct from the checkpoint markers. Put the four measured values near the marked points with short leaders where needed so the small net change in error stays legible. Give the learning rate schedule and synthetic qualification in the caption."
+  },
+  "requested": {
+    "E06": {
+      "correspondence": "Treat epochs 258 and 410 as the same two candidates judged twice. Their ordering reverses when the test criterion changes from error to NLL, even though both metrics prefer smaller values.",
+      "test": "Hide the caption. Can a reader pick the later checkpoint on both traces and recover the opposite winners without comparing heights across different units? Reject any encoding that reassigns identity by rank."
+    },
+    "E13": {
+      "correspondence": "The externally timed learning rate changes belong to the same epoch axis as the observed traces. A checkpoint is a distinct event even when it falls only eight epochs after the first rate drop.",
+      "test": "At final size, check whether the rate change at 250 can be distinguished from the selection at 258 and the drop at 375 can be located on both traces. Reject an event encoding that obscures the local dips or implies a causal delay."
+    },
+    "E17": {
+      "correspondence": "Relate a gain in one outcome to a cost in another at matching times. An endpoint comparison alone loses the joint dip at 375 and the subsequent rise in NLL.",
+      "test": "Cover the endpoint labels. Can a reader trace the changes in both outcomes before and after 375, including the temporary improvement in NLL? Discard a summary view that makes the trajectory appear monotone."
+    },
+    "E14": {
+      "correspondence": "Counterexample. A sweep with a winner chosen from the displayed results could suggest optimizing over test epochs. Here both choices came from validation data outside the displayed traces.",
+      "test": "Reject a running-best envelope, best-so-far highlight or test-minimum marker if it displaces either supplied checkpoint. For instance test NLL at 251 is already lower than at the validation choice of 258. A reader should still select 258."
+    }
+  },
+  "precedents": {
+    "E06": {
+      "name": "paired-order",
+      "references": [
+        "nestor-2",
+        "nestor-5"
+      ],
+      "image": null,
+      "use": "logic"
+    },
+    "E13": {
+      "name": "event-response",
+      "references": [
+        "tide-event"
+      ],
+      "image": null,
+      "use": "logic"
+    },
+    "E14": {
+      "name": "selection-scope",
+      "references": [
+        "smoothadv-f2"
+      ],
+      "image": "learning/cases/selection-scope/current/figure.png",
+      "use": "visual"
+    },
+    "E17": {
+      "name": "rolling-pair",
+      "references": [
+        "spci-f4"
+      ],
+      "image": "learning/cases/width-at-target/spci/current/rolling-pair/figure.png",
+      "use": "visual"
+    }
+  },
+  "plan": {
+    "selected": "three",
+    "first_read": "In the enlarged interval at right, the blue square lies lower than the orange circle for test error and higher for test NLL. The later validation choice improves classification error while worsening log loss. Both outcomes briefly fall together at 375.",
+    "alternative": "One keeps the full horizontal extent for each measure and labels all four checkpoint measurements. Two puts full runs side by side, following the observed E17 arrangement.",
+    "tradeoff": "The narrow left column compresses early fluctuations. The right column earns its width by separating the rate drop at 250 from the choice at 258 and revealing the dip at 375 in both metrics. Rounded values and the schedule belong in the caption.",
+    "style_evidence": "The exported PDFs contain embedded ArialMT and measure 236 by 177 points. The 708 by 531 pixel images show four thin spines per plot, one framed checkpoint key and separate native units. The regular lettering and palette follow the supplied appearance settings. In the first drawing of one, the key touched the frame and the first NLL label crowded the trace. The repaired versions separate them.",
+    "history_delta": "Before lookup I had planned a pair of full-width rows with local numeric labels. E17 prompted the adjacent native scales of two, then its warning about compressed contrasts and the separate timing in E13 suggested enlarging the actual interval in three. The illustrated E17 example itself has no magnifier. The combined overview and detail arrangement was developed here.",
+    "preference": null,
+    "preference_reason": "The supplied defaults inform typography and removal of redundant displays. No prior preference establishes a winner among these three layouts for validation-based checkpoint selection.",
+    "reverse": {
+      "one": {
+        "alone": "Four values and the opposing changes survive, but the crop loses both metric labels and the validation key. It cannot identify which rule chose which point.",
+        "removed": "The surviving key names both choices while their test measurements and the dip at 375 are missing.",
+        "answers": false,
+        "verdict": "Useful for exact values in the full view. The isolated evidence depends on absent identifiers."
+      },
+      "two": {
+        "alone": "Both pairs of marks survive but the left scale and key disappear, and the right label is truncated. The first checkpoint lies almost on the 250 guide.",
+        "removed": "Only the earlier noisy portions, part of each scale and the key remain. No paired outcome can be checked.",
+        "answers": false,
+        "verdict": "The side-by-side view makes the time transfer harder and loses the checkpoint mapping in isolation."
+      },
+      "three": {
+        "alone": "Both native units, the epoch axis, the two selection criteria and both pairs of markers remain visible. The square is lower on error and higher on NLL. Both traces dip together around 375, followed by a renewed rise in NLL.",
+        "removed": "The whole runs and blue bounds survive, but no selected epochs or criterion identities remain. The small joint dip is hard to distinguish.",
+        "answers": true,
+        "verdict": "The enlarged interval independently supports the selection tradeoff and preserves the nonmonotone intermediate changes."
+      }
+    },
+    "consulted": {
+      "E06": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The reasoning record asks whether a paired winner still wins under a different condition. No image was supplied.",
+        "principle": "Identify the same candidate in each comparison, even when its rank changes.",
+        "where": "The right column uses a circle for epoch 258 and a square for 410 in both rows.",
+        "limit": "Only within-row order is meaningful. Percent error and log loss have different units.",
+        "without": "Changing symbols with rank would hide which epoch won each comparison. The initial sketch already fixed identities, so this check confirms that decision."
+      },
+      "E13": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The reasoning record separates a scheduled event from the evolving response and recommends explicit ticks for a compressed difference. No image was supplied.",
+        "principle": "Keep independently known event times separate from observed outcomes.",
+        "where": "Vertical dashed rules at 250 and 375 remain on the enlarged epoch axes. The first checkpoint appears slightly to the right of 250.",
+        "limit": "A learning rate reduction does not identify an exposure duration or establish a causal response.",
+        "without": "A reader could conflate the abrupt step at 250 with the validation choice at 258."
+      },
+      "E14": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The opened reference shows three adjacent sweep plots with a shared family key. The middle and right plots contain separate traces at several settings.",
+        "principle": "A separate view of optimization over alternatives needs evidence that those alternatives were compared under that rule.",
+        "where": "There is no extra best-so-far curve or panel choosing the minimum test outcome.",
+        "limit": "The two choices were supplied independently of the test series. Validation curves are unavailable.",
+        "without": "Leaving out the sweep comparison prevents a test optimum from masquerading as a validation choice. Test NLL at 251 is already lower than at 258."
+      },
+      "E17": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The opened image shows rolling coverage and mean width side by side with equal time extents and separate units. Its written decision note suggests enlarging a compressed contrast.",
+        "principle": "Preserve matched time positions and native units when an early excursion hides a later paired change.",
+        "where": "The two enlarged axes use identical sample bounds from 250 through 425 and independently labeled y ticks. The overview rectangles locate those exact samples.",
+        "limit": "The source has two methods and a target guide. This run has one measured series per outcome and no performance target. Its adjacent layout was tested in two and dropped.",
+        "without": "In the full-scale error trace of one, the two selected values are only a few points apart vertically. Enlargement makes their separation and the surrounding fluctuations visible."
+      }
+    },
+    "scene": null,
+    "no_scene_reason": "Neither released image contains the selected overview and paired enlargement. E17 informed the use of native scales and its written decision rule informed the zoom. The side-by-side metric composition of E17 was tested in two and discarded. E06 and E13 supplied reasoning only."
+  },
+  "review": {
+    "A": "A3 shows detail and context with a shared key identifying rate drops. Its filled region is the zoom domain, not the validation interval.",
+    "B": "B3 uses a stronger endpoint marker and a boxed extent. The paired historical composition was tried and set aside. Its retained matching cues are local. A already offers enlargement.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Keep scaled overlay, validation window and embedded synthetic title.",
+        "cost": "The multiplier changes visual crossings."
+      },
+      "two": {
+        "change": "Register native units and mark both decisions.",
+        "cost": "Two heights must be compared separately."
+      },
+      "three": {
+        "change": "Index both metrics to the earlier epoch.",
+        "cost": "Relative changes hide native units and enlarge early noise."
+      }
+    },
+    "first_read": "C1, A, paper, B. Reader suspected Guo and preferred A twice for context, B for the detail alone. The crop also removes the key, confounding the test.",
+    "scientific_check": "The validation choices are supplied. Between 258 and 410 held-out error falls 1.242 percentage points and loss rises 0.22765 nats. Both dip at 375. The multiplier of 20 is synthetic. The paper gives no factor.",
+    "gap_to_original": "Original compactly exposes separation. Keep the interval and separate scales for checking units. C2 is the local choice among C, not a blind winner.",
+    "writeback": "decision-window requires two held-out traces and distinct externally chosen stops.",
+    "new_task_probe": "Cooling at 15 and 45 minutes uses 2.2 and 4.1 kWh with errors 3.6 and 1.2 K. No window from test minima.",
+    "exposure": "Six fresh designer contexts with separate packets. Coordinator saw papers and created the first study reconstruction. Two separate builders saw sources for the other studies. Each new reader received four shuffled art-only PNGs without code or key, then page, choices, evidence and focus tests. See first.md and second.md in the private reader directory.",
+    "limits": "Procedural isolation only. Prior familiarity and artwork cues possible. Synthetic studies. C2 and C3 inspected locally. No physical print or owner verdict."
+  },
+  "anonymous_order": [
+    "z/C/options/one.png",
+    "z/A/figure.png",
+    "ref/z.png",
+    "z/B/figure.png"
+  ],
+  "reader_records": {
+    "first": "55de5e2099a7fbe95551878c8c68518086a1f0c800a64a8405625d8a210c60c6",
+    "second": "164985e5752708f5a3cbe72d0b5c9470a68346132d3d50c4176f92ed821f5a1a"
+  }
+}

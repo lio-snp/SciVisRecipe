@@ -1,0 +1,1 @@
+Synthetic independent units. Solid edges use theta for the prior on z (Moisture) and the likelihood of x (Reading, shaded). Dashed edges use phi to approximate the posterior given x. Both parameter sets are global. The two laws give separate readings of the pair.

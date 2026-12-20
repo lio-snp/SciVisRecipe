@@ -1,0 +1,357 @@
+{
+  "revision": "f1fba4be0ab051652c10e83a93df17f30b838346",
+  "holdouts": [
+    "1506.02142",
+    "1312.6114",
+    "1706.04599",
+    "Gal and Ghahramani",
+    "Kingma",
+    "Guo et",
+    "support-distance",
+    "event-clock",
+    "reverse-coupling",
+    "depth-contrast",
+    "Auto-Encoding",
+    "Dropout as"
+  ],
+  "excluded_families": [
+    "Deep Residual Learning for Image Recognition",
+    "Density estimation using Real NVP",
+    "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "Latent ODEs for Irregularly-Sampled Time Series",
+    "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles"
+  ],
+  "source": {
+    "locator": "Kingma and Welling arXiv:1312.6114v11 Fig.1 PDF p.2",
+    "original_sha256": "7271e774f918d52bc4dfd4b34f1b118a6fac8e8017eb33e37d1885678cb0fc92"
+  },
+  "stages": {
+    "A": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "f619c4b731680bd41996f5aaef108fe8c4355d0e491d031a8656b8757dd07cc3",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "d5e6e5340ff0d293bd10cfed94452cf4a621f2cb257690e18c70e7fab363df6a",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "c7f66e8674e2dcef2ba7264f719f94fa0bef85841a817f1463caa17e4b1c64c3",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "receipt": "f7b4b9d87a01b52fda99eafe106a1a7e8dc2e3680381561e2ba0f3bbc17c47a5",
+      "caption_and_choice": "# One indexed pair, two directions\n\nI chose **one**. The eye can start with the solid rightward arrow, locate the same filled observation directly below, and read the dashed arrow back toward the latent variable. The two global parameters sit outside a single repetition plate. The boundary encodes independence across items given the parameters. There is no vertical edge between the aligned rows.\n\n## Alternatives and costs\n\n- **One** prioritizes direction. The two appearances of each variable could be mistaken for distinct draws. Alignment, identical notation and fill help, and the caption explicitly identifies the two views.\n- **Two** prioritizes the inference result. Each random variable appears once. The dashed arrow leads to a density expression, making the absence of a return edge especially clear. The reverse direction is less direct because the reader must locate the latent symbol inside that expression.\n- **Three** prioritizes replication. The columns expose what is local to items 1, 2 and N in a schematic large collection. Reading downward can suggest a sequence of three draws, and the reader must detect parameter sharing through the common factor labels. The ellipsis also assumes enough items to omit some.\n\n## Inspection\n\nI inspected the first PNGs and then made one revision. In one, I increased clearance above the prior and separated it from the node. In two, I moved the inference endpoint closer to the density. In three, I balanced the vertical spacing of the three rows. The original files and source are in `first/`. I inspected all revised 462 × 381 PNGs and rasterized each 154 × 127 pt PDF at 96 dpi for a placement preview. At that scale the open and filled nodes, opposing heads and dashed segments in one remain distinguishable. The index line is the smallest type. The proof does not test print reproduction or independent reader recognition. This is a synthetic explanation, without a fit, reported score or evidence of method performance.\n\nRun `python3 draw.py` in this directory to rebuild all three options and copy one as the selected figure. These are mutually exclusive versions of one diagram.\n\n## External manuscript caption\n\nThe two rows show the same latent variable and observation for each independent item \\(i=1,\\ldots,N\\). For example, follow item 2 when \\(N\\ge 2\\). In the upper row, sample \\(z_2\\sim p_\\theta(z)\\), then \\(x_2\\sim p_\\theta(x\\mid z_2)\\). Both factors can depend on \\(\\theta\\). In the lower row, the filled observation \\(x_2\\) conditions the approximate posterior \\(q_\\phi(z_2\\mid x_2)\\) over that same latent variable. Dashed arrows denote inference dependencies and imply neither exact inversion nor a causal feedback loop. The plate repeats the local pair for each item. The distinct parameter sets \\(\\theta\\) and \\(\\phi\\) are shared across items and learned jointly."
+    },
+    "B": {
+      "selected": "three",
+      "options": {
+        "one": {
+          "pixels": "f09fd1880eaf04e760c4c33ac8ec15afe54f51d11be38448d2d2da9f9ce6b165",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "bc1accc9aa188695b58833eaf5aeba8bd99064959f462f8c894defb505088088",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "3ba10a071c4486c16a47f243aa2d7451413d69f56466d88cbb64fcd4b8db0314",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "receipt": "5b86c4185aba8588bb85bc6464d19d1bfe1a8e42d67c2798fc8a605e775b4f8c",
+      "caption_and_choice": "## Caption\n\nTwo views of the same local pair for each of N independent observations. On the left, generation samples the latent $z_i$ from $p_\\theta(z_i)$ and then the observed $x_i$ from $p_\\theta(x_i\\mid z_i)$. On the right, dashed edges show how the observation and $\\phi$ specify the approximate posterior $q_\\phi(z_i\\mid x_i)$. This conditional describes uncertainty about the latent. It implies neither exact inversion nor a causal feedback step. The plate repeats for each item. Both parameters outside the plate are shared across items and learned jointly.\n\n## Choices\n\nThree makes the two uses of $\\theta$ visible alongside the reverse dependency. One uses fewer arrows and places both global symbols in the margin. Two gives the observed variable a single location and names the approximate posterior directly, but its continuous V can suggest a sequence of operations. The first drawings are preserved in `drafts/initial`. One repair pass moved the posterior label in two and replaced the detached global labels in three with explicit parameter dependencies.\n\n## Recognition\n\nAt the supplied size the open latent circles and filled observations stay aligned across the two columns. Each arrowhead is distinct. The isolated central drawing of three retains both directional readings and the parameter edges. Its complement retains the item range alone. One also preserves the direction change in isolation. Two retains only the inference step in its selected region.\n\n## Limits\n\nThese are synthetic diagrams of dependencies. The isolated region for three includes most of the figure, so the removal check gives limited evidence about individual marks. The item count requires the full plate. The repeated nodes represent the same indexed variables, a correspondence clarified in the caption. The checks are designer observations. No independent reader study, empirical evaluation or owner preference was available. All four histories were textual reasoning records without viewable source images."
+    },
+    "C": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "c884bed403ba5b2fad422401533317ae3a921d59356ff82e312667f097f3dd5e",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Bold",
+            "STIXGeneral-Italic"
+          ]
+        },
+        "two": {
+          "pixels": "754ce98d034ba9bbcc2d223fd29b2201dc71ba9aeaefbe8d32c12130becf7903",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "8518cd07377fb895f7b6b5b5afbd1a38a15417280d4baa823d13c4da40525f55",
+          "size": [
+            462,
+            381
+          ],
+          "points": [
+            154.0,
+            127.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "receipt": "e55f74f010f5188aa2fc651df5bfc26bdce71df6e9d2e500d6968884aa8de3c5",
+      "caption_and_choice": "# Shared local variables\n\nSource inspected before drawing: Kingma and Welling, [Auto-Encoding Variational Bayes, v11, p. 2, Fig. 1](https://arxiv.org/pdf/1312.6114v11#page=2), supplied crop `ref/y.png`. Its rounded plate surrounds an unshaded latent above a shaded observation. The shared parameters flank the upper node. The curved dashed route runs to the left of the solid descent. These conventions inform the redraw. All geometry is constructed from primitives. No source pixels are embedded. Redistribution rights for the original were not verified.\n\n## One\n\n**Caption.** For each of N independent items, follow the solid arrows from θ to the latent z and the observed x. Generation draws z from pθ(z), then x from pθ(x | z). Follow the dashed arrows from x and φ to the same z for the approximate posterior qφ(z | x). Only the variables inside the plate repeat. Both parameter sets are learned jointly. The dashed paths describe inference and imply no causal feedback.\n\n**Cost.** The compact vertical layout leaves the distribution names and the meaning of line styles to the caption. The plate boundary crosses three incoming paths. The roughly half-point strokes and enlarged solid heads preserve the visual proportions of the source. STIX gives the bold variables slightly narrower shapes.\n\n## Two\n\n**Caption.** For item i, the upper fork shows how θ enters both generative factors. Read the solid path from the latent zᵢ to the shaded observation xᵢ. The dashed arc from xᵢ and the separate input from φ specify the approximate posterior for zᵢ. This approximation need not invert generation. The plate repeats for N independent items with one jointly learned pair of parameter sets.\n\n**Cost.** Writing the distributions beside their paths makes the direction of conditioning explicit. At column scale the subscripts take more effort to read. The posterior label follows the arc, so its association with φ depends on following the second dashed input.\n\n## Three\n\n**Caption.** The first and last of N independent items are shown for N ≥ 2. Read outward from either latent to its shaded observation. Each solid pair of inputs from θ represents pθ(zᵢ) and pθ(xᵢ | zᵢ). The dashed inputs from xᵢ and φ describe qφ(zᵢ | xᵢ), an approximation for the same local latent. The jointly learned θ and φ are shared across items. No generative edge returns from an observation.\n\n**Cost.** Showing two instances makes parameter sharing visible. The local generation arrows point in opposite screen directions, so the reader must track their heads. The ellipsis assumes familiarity with indexing.\n\n## Render check\n\nRun `python3 draw.py` in this directory. All three synthetic options use the same 154 × 127 pt page. Inspected each 462 × 381 px PNG and a separate 308 px wide rasterization of each PDF. Arrowheads, shade differences, and subscripts survive reduction. The first option retains the reference's layout within a wider page. Physical print and reader comprehension were not tested."
+    }
+  },
+  "intent": {
+    "reader_task": "Follow one observation from a sampled latent to its observed value, then find where that same observation conditions an approximate distribution over the same latent. Identify what repeats for N independent items and which parameters are shared.",
+    "invariant": "Both descriptions refer to the same indexed pair (z_i, x_i). Each observation has its own local pair. The global parameters theta and phi are shared across items and learned jointly.",
+    "change": "Generation samples z_i from p_theta(z_i) and then x_i from p_theta(x_i | z_i). Approximate inference conditions on x_i to give q_phi(z_i | x_i), using its own parameter phi.",
+    "false_reading": "A closed directed path would suggest a feedback process. A two-headed arrow could imply an exact inverse or deterministic reconstruction. Showing theta only beside the likelihood could wrongly imply a fixed prior.",
+    "evidence": "The supplied synthetic specification identifies the two generative factors, the approximate posterior and the shared item index. It provides no sample values, fitted distributions or performance measurements.",
+    "secondary": "Explain the observed-node fill and joint learning in the external caption. A concrete index such as i = 2 is optional only when N is at least 2.",
+    "priority": "explain",
+    "unaided": "Draw a single repetition plate marked i = 1, ..., N. Inside it align two readings by column, with the open z_i node on the left and the filled x_i node on the right in both rows. In the upper row place the prior beside the latent and label a rightward sampling arrow with the likelihood. In the lower row label a leftward dashed dependency with q_phi(z_i | x_i). Keep the rows disconnected so that no directed cycle is possible. Place theta and phi outside the plate beside their respective rows. Use the repeated subscripts on the two generative factors to make both dependencies on theta explicit. Keep the column positions and node styles fixed to show that the two rows describe one item."
+  },
+  "requested": {
+    "E09": {
+      "correspondence": "The reader must recognize one object across viewpoints and distinguish what is observed from what must be inferred. Here x_i supplies the observation and z_i remains latent even when we switch from generation to inference.",
+      "test": "Cover the caption. Can a reader identify the same observed x_i in both readings and point to a distribution over z_i as the inference result? Reject a treatment that makes the inferred latent look like another observed sample."
+    },
+    "E07": {
+      "correspondence": "Two different relations occupy the same set of identified items. A stable visual address could let the same two variables support two conditional directions without inventing new variables or time steps.",
+      "test": "Trace the endpoints of the two dependencies using only the node positions and indices. Reject the transfer if the reader must follow a connector from the end of one reading to the start of the other, or if one item becomes two independent pairs."
+    },
+    "E24": {
+      "correspondence": "A shared quantity has scope across multiple local addresses. Theta and phi each remain global while the local x_i and z_i change with i. The shared quantity here is learned and should never appear as an aggregate computed from the local nodes in this diagram.",
+      "test": "Mentally replace i by j. Both local symbols must change index, both parameters must stay fixed, and both generative factors must still carry theta. Reject any drawing implying pooling, per-item parameters or a fixed prior."
+    },
+    "E08": {
+      "correspondence": "Counterexample. Branches that retain a common object before reuniting might suggest a way to share x_i and z_i, but generation and inference have no merge operation or feedback path.",
+      "test": "Trace every continuous headed path. Reject any transfer that lets the reader travel from z_i through x_i back to z_i, or that joins p and q into a single downstream output."
+    }
+  },
+  "precedents": {
+    "E07": {
+      "name": "cycle-fold",
+      "references": [
+        "timesnet-fold"
+      ],
+      "image": null,
+      "use": "logic"
+    },
+    "E08": {
+      "name": "crop-join",
+      "references": [
+        "unet-1"
+      ],
+      "image": null,
+      "use": "logic"
+    },
+    "E09": {
+      "name": "posed-views",
+      "references": [
+        "nerf-1"
+      ],
+      "image": null,
+      "use": "logic"
+    },
+    "E24": {
+      "name": "shared-context",
+      "references": [
+        "pointnet-set"
+      ],
+      "image": null,
+      "use": "logic"
+    }
+  },
+  "plan": {
+    "selected": "three",
+    "first_read": "The open latent nodes are level and the filled observation nodes are level. The solid path descends on the left and the dashed path rises on the right. Looking above the plate reveals which shared parameter feeds each dependency.",
+    "alternative": "One makes the opposite directions easy to compare in two horizontal rows. Two links one observation directly to an approximate distribution and leaves the direction comparison implicit.",
+    "tradeoff": "Three uses more arrows and repeats the local pair. In exchange, the reader can follow theta to both generative factors and phi to the approximate posterior, while the two conditional directions stay disconnected.",
+    "style_evidence": "At 462 by 381 pixels the open and violet circles retain their labels. The dashed arrow on the right and the solid arrow on the left have visible opposing heads. The two solid edges from theta are distinct where they cross the plate. PDF font objects identify ArialMT and STIXGeneral Regular and Italic. The supplied appearance and style settings determined fonts, ink and the use of local labels.",
+    "history_delta": "The independent proposal already held node identities fixed. E07 gave a check on that registration when rotating the comparison. E24 prompted the explicit trace from each constant outside the plate into every dependent local factor. E08 supplied a check against connecting the views. E09 motivated the single observation in two, which was set aside.",
+    "preference": null,
+    "preference_reason": "The supplied general preferences support legible local labels and separate paths. None establishes the owner's choice among these three arrangements of probabilistic dependencies.",
+    "reverse": {
+      "one": {
+        "alone": "The isolated portion preserves both conditional directions, the prior and the matching observed and latent identities. Parameter membership is available from the subscripts.",
+        "removed": "Only theta, phi, the plate and the item index remain. No arrows explain the change of conditioning.",
+        "answers": true,
+        "verdict": "A readable direction comparison, with weaker evidence of how the global parameters enter."
+      },
+      "two": {
+        "alone": "The dark observation points to a labeled approximate posterior. The small fragment of the incoming solid arrow has lost its source.",
+        "removed": "The prior, latent, likelihood and beginning of the generative arrow remain. The observation and inference route disappear together.",
+        "answers": false,
+        "verdict": "The crop explains the inference endpoint in isolation but cannot establish opposite directions over the same pair."
+      },
+      "three": {
+        "alone": "Both parameters, both aligned variable identities, both conditional directions and all three factors survive. Following the two solid paths from theta accounts for the prior and likelihood separately.",
+        "removed": "Only the open remnant of the plate and its index range remain. Repetition alone gives no indication of the reversed dependency.",
+        "answers": true,
+        "verdict": "The retained area explains the direction change and parameter scope together. It spans most of the drawing. The lower plate label remains necessary to specify the number of independent items."
+      }
+    },
+    "consulted": {
+      "E07": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record describes preserving one indexed point while changing which neighborhood a reader follows.",
+        "principle": "Check that a change of relation preserves the visual address and the index of each variable.",
+        "where": "The two z_i nodes sit at one height and the two x_i nodes at a second height. Each pair shares one role label.",
+        "limit": "No coordinate lattice or time order is given. The identity check alone transfers.",
+        "without": "The initial proposal already aligned the pairs. The check matters when reorienting the rows as columns, where aligning the arrow tails would exchange the variable positions."
+      },
+      "E08": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The record calls for tracking distinct operands through a known concatenation.",
+        "principle": "Require an actual joint operation before drawing a merge between paths.",
+        "where": "The two columns remain disconnected. Neither generative output nor approximate posterior feeds a new common result.",
+        "limit": "The supplied problem specifies two descriptions of one pair, with no concatenation or subsequent joint output.",
+        "without": "No merge is needed to explain the conditional dependencies. A connecting edge could suggest a feedback loop."
+      },
+      "E09": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The supplied account distinguishes observed and inferred views by registering them to one object.",
+        "principle": "Consider a single shared observation when the main question concerns the evidence for an inferred object.",
+        "where": "Two used one x_i as its vertex. Three instead repeats the same filled x_i at the base of each disconnected path.",
+        "limit": "A single shared vertex creates a continuous path through the two readings. Its isolated inference section lost the generative source.",
+        "without": "The selected view relies on shared subscripts, vertical position and fill for identity. Its separate paths make reversal easier to inspect."
+      },
+      "E24": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record keeps a common quantity fixed while a distinct local operand changes with its address.",
+        "principle": "Trace every use of a global quantity across the boundary of the local index.",
+        "where": "Theta and phi sit above the plate. Two solid dependencies enter from theta. One dashed dependency from phi accompanies the dashed observation dependency.",
+        "limit": "Theta and phi are learned parameters. No pooling or data-derived summary is supplied, so there are no reverse edges from items to the parameters.",
+        "without": "The first vertical draft placed parameter names above the columns. Removing the incoming edges would again leave the reader to infer parameter membership solely from the factors."
+      }
+    },
+    "scene": null,
+    "no_scene_reason": "All four released histories supplied logic only. No visual assets were available. The repetition plate, paired columns and opposing arrow geometry were drawn independently for this problem."
+  },
+  "review": {
+    "A": "A1 separates directions by row. Formula placement made it the reader preference despite duplicated nodes.",
+    "B": "B3 rotated the two readings and made global dependencies explicit. The book supplied checks on registration and scope but no released historical image. Repeating the pair still costs space.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Repeat a single local pair using the two edge conventions.",
+        "cost": "The caption must disambiguate the apparent cycle."
+      },
+      "two": {
+        "change": "Label the two distributions and posterior on a horizontal pair.",
+        "cost": "The formulas occupy most free space."
+      },
+      "three": {
+        "change": "Expose indexed replicas linked to global parameters.",
+        "cost": "The shared edges crowd the latent variables."
+      }
+    },
+    "first_read": "B, C1, paper, A. Reader familiar with variational models favored A twice. With prose the original and C1 better convey one pair. The B crop includes nearly everything.",
+    "scientific_check": "For item two, theta enters the prior on z2 and conditional on x2 given z2. The estimator uses phi and x2 to describe z2. No exact recovery or feedback. Later fixed priors require deleting an edge.",
+    "gap_to_original": "The compact source wins for the paper with caption. The reconstruction has slightly narrower node glyphs. For standalone instruction retain A.",
+    "writeback": "shared-latent keeps approximate inference distinct from invertible coupling.",
+    "new_task_probe": "One pair per core and two shared parameter sets across 12 cores. A missing prior blocks rendering.",
+    "exposure": "Six fresh designer contexts with separate packets. Coordinator saw papers and created the first study reconstruction. Two separate builders saw sources for the other studies. Each new reader received four shuffled art-only PNGs without code or key, then page, choices, evidence and focus tests. See first.md and second.md in the private reader directory.",
+    "limits": "Procedural isolation only. Prior familiarity and artwork cues possible. Synthetic studies. C2 and C3 inspected locally. No physical print or owner verdict."
+  },
+  "anonymous_order": [
+    "y/B/figure.png",
+    "y/C/options/one.png",
+    "ref/y.png",
+    "y/A/figure.png"
+  ],
+  "reader_records": {
+    "first": "59643b4ad5b90dbe88a17121b16f856f803f1505052d0b1c12bfeda1de44aa90",
+    "second": "4d5df0d30f44f063f225e1fd45b33597e0896464f73bc6052dd4911840b5ba9d"
+  }
+}

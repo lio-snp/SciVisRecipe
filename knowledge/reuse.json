@@ -178,6 +178,24 @@
       "transfer": "Place the retained channel alongside the signal. Branch from it at each operator and align the reverse operations under their forward counterparts.",
       "avoid": "Do not silently reuse stored parameters, apply the same order twice or imply a general inverse from a single example. Require the same pilot and a positive gain.",
       "fingerprint": "d532592a4409a3a7614f19e742def86ae17f638c586c2ee8f8c788247581408b"
+    },
+    "linked-quantiles": {
+      "use": "visual",
+      "transfer": "Preserve each input across the transformation and carry the spread through the very same link. Use a band for supplied percentiles and a cloud only with draws.",
+      "avoid": "Mapping the center does not give the expectation. A marginal band supplies neither sample paths nor simultaneous coverage.",
+      "fingerprint": "f9da2c568fa13420a12b4cf7d45d27c063dfbaba59886e110e7afa024617adc4"
+    },
+    "shared-latent": {
+      "use": "visual",
+      "transfer": "Show one pair once, put shared settings outside the repeat boundary and separate inference from generation by edge convention.",
+      "avoid": "A posterior approximation is not a deterministic inverse or a causal feedback step. A fixed prior cannot inherit the parameter arrow.",
+      "fingerprint": "1b1a5c901d98d8b24cb475211b430e151c4a34cc3e6bf593b01e6e92ad41711d"
+    },
+    "decision-window": {
+      "use": "visual",
+      "transfer": "Place the independently selected stops on both evaluation traces. Share time and separate physical scales if their intersection has no meaning.",
+      "avoid": "Do not infer validation choices from test extrema. Shading marks a decision interval, not uncertainty or a causal effect.",
+      "fingerprint": "a9358d010ddd65099396fd9c77b97135e5da0959d72b1101912fb4180b95acae"
     }
   }
 }

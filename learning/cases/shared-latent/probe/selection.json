@@ -1,0 +1,54 @@
+{
+  "before_revision": "f1fba4be0ab051652c10e83a93df17f30b838346",
+  "brief_sha256": "bf600fe47db802c05731918a7ee49c2201b537bdab68c07c61fac390d596c34a",
+  "before": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Missing observables: channel_identity, gain_from_pilot, offset_from_pilot, operation_order"
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "shared-latent"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Incomplete or invalid samples ('prior')."
+  }
+}

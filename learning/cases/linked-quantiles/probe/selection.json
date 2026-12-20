@@ -1,0 +1,54 @@
+{
+  "before_revision": "f1fba4be0ab051652c10e83a93df17f30b838346",
+  "brief_sha256": "69542c85b4e0f497a71f6ef6f71a08fb96d1b38176ba47fd8242bea300c187ad",
+  "before": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 0,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 0,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "linked-quantiles"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 0,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Incomplete or invalid samples ('q10')."
+  }
+}

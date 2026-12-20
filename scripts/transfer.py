@@ -94,11 +94,80 @@ def circuit(fig, d, cfg):
             "Positivity is checked at the supplied pilot only.")
 
 
+def registered_axes(fig):
+    axes = fig.subplots(2, 1, sharex=True)
+    fig.subplots_adjust(left=.18, right=.975, top=.958, bottom=.19, hspace=.17)
+    for ax in axes:
+        ax.tick_params(length=2, pad=2)
+        ax.locator_params(axis="y", nbins=4)
+        ax.margins(x=.025, y=.12)
+    return axes
+
+
+def response(fig, d, cfg):
+    axes = registered_axes(fig)
+    colors = cfg["colors"]
+    inputs = [d[k] for k in ("q10", "q50", "q90")]
+    for ax, (lo, mid, hi) in zip(axes, (inputs, d["mapped"])):
+        ax.fill_between(d["level"], lo, hi, color=colors["auxiliary"], alpha=.18)
+        ax.plot(d["level"], mid, color=colors["ink"], lw=1.1)
+    axes[0].set_ylabel("Drive")
+    axes[1].set_ylabel("Response")
+    axes[1].set_ylim(-.04, 1.04)
+    axes[1].set_xlabel(f"Input ({d['unit']})")
+    return ("Synthetic drive and logistic response at the same inputs. The black median and "
+            "pointwise 10th to 90th percentiles in blue pass through the same increasing map. "
+            "Lines interpolate between supplied levels. No joint draws or mean are inferred.")
+
+
+def plate(fig, d, cfg):
+    from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
+
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 252), ylim=(0, 130))
+    ax.set_axis_off()
+    c = cfg["colors"]
+    ax.add_patch(FancyBboxPatch((68, 5), 116, 120, boxstyle="round,pad=0,rounding_size=5",
+                               fc=c["paper"], ec=c["ink"], lw=.7))
+    for y, label, fill in [(95, "$z_i$", "paper"), (39, "$x_i$", "grid")]:
+        ax.add_patch(Circle((126, y), 13, fc=c[fill], ec=c["ink"], lw=.8))
+        ax.text(126, y, label, ha="center", va="center", fontsize=12)
+    for x, y, label in [(40, 70, r"$\theta$"), (212, 70, r"$\phi$"),
+                        (126, 15, rf"$i=1,\ldots,{d['count']}$")]:
+        ax.text(x, y, label, ha="center", va="center", fontsize=10)
+    for start, end in [((47, 72), (113, 92)), ((47, 68), (113, 43)), ((126, 82), (126, 52))]:
+        ax.add_patch(FancyArrowPatch(start, end, **paper.arrow(cfg)))
+    for start, end, arc in [((205, 72), (139, 92), 0), ((137, 46), (137, 88), .65)]:
+        ax.add_patch(FancyArrowPatch(start, end, connectionstyle=f"arc3,rad={arc}",
+                                    ls="--", **paper.arrow(cfg)))
+    return (f"Synthetic independent units. Solid edges use {d['prior']} for the prior "
+            f"on z ({d['latent']}) and the likelihood of x ({d['observed']}, shaded). "
+            f"Dashed edges use {d['posterior']} to approximate the posterior given x. "
+            "Both parameter sets are global. The two laws give separate readings of the pair.")
+
+
+def window(fig, d, cfg):
+    axes = registered_axes(fig)
+    c = cfg["colors"]
+    for i, (ax, key) in enumerate(zip(axes, ("first", "second"))):
+        ax.axvspan(*d["bounds"], color=c["grid"], alpha=.65, lw=0)
+        ax.plot(d["time"], d[key], color=c["ink"], lw=1.05)
+        for t in d["selected"]:
+            ax.plot(t, d[key][d["time"].index(t)], "o", color=c["auxiliary"], ms=4)
+        ax.set_ylabel(f"{d['names'][i]} ({d['units'][i]})")
+    axes[1].set_xlabel(f"Time ({d['time_unit']})")
+    return (f"Synthetic evaluation sweep. Design choices for {d['names'][0]} and {d['names'][1]} "
+            f"were fixed independently of evaluation at {d['selected'][0]} and {d['selected'][1]} "
+            f"{d['time_unit']}, respectively. Blue points show both readings at each decision. "
+            "Gray marks the interval between choices, with separate vertical scales.")
+
+
 def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"event-clock": (traces, 184), "reverse-coupling": (circuit, 152)}
+    artists = {"event-clock": (traces, 184), "reverse-coupling": (circuit, 152),
+               "linked-quantiles": (response, 184), "shared-latent": (plate, 130),
+               "decision-window": (window, 184)}
     if (result["action"] != "propose" or len(views) != 1 or views[0]["view"] not in artists):
         raise ValueError("No unique supported drawing. " + proposal.get("scope", result["reason"]))
     view = views[0]

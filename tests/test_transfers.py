@@ -13,7 +13,7 @@ from scripts import discovery, transfer
 from scripts.planning import ROOT, select
 
 
-CASES = ("event-clock", "reverse-coupling")
+CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window")
 
 
 def folder(case):
@@ -72,6 +72,29 @@ class TransferTests(unittest.TestCase):
                 self.assertFalse(views(changed))
             del spec["samples"]
             self.assertFalse(views(task))
+
+    def test_evidence_distinguishes_response_inference_and_decisions(self):
+        task = brief("linked-quantiles")
+        data = task["presentation"]["samples"]
+        lo, mid, hi = views(task)[0]["binding"]["mapped"]
+        self.assertLess(lo[-1], .12)
+        self.assertTrue(.99 < mid[-1] < hi[-1] < 1)
+        data["q10"][0] = 30
+        self.assertFalse(views(task))
+        for name, change in [
+            ("shared-latent", {"prior": "fixed"}),
+            ("shared-latent", {"inference": "exact"}),
+            ("decision-window", {"selected": [15, 15]}),
+            ("decision-window", {"selection_set": "evaluation"}),
+        ]:
+            task = brief(name)
+            task["presentation"]["samples"].update(change)
+            self.assertFalse(views(task))
+        task = brief("decision-window")
+        task["presentation"]["samples"]["selected"].reverse()
+        bound = views(task)[0]["binding"]
+        self.assertEqual(bound["bounds"], [15, 45])
+        self.assertEqual(bound["selected"], [45, 15])
 
     def test_no_invented_limits_or_interpolation(self):
         task = brief("event-clock")

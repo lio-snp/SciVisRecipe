@@ -1,0 +1,52 @@
+{
+  "claim": "A common soil model generates readings from local moisture. A separate estimator infers moisture from the same readings.",
+  "prior": "An estimator reverses a sensor exactly.",
+  "gap": "Which variables belong to each soil sample and which parameters are shared across sites?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "graph",
+    "representation",
+    "sample"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "id_map"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "Independent soil cores with one reading each.",
+    "tension": "Prediction and approximate inference have opposite directions.",
+    "basis": "The common population and measurement laws use one parameter set. The estimator has its own weights.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "local_pair",
+      "generative_factors",
+      "approximate_posterior",
+      "shared_parameters"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "node",
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "count": 12,
+      "latent": "Moisture",
+      "observed": "Reading",
+      "independent": true,
+      "likelihood": "theta",
+      "posterior": "phi",
+      "inference": "approximate"
+    }
+  }
+}

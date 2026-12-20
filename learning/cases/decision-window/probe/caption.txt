@@ -1,0 +1,1 @@
+Synthetic evaluation sweep. Design choices for Energy and Error were fixed independently of evaluation at 15 and 45 min, respectively. Blue points show both readings at each decision. Gray marks the interval between choices, with separate vertical scales.

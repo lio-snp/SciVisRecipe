@@ -1,0 +1,75 @@
+{
+  "claim": "A valve can appear fully open while admitting a much smaller opening at the same load.",
+  "prior": "The nominal response describes the full range.",
+  "gap": "Does an uncertain drive remain tightly constrained after the saturating actuator response?",
+  "position": "introduction",
+  "role": "explain_intuition",
+  "relation": "transformation",
+  "audience": "general",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "A simulated pressure sweep in kPa.",
+    "tension": "The median drive saturates but its lower decile falls.",
+    "basis": "Quantiles are supplied at each pressure. The opening fraction is the logistic of the dimensionless drive.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "input_levels",
+      "marginal_quantiles",
+      "increasing_link"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "callout"
+    ],
+    "placement": "single",
+    "samples": {
+      "level": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "unit": "kPa",
+      "link": "logistic",
+      "q50": [
+        -3,
+        -1,
+        0,
+        2,
+        4,
+        5,
+        5,
+        5
+      ],
+      "q90": [
+        -2,
+        0,
+        1,
+        3,
+        6,
+        8,
+        10,
+        12
+      ]
+    }
+  }
+}

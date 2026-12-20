@@ -1,0 +1,1 @@
+Synthetic drive and logistic response at the same inputs. The black median and pointwise 10th to 90th percentiles in blue pass through the same increasing map. Lines interpolate between supplied levels. No joint draws or mean are inferred.

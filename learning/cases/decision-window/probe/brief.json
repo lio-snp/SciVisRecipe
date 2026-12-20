@@ -1,0 +1,107 @@
+{
+  "claim": "Two engineering criteria select different operating times for a cooling system.",
+  "prior": "A decision minimizing energy use must also minimize temperature error.",
+  "gap": "How do independent evaluation readings change between the two preselected stops?",
+  "position": "analysis",
+  "role": "validate_claim",
+  "relation": "contrast",
+  "audience": "general",
+  "purpose": "research",
+  "objects": [
+    "metric",
+    "time_series",
+    "event"
+  ],
+  "inputs": [
+    "metric_units",
+    "metric_values",
+    "matched_conditions",
+    "time_index",
+    "ordered_states",
+    "shared_frame",
+    "clock_alignment",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "A synthetic evaluation sweep over operating minutes.",
+    "tension": "Energy and error have different physical units.",
+    "basis": "Two stop times were chosen in a separate design run and then evaluated on a common grid.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "evaluation_grid",
+      "paired_metrics",
+      "independent_choices"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "callout"
+    ],
+    "placement": "single",
+    "samples": {
+      "time": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "time_unit": "min",
+      "names": [
+        "Energy",
+        "Error"
+      ],
+      "units": [
+        "kWh",
+        "K"
+      ],
+      "first": [
+        2.1,
+        2,
+        2.3,
+        2.2,
+        2.5,
+        2.9,
+        3.2,
+        3.1,
+        3.7,
+        4.1,
+        4.3,
+        4.5,
+        4.9
+      ],
+      "second": [
+        6,
+        5,
+        4,
+        3.6,
+        3,
+        3.1,
+        2.5,
+        1.7,
+        1.6,
+        1.2,
+        1.3,
+        1.15,
+        1
+      ],
+      "selected": [
+        15,
+        45
+      ],
+      "selection_set": "design",
+      "measurement_set": "evaluation"
+    }
+  }
+}
