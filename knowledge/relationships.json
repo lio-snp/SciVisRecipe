@@ -404,6 +404,20 @@
       "breaks": "An unknown handedness makes signed area ambiguous. Independently reordered axes break the probe. The source colors do not specify a quantitative key.",
       "alternative": "Use the original fork for provenance. For only one pair a formula may suffice.",
       "appearance": "Use one signed color key centered on zero. Place each operation beside its own field. Rings leave the sampled cells visible."
+    },
+    "known-sites": {
+      "problem": "Can a reconstruction miss a feature at an input that it was already given?",
+      "requires": "The same ordered input locations and values, estimates on one grid, and explicit nonnegative spreads.",
+      "breaks": "Different input subsets confound the comparison. A close fit at supplied coordinates says nothing about unobserved targets.",
+      "alternative": "For genuine prediction beyond a cutoff, show the history and future split instead.",
+      "appearance": "Repeat dark crosses over a quiet envelope. Keep means distinct from the observations. Put order in the external caption."
+    },
+    "group-update": {
+      "problem": "Which neighbors are averaged together and at what point do signed contributions meet the retained state?",
+      "requires": "Explicit disjoint membership, signed group weights, one retained scalar and a final zero floor.",
+      "breaks": "A single pooled neighborhood, overlapping roles or separate clipping within groups requires another operation. Colored feature strips remain source-specific.",
+      "alternative": "Use the original graph alone to explain adjacency. Use separate branches for separately clipped effects.",
+      "appearance": "Light brackets mark sets. A filled node links old and new focal state. Only computation gets arrows in the grouped example."
     }
   },
   "examples": {
@@ -484,6 +498,18 @@
       "reading": "What happens to two measurements from the same directions when the order of the sites is reversed?",
       "rendered_example": "Synthetic filament tangents. Exchanging two sites preserves alignment and reverses oriented area.",
       "image": "learning/cases/ordered-pairs/probe/figure.png"
+    },
+    "known-sites": {
+      "reference": "anp-context",
+      "reading": "Can a reconstruction miss a feature at an input that it was already given?",
+      "rendered_example": "Synthetic cold storage. A smoothed curve misses a supplied peak above the band.",
+      "image": "learning/cases/known-sites/probe/figure.png"
+    },
+    "group-update": {
+      "reference": "rgcn-update",
+      "reading": "Which neighbors are averaged together and at what point do signed contributions meet the retained state?",
+      "rendered_example": "Synthetic patch update. Competition offsets facilitation before one nonnegative floor.",
+      "image": "learning/cases/group-update/probe/figure.png"
     }
   }
 }

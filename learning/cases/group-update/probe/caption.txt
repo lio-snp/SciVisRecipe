@@ -1,0 +1,1 @@
+Synthetic update of P. Each bracket supplies one weighted mean. Add both to the retained value before applying the zero floor. The sum is 1.1 and the result is 1.1.

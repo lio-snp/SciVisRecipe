@@ -1,0 +1,1 @@
+Synthetic reconstructions. Smooth above, Local below. Crosses repeat the supplied readings. Blue shows the mean with one supplied spread on either side. No ground truth is available between observations.

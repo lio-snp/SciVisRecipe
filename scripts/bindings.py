@@ -184,6 +184,45 @@ def ordered_pairs(data):
     return dict(data, dot=dot, det=det)
 
 
+def known_sites(data):
+    times, indices, models = data["time"], data["indices"], data["models"]
+    finite([*times, *data["values"]])
+    if (len(models) != 2 or len(indices) != len(data["values"]) or len(indices) < 2
+            or any(a >= b for a, b in zip(times, times[1:]))
+            or any(type(i) is not int or not 0 <= i < len(times) for i in indices)
+            or indices != sorted(set(indices))):
+        raise ValueError("Supply ordered unique observations on one increasing clock.")
+    labels = [data["time_unit"], data["quantity"], data["unit"], *(m["name"] for m in models)]
+    if any(not isinstance(v, str) or not v.strip() for v in labels) or labels[-2] == labels[-1]:
+        raise ValueError("Name both reconstructions and supply units.")
+    for model in models:
+        finite([*model["mean"], *model["spread"]])
+        if (model["indices"] != indices or len(model["mean"]) != len(times)
+                or len(model["spread"]) != len(times) or min(model["spread"]) < 0):
+            raise ValueError("Both reconstructions must use the same observed sites and full spread grid.")
+    return dict(data, observed_time=[times[i] for i in indices])
+
+
+def group_update(data):
+    values, groups = data["values"], data["groups"]
+    if (data["stage"] != "after_sum" or data["floor"] != 0 or len(groups) != 2
+            or data["center"] in values or groups[0]["name"] == groups[1]["name"]):
+        raise ValueError("Use two distinct neighbor classes plus a local term and one final zero floor.")
+    members = [m for g in groups for m in g["members"]]
+    if (len(set(members)) != len(members) or set(members) != set(values)
+            or any(not 1 <= len(g["members"]) <= 4 for g in groups)):
+        raise ValueError("Partition neighbors exactly once into two groups of one to four.")
+    labels = [data["center"], *members, *(g["name"] for g in groups)]
+    if any(not isinstance(v, str) or not v.strip() for v in labels):
+        raise ValueError("Identify each member and group.")
+    finite([data["retained"], *values.values(), *(g["weight"] for g in groups)])
+    terms = [g["weight"] * math.fsum(values[m] for m in g["members"]) / len(g["members"])
+             for g in groups]
+    total = math.fsum([data["retained"], *terms])
+    finite([*terms, total])
+    return dict(data, terms=terms, total=total, updated=max(0, total))
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -193,6 +232,22 @@ def bind(task, candidates):
     ids = {c["id"] for c in candidates}
     observations = set(spec.get("observables", []))
     if (task["position"] == "introduction" and task["relation"] == "contrast"
+            and task["role"] == "compare_alternatives" and "time-alignment" in ids
+            and "values" in task["inputs"] and "known_samples" in observations):
+        if "common_origin" in observations:
+            raise ValueError("Separate reconstruction at known sites from future forecast evaluation.")
+        key, via, compute = "known-sites", "time-alignment", known_sites
+        needed = {"known_samples", "paired_paths", "pointwise_spread"}
+        parts, devices = ["trajectory", "interval"], ["linked-event"]
+    elif (task["position"] == "method" and task["relation"] == "dependence"
+          and task["role"] == "explain_mechanism" and "typed-flow" in ids
+          and {"edge_types", "id_map"} <= set(task["inputs"]) and "group_means" in observations):
+        if observations & {"group_mixture", "local_pair", "approximate_posterior"}:
+            raise ValueError("Separate deterministic group reduction from stochastic generation.")
+        key, via, compute = "group-update", "typed-flow", group_update
+        needed = {"group_membership", "group_means", "self_term", "post_sum_floor"}
+        parts, devices = ["node", "operation", "edges"], ["branch-expansion"]
+    elif (task["position"] == "introduction" and task["relation"] == "contrast"
             and task["role"] == "compare_alternatives" and "time-alignment" in ids
             and "values" in task["inputs"] and "common_origin" in observations):
         key, via, compute = "shared-origin", "time-alignment", shared_origin

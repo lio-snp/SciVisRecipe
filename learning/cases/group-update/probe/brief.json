@@ -1,0 +1,75 @@
+{
+  "claim": "A patch receives a separate mean effect from each neighboring guild before its own growth floor applies.",
+  "prior": "All neighbors make one pool and each guild can be clipped independently.",
+  "gap": "Which neighbors enter each mean, and when can negative contributions offset positive ones?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "graph",
+    "representation",
+    "sample"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "id_map"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "A focal patch in a synthetic competition model.",
+    "tension": "Two competitors can offset a group of three facilitators.",
+    "basis": "Multiply each guild mean by its signed coefficient, add the retained local value and clamp the total at zero.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "group_membership",
+      "group_means",
+      "self_term",
+      "post_sum_floor"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "node",
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "center": "P",
+      "retained": 1.5,
+      "values": {
+        "A": 3,
+        "B": 2,
+        "C": 4,
+        "D": 5,
+        "E": 3
+      },
+      "groups": [
+        {
+          "name": "Facilitation",
+          "members": [
+            "A",
+            "B",
+            "C"
+          ],
+          "weight": 0.8
+        },
+        {
+          "name": "Competition",
+          "members": [
+            "D",
+            "E"
+          ],
+          "weight": -0.7
+        }
+      ],
+      "floor": 0,
+      "stage": "after_sum"
+    }
+  }
+}

@@ -105,3 +105,10 @@ The [photo](../scenes/rim/review.md), [objective](../scenes/readout/review.md) a
 When window preprocessing can erase a distinction, keep the parent signal visible. A fixed query can test exact coincidence. Use [the optical detector exercise](../research/scene-transfer/window-collapse/README.md) to compare both readings. Supply the actual windows, statistics and weights before allocating space to an array.
 
 For multiresolution extension, keep the subtraction on the observed grid separate from the sum on the extrapolation grid. [The surface exercise](../research/scene-transfer/nested-forecast/README.md) shows how the component curves sit beside the two enlargements. If the reader needs to reconstruct the final number, compare the [worked example](../learning/cases/nested-forecast/blind/A/figure.pdf). Neither arrangement characterizes every forecasting method.
+
+## Match the scope of the evidence
+
+- When readers need to check whether an estimate recovers **given** observations, [repeat those same observations](../learning/cases/known-sites/README.md) with stable symbols. A marker that changes from filled to open can suggest the input changed. For a shallow strip, compare side by side before trading height for registration. Keep unseen targets out of the comparison.
+- When the direction of an edge differs from the direction of an update, [distinguish incidence from computation](../learning/cases/group-update/README.md). Start at the updated object and count each contribution once. If membership alone is known, omit directed topology. Preserve the position of the nonlinearity.
+
+Both records include a fresh synthetic brief, a negative input and a replay through the selection and rendering commands. Their bounds apply to these views only.

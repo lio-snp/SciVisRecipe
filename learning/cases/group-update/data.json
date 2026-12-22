@@ -1,0 +1,45 @@
+{
+ "synthetic": true,
+ "v": 2,
+ "self_weight": 0.5,
+ "groups": [
+  {
+   "relation": "r",
+   "direction": "in",
+   "neighbors": {
+    "a": 1,
+    "b": 2,
+    "c": 3,
+    "d": 2
+   },
+   "weight": 1
+  },
+  {
+   "relation": "r",
+   "direction": "out",
+   "neighbors": {
+    "e": 4,
+    "f": 2
+   },
+   "weight": -0.5
+  },
+  {
+   "relation": "s",
+   "direction": "in",
+   "neighbors": {
+    "g": 2
+   },
+   "weight": 0.5
+  },
+  {
+   "relation": "s",
+   "direction": "out",
+   "neighbors": {
+    "h": 1,
+    "i": 2,
+    "j": 3
+   },
+   "weight": -0.25
+  }
+ ]
+}

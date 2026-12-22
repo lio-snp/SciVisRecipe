@@ -2,6 +2,11 @@
 
 ## Resume here
 
+- **23 December · 20 complete cases. Checkpoint 20 pending next run.** Five, ten and fifteen processed. [Run](runs/2026-12-23-01.md) · [Exposure ledger](runs/2026-12-23-reading.md) · [Known observations](cases/known-sites/README.md) · [Group update](cases/group-update/README.md).
+- Freeze the previous pool at fabeed5c336e68bf91ca9cee472bb061837370f9. Prioritize a new opening with a shared observable and an unknown region. Exclude the five inspected papers, close variants, thermometer, patch and all prior exposures. Check old versus new pools after exclusions. Use independent A, B-old and B, three options per arm and C after freeze. Do not count checkpoint work again. Keep the unverified source crop and the text-only method retrieval as cautions. No user approval. The earlier eligible-interval results question remains open for a later regular day.
+
+### Through 22 December
+
 - **22 December · 18 complete cases.** Checkpoints 5, 10 and 15 processed. None pending. Next at 20. [Run](runs/2026-12-22-01.md) · [exposure ledger](runs/2026-12-22-reading.md). [One clock](cases/shared-origin/README.md) and [one ordered pair](cases/ordered-pairs/README.md) reached selection, drawing and rejection checks. The clock came from source correction. The paired probe changed the B selection but also occurred in A. No independent gain or owner acceptance.
 - Next regular day reserve a fresh opening and a method overview from separate teams. Seek an additional results source that documents both evaluation and eligibility. Preserve an empty comparison interval only when the underlying records justify it. Eight additional readings remain observations. Test the two-pass graph where the backward dependencies actually change before considering it for reuse. Exclude all six inspected sources, the sequence tasks, inflow, filament, both negative probes and close variants from independent verification. Keep earlier exclusions. Upon reaching 20 queue the special comparison for the next run.
 

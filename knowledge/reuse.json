@@ -214,6 +214,18 @@
       "transfer": "Show the common input once. Keep identical row and column addresses across outputs. For reversal questions mirror a probe pair on a signed scale.",
       "avoid": "An unknown handedness makes signed area ambiguous. Independently reordered axes break the probe. The source colors do not specify a quantitative key.",
       "fingerprint": "540187fd6386b44b349bfd1079816f9034b207bbafc6cb534a6e74eebdd5da3f"
+    },
+    "known-sites": {
+      "use": "visual",
+      "transfer": "Keep the supplied samples visible in front of each estimate with an identical scale. Compare corresponding locations before judging global smoothness.",
+      "avoid": "Different input subsets confound the comparison. A close fit at supplied coordinates says nothing about unobserved targets.",
+      "fingerprint": "2b12402281477430257909517832a935b51dece2d01f96e4f9e209173d81a3f4"
+    },
+    "group-update": {
+      "use": "visual",
+      "transfer": "Keep group membership legible until reduction. Give the old state its own route into the common sum and put the nonlinear operation after it.",
+      "avoid": "A single pooled neighborhood, overlapping roles or separate clipping within groups requires another operation. Colored feature strips remain source-specific.",
+      "fingerprint": "1d9ba5769206e76ec990f42847a58da41450c6d8b43c4d2d158f8cccc81cf372"
     }
   }
 }

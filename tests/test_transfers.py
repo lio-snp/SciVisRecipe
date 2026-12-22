@@ -14,7 +14,7 @@ from scripts.planning import ROOT, select
 
 
 CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window",
-         "nested-draws", "shared-origin", "ordered-pairs")
+         "nested-draws", "shared-origin", "ordered-pairs", "known-sites", "group-update")
 
 
 def folder(case):
@@ -30,6 +30,21 @@ def views(task):
 
 
 class TransferTests(unittest.TestCase):
+    def test_repeated_support_and_reduction_order(self):
+        task = brief("known-sites")
+        bound = views(task)[0]["binding"]
+        self.assertEqual(bound["observed_time"][5], 18)
+        self.assertGreater(bound["values"][5] - bound["models"][0]["mean"][18], 2)
+        task["presentation"]["samples"]["models"][1]["indices"][5] = 17
+        self.assertFalse(views(task))
+        task = brief("group-update")
+        data = task["presentation"]["samples"]
+        self.assertAlmostEqual(views(task)[0]["binding"]["updated"], 1.1)
+        data["groups"][1]["weight"] = -2
+        self.assertEqual(views(task)[0]["binding"]["updated"], 0)
+        data["groups"][0]["members"][0] = "D"
+        self.assertFalse(views(task))
+
     def test_owner_entry_preserves_compositions_and_exposes_reviewed_art(self):
         for key in CASES:
             root = folder(key)

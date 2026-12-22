@@ -1,0 +1,54 @@
+{
+  "before_revision": "fabeed5c336e68bf91ca9cee472bb061837370f9",
+  "brief_sha256": "d4a2cb64bfcddf2091c57eff83f8e6bc57c593c37e2b6d21fe955a6d87c806bf",
+  "before": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "known-sites"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Supply ordered unique observations on one increasing clock."
+  }
+}

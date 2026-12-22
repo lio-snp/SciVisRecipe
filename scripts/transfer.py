@@ -250,11 +250,71 @@ def directions(fig, d, cfg):
             "dot product and negates the oriented area in a right-handed frame.")
 
 
+def recovery(fig, d, cfg):
+    colors = cfg["colors"]
+    axes = fig.subplots(2, 1, sharex=True, sharey=True)
+    fig.subplots_adjust(left=.158, right=.98, top=.974, bottom=.18, hspace=.09)
+    for ax, model in zip(axes, d["models"]):
+        bounds = [[m + sign*s for m, s in zip(model["mean"], model["spread"])] for sign in (-1, 1)]
+        ax.fill_between(d["time"], *bounds, color=colors["auxiliary"], alpha=.16, lw=0)
+        ax.plot(d["time"], model["mean"], color=colors["auxiliary"], lw=1)
+        ax.plot(d["observed_time"], d["values"], "x", color=colors["ink"], ms=4, mew=.85)
+        ax.tick_params(length=2, pad=2)
+        ax.locator_params(axis="y", nbins=4)
+        ax.margins(x=.03, y=.09)
+    fig.text(.032, .58, f"{d['quantity']} ({d['unit']})", rotation=90, ha="center", va="center")
+    axes[-1].set_xlabel(f"Time ({d['time_unit']})")
+    return (f"Synthetic reconstructions. {d['models'][0]['name']} above, {d['models'][1]['name']} below. "
+            "Crosses repeat the supplied readings. Blue shows the mean with one supplied spread "
+            "on either side. No ground truth is available between observations.")
+
+
+def reduction(fig, d, cfg):
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 252), ylim=(0, 160))
+    ax.set_axis_off()
+    colors = cfg["colors"]
+
+    def label(x, y, s):
+        ax.text(x, y, s, ha="center", va="center", fontsize=cfg["pt"]["object"])
+
+    def edge(start, end):
+        ax.annotate("", end, start, arrowprops=dict(arrowstyle="-|>", mutation_scale=7,
+                    lw=.75, color=colors["ink"], shrinkA=0, shrinkB=0))
+
+    def node(x, y, s, focal=False):
+        ax.add_patch(plt.Circle((x, y), 9, fc=colors["ink" if focal else "paper"],
+                               ec=colors["ink"], lw=.7))
+        ax.text(x, y, s, ha="center", va="center", fontsize=8,
+                color=colors["paper" if focal else "ink"])
+
+    import matplotlib.pyplot as plt
+    for group, y in zip(d["groups"], (122, 38)):
+        label(48, y+23, group["name"])
+        members = group["members"]
+        for i, member in enumerate(members):
+            node(48 + (i-(len(members)-1)/2)*22, y, member)
+        ax.plot([4, 4, 92, 92], [y-12, y-16, y-16, y-12], lw=.65, color=colors["ink"])
+        edge((94, y), (105, y))
+        label(130, y, f"{group['weight']:g} × mean")
+        edge((155, y), (172, 80 + (8 if y > 80 else -8)))
+    node(48, 80, d["center"], True)
+    edge((58, 80), (168, 80))
+    label(109, 88, "Retained")
+    node(178, 80, "+")
+    edge((187, 80), (230, 80))
+    label(209, 93, r"$\max(0,\cdot)$")
+    node(240, 80, d["center"]+"′", True)
+    return (f"Synthetic update of {d['center']}. Each bracket supplies one weighted mean. "
+            "Add both to the retained value before applying the zero floor. "
+            f"The sum is {d['total']:.4g} and the result is {d['updated']:.4g}.")
+
+
 def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"shared-origin": (forecast, 151), "ordered-pairs": (directions, 166),
+    artists = {"known-sites": (recovery, 173), "group-update": (reduction, 160),
+               "shared-origin": (forecast, 151), "ordered-pairs": (directions, 166),
                "event-clock": (traces, 184), "reverse-coupling": (circuit, 152),
                "linked-quantiles": (response, 184), "shared-latent": (plate, 130),
                "decision-window": (window, 184), "nested-draws": (nested, 117)}

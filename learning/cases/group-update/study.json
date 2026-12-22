@@ -1,0 +1,240 @@
+{
+  "run": "2026-12-23-01",
+  "holdouts": [
+    "Attentive Neural Processes",
+    "1901.05761",
+    "R-GCN",
+    "1703.06103",
+    "head-join",
+    "Modeling Relational Data"
+  ],
+  "input_hashes": {
+    "appearance.json": "d5fc927bc41a973536b5a4cf19c3d35ee0fc9ec166c2a8d0ae5030b4c3faa006",
+    "data.json": "3e472329971612831e4a64bc8ba4ed5dbe7a5bf1a6b0e44098b9e688736a01db",
+    "paper.py": "1e5d120c7e8cff45fe9ba268a4d6de5135da81c0a9bb1acd5a211ee48642ab40",
+    "problem.md": "7106e87b9afca6eaa9aecc33ccfb3aa00fefe0a11656d418c88dc8161ed0c1c5"
+  },
+  "source": {
+    "locator": "https://arxiv.org/pdf/1703.06103v4#page=3 Fig.2 /Im2",
+    "original_sha256": "3cc9d8fc961e2ded48a7c616fb31fd1d91825037e9d1fa15fbe7a233094b0d5b"
+  },
+  "history_revision": "fabeed5c336e68bf91ca9cee472bb061837370f9",
+  "pool_count": 33,
+  "requests": {
+    "E10": "causal-path",
+    "E08": "crop-join",
+    "E23": "shared-context",
+    "E07": "cycle-fold",
+    "E19": "channel-sum"
+  },
+  "intent": {
+    "reader_task": "Trace a neighbor on either side of a directed edge to its contribution to the next state of v, including the independent contribution from v itself.",
+    "invariant": "The original graph keeps a,b,c,d in r-in, e,f in r-out, g in s-in and h,i,j in s-out. Each group shares one linear map, and its mean gives it one term regardless of membership count.",
+    "change": "The old state of v and all four group means produce one sum, followed by one ReLU to form the new state of the same entity.",
+    "false_reading": "An outgoing edge could be mistaken for information leaving v during the update. Pooling all neighbors together, applying ReLU within each group or counting the old state as another neighbor would also change the operation.",
+    "evidence": "Graph arrowheads must land at the original incident endpoints. Each identified group must feed a map and a local mean on the computation side, with all four paths and a separate self transform meeting before activation. The synthetic scalar check gives 2, -1.5, 1, -0.5 and self 1, yielding ReLU(2) = 2. Equal old and new scalar values cannot explain the update by themselves.",
+    "priority": "explain",
+    "secondary": "Allow the reader to recover exact memberships and signs of the two outgoing contributions without making scalar lookup the visual focus.",
+    "unaided": "Place a single dark v left of a semicircle of ten open neighbor nodes, with four angular clusters separated by whitespace. Color directed graph edges by relation and show their original arrowheads at v or at the neighbors. Set a short bracket outside each cluster beside the matching type and direction subscript on its mapped mean. From these four expressions draw short black computation arrows converging on a sum on the right. Use the open space below the fan to bring the old state through a self map into that sum. Continue down through one ReLU to a dark node for the updated v. Reserve the numerical calculation for the external caption."
+  },
+  "history_delta": "The initial fan already separated incidence from computation. E10 added a backward reachability test. At the sum I can now count four inputs from above and distinguish a fifth from the left, then trace that one back through a transform to the original v. The top-down geometry is my own proposal. None of the five records supplied image evidence.",
+  "arms": {
+    "A": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "b3376344a65ec1024b6170d8142c3a7e2867a80741297a580b3ac790e9c830fc",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular",
+            "STIXSizeTwoSym-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "19d3ce130bd13d98e60222d9495bc0e95a2b4144f223e7f7e1241bdf1cb3bdbf",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "dce59be57967061c84dd8e58819fe91b8211379738a3660c754bea19d2633b96",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular",
+            "STIXSizeTwoSym-Regular"
+          ]
+        }
+      }
+    },
+    "B": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "ad8d95e53e6287d62d9a1cd204668f155b1e55523f29a623ccb7b3b99ed4be27",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "fd99f0cbeae27a8d5283d7921f30fba7b1686ea9a1f30dd7fe84ff12614e80ad",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "fec111bcfeddc76d0ceb63ddc178b1379b41a34451925d1e1bc34cb355e20fa1",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      }
+    },
+    "C": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "3e95842c6cf7aaa19dc5aa12e73d41f672f722d7f1ec6bcd15205f264c9a8bd8",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "074012a1566bbecad1b8dd7470898c7607c9b6922c5e702884647ac277160e3c",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "7acae8a80015878372087a895f21a8b63c9708401ee9ce5c8b334733fd6280d3",
+          "size": [
+            717,
+            645
+          ],
+          "points": [
+            239.0,
+            215.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      }
+    }
+  },
+  "review": {
+    "exposure": "Coordinator saw papers. Separate A and B contexts per task, then a separate reader per task saw six shuffled anonymous images and later the key, paper page, captions and data. Visible labels and familiarity can identify papers.",
+    "first_read": "B2 for one update. C2 as an alternative for directions. Original for general overview after checking.",
+    "scientific_check": "Mapped means 2, -1.5, 1, -0.5 plus 1. ReLU gives 2. One possible normalization in Eq. 2.",
+    "A": "Two. Fan and separate means already present. Good for arithmetic.",
+    "B": "Two. E10 tests backward reachability. Brackets clarify membership. No historical visual supplied.",
+    "gap_to_original": "The source distinguishes the role of incident arrows from computation and compresses identity. The synthetic graph is finite and enumerated.",
+    "writeback": "group-update under typed-flow guards order.",
+    "new_task_probe": "Habitat update drawn. Per-class clipping blocked.",
+    "limits": "Single independent model read. No human approval or independent transfer.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Restore the green reductions and the incident graphs.",
+        "cost": "Summaries lose member identity."
+      },
+      "two": {
+        "change": "Put names beside incidence and separate updates.",
+        "cost": "The reader has to match v twice."
+      },
+      "three": {
+        "change": "List the four neighborhoods and transforms directly.",
+        "cost": "Edge direction now depends on text."
+      }
+    }
+  },
+  "readings": [
+    {
+      "order": [
+        "y/B/figure.png",
+        "ref/y.png",
+        "y/C/options/three.png",
+        "y/C/options/two.png",
+        "y/A/figure.png",
+        "y/C/options/one.png"
+      ],
+      "first_sha256": "ad453b8fa11759e549d31845a50963bd91edacd8ffaa892f570ee432e1d329e6",
+      "second_sha256": "04e4ccbafa5726d3afbcdf0ee59db36484aa4cef0096d5b1eb9d1f134e3a6b47"
+    }
+  ],
+  "closure_sha256": "05ddbe22b052702b1b05bf030b9a25965501731f65d9ad344c7ee55f8a5ce508"
+}

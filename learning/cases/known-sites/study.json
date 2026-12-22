@@ -1,0 +1,223 @@
+{
+  "run": "2026-12-23-01",
+  "holdouts": [
+    "Attentive Neural Processes",
+    "1901.05761",
+    "R-GCN",
+    "1703.06103",
+    "head-join",
+    "Modeling Relational Data"
+  ],
+  "input_hashes": {
+    "appearance.json": "d5fc927bc41a973536b5a4cf19c3d35ee0fc9ec166c2a8d0ae5030b4c3faa006",
+    "data.json": "69f6e52a6662cd3efd4f1e9e865ea51bd1350ae2929554ba8a7788a186ce4f9c",
+    "paper.py": "1e5d120c7e8cff45fe9ba268a4d6de5135da81c0a9bb1acd5a211ee48642ab40",
+    "problem.md": "f818130449fbc5f1cf88732b3ce6f0da4eaa37afd319f46069b06fdd7b48dcd5"
+  },
+  "source": {
+    "locator": "https://arxiv.org/pdf/1901.05761v2#page=2 Fig.1 /Im1",
+    "original_sha256": "28a74ea3735ff40de9b1853c15d1921a45b817d899ae6f84b8143e6af7eee39b"
+  },
+  "history_revision": "fabeed5c336e68bf91ca9cee472bb061837370f9",
+  "pool_count": 33,
+  "requests": {
+    "E16": "prediction-bands",
+    "E09": "posed-views",
+    "E25": "support-distance"
+  },
+  "intent": {
+    "reader_task": "Determine which predictor misses values at inputs it already received, first at a marked scalar observation and then across the supplied half of a portrait.",
+    "invariant": "P and Q share all 25 observed pairs, the x grid, the plot scales and the same 64 by 32 pixels in the top half of the image.",
+    "change": "The predicted mean, its synthetic spread and the reconstructed pixels vary with predictor. At index 36, the observation is -0.9983 and the P and Q means are 0.8917 and -1.0084.",
+    "false_reading": "A plausible lower face need not be correct. No lower-half target is available. Neither band width nor visual plausibility establishes extrapolation accuracy or a general model ranking.",
+    "evidence": "Show the displacement between the supplied point and the mean at x = -1.32 on identical axes. Align the known pixels with the corresponding rows of both full outputs, leaving the absent part of the input blank. Only the supplied pairs and upper pixels support direct comparison.",
+    "priority": "explain",
+    "secondary": "Keep the full mean and plus or minus one synthetic spread visible, and retain the full predictions for spatial context.",
+    "unaided": "Use one low horizontal strip. On the left place P and Q on separate shared-scale axes, each with the same dark observation dots, a colored mean and translucent spread. Ring the same low observation at index 36 in both and draw the vertical gap to the mean where resolvable. On the right align the input crop above blank space between the full P and Q portraits so each output is immediately adjacent to the supplied rows. Use small midpoint marks in the gutters at the row boundary. Put short identifiers under the portraits and in empty corners of the axes. Explain the missing lower half outside the artwork."
+  },
+  "history_delta": "My initial drawing linked a single low point to each mean on adjacent plots. E16 suggested vertically registering every supplied x, drawing both band edges, and opening the four marks outside P's band. The nearby misses now appear together. The mean remains central because interval membership alone cannot show recovery. The shared appearance packet already specified the typography and plot frames.",
+  "arms": {
+    "A": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "9485566028a5ea75696a347b004738908e7396b6449a23183876906d178951bc",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "d42b0e8548dfdf4cf73d8830f1995de58235fb54eca71a4d34d870cd163876d2",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "15dbede286c92addaa026b89888b2d8eac0289bf3d9f4f4034613d1850ea0dcc",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      }
+    },
+    "B": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "64de41589781cf9cfd661a2b6afce17683374c997ff8aaebb5eac350734a7e1e",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "a0c24c8e7d4ca0131a6c43397cfb7995a8f01338cef878697f9ca1be43514b4a",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "b1505ee6c18e9df152c0590b2b1ec0bed930bd3157d110ad0323a4d0ff739490",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      }
+    },
+    "C": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "605df827eeb5294f5578f3b9e3d8f5ff53d307d12e361771248e5532a1e84938",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "6d9ff6db37feeebba7b359535936531ad741a97a6d3808f3a3665a459ea289da",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "34553441905b8b6424d7012bcf6dcc0203818c07e8c6d9486e696e76ebcc10a0",
+          "size": [
+            1188,
+            228
+          ],
+          "points": [
+            396.0,
+            76.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      }
+    }
+  },
+  "review": {
+    "exposure": "Coordinator saw papers. Separate A and B contexts per task, then a separate reader per task saw six shuffled anonymous images and later the key, paper page, captions and data. Visible labels and familiarity can identify papers.",
+    "first_read": "With a caption C2. Standalone, original. A over B for introduction.",
+    "scientific_check": "25 inputs. Four P escapes and zero Q escapes. The top 32 rows of Q match exactly. No hidden targets.",
+    "A": "One. Stable dots and central crop preserve identity.",
+    "B": "Two. E16 stacked rows preserve x at the cost of height. Locked historical crop fails to show escapes. Keep only the alignment claim.",
+    "gap_to_original": "Source marks the same region directly throughout. Stylized pixels exaggerate blur and cannot reproduce photo complexity.",
+    "writeback": "known-sites under time-alignment guards support.",
+    "new_task_probe": "Thermometer trace drawn. Incomplete observations blocked.",
+    "limits": "Single independent model read. No human approval or independent transfer.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Match the source framing and order.",
+        "cost": "Tiny ticks and duplicated keys."
+      },
+      "two": {
+        "change": "Enlarge crosses and center the observed crop.",
+        "cost": "The key now requires a caption."
+      },
+      "three": {
+        "change": "Trace residuals directly beside each method.",
+        "cost": "Long distance between matched plots."
+      }
+    }
+  },
+  "readings": [
+    {
+      "order": [
+        "ref/x.png",
+        "x/B/figure.png",
+        "x/C/options/three.png",
+        "x/C/options/one.png",
+        "x/C/options/two.png",
+        "x/A/figure.png"
+      ],
+      "first_sha256": "370e8aefbb8091b79de707f5a79b5558fd036e6dd04cb6a63fe592e97bb75543",
+      "second_sha256": "7a92a674e0fc7d299578f9a1be660744f2e8624ca5f43bab630e946ec34856d0"
+    }
+  ],
+  "closure_sha256": "3d8392867fbfec59602b0d695af6a732b2abcc8cf0fc632c748227165d269316"
+}
