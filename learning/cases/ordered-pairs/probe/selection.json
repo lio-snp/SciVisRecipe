@@ -1,0 +1,54 @@
+{
+  "before_revision": "26eff7d39ebbef29edb8594bb660f563f008cafc",
+  "brief_sha256": "92a5d8bb6425c6aed6e39e3592c5e59300f16b921d52ebca9c88d1cab25ebc17",
+  "before": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "ordered-pairs"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Use 4 to 128 planar directions, row first in one right-handed frame."
+  }
+}

@@ -2,6 +2,11 @@
 
 ## Resume here
 
+- **22 December · 18 complete cases.** Checkpoints 5, 10 and 15 processed. None pending. Next at 20. [Run](runs/2026-12-22-01.md) · [exposure ledger](runs/2026-12-22-reading.md). [One clock](cases/shared-origin/README.md) and [one ordered pair](cases/ordered-pairs/README.md) reached selection, drawing and rejection checks. The clock came from source correction. The paired probe changed the B selection but also occurred in A. No independent gain or owner acceptance.
+- Next regular day reserve a fresh opening and a method overview from separate teams. Seek an additional results source that documents both evaluation and eligibility. Preserve an empty comparison interval only when the underlying records justify it. Eight additional readings remain observations. Test the two-pass graph where the backward dependencies actually change before considering it for reuse. Exclude all six inspected sources, the sequence tasks, inflow, filament, both negative probes and close variants from independent verification. Keep earlier exclusions. Upon reaching 20 queue the special comparison for the next run.
+
+### Previous day
+
 - **21 December · 16 complete cases. Checkpoints 5, 10 and 15 processed. Next at 20.** [Checkpoint 15](runs/2026-12-21-01.md) · [Two repeat scopes](cases/nested-draws/README.md). One method verification, no new regular case. Both history arms rejected the borrowed compositions. The updated library supplied a useful alternative but no demonstrated advantage over A. Keep the scope check conditional.
 - **Next regular day.** Start with an opener and a method overview from separate, unexposed teams. Retain outstanding work on an empty eligible interval. Exclude Blei, Ng and Jordan's LDA, the paired document task, the acoustic task, their variants and packet checks along with all previous exposures. Try a method where the operation cannot be recognized from standard notation. Check that labels respect the same boundaries as the variables. No new author preference.
 

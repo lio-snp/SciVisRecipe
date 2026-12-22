@@ -202,6 +202,18 @@
       "transfer": "Place the group mixture between the boundaries. Keep one assignment and its observed consequence inside both. Global inputs enter only their own targets.",
       "avoid": "If one assignment governs a whole group, move it outside the inner repeat. A posterior update or correlated draws require other edges.",
       "fingerprint": "8683b2ae923d8bfdf815d4c7c2b51538243ee90fd173937f1c21c68da2031f9d"
+    },
+    "shared-origin": {
+      "use": "visual",
+      "transfer": "Keep a single clock across issuance and carry the reference through both projections. Use a separate error view when residual magnitude becomes the question.",
+      "avoid": "Different issue times or different sites defeat the common split. One path cannot establish superiority.",
+      "fingerprint": "81c0e376a79b6a3721cc3a32f3479444ec3dcb14626a306b35f8cc8d8ab72c87"
+    },
+    "ordered-pairs": {
+      "use": "visual",
+      "transfer": "Show the common input once. Keep identical row and column addresses across outputs. For reversal questions mirror a probe pair on a signed scale.",
+      "avoid": "An unknown handedness makes signed area ambiguous. Independently reordered axes break the probe. The source colors do not specify a quantitative key.",
+      "fingerprint": "540187fd6386b44b349bfd1079816f9034b207bbafc6cb534a6e74eebdd5da3f"
     }
   }
 }

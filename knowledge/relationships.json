@@ -390,6 +390,20 @@
       "breaks": "If one assignment governs a whole group, move it outside the inner repeat. A posterior update or correlated draws require other edges.",
       "alternative": "Expand two draws if the actual change matters. Use a single boundary for only one repeated level.",
       "appearance": "Reserve shading for observations. Put the fixed emission input above the chain and use distinct indices for unequal group lengths."
+    },
+    "shared-origin": {
+      "problem": "Where does a prediction first depart from the same history, and is a sharp turn too shallow or late?",
+      "requires": "One reference, one series and common issue time, two forecasts on the entire shared future grid.",
+      "breaks": "Different issue times or different sites defeat the common split. One path cannot establish superiority.",
+      "alternative": "Align by lead time in separate views if the histories differ. For isolated values use prose.",
+      "appearance": "Four spines and a compact framed key. A thin divider marks issuance. Reserve color and line style for future alternatives."
+    },
+    "ordered-pairs": {
+      "problem": "What happens to two measurements from the same directions when the order of the sites is reversed?",
+      "requires": "Ordered planar unit vectors in a common right-handed frame with an explicit row-first convention.",
+      "breaks": "An unknown handedness makes signed area ambiguous. Independently reordered axes break the probe. The source colors do not specify a quantitative key.",
+      "alternative": "Use the original fork for provenance. For only one pair a formula may suffice.",
+      "appearance": "Use one signed color key centered on zero. Place each operation beside its own field. Rings leave the sampled cells visible."
     }
   },
   "examples": {
@@ -458,6 +472,18 @@
       "reading": "How can successive choices differ under one shared mixture, and what resets for the next group?",
       "rendered_example": "Synthetic recordings of lengths three and two. Each event draws its source anew from the recording mixture and produces a sound class.",
       "image": "learning/cases/nested-draws/probe/figure.png"
+    },
+    "shared-origin": {
+      "reference": "soft-dtw-opening",
+      "reading": "Where does a prediction first depart from the same history, and is a sharp turn too shallow or late?",
+      "rendered_example": "Synthetic reservoir inflow. The storage estimate blunts the crest while routing delays it.",
+      "image": "learning/cases/shared-origin/probe/figure.png"
+    },
+    "ordered-pairs": {
+      "reference": "angular-encoding",
+      "reading": "What happens to two measurements from the same directions when the order of the sites is reversed?",
+      "rendered_example": "Synthetic filament tangents. Exchanging two sites preserves alignment and reverses oriented area.",
+      "image": "learning/cases/ordered-pairs/probe/figure.png"
     }
   }
 }

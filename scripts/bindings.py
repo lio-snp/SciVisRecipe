@@ -149,6 +149,41 @@ def selected_interval(data):
     return dict(data, bounds=sorted(choices))
 
 
+def shared_origin(data):
+    times, origin, models = data['time'], data['origin'], data['models']
+    increasing(times)
+    finite([origin])
+    split = times.index(origin)
+    finite(data['truth'])
+    if split < 3 or len(times) - split < 3 or len(times) != len(data['truth']) or len(models) != 2:
+        raise ValueError('Supply one complete reference across the issue time and two forecasts.')
+    labels = [data[k] for k in ('series_id', 'quantity', 'unit', 'time_unit')]
+    names = [m['name'] for m in models]
+    if (not all(isinstance(s, str) and s.strip() for s in labels + names)
+            or len({s.strip().casefold() for s in names + ['Reference']}) != 3):
+        raise ValueError('Identify the series, units and two distinct methods.')
+    for model in models:
+        finite([model['origin'], *model['prediction']])
+        if (model['origin'] != origin or model['series_id'] != data['series_id']
+                or len(model['prediction']) != len(times) - split):
+            raise ValueError('Both paths must use this series, issue time and complete future grid.')
+    return dict(data, split=split)
+
+
+def ordered_pairs(data):
+    vectors = data['vectors']
+    if (data['frame'] != 'right-handed' or data['row_first'] is not True
+            or not 4 <= len(vectors) <= 128):
+        raise ValueError('Use 4 to 128 planar directions, row first in one right-handed frame.')
+    for v in vectors:
+        finite(v)
+        if len(v) != 2 or not math.isclose(math.hypot(*v), 1, abs_tol=1e-6):
+            raise ValueError('Expected planar unit tangents.')
+    dot = [[x*u + y*v for u, v in vectors] for x, y in vectors]
+    det = [[x*v - y*u for u, v in vectors] for x, y in vectors]
+    return dict(data, dot=dot, det=det)
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -157,7 +192,19 @@ def bind(task, candidates):
         return None
     ids = {c["id"] for c in candidates}
     observations = set(spec.get("observables", []))
-    if (task["position"] == "introduction" and task["relation"] == "transformation"
+    if (task["position"] == "introduction" and task["relation"] == "contrast"
+            and task["role"] == "compare_alternatives" and "time-alignment" in ids
+            and "values" in task["inputs"] and "common_origin" in observations):
+        key, via, compute = "shared-origin", "time-alignment", shared_origin
+        needed = {"observed_prefix", "common_origin", "future_truth", "paired_paths"}
+        parts, devices = ["trajectory", "event-train"], ["linked-event"]
+    elif (task["position"] == "method" and task["relation"] == "transformation"
+          and task["role"] == "explain_mechanism" and "operator-map" in ids
+          and "field" in spec["materials"] and "values" in task["inputs"] and "ordered_vectors" in observations):
+        key, via, compute = "ordered-pairs", "operator-map", ordered_pairs
+        needed = {"ordered_vectors", "common_frame", "inner_product", "signed_area"}
+        parts, devices = ["feature-vector", "matrix"], ["mapping", "field-probe"]
+    elif (task["position"] == "introduction" and task["relation"] == "transformation"
             and "operator-map" in ids and "values" in task["inputs"]
             and "marginal_quantiles" in observations):
         key, via, compute = "linked-quantiles", "operator-map", quantile_map

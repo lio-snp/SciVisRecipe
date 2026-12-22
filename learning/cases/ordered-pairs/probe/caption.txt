@@ -1,0 +1,1 @@
+Synthetic unit tangents in sampling order (subset above). Rings mark sites 11 and 31 in both orders. Rows give the first vector. Swapping them preserves the dot product and negates the oriented area in a right-handed frame.

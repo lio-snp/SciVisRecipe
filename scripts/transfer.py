@@ -191,11 +191,71 @@ def window(fig, d, cfg):
             "Gray marks the interval between choices, with separate vertical scales.")
 
 
+def forecast(fig, d, cfg):
+    c = cfg['colors']
+    ax = fig.add_axes([.14, .205, .836, .64])
+    ax.plot(d['time'], d['truth'], color=c['ink'], lw=1.05, label='Reference')
+    ax.axvline(d['origin'], color=c['ink'], lw=.65, ls='--', zorder=0)
+    for m, color, style in zip(d['models'], ('accent', 'auxiliary'), ('-', (0, (4, 1.5)))):
+        ax.plot(d['time'][d['split']:], m['prediction'], color=c[color],
+                lw=1.2, ls=style, label=m['name'])
+    ax.set(xlabel=f"Time ({d['time_unit']})", ylabel=f"{d['quantity']} ({d['unit']})")
+    ax.margins(x=.015, y=.08)
+    ax.tick_params(length=2, pad=2)
+    ax.locator_params(axis='x', nbins=6)
+    ax.legend(loc='lower center', ncol=3, bbox_to_anchor=(.5, 1.01), columnspacing=1.2)
+    return (f"Synthetic {d['quantity'].lower()} at one site. The dashed divider marks the common "
+            f"forecast origin at {d['origin']} {d['time_unit']}. The reference continues through "
+            "both forecasts on the original clock.")
+
+
+def directions(fig, d, cfg):
+    from matplotlib.colors import LinearSegmentedColormap
+    c = cfg['colors']
+    scale = LinearSegmentedColormap.from_list('signed', [c['primary'], c['paper'], c['accent']], N=257)
+    n = len(d['vectors'])
+    i, j = n // 4, 3*n // 4
+    ticks = sorted({1, i+1, j+1, n})
+    strip = fig.add_axes([.11, .795, .79, .19])
+    strip.set_aspect('equal', adjustable='datalim')
+    strip.set_xlim(0, 41)
+    strip.set_axis_off()
+    for idx in sorted({round(k*(n-1)/14) for k in range(15)} | {i, j}):
+        if idx not in (i, j) and min(abs(i-idx), abs(j-idx))*38/(n-1) < 2:
+            continue
+        x, y = d['vectors'][idx]
+        pos = 1.5 + idx*38/(n-1)
+        strip.arrow(pos-x, .5-y, 2*x, 2*y, width=.095, head_width=.75,
+                    head_length=.7, length_includes_head=True, color=c['ink'], lw=.35)
+        if idx in (i, j):
+            strip.text(pos, -1.1, str(idx+1), ha='center', va='top')
+    strip.set_ylim(-3, 4)
+    for k, (op, formula) in enumerate([('dot', r'$u_i\cdot u_j$'), ('det', r'$\det(u_i,u_j)$')]):
+        ax = fig.add_axes([.109+.424*k, .18, .32, .56])
+        im = ax.imshow(d[op], cmap=scale, vmin=-1, vmax=1, interpolation='nearest',
+                       extent=(.5, n+.5, n+.5, .5))
+        ax.set(xticks=ticks, yticks=ticks, xlabel='$j$')
+        if k == 0:
+            ax.set_ylabel('$i$', rotation=0)
+        ax.tick_params(length=2, pad=1.5)
+        ax.xaxis.labelpad = 0
+        for a, b in ((i, j), (j, i)):
+            ax.plot(b+1, a+1, 'o', ms=5.2, mfc='none', mec=c['paper'], mew=1.6)
+            ax.plot(b+1, a+1, 'o', ms=5.2, mfc='none', mec=c['ink'], mew=.7)
+        fig.text(.269+.424*k, .044, formula, ha='center', va='center', fontsize=10)
+    bar = fig.colorbar(im, cax=fig.add_axes([.9, .225, .024, .47]), ticks=[-1, 0, 1])
+    bar.ax.tick_params(length=2, pad=2)
+    return (f"Synthetic unit tangents in sampling order (subset above). Rings mark sites {i+1} "
+            f"and {j+1} in both orders. Rows give the first vector. Swapping them preserves the "
+            "dot product and negates the oriented area in a right-handed frame.")
+
+
 def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"event-clock": (traces, 184), "reverse-coupling": (circuit, 152),
+    artists = {"shared-origin": (forecast, 151), "ordered-pairs": (directions, 166),
+               "event-clock": (traces, 184), "reverse-coupling": (circuit, 152),
                "linked-quantiles": (response, 184), "shared-latent": (plate, 130),
                "decision-window": (window, 184), "nested-draws": (nested, 117)}
     if (result["action"] != "propose" or len(views) != 1 or views[0]["view"] not in artists):

@@ -14,7 +14,7 @@ from scripts.planning import ROOT, select
 
 
 CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window",
-         "nested-draws")
+         "nested-draws", "shared-origin", "ordered-pairs")
 
 
 def folder(case):
@@ -136,6 +136,29 @@ class TransferTests(unittest.TestCase):
         self.assertEqual((b["gain"], b["offset"], b["scaled"], b["signal_out"]), (2, 4, 10, 14))
         self.assertEqual((b["inverse_gain"], b["inverse_offset"], b["centered"], b["recovered"]),
                          (2, 4, 10, 5))
+
+    def test_forecasts_share_series_and_full_horizon(self):
+        task = brief("shared-origin")
+        bound = views(task)[0]["binding"]
+        self.assertEqual(bound["time"][bound["split"]], bound["origin"])
+        for change in ({"series_id": "other"}, {"prediction": [1]}, {"origin": True}):
+            altered = deepcopy(task)
+            altered["presentation"]["samples"]["models"][1].update(change)
+            self.assertFalse(views(altered))
+
+    def test_row_order_controls_orientation(self):
+        task = brief("ordered-pairs")
+        data = task["presentation"]["samples"]
+        data["vectors"] = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+        bound = views(task)[0]["binding"]
+        self.assertEqual(bound["dot"][0], [1, 0, -1, 0])
+        self.assertEqual(bound["det"][0], [0, 1, 0, -1])
+        self.assertEqual(bound["det"][1][0], -1)
+        data["row_first"] = False
+        self.assertFalse(views(task))
+        data["row_first"] = True
+        data["vectors"][0] = [1, 1]
+        self.assertFalse(views(task))
 
     def test_suspended_example_cannot_render(self):
         with tempfile.TemporaryDirectory() as tmp, patch("scripts.reuse.policy_id", return_value="changed"):

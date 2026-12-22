@@ -1,0 +1,236 @@
+{
+  "run": "2026-12-22-01",
+  "holdouts": [
+    "Cuturi",
+    "soft-dtw",
+    "Blondel",
+    "ShapesAll",
+    "1506.00327",
+    "Gramian",
+    "Oates",
+    "GADF",
+    "GASF",
+    "window-collapse",
+    "cycle-fold",
+    "nested-forecast",
+    "linked-quantiles"
+  ],
+  "input_hashes": {
+    "appearance.json": "d5fc927bc41a973536b5a4cf19c3d35ee0fc9ec166c2a8d0ae5030b4c3faa006",
+    "data.json": "550a346bf352396863e76cc82f459013b5fcede723df0ebfe691c96e2c4ce502",
+    "paper.py": "1e5d120c7e8cff45fe9ba268a4d6de5135da81c0a9bb1acd5a211ee48642ab40",
+    "problem.md": "b6784400a2044c398955f43bcd4b07d9d421bfcafb54a905905667a3e7c0ff32"
+  },
+  "source": {
+    "locator": "Cuturi and Blondel ICML 2017 PMLR 70 Fig. 1 p. 1",
+    "original_sha256": "57d5268c5dcd226883ce0e49aa0af7b1f5758431d6a273f2fb3174cb0ba24262"
+  },
+  "history_revision": "26eff7d39ebbef29edb8594bb660f563f008cafc",
+  "pool_count": 28,
+  "requests": {
+    "E08": "posed-views",
+    "E13": "prediction-bands",
+    "E17": "drainage-ridge"
+  },
+  "intent": {
+    "reader_task": "Compare each loss-conditioned continuation with the same truth, locating where a smooth or sharp turn changes its timing and depth and where a prediction introduces a reversal.",
+    "invariant": "One observed sequence through t=309, one true continuation from t=310 through 512, identical integer time coordinates and dimensionless response scale.",
+    "change": "Only the illustrated forecast varies with loss. Euclidean rounds the trough. Soft alignment approaches its depth but adds a local rise and dip during recovery and overshoots the end.",
+    "false_reading": "Matching a trough's depth implies matching its timing and recovery, or identifies a generally better loss. These synthetic traces do not measure trained performance.",
+    "evidence": "In data.json the true minimum is -2.40 at t=401, Euclidean reaches -1.73412 at 395 and soft alignment reaches -2.40855 at 398. Between t=448 and 464 truth rises from -0.4944 to 0.3888 while soft alignment falls from 0.4314 to -0.07632.",
+    "priority": "explain",
+    "secondary": "Let the reader locate the forecast boundary and estimate the time of each trough and the sign of the final errors.",
+    "unaided": "Use one full-width time plot. Draw a continuous thin black truth line from 0 to 512 with a fine vertical dashed divider at 309.5 and an axis tick at 310. Start the two forecasts at 310 without connecting them to the last observation. Use a blue dashed line for Euclidean and a solid warm line for soft alignment. Locate a compact three-sample key in the empty lower-left area beneath the history. Leave the recovery and trough unobstructed and keep one linear time scale."
+  },
+  "history_delta": "The unaided overlay already compared three lines directly. Testing E13's repeated reference in two made each error easy to assign but compressed the time differences. E13's warning about small gaps and E08's registration question led me to test a shorter common time window with the prefix retained separately. The precise window, inset placement and minimum dots are my own choices.",
+  "arms": {
+    "A": {
+      "selected": "three",
+      "options": {
+        "one": {
+          "pixels": "46e86cdb4173c399fbde42deccd6001869210278742f8790134cbd5ec9d4af4f",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic"
+          ]
+        },
+        "two": {
+          "pixels": "97efc3b88ff6a7fddb36d7afd94edae81f52ea72ef474c69362bfc3f50d2463b",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic"
+          ]
+        },
+        "three": {
+          "pixels": "91ec5de8110181b9987000fb8838daf9328949026194a88a071476a03afe8e64",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic"
+          ]
+        }
+      }
+    },
+    "B": {
+      "selected": "three",
+      "options": {
+        "one": {
+          "pixels": "00859458c3e140ce28c194a57b9fec4862952309fda9f3f5f39f027a3c157bbd",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic"
+          ]
+        },
+        "two": {
+          "pixels": "902c6393992addb0c89a501bdd8b05e04137f416c6c535a9ec832539cbb36a8f",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic"
+          ]
+        },
+        "three": {
+          "pixels": "f07840d4952d3c70755d5861e88caecdd3772af4166caef9c22c7bc8563d3f7d",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic"
+          ]
+        }
+      }
+    },
+    "C": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "eb1d2bd02752618b405a0c76161c373536f2be559e0bc205eccf019b815ea8c8",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "0ff57f54827fed6f9088efbe534a686543d02546da8a6c19afb8b7d2fd44b0c3",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "f47c707be1bc9fa9354d1d1d067170dd1eb46a7911d70f6efb407d2fd9008e73",
+          "size": [
+            684,
+            402
+          ],
+          "points": [
+            228.0,
+            134.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      }
+    }
+  },
+  "review": {
+    "exposure": "Coordinator saw originals. Isolated A and B designers saw matched synthetic inputs. Each reader saw six shuffled unlabelled images including the paper crop, then the key, actual page, notes and data. Prior concept familiarity and repeated images affect decisions.",
+    "first_read": "A for error comparisons, C2 for compact introduction. With page context B over A, C2 preferred on simulated data.",
+    "scientific_check": "Minima at 395, 398 and 401. Extra local reversal during rising truth. No fitting.",
+    "A": "Three. Detail is legible but clocks change at the split.",
+    "B": "Three. E13 inspired matched rows in two. Only local visibility survived in the inset version. No unique attribution.",
+    "gap_to_original": "Unbroken time and labels communicate the task sooner. Different amplitudes, fonts and timing preclude a controlled comparison.",
+    "writeback": "shared-origin under time-alignment with series and clock guards.",
+    "new_task_probe": "Inflow forecast selected, different issue times blocked.",
+    "limits": "One model reader for this task. No human approval, independent transfer or causal claim.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Preserve the split, white grid and original key location.",
+        "cost": "Crowding in the recovery, and the included labels draw attention."
+      },
+      "two": {
+        "change": "Keep one clock, a thin frame and a dashed forecast.",
+        "cost": "The issue time needs its external caption."
+      },
+      "three": {
+        "change": "Register a signed residual below the full record.",
+        "cost": "Sparse lower left, compressed local errors."
+      }
+    }
+  },
+  "readings": [
+    {
+      "order": [
+        "x/C/options/three.png",
+        "x/B/figure.png",
+        "x/A/figure.png",
+        "x/C/options/one.png",
+        "ref/x.png",
+        "x/C/options/two.png"
+      ],
+      "first_sha256": "ebf7cf9c88102e9b9ed1844b6e91fbbb2216340cd67de25fb1afd7bed394975f",
+      "second_sha256": "703247cc9ffce1f5975a9b6c47ea710ff5445af9c43527bde326f4b767e429fa"
+    }
+  ],
+  "closure_sha256": "15fc1de63dfeac1315169aee16752f5420db1bf8a62c645449fdfa006c379dc3"
+}

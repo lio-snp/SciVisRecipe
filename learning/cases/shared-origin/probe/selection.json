@@ -1,0 +1,54 @@
+{
+  "before_revision": "26eff7d39ebbef29edb8594bb660f563f008cafc",
+  "brief_sha256": "52d681181f689bd85f3a4e8560bfb4c0a7844bb3e1d7ab9e0ad8eb9af1742ba9",
+  "before": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "shared-origin"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Both paths must use this series, issue time and complete future grid."
+  }
+}

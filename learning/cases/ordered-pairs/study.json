@@ -1,0 +1,246 @@
+{
+  "run": "2026-12-22-01",
+  "holdouts": [
+    "Cuturi",
+    "soft-dtw",
+    "Blondel",
+    "ShapesAll",
+    "1506.00327",
+    "Gramian",
+    "Oates",
+    "GADF",
+    "GASF",
+    "window-collapse",
+    "cycle-fold",
+    "nested-forecast",
+    "linked-quantiles"
+  ],
+  "input_hashes": {
+    "appearance.json": "d5fc927bc41a973536b5a4cf19c3d35ee0fc9ec166c2a8d0ae5030b4c3faa006",
+    "data.json": "180b65f39d20a4061bb1eb5fad83e5cc2c333b97cdb0ca369c275151f0ea10d6",
+    "paper.py": "1e5d120c7e8cff45fe9ba268a4d6de5135da81c0a9bb1acd5a211ee48642ab40",
+    "problem.md": "44879721b91df2901bb2fcd921aa2154208040246dab59192d94d516a00c41bf"
+  },
+  "source": {
+    "locator": "Wang and Oates arXiv 1506.00327v1 Fig. 1 PDF p. 2",
+    "original_sha256": "f6bc13c0c58a76411af9b997d0db640e69cb132b393935f10cee22e73c7663a0"
+  },
+  "history_revision": "26eff7d39ebbef29edb8594bb660f563f008cafc",
+  "pool_count": 28,
+  "requests": {
+    "E02": "surface-first",
+    "E08": "posed-views",
+    "E07": "crop-join"
+  },
+  "intent": {
+    "reader_task": "Follow one ordered signal through a single polar encoding and see what swapping two time indices does to each of the two pairwise images.",
+    "invariant": "All 160 samples keep their time order. Both outputs use the same angles, row i increasing downward, column j increasing rightward, and one signed color scale.",
+    "change": "A cosine of the angle sum gives equal values across the diagonal. A sine of the ordered difference gives opposite values across the diagonal and zero on it.",
+    "false_reading": "The reader might see D as a transformation of S, mistake angular order for time, or swap the sign by treating the column as the first argument.",
+    "evidence": "Use the supplied synthetic signal in full, a continuous path through its polar coordinates with increasing radius, and both complete 160 by 160 fields. Check the off-diagonal pair at times 73 and 120, its transpose, and both diagonals. No learned step or empirical performance follows.",
+    "priority": "explain",
+    "secondary": "Allow the reader to identify the sign and approximate value for a given time pair using a common diverging scale.",
+    "unaided": "Place a compact time trace above a semicircular polar path at left, marking the same two samples with open circle and triangle. Keep the coordinate equations beside the path. Let one short fork from the shared angles lead to two aligned square images at right, each with its own expression immediately adjacent. Index the same pair on both axes and use a common color key centered at zero. Put the synthetic status and reading order in the external caption."
+  },
+  "history_delta": "The unaided fork kept the time markers only on the source and polar path. E02 prompted a new layout built around following two marked observations into the response fields. Both full fields now flank one ordered pair key. The trace and polar path occupy a shallow common row above them.",
+  "arms": {
+    "A": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "8e3f4c3d36d309dd0ac42246e90173676657cf0bbeb8e2529f34f54705c8fc59",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "aefc775c2219ef751ef5048c1d4632cb5e98beaa5b0e57f51375fedd08d23f2f",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "e9c3e92a2f1b138230756257bc75edd7210113518c665201173c4cb5ce196209",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      }
+    },
+    "B": {
+      "selected": "two",
+      "options": {
+        "one": {
+          "pixels": "62a98c1a4c7938c873c480685c0bd8ef066f220316576070cea288d05654e51e",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "38cdc7a34ffea767dc4c8e731af27af975bb23aa8e44b63d7356f3f9a93cf975",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "d59a1bba91fef069bc76d5af8722044412ae7201f5dd359ed1c3004abf445f40",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      }
+    },
+    "C": {
+      "selected": "one",
+      "options": {
+        "one": {
+          "pixels": "825c6779e61394227f999161f7d30d3562259d4e31c59330ecd6ce368849cec5",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "c095b314c62a9bd1832210448b9c7a20d1a17c5323fc8f52b99135d2b1f9c64b",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "f8f7e884dcacf4f80b4cf83b1370e93946c6093a8465fadc24ce6411b5526303",
+          "size": [
+            708,
+            405
+          ],
+          "points": [
+            236.0,
+            135.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      }
+    }
+  },
+  "review": {
+    "exposure": "Coordinator saw originals. Isolated A and B designers saw matched synthetic inputs. Each reader saw six shuffled unlabelled images including the paper crop, then the key, actual page, notes and data. Prior concept familiarity and repeated images affect decisions.",
+    "first_read": "B for explaining one pair, C3 for algebra. Original has the clearest fork. A for unobstructed patterns.",
+    "scientific_check": "The 73,120 sum entry stays near -0.648. Difference moves from -0.762 to +0.762. Synthetic with no PAA. The radius tracks time.",
+    "A": "One. Large fields, leaves the pair to the reader. Three already marked a pair.",
+    "B": "Two. E02 recurring shapes connect a pair to two output fields. Does not show the branch explicitly.",
+    "gap_to_original": "The original fork locates both outputs immediately. Keep upper half polar angles per equation, do not infer mappings from the full spiral.",
+    "writeback": "ordered-pairs under operator-map with orientation guards.",
+    "new_task_probe": "Filament selected. Unknown handedness blocked.",
+    "limits": "One model reader for this task. No human approval, independent transfer or causal claim.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Keep the triangular fork and source names.",
+        "cost": "No numeric scale, tiny ticks. Arccos produces an upper arc."
+      },
+      "two": {
+        "change": "Add equations and a centered signed key.",
+        "cost": "The lower equation is detached and the key can be misassigned."
+      },
+      "three": {
+        "change": "Align both outputs below a single angular definition.",
+        "cost": "Transpose identities take attention away from the branch."
+      }
+    }
+  },
+  "readings": [
+    {
+      "order": [
+        "ref/y.png",
+        "y/C/options/three.png",
+        "y/C/options/two.png",
+        "y/B/figure.png",
+        "y/C/options/one.png",
+        "y/A/figure.png"
+      ],
+      "first_sha256": "432f4847a5cf5106310f039b57ae352bdfb02eeb4f1c02d3aa58456990f884ed",
+      "second_sha256": "b8358adc0ee80a39e01633aef656a0a81aae54c44ebc1b4221c59a0a5516a44f"
+    }
+  ],
+  "closure_sha256": "ed7384730589e30d7cf053771e39846ec688253c964344ed666f1057a5d4360c"
+}

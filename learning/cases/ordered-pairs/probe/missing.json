@@ -1,0 +1,210 @@
+{
+  "claim": "The ordering of two local directions matters to signed rotation but not to alignment.",
+  "prior": "Both measurements behave the same when a pair is reversed.",
+  "gap": "What changes if we exchange the two sites along a filament?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "A filament sampled from root to tip.",
+    "tension": "Agreement is symmetric. Turning direction flips under exchange.",
+    "basis": "Simulated planar unit tangents in a common right-handed frame, in acquisition order. Compare dot products with oriented determinants for all pairs.",
+    "materials": [
+      "vector",
+      "field"
+    ],
+    "observables": [
+      "ordered_vectors",
+      "common_frame",
+      "inner_product",
+      "signed_area"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "frame": "unknown",
+      "item": "Site",
+      "vectors": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.975931,
+          0.2180794
+        ],
+        [
+          0.9065705,
+          0.4220544
+        ],
+        [
+          0.7998777,
+          0.600163
+        ],
+        [
+          0.6673674,
+          0.7447286
+        ],
+        [
+          0.5220434,
+          0.8529189
+        ],
+        [
+          0.3763893,
+          0.9264616
+        ],
+        [
+          0.2408759,
+          0.9705559
+        ],
+        [
+          0.1232059,
+          0.9923811
+        ],
+        [
+          0.0282639,
+          0.9996005
+        ],
+        [
+          -0.0414373,
+          0.9991411
+        ],
+        [
+          -0.0850924,
+          0.9963731
+        ],
+        [
+          -0.1029663,
+          0.9946848
+        ],
+        [
+          -0.0959497,
+          0.9953862
+        ],
+        [
+          -0.0653719,
+          0.997861
+        ],
+        [
+          -0.0130479,
+          0.9999149
+        ],
+        [
+          0.0585314,
+          0.9982856
+        ],
+        [
+          0.145994,
+          0.9892855
+        ],
+        [
+          0.2450015,
+          0.9695227
+        ],
+        [
+          0.3503815,
+          0.9366071
+        ],
+        [
+          0.4565097,
+          0.8897184
+        ],
+        [
+          0.557887,
+          0.829917
+        ],
+        [
+          0.6497782,
+          0.7601239
+        ],
+        [
+          0.7287501,
+          0.6847798
+        ],
+        [
+          0.7929609,
+          0.6092725
+        ],
+        [
+          0.8421266,
+          0.5392799
+        ],
+        [
+          0.8771745,
+          0.4801718
+        ],
+        [
+          0.8996696,
+          0.4365715
+        ],
+        [
+          0.9111404,
+          0.4120961
+        ],
+        [
+          0.9124322,
+          0.4092279
+        ],
+        [
+          0.9031983,
+          0.4292235
+        ],
+        [
+          0.8816164,
+          0.4719666
+        ],
+        [
+          0.8444013,
+          0.5357111
+        ],
+        [
+          0.7871705,
+          0.6167354
+        ],
+        [
+          0.7051905,
+          0.7090179
+        ],
+        [
+          0.5944692,
+          0.8041184
+        ],
+        [
+          0.453054,
+          0.8914831
+        ],
+        [
+          0.28227,
+          0.959335
+        ],
+        [
+          0.0875432,
+          0.9961607
+        ],
+        [
+          -0.1215453,
+          0.9925859
+        ]
+      ],
+      "row_first": true
+    }
+  }
+}
