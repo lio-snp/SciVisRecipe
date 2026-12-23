@@ -1,0 +1,1 @@
+Synthetic paired motion, left to right: I, II, III. Amber (orange, larger marker) and Blue (blue, smaller marker) follow the thick segments to open circles. Each alternative continues both paths. Filled markers show their positions at t = 2 s. Only a common center denotes coincidence at that instant. A crossing of paths alone does not.

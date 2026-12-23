@@ -190,6 +190,20 @@ def competing(root):
     return json.loads((root / "manifest.json").read_text()).get("competition", False)
 
 
+def reviewed_wordless_art(folder, name, pdf):
+    """Accept a documented text-free reconstruction with an empty Matplotlib font map."""
+    receipt = folder / "wordless.json"
+    if folder.name != "C" or not receipt.is_file():
+        return False
+    row = json.loads(receipt.read_text()).get(name, {})
+    if row.get("sha256") != hashlib.sha256(pdf).hexdigest():
+        return False
+    nonempty(row, ["source_boundary", "render_check"])
+    refs = re.findall(rb"/Font\s+(\d+) 0 R", pdf)
+    return (len(refs) == 1 and pdf.rstrip().endswith(b"%%EOF")
+            and re.search(rb"(?m)^" + refs[0] + rb" 0 obj\s*<<\s*>>\s*endobj", pdf) is not None)
+
+
 def candidate_proofs(folder):
     """Audit simple PDF exports as in render.py. Do not infer a font from its appearance."""
     proofs: dict[str, dict] = {}
@@ -202,13 +216,15 @@ def candidate_proofs(folder):
         pdf = stem.with_suffix(".pdf").read_bytes()
         faces = sorted(set(re.findall(rb"/BaseFont\s*/(?:[A-Z]+\+)?([^\s/<>()\[\]]+)", pdf)))
         names = [face.decode("ascii") for face in faces]
-        require(pdf.startswith(b"%PDF-") and names, "Export a PDF with inspectable font resources")
+        wordless = not names and reviewed_wordless_art(folder, name, pdf)
+        require(pdf.startswith(b"%PDF-") and (names or wordless),
+                "Export a PDF with inspectable font resources or document text-free C art")
         if any("dejavusans" in face.lower() for face in names):
             require(folder.name == "C" and (folder / "font-exception.md").is_file()
                     and (folder / "font-exception.md").read_text().strip(),
                     "Unexplained DejaVu Sans. Resolve substitution before selection. Only C may document source fidelity")
         appearance = folder / "appearance.json"
-        if appearance.exists():
+        if appearance.exists() and not wordless:
             face = json.loads(appearance.read_text())["regular"]["postscript"]
             unexpected = [n for n in names if n != face and not n.startswith(("STIX", face + "-"))]
             if unexpected or face not in names:

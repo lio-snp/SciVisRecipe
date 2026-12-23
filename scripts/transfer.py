@@ -309,11 +309,51 @@ def reduction(fig, d, cfg):
             f"The sum is {d['total']:.4g} and the result is {d['updated']:.4g}.")
 
 
+def joint_paths(fig, d, cfg):
+    """Read one paired continuation at a time in the same isotropic plane."""
+    import matplotlib.patches as patches
+    colors = cfg["colors"]
+    hues = colors["accent"], colors["auxiliary"]
+    cases = d["scenarios"]
+    tracks = d["past"] + [p for case in cases for p in case["paths"]]
+    xs, ys = zip(*(point for track in tracks for point in track))
+    span = max(max(xs) - min(xs), max(ys) - min(ys))
+    mid = [(min(vals) + max(vals)) / 2 for vals in (xs, ys)]
+    axes = fig.subplots(1, len(cases))
+    fig.subplots_adjust(left=.01, right=.99, top=1, bottom=.16, wspace=.06)
+    for ax, case, pair in zip(axes, cases, d["marked"]):
+        ax.set_aspect("equal")
+        ax.set_axis_off()
+        ax.set_xlim(mid[0] - span*.56, mid[0] + span*.56)
+        ax.set_ylim(mid[1] - span*.56, mid[1] + span*.56)
+        for past, path, hue in zip(d["past"], case["paths"], hues):
+            ax.plot(*zip(*past), color=hue, lw=2.1, solid_capstyle="round")
+            ax.plot(*zip(*path[:-1]), color=hue, lw=1)
+            ax.add_patch(patches.FancyArrowPatch(path[-2], path[-1], arrowstyle="-|>",
+                         color=hue, mutation_scale=7, shrinkA=0, shrinkB=0, lw=1))
+            ax.plot(*path[0], "o", ms=3.3, mfc="white", mec=hue, mew=1)
+        for i, (point, hue) in enumerate(zip(pair, hues)):
+            ax.plot(*point, "o", ms=8.5 if i == 0 else 5, mec="black", mew=.42, mfc=hue, zorder=4+i)
+    from matplotlib.lines import Line2D
+    keys = [Line2D([], [], marker="o", lw=0, ms=size, mec="black", mew=.42, mfc=hue)
+            for size, hue in zip((7, 4.5), hues)]
+    labels = [f"{label} at {d['mark_time']} {d['time_unit']}" for label in d["entities"]]
+    fig.legend(keys, labels, loc="lower center", ncol=2, borderaxespad=.1, handlelength=1,
+               handletextpad=.4, columnspacing=1.4, **paper.legend_options(cfg))
+    return (f"Synthetic paired motion, left to right: {', '.join(c['id'] for c in cases)}. "
+            f"{d['entities'][0]} (orange, larger marker) and "
+            f"{d['entities'][1]} (blue, smaller marker) follow the thick segments to open circles. "
+            f"Each alternative continues both paths. Filled markers show their positions at "
+            f"t = {d['mark_time']} {d['time_unit']}. Only a common center denotes coincidence "
+            "at that instant. A crossing of paths alone does not.")
+
+
 def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"known-sites": (recovery, 173), "group-update": (reduction, 160),
+    artists = {"joint-futures": (joint_paths, 90),
+               "known-sites": (recovery, 173), "group-update": (reduction, 160),
                "shared-origin": (forecast, 151), "ordered-pairs": (directions, 166),
                "event-clock": (traces, 184), "reverse-coupling": (circuit, 152),
                "linked-quantiles": (response, 184), "shared-latent": (plate, 130),

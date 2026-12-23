@@ -2,6 +2,11 @@
 
 ## Resume here
 
+- **24 December · 20 complete cases.** Checkpoints 5, 10, 15 and 20 processed. Next at 25. [Checkpoint 20](runs/2026-12-24-01.md) · [Joint futures](cases/joint-futures/README.md). One opening verification, no additional regular case. The two added examples were available but never requested. No measured library advantage or owner approval.
+- Next regular day start with an opening and a method overview from two fresh teams. Keep the empty eligibility interval as a separate results question. Exclude Social GAN, related variants, the plaza encounter, paired spot schedules and negative control along with earlier exposures. Try smaller removal regions. Keep the distinction between directional and paired questions conditional. Do not count the synthetic probe.
+
+### Through 23 December
+
 - **23 December · 20 complete cases. Checkpoint 20 pending next run.** Five, ten and fifteen processed. [Run](runs/2026-12-23-01.md) · [Exposure ledger](runs/2026-12-23-reading.md) · [Known observations](cases/known-sites/README.md) · [Group update](cases/group-update/README.md).
 - Freeze the previous pool at fabeed5c336e68bf91ca9cee472bb061837370f9. Prioritize a new opening with a shared observable and an unknown region. Exclude the five inspected papers, close variants, thermometer, patch and all prior exposures. Check old versus new pools after exclusions. Use independent A, B-old and B, three options per arm and C after freeze. Do not count checkpoint work again. Keep the unverified source crop and the text-only method retrieval as cautions. No user approval. The earlier eligible-interval results question remains open for a later regular day.
 

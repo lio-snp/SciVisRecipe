@@ -226,6 +226,12 @@
       "transfer": "Keep group membership legible until reduction. Give the old state its own route into the common sum and put the nonlinear operation after it.",
       "avoid": "A single pooled neighborhood, overlapping roles or separate clipping within groups requires another operation. Colored feature strips remain source-specific.",
       "fingerprint": "1d9ba5769206e76ec990f42847a58da41450c6d8b43c4d2d158f8cccc81cf372"
+    },
+    "joint-futures": {
+      "use": "visual",
+      "transfer": "Keep both participants in the same space. Separate alternatives when pairing matters. Mark both positions at a common sampled instant.",
+      "avoid": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths. Do not copy the original overlapping fans into a precise paired lookup. Check marker clearance and label length at placement.",
+      "fingerprint": "98347a426834356e52c6767af12c842eb5cc71996e983ff232fd93f7dab70173"
     }
   }
 }

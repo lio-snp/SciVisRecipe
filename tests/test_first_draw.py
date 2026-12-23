@@ -97,6 +97,28 @@ class FirstDrawing(unittest.TestCase):
             later = feedback_for(pattern, dict(task, position="appendix"))
             self.assertTrue(expected.isdisjoint(r["id"] for r in later))
 
+    def test_wordless_source_requires_review_of_exact_reconstruction(self):
+        from hashlib import sha256
+        from matplotlib.figure import Figure
+        from io import BytesIO
+        fig = Figure()
+        ax = fig.add_subplot()
+        ax.set_axis_off()
+        ax.plot([0, 1], [0, 1])
+        buf = BytesIO()
+        fig.savefig(buf, format="pdf")
+        data = buf.getvalue()
+        folder = self.run_dir / "C"
+        folder.mkdir()
+        self.assertFalse(rehearse.reviewed_wordless_art(folder, "one", data))
+        receipt = dict(sha256=sha256(data).hexdigest(), source_boundary="page text outside",
+                       render_check="single path")
+        for path in (folder, self.run_dir / "A"):
+            (path / "wordless.json").write_text(json.dumps(dict(one=receipt)))
+        self.assertTrue(rehearse.reviewed_wordless_art(folder, "one", data))
+        self.assertFalse(rehearse.reviewed_wordless_art(folder, "one", data + b" "))
+        self.assertFalse(rehearse.reviewed_wordless_art(self.run_dir / "A", "one", data))
+
     def test_all_fonts_need_an_explanation(self):
         folder = self.run_dir/"A"
         (folder/"options").mkdir()

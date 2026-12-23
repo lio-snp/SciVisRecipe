@@ -2949,5 +2949,26 @@
     "artwork": "Link only. Third-party artwork rights unverified.",
     "font_family": "HelveticaNeue",
     "font_size_pt": 7.26
+  },
+  "sgan-encounter": {
+    "paper": "Social GAN: Socially Acceptable Trajectories with Generative Adversarial Networks",
+    "source": "https://arxiv.org/pdf/1803.10892v1",
+    "locator": "PDF p. 1, Fig. 1, /Im1",
+    "pdf_page": 1,
+    "figure": 1,
+    "pdf_sha256": "f2d80201b3b00c801ecf43ae89f2e19605a20a29b59f928e9c6394053a0e595e",
+    "role": "Introduction",
+    "relationship": "How can a fixed pair of histories lead to different joint motions, and which positions belong together at one instant?",
+    "composition": "Two people face each other across a gray plane. A short approach behind each body changes into a fan of three arrows ahead.",
+    "local_detail": "The opposing fans have different colors tied to the two silhouettes. They establish multiple possible continuations without indexing the pairs.",
+    "text": "The page caption supplies the avoidance problem. No text is painted inside the image.",
+    "transfer": "Keep both participants in the same space. Separate alternatives when pairing matters. Mark both positions at a common sampled instant.",
+    "limit": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths.",
+    "viewed": "2026-12-24",
+    "evidence": "source-inspected",
+    "method": "Read the page, inspected the 3394 by 1346 pixel image and soft mask, and compared it to the page caption.",
+    "artwork": "Link only. No assumed redistribution permission.",
+    "font_family": "No lettering in image",
+    "font_size_pt": "Not applicable"
   }
 }

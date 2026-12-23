@@ -1,5 +1,7 @@
 # What should a figure let a reader check?
 
+At [checkpoint 20](runs/2026-12-24-01.md), compare [possible directions with matched positions](cases/joint-futures/README.md). The two extra examples in the updated library went unopened. Try removing the synchronized markers from the light spots.
+
 Apply the [current reuse rules](../docs/reuse.md) before opening past work or admitting a new example. The studies below document historical designs. Only reviewed features can guide a fresh drawing.
 
 See the [two six-option comparisons](runs/2026-12-17-choices.md) and [two cross-field probes](../research/reading-probes/README.md). A visible transfer in one case and a rejected analogy in another call for different conclusions.

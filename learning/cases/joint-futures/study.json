@@ -1,0 +1,627 @@
+{
+  "checkpoint": 20,
+  "exclusions": [
+    "Social GAN",
+    "Social-LSTM",
+    "SGAN",
+    "1803.10892",
+    "Gupta",
+    "pedestrian"
+  ],
+  "input_sha256": {
+    "appearance.json": "d5fc927bc41a973536b5a4cf19c3d35ee0fc9ec166c2a8d0ae5030b4c3faa006",
+    "data.json": "e9c213c6c6cf575fab36580721736a49ce86ad8a3398bd34f019cf06f101ef5f",
+    "paper.py": "1e5d120c7e8cff45fe9ba268a4d6de5135da81c0a9bb1acd5a211ee48642ab40",
+    "problem.md": "78c3895375f2cfbde64d586d8a0e8d765d1bb76ddf43d755dbaec64a035d864d"
+  },
+  "arms": {
+    "A": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "e3c9121099c52da6092999039f7cdc0100d388f040d8efb4e00949202bf80957",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "1dff09b130bb453d98d5b1c343be58d2a0e07e00184470e2b466be7fd7a1adec",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "c262d2ba65113947f1c414bb7bf7442f9a7b0d95392b4f84d91dd5f668a98251",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "selection_note": "# Selected design — one\n\n## External caption\n\nTwo walkers approach head-on across an open plaza. The dots above trace their observed positions at quarter-second intervals up to the present. Each map below continues the same pair for five seconds. Filled circles and squares mark the present positions of P (purple) and Q (orange), respectively. Open symbols locate both people two seconds later, when they share an east–west coordinate. From I to III the two walkers take progressively wider detours as they pass. The paths are synthetic alternatives. No outcome, probability or safety guarantee is implied.\n\n## How to read the drawing\n\nAt the top, each pictogram faces into the shared gap. At the bottom, read each pair of paths together. P passes to the north, Q to the south. The open symbols sit on a common vertical through the encounter, before the paths reach their maximum lateral offset. At that instant the north–south gaps in the supplied samples are about 1.05, 2.03 and 3.00 m. These are simultaneous offsets, not minimum clearances. Only one approach is needed to explain all three maps. Removing the open symbols would obscure which positions coincide in time. Arrowheads follow travel direction. They do not indicate an operation on the data.\n\n## Alternatives and visible costs\n\n1. **One, shared approach and three complete maps.** A single pair of figures establishes the encounter and three maps keep each continuation intact. The approach is enlarged at 26.7 pt/m. Each map uses 11.5 pt/m on both axes. At the narrowest pass, the exiting tracks come close to the opposite starting symbols on paper. They occur at different times. This is the strongest balance of human recognition, full duration and simultaneous comparison.\n2. **Two, three continuous plan views.** Each map includes the past and the start of its own continuation at 9.65 pt/m, with east up. Seeing all three identical approaches costs repetition. The 3.5 s cutoff keeps the returning paths clear of the opposite history. The last 1.5 s and the walking silhouettes are lost.\n3. **Three, magnified encounter windows.** The approach at left uses 12.2 pt/m. The three views at right use 22 pt/m and show only 1.5–2.5 s, with positions marked at 2 s. The changing gap is easy to see. The omitted intervening motion makes it harder to relate the windows to the same starting state.\n\n## Inspection and reproduction\n\nAll three designs were drawn from the supplied linearly interpolated samples and inspected at 984 × 390 px and at a 328 × 130 px placement preview per option (100 dpi equivalent). The two comparison sheets in `proofs/` are display checks, not physical prints or a manuscript proof. Initial PNGs, PDFs and the drawing source are in `proofs/initial/`. In one revision I reduced the starting markers in one, cleared the letter and trajectory collisions in two, removed its misleading side-facing icons, and adjusted the track heads to follow each sampled polyline to the arrow base. In the revised proofs all identifiers are clear and the open symbols in one remain distinct. The close returns in I remain the chief limitation. No independent reader test was conducted.\n\nEvery PDF has one 236.22 × 93.68 pt page (about 83.33 × 33.05 mm). The actual PDF BaseFont in all three files is `GOFYPY+ArialMT` (subset ArialMT). All displayed labels use 8.5 pt regular Arial. There is no mathematical text. PNG metadata reports 299.9994 dpi. The export uses the full canvas. Run `MPLBACKEND=Agg python3 -B draw.py` to regenerate and check the candidates, then copy `options/one.png` and `options/one.pdf` to the corresponding `figure` names. The delivered copies were checked byte for byte.\n\n## Recognition and exposure\n\nThe assigned packet contained the task, invented coordinates, appearance rules and plotting setup. No additional reference, example rendering, other designer's output, repository content or prior session was consulted. I did not recognize a particular source figure. The walkers are original vector marks. Shared styling comes from the supplied settings. This preference among my own drawings provides no evidence about the effectiveness of any design intervention."
+    },
+    "B-old": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "860b50300fc508c9500211d06c3606ce534f9e68fd1da78631bcbb78c816fbf2",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "db787883c48a37556a532682fc6d905fa045f8491006bdfd6b6d142f63099330",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "eb5fe9aa25da81fceed9b298a29b43ccf1236ac8a22a0bcd61d97c16044d5db3",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "selection_note": "## Caption\n\nThree possible ways for two walkers to pass each other after the same observed approach. In this synthetic overhead view, north is up. P (purple circles) walks east and Q (blue squares) walks west. The upper tracks show the preceding 1.75 seconds. Open symbols mark the walkers’ current positions, repeated below at the start of each alternative. Each of I–III shows one joint continuation over five seconds. Filled symbols mark both walkers two seconds into that continuation, when they share the same east coordinate. P passes north of Q, with the gap increasing from I to III. Lines connect quarter-second samples by linear interpolation. The examples have no assigned probabilities or observed outcome and imply no general safety guarantee.\n\n## Selection and cost\n\nOne keeps each pair of routes continuous. The reader can compare the gaps without joining two time segments or reconstructing a plan view from separate coordinate plots. In the isolated focus the common approach and all three passes remain visible despite losing two outer arrow tips. Removing the focus leaves only those tips. The focus spans most of the image, which limits what this removal test establishes.\n\nThe start of each route in I is close to the other walker’s later passage. These are different times. The caption gives the exact time of the filled positions. They mark the crossing of the east coordinates, which need not be the instant of minimum Euclidean distance. The small walking figures are identity cues, with the open markers defining the actual positions. The three future views share one scale. The upper approach uses a slightly different scale, 11 points per metre against 11.45 below.\n\n## Exposure and recognition\n\nI read the supplied problem, synthetic coordinates, appearance settings and plotting helper before proposing the shared approach and three full paired plan views. I then read the question list and requested E09, E20, E27 and E33. I read their released records and the shared style and preference files. I saw the E27 chart of aligned reporting intervals and the E33 chart of forecasts against a reference. I recognized their shared time alignment as relevant and tried it in the coordinate plots. E09 and E20 were text only. Their identity and signed-state logic informed checks on possible misreadings. I did not see source images for either. I used no external reference images. The selected arrangement preceded the release of those cases. This comparison records a design choice by one exposed designer, with no independent reader test or claim of a retrieval benefit.\n\n## Export and inspection\n\nRun `MPLBACKEND=Agg python3 -B draw.py` beside the supplied data and style files to regenerate the three alternatives. The delivered files are byte-for-byte copies of `options/one.png` and `options/one.pdf`. The PDF has one 236.22 × 93.68 pt page. Its only BaseFont is the embedded subset GOFYPY+ArialMT. No math font was needed. The 300 dpi PNG is 984 × 390 pixels after raster rounding. I inspected all three rendered PNGs and the six isolated and removed focus images. I checked PDF page boxes, page counts and font records programmatically. I did not inspect a physical print.\n\nTwo repair passes are retained in `proofs/first/` and `proofs/second/` as pre-repair snapshots. The first narrowed the open position marks and route strokes in one, restored hidden case identifiers in two and increased clearance in three. The second reduced the starting marks in one again and clarified the ordinate scale and time-zero marks in two. The original motion samples were unchanged.",
+      "revision": "fabeed5c336e68bf91ca9cee472bb061837370f9",
+      "available": 34,
+      "intent": {
+        "reader_task": "See how the same two approaching walkers could pass each other in three different ways, with the motion of each walker interpreted together with that of the other.",
+        "invariant": "P approaches from the west and Q from the east on a common horizontal line. Their entire observed histories, positions at time zero, and eventual endpoints are identical across alternatives.",
+        "change": "At the same time in each alternative P veers north and Q south, by progressively larger matched offsets from I to III.",
+        "false_reading": "The six future tracks are independent choices or simultaneous walkers, or one pair was observed to happen. A path can revisit the other person's earlier position at a different time without a collision.",
+        "evidence": "Synthetic planar position samples and linear interpolation specify three paired futures. At two seconds both walkers have x equal to zero with opposite nonzero y offsets. There is no probability, observed outcome, performance result or general safety claim.",
+        "priority": "explain",
+        "secondary": "Make direction, relative clearance at the crossing and the difference between observed and possible motion apparent without requiring numerical readings.",
+        "unaided": "Show the observed approach once in a broad plan view with inward direction markers and labeled P and Q positions. Below it align three separate north-up plan views I, II and III with the same starting marks, fixed scale and consistent walker colors. Draw one paired future per view, marking both walkers at two seconds so the reader can see them pass at the same instant. Keep the caption outside."
+      },
+      "inspections": {
+        "E33": {
+          "request": {
+            "correspondence": "A fixed observed prefix supplies the origin for different possible continuations. The two opposite approach directions must each connect to their own future, with no privileged realized path.",
+            "test": "Hide the caption. Reject the transfer if a reader cannot point to both time-zero positions in each case, or if a future looks like a measured reference against which the other futures are errors."
+          },
+          "name": "shared-origin",
+          "references": [
+            "soft-dtw-opening"
+          ],
+          "image": "learning/cases/shared-origin/probe/figure.png",
+          "use": "visual"
+        },
+        "E09": {
+          "request": {
+            "correspondence": "Separate what was seen from what is inferred while preserving the same object across depictions. Apply this twice to the same two walkers, keeping the same north-up viewpoint.",
+            "test": "Follow the west walker and the east walker separately across all three views. Fail if a change in observation status looks like a change in person, or if the views read as successive times of one realized walk."
+          },
+          "name": "posed-views",
+          "references": [
+            "nerf-1"
+          ],
+          "image": null,
+          "use": "logic"
+        },
+        "E27": {
+          "request": {
+            "correspondence": "Identical endpoints can conceal different intermediate behavior. Here the important distinction is lateral separation at the same instant, visible from the pair of intermediate positions.",
+            "test": "Ignore all endpoint labels. Reject a design if the reader cannot order the three joint crossings by spacing when both walkers reach the center line, or if it implies unobserved deviations between supplied samples."
+          },
+          "name": "event-clock",
+          "references": [
+            "irregular-state"
+          ],
+          "image": "learning/cases/event-clock/probe/figure.png",
+          "use": "visual"
+        },
+        "E20": {
+          "request": {
+            "correspondence": "A misleading near match from physical dynamics. Two opposite signed states could look like two alternative outcomes of a single object. Here both sides belong to the same realization and the alternatives differ in the magnitude of their paired deviation.",
+            "test": "Ask how many walkers belong to case II and which path accompanies P. Fail if either side can be read as a separate alternative or freely matched to a path from I or III."
+          },
+          "name": "drainage-ridge",
+          "references": [
+            "ode-1",
+            "ode-8"
+          ],
+          "image": null,
+          "use": "logic"
+        }
+      },
+      "options": {
+        "one": {
+          "idea": "Read the one observed approach above three equal-scale north-up views of the full paired futures. Open positions persist into every view. The solid positions locate both walkers at the same crossing instant.",
+          "style": "Unboxed plan views with facing walkers, local P and Q labels and directional arrowheads on the paths. Purple circles identify P and blue squares identify Q. Each case keeps both walkers in one scene.",
+          "cost": "The start of one trajectory lies very near the eventual passage of the other in I. Small open markers limit occlusion. Reading the precise time of the solid markers needs the caption.",
+          "sources": [],
+          "focus": [
+            0.044,
+            0.025,
+            0.954,
+            0.974
+          ],
+          "result": [
+            0.5,
+            0.51
+          ]
+        },
+        "two": {
+          "idea": "Show why an apparent crossing in the east coordinate is compatible with distinct positions in the plane. Match the shared clock on the left to the three north coordinate histories on the right.",
+          "style": "The common time origin follows E33 and the aligned time strips follow E27. The vertical solid and dashed rules mark zero and two seconds. Both coordinates use the same clock. The coincident north history is a single black trace. The paired futures have equal status with no measured reference.",
+          "cost": "The reader must combine two coordinate plots and may mistake the left crossing for a collision if the north offsets are skipped. The right-hand axis labels are dense at placement.",
+          "sources": [
+            "E27",
+            "E33"
+          ],
+          "focus": [
+            0.11,
+            0.03,
+            0.961,
+            0.78
+          ],
+          "result": [
+            0.825,
+            0.404
+          ]
+        },
+        "three": {
+          "idea": "Read across the approach, the pass and the departure. Each row shows two successive portions of one joint future. Matching solid marks identify exactly where the earlier portion ends and the later portion begins.",
+          "style": "Use E27's registered stages and apply only E09's identity logic to repeated plan views. Keep the same north-up orientation and metres-to-paper scale throughout. Open starts and solid crossing marks carry both identities across the split.",
+          "cost": "The route is split across two views, requiring a visual join at the crossing. The compact rows make the larger deviations in II and III close to the neighboring case.",
+          "sources": [
+            "E27",
+            "E09"
+          ],
+          "focus": [
+            0.021,
+            0.016,
+            0.639,
+            0.96
+          ],
+          "result": [
+            0.534,
+            0.41
+          ]
+        }
+      },
+      "plan": {
+        "selected": "one",
+        "style_evidence": "The shared approach has two facing walkers and inward motion marks. In each unboxed plan view P starts at an open purple circle on the left and Q at an open blue square on the right. Their filled symbols line up over one another at the pass. Short local labels and regular ArialMT remain legible at placement. The first repair reduced the open marks where the other walker's later path nearly touches them in I.",
+        "history_delta": "The original shared approach and three complete plan views survived. The retrieved examples motivated a full coordinate-versus-time alternative and a split at the pass in another draft. Comparing those drafts showed what a continuous view preserves. None of their layouts was transplanted into the selected figure.",
+        "first_read": "Two walkers approach each other. In each of three possible encounters the same pair bends apart, passes at a different spacing and continues in opposite directions.",
+        "alternative": "Three makes the two-second gap especially explicit. Its isolated focus still explains the different spacings, but following a complete path requires joining solid symbols across columns.",
+        "tradeoff": "One keeps all five seconds of each paired future continuous. The caption must specify that filled positions are simultaneous at two seconds. I leaves very little space between each open position and the other walker's later path.",
+        "preference": null,
+        "preference_reason": "There is no supplied preference specific to these walkers. The decision follows the focus checks and the opening question about possible joint walks. The common publication defaults apply to all three candidates.",
+        "reverse": {
+          "one": {
+            "alone": "The approach, both starting identities and the three paired arcs survive. Even though the two outer arrow tips are cropped, the fixed starts and increasing gaps at the filled symbols are clear.",
+            "removed": "Only two outward arrow fragments survive. Neither the approach nor a single pair at the pass can be reconstructed.",
+            "answers": true,
+            "verdict": "Select for direct comparison of three paired routes without joining separate coordinates or successive snapshots. The focus is broad, so the removal test alone gives weak evidence of economy."
+          },
+          "two": {
+            "alone": "A crossing remains on the left and three pairs separate at the dashed rule on the right. The crop omits East and the time axes, so the left crossing could itself be read as a collision.",
+            "removed": "Axis labels and small fragments of the final traces give neither the shared histories nor the three spacings.",
+            "answers": false,
+            "verdict": "The full plot permits reconstruction but the isolated contrast demands too much interpretation for an introduction."
+          },
+          "three": {
+            "alone": "The two approaching people and the repeated starts lead to three distinct paired gaps at two seconds. The later departures are absent.",
+            "removed": "The three departures still show different spacing at their starts, but there is no evidence they originate in one approach.",
+            "answers": true,
+            "verdict": "Strong for a question confined to the instant of passing. The complete continuation costs a second lookup across the split."
+          }
+        },
+        "consulted": {
+          "E33": {
+            "decision": "reject",
+            "scope": "composition",
+            "observation": "The visible chart carries a black reference through a divider and overlays two forecasts on the same time scale.",
+            "principle": "A shared clock can locate the departure of a forecast from the observed prefix.",
+            "where": "Tested in two at the zero-second rule on both coordinates. The selected view has no time axis.",
+            "limit": "No realized future exists here. Carrying a reference through the pass would privilege a hypothetical route.",
+            "without": "One conveys a shared present with repeated open positions. The caption supplies the crossing time."
+          },
+          "E27": {
+            "decision": "reject",
+            "scope": "composition",
+            "observation": "The visible strips share irregular reporting times and distinguish limits with open and solid marks connected by vertical corrections.",
+            "principle": "Match positions at the same time to expose differences hidden by identical endpoints.",
+            "where": "Tested as aligned coordinate strips in two and event registration in three. One already specified common positions and a two-second encounter before retrieval.",
+            "limit": "The walkers move continuously. A vertical correction or a jump between limits would invent motion.",
+            "without": "The continuous plan views display spacing directly. Open and filled symbols denote different instants along each walk, with no correction step."
+          },
+          "E09": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The supplied logic-only record calls for registering an object across supplied and inferred viewpoints. No image was released.",
+            "principle": "Separate observation status from object identity.",
+            "where": "Tested across the two partial routes in three. One retained the original shared approach and same-view identities.",
+            "limit": "No viewpoint change is needed. Adding one could hide the direction of approach.",
+            "without": "The original P and Q markers already register each person across the three possibilities."
+          },
+          "E20": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The logic-only record distinguishes signed states that retain separate basin identities under a shared potential. No image was released.",
+            "principle": "Test whether a signed branch identifies a state or a separate outcome.",
+            "where": "Checked the two sides of the central pass in each candidate for a possible false reading.",
+            "limit": "Both signed offsets occur simultaneously in every case. Treating each side as a separate outcome would destroy the pairing.",
+            "without": "Each case contains both walkers. The alternatives differ in how far apart the walkers pass."
+          }
+        },
+        "scene": null,
+        "no_scene_reason": "The selected composition was specified before case release. Neither the time-series compositions nor a logic-only record supplied the arrangement of the chosen scene."
+      }
+    },
+    "B": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "966050d4aa06a01592871ad05be7f693b46989a93d1b1c910dbd7bdf317609be",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "2079356ff3f750b27d2ec0b86812b7e11225dfb9ac30915c5ed17617341e7dd3",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "d7ba0c06c2057804ee11578ad8d2a84fa0f6d858bd2b5a4d15637bd6372dc7ba",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "selection_note": "# Joint motion after a shared approach\n\n## Manuscript caption\n\nTwo walkers approach one another on a level plaza. The upper view shows the observed positions of P (purple) and Q (peach) at quarter-second intervals over the preceding 1.75 seconds. Triangles mark their current positions and headings. Each lower view starts from those same triangles and shows one possible joint continuation over five seconds, with north up and a common spatial scale. At two seconds, the walkers are directly north and south of one another (filled circles). They pass with progressively more space between them in I, II and III and reach the same respective destinations (open circles). The paths connect synthetic samples by linear interpolation. These examples imply no observed outcome, likelihood ranking or safety guarantee.\n\n## Selection and costs\n\nOption three gives each future a single pair of routes. The two common starting positions can be matched to the upper view by color, direction and spacing. The shared approach saves the reader from tracing hypothetical destinations through earlier paths, as required in option one. Option two makes the two-second comparison explicit but projects away the east-west motion. The selected drawing requires the reader to carry both identities down from the observed pair and use the caption to identify the times of the filled and open circles.\n\n## Inputs and recognition\n\nI read the problem, synthetic coordinates, appearance settings and rendering helper before writing the unaided proposal. I then read the question list and requested E09, E06, E27 and E20. The released history contained text for all four, style and preference records, and one viewable example, E27. I viewed that image before drawing. I recognized its shared event guides and open and filled markers on paired time plots. I tested this alignment in option two. The selected drawing retains the comparison at a common instant, with no jump in position. Open circles here indicate final positions. E09 informed the correspondence across observed and hypothetical states, and E06 the identity of the pair. I rejected E20's divergent destinations because both walkers share each alternative and each reaches the same respective endpoint. I saw no images of E09, E06 or E20 and did not identify an external source paper. I used no external artwork. The walking silhouettes are original vector marks.\n\n## Export and checks\n\nThe selected files are unchanged copies of option three. The one-page PDF measures 236.22 by 93.68 pt. Its only PDF base font is the embedded subset GOFYPY+ArialMT. There is no mathematical text. The PNG measures 984 by 390 pixels at 300 dpi. Labels use regular Arial at 7.5 to 9 pt. The editable Matplotlib source is draw.py, run with MPLBACKEND=Agg python3 -B draw.py.\n\nI inspected all three PNGs and the six focus-only and focus-removed checks. The single repair pass moved the rightmost time label in option two inside the canvas, aligned the upper and middle starting positions in option three at a common scale, and clarified the alternatives with “or”. The first proofs remain in proofs/initial. Removing the selected focus leaves only white margins, so that check cannot show that each individual mark is necessary. These are designer observations of the exported images. No independent reader assessment, physical print test or comparative effectiveness experiment was performed.",
+      "revision": "12a452e5d536e5c3686b1239b0685e77612ca1bb",
+      "available": 36,
+      "intent": {
+        "reader_task": "See how two walkers can pass each other in three different ways after the same head-on approach.",
+        "invariant": "Both observed histories, identities, directions of approach, present positions, time grid and common destination of each walker are fixed.",
+        "change": "Across I, II and III the walkers make progressively wider coordinated detours on opposite sides of the same centreline.",
+        "false_reading": "The two walkers make independent choices, or these alternatives are a sequence of observations, ranked predictions or guaranteed safe routes.",
+        "evidence": "The invented planar samples give one pair of histories and three joint futures. At two seconds both have x equal to zero, with opposite signed offsets that grow together across alternatives.",
+        "priority": "explain",
+        "secondary": "Let readers locate the observed-to-possible transition and follow each person consistently through the encounter.",
+        "unaided": "Repeat a north-up scene at the same scale across three horizontally aligned alternatives I, II and III. Draw solid approach traces with inward-facing markers at the two present positions. Carry each identity in its own hue along a broken future path, marking both walkers at the same two-second instant on opposite sides of the centreline. Use their increasing vertical separation as the focal contrast."
+      },
+      "inspections": {
+        "E09": {
+          "request": {
+            "correspondence": "Carry each walker's identity through the transition from supplied positions to hypothetical positions. The way a view distinguishes given and inferred content may transfer even when the vantage point stays fixed.",
+            "test": "Cover the caption. Reject this mapping if the two present positions cannot be located or the change of evidence status makes a path look like a new person."
+          },
+          "name": "posed-views",
+          "references": [
+            "nerf-1"
+          ],
+          "image": null,
+          "use": "logic"
+        },
+        "E06": {
+          "request": {
+            "correspondence": "Keep the two participants together in each condition. The relative position of the same pair is what changes, so the viewer must compare complete encounters across alternatives without implying a winner.",
+            "test": "Pick P at the passing instant in II. Reject the arrangement if Q in I or III looks equally plausible as its partner, or the layout implies a score."
+          },
+          "name": "paired-order",
+          "references": [
+            "nestor-2",
+            "nestor-5"
+          ],
+          "image": null,
+          "use": "logic"
+        },
+        "E27": {
+          "request": {
+            "correspondence": "The endpoints of each walker's continuations coincide, so showing the intermediate positions at a common instant could be enough to distinguish the three interactions.",
+            "test": "Hide the final positions. Reject the device if a viewer cannot distinguish the narrow and wide passes by finding both walkers simultaneously at the same east-west coordinate."
+          },
+          "name": "event-clock",
+          "references": [
+            "irregular-state"
+          ],
+          "image": "learning/cases/event-clock/probe/figure.png",
+          "use": "visual"
+        },
+        "E20": {
+          "request": {
+            "correspondence": "This is a potential false analogy. Identical prior information can obscure distinct outcomes, but the two opposite offsets here are simultaneous parts of one joint outcome, and the three alternatives reunite at each walker's destination.",
+            "test": "Reject an outcome-branch display if it makes north and south look mutually exclusive, suggests different destinations across alternatives, or leaves a viewer counting two rather than three joint futures."
+          },
+          "name": "drainage-ridge",
+          "references": [
+            "ode-1",
+            "ode-8"
+          ],
+          "image": null,
+          "use": "logic"
+        }
+      },
+      "options": {
+        "one": {
+          "idea": "Show three complete encounters side by side, repeating both approaches at identical scale. Compare the gaps between contemporaneous dots while following each walker from the solid past into its broken future.",
+          "style": "Open north-up scenes, repeated P and Q labels, inward triangles for the present and a single light-framed key. Purple and peach separate identities.",
+          "cost": "A future overlaps the other person's earlier path near either destination. The short white breaks maintain visibility but the end of a path is harder to trace at print size.",
+          "sources": [],
+          "focus": [
+            0.012,
+            0.065,
+            0.987,
+            0.718
+          ],
+          "result": [
+            0.831,
+            0.34
+          ]
+        },
+        "two": {
+          "idea": "Show a single shared approach beside three paired time traces of north offset. Compare the two walkers at the same two-second instant across all alternatives. Connect samples only under the supplied interpolation rule.",
+          "style": "Adapt E27's aligned strips and common event guide. Directly label the two walkers in the approach. Retain a filled point for each position at two seconds and omit jump markers because positions remain continuous.",
+          "cost": "North offsets alone conceal the east-west coordinate. The reader needs the caption to know both reach the same longitude at two seconds and keep moving in opposite directions.",
+          "sources": [
+            "E27",
+            "E06"
+          ],
+          "focus": [
+            0.01,
+            0.01,
+            0.99,
+            0.94
+          ],
+          "result": [
+            0.648,
+            0.654
+          ]
+        },
+        "three": {
+          "idea": "Place one observed pair above three possible paired paths. Register the two now markers to the same positions in each scene, following both people through a synchronized pass and onward to their respective destinations.",
+          "style": "Use a common spatial scale, original walking glyphs and triangles facing each other. Filled dots mark the two-second positions and open circles show destinations. Keep the joint alternatives separate with an explicit or.",
+          "cost": "One shared history eliminates overprinting but asks the reader to carry the triangle identities down to the lower scenes. The caption must specify the time of the filled dots.",
+          "sources": [
+            "E09",
+            "E06",
+            "E27"
+          ],
+          "focus": [
+            0.014,
+            0.025,
+            0.987,
+            0.973
+          ],
+          "result": [
+            0.831,
+            0.464
+          ]
+        }
+      },
+      "plan": {
+        "selected": "three",
+        "style_evidence": "At 236.22 by 93.68 pt, the upper walking silhouettes face inward over the observed samples. Purple and peach, the two directions of the triangles and the placement of each marker agree across the three lower scenes. The regular ArialMT labels leave both paths visible. The separate one-page PDF checks confirmed the actual typeface and page dimensions.",
+        "history_delta": "The unaided row repeated every approach and overprinted the ends of the opposite paths. Testing a common clock in two isolated the simultaneous positions but lost the spatial crossing. Three keeps those matched positions in plan view and shows the observed pair once. Aligning the upper markers with the middle scene at one shared scale makes the starting configuration easy to recover.",
+        "first_read": "Two walkers face each other on the same line. From those two triangles, the purple walker passes above and the peach walker below. Their dots are farther apart in each successive example, and each pair still passes through to the other side.",
+        "alternative": "Choose one if every route must be read with its own history and a key for the exact instant. Choose two if timing the departures from the centreline becomes the primary question.",
+        "tradeoff": "The reader has to carry the two identities down from the single approach. The caption must locate the filled dots at two seconds and explain that the open ends belong to the same two people at five seconds. The wide crop in three leaves a blank removal check, so this comparison cannot establish the necessity of every mark.",
+        "preference": null,
+        "preference_reason": "No recorded preference adjudicates this specific pair of spatial paths versus a projection onto time. The placement checks and the task of recognizing a joint encounter resolve the choice.",
+        "reverse": {
+          "one": {
+            "alone": "Three repeated P and Q approaches lead into three increasingly wide pairs of arcs. The near ends of the dashes merge visually with the opposite solid tracks.",
+            "removed": "Only the key for seen, possible and two seconds survives. There are no paths to compare.",
+            "answers": true,
+            "verdict": "The arcs preserve the joint contrast, though the opposite destinations are hard to follow through the earlier tracks."
+          },
+          "two": {
+            "alone": "An approaching pair accompanies three north-offset strips with a shared time guide. Their signed offsets at two seconds can be compared, but the east-west positions are missing.",
+            "removed": "The remainder is blank because the crop spans the whole evidence-bearing area.",
+            "answers": false,
+            "verdict": "An equal north offset at the beginning or end does not establish where the walkers stand. The reader cannot recover the head-on pass in the plane from this projection alone."
+          },
+          "three": {
+            "alone": "One pair of walkers with inward triangles recurs as three paired departures. The two filled positions straddle the centreline at the same horizontal coordinate in every scene. Open ends identify the completion of the pass.",
+            "removed": "Only white margins remain. This broad removal cannot isolate the contribution of the walking glyphs or any individual marker.",
+            "answers": true,
+            "verdict": "The shared starting configuration and the three different joint passes are visible together, with both people traceable from each triangle to the opposite side."
+          }
+        },
+        "consulted": {
+          "E09": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "The supplied description links observations of one object to a requested view through registered identities. Only the logical account was available.",
+            "principle": "Keep stable identifiers across a change in evidence status.",
+            "where": "The colored, directed triangles for P and Q at the last observed sample recur at exactly the same local positions in each hypothetical scene.",
+            "limit": "The plaza is always north-up. There is no camera change and no inferred image to display.",
+            "without": "With only the open paths, either end could be mistaken for the observed starting position."
+          },
+          "E06": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "The logical account requires following the same pair in changed conditions and warns that endpoint ranks can hide the intervening motion.",
+            "principle": "Keep both members of a matched encounter together through the change.",
+            "where": "Each Roman numeral refers to two complete paths with one synchronized pair of markers. The word or separates pairs.",
+            "limit": "The alternatives have no scores, winner or ordering by likelihood.",
+            "without": "Separating the walkers into two sets of routes would admit unsupported combinations such as P from I with Q from III."
+          },
+          "E20": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The text describes two releases reaching opposite minima despite a common potential history. No source artwork was supplied for this case.",
+            "principle": "Check whether opposite signs encode different outcomes or simultaneous members of one outcome.",
+            "where": "The upper and lower paths of each pass were checked against this possible misreading. No basin diagram or divergent terminal states appear.",
+            "limit": "Both signs occur together in every encounter, and each walker reaches the same respective destination in all three alternatives.",
+            "without": "Omitting the basin analogy preserves all three paired possibilities and avoids framing north and south as mutually exclusive choices."
+          },
+          "E27": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "The viewed PNG shows vertically aligned guides in two time strips. Open and filled points distinguish the positions before and after each report, while the connecting lines expose differences inside the intervals.",
+            "principle": "Compare positions at the same interior instant when endpoints alone conceal the change.",
+            "where": "The two filled dots on each pair of paths use the samples at exactly two seconds. At that instant both walkers have east coordinate zero, so their vertical separation is directly visible in the plane.",
+            "limit": "There is no report jump here. Open circles mark destinations at five seconds. The stacked time plots appeared only in option two, and the final layout uses spatial scenes.",
+            "without": "The two arc peaks could be compared as if they were the encounter. They occur at two and a half seconds, after the walkers have passed each other."
+          }
+        },
+        "scene": null,
+        "no_scene_reason": "The selected drawing uses an original shared approach above three spatial continuations. E27 contributed a matched-time detail only. Its stacked temporal composition was tried in two and discarded because it hides the east-west passage. The other cases supplied logic only."
+      }
+    },
+    "C": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "4c78c07dd7f7a8a41600a569a15879fc1f5b11d9d022256e5a3bd2912a34901b",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": []
+        },
+        "two": {
+          "pixels": "9a644f3fdd04a5ef2e2c28f88dafceab6ea50abfb1b5b5ee36565c0cf76e76ee",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": []
+        },
+        "three": {
+          "pixels": "15af598eb134761d0d5f51462cea694572dab8e2fd00a3be478818185da5779a",
+          "size": [
+            984,
+            390
+          ],
+          "points": [
+            236.22,
+            93.68
+          ],
+          "pdf_faces": []
+        }
+      },
+      "selection_note": "Use C1 for an opening that asks for possible directions. The two small incoming arrows and two fans share the ground with the actors. The heel separation and plane were adjusted in two passes. The crop sacrifices joint identities and late convergence. Use A1 and an external time key for paired futures.\n\nExternal caption. Synthetic encounter. Two walkers can pass in several ways after the same approach. The fans indicate possible directions for each walker. They do not give probabilities or identify matched pairs."
+    }
+  },
+  "reveal": {
+    "locator": "https://arxiv.org/pdf/1803.10892v1#page=1 Fig. 1 /Im1 flattened onto white",
+    "original_sha256": "bfc45f8ae80ed351a28e1176a15ba113001fd92558bc2128e847cd7f840ceb34"
+  },
+  "reader_order": {
+    "K": "two",
+    "L": "three",
+    "M": "one",
+    "N": "B",
+    "R": "source",
+    "U": "B-old",
+    "V": "A"
+  },
+  "initial_read_sha256": "7a7033fa4041051b5dceb2ceee8e3af0086697d840fce87a183fb3a5cd216e26",
+  "review": {
+    "exposure": "Coordinator saw the source. Three fresh designers received isolated assignments. Freeze preceded reveal. Coordinator built C. One further model saw seven anonymized images in shuffled order, then received page and evidence after its initial reading.",
+    "first_read": "V for paired paths. M for direction-level intuition. N makes alternatives explicit. The original R was in the comparison and made the head-on encounter clear. Neither fan identifies a pairing.",
+    "scientific_check": "At 2 s east coordinates agree and north gaps are 1.04922, 2.02610 and 3.00296 m. Minima on interpolated segments occur earlier. No body radius, safety threshold or probability is specified.",
+    "gap_to_original": "All three blind winners separate approach and future. The original keeps both on one plane with clearer early divergence. C1 shares exact origins but crops the return and compresses the spread.",
+    "writeback": "Inspect sgan-encounter. Use joint-futures for synchronized alternatives on a shared clock. Preserve one plane for a qualitative question about directions.",
+    "new_task_probe": "Synthetic spots traverse identical crossings with different timing. Only the middle pair coincides at 2 s. Removing markers loses this distinction. Removing a synchronized record blocks the binding.",
+    "limits": "One model reader. The paired brief asks more than the source illustration conveys. Exposure through prior model knowledge remains possible. No measured library gain or author acceptance.",
+    "A": "A1 preserves identity, direction and a common instant in each pair. A2 rotates the encounter. A3 loses paths.",
+    "B-old": "The old library group kept its prior design. Repeated names crowd the paths. Its shared clock variant needs mental recombination of spatial coordinates.",
+    "B": "B3 uses or to separate possible futures, but triangles and open endpoints add ambiguity. The common clock of E27 helped B2 at the cost of one coordinate. Neither new record was inspected.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Rebuild the scene on a single oblique plane with two sets of arrows and custom walkers.",
+        "cost": "The matched pairs and late path segments are implicit or absent."
+      },
+      "two": {
+        "change": "Split the alternatives and mark a common instant with dots.",
+        "cost": "Smaller walkers and a risk of reading the scenes as consecutive frames."
+      },
+      "three": {
+        "change": "Move the walkers to the marked instant and leave circles at their origins.",
+        "cost": "Tight separation obscures the path. The instant needs an external key."
+      }
+    }
+  },
+  "record_status": "recorded, no quality or transfer verdict"
+}

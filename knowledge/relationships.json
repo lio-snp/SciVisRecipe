@@ -418,6 +418,13 @@
       "breaks": "A single pooled neighborhood, overlapping roles or separate clipping within groups requires another operation. Colored feature strips remain source-specific.",
       "alternative": "Use the original graph alone to explain adjacency. Use separate branches for separately clipped effects.",
       "appearance": "Light brackets mark sets. A filled node links old and new focal state. Only computation gets arrows in the grouped example."
+    },
+    "joint-futures": {
+      "problem": "How can a fixed pair of histories lead to different joint motions, and which positions belong together at one instant?",
+      "requires": "Two synchronized planar histories, two or three joint continuations with common origins and clocks, and a shared interior sample.",
+      "breaks": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths.",
+      "alternative": "If joint correspondence is unknown, show separate marginal forecasts and decline to depict a specific encounter. For an observed outcome, consider a forecast comparison instead.",
+      "appearance": "Use consistent identity colors and one shared scale. Show supplied movement up to the open markers, then a paired snapshot on each continuation. Keep the key outside the paths."
     }
   },
   "examples": {
@@ -510,6 +517,12 @@
       "reading": "Which neighbors are averaged together and at what point do signed contributions meet the retained state?",
       "rendered_example": "Synthetic patch update. Competition offsets facilitation before one nonnegative floor.",
       "image": "learning/cases/group-update/probe/figure.png"
+    },
+    "joint-futures": {
+      "reference": "sgan-encounter",
+      "reading": "How can a fixed pair of histories lead to different joint motions, and which positions belong together at one instant?",
+      "rendered_example": "Synthetic light spots traverse identical tracks under three timing schedules. At two seconds the centers coincide in the middle schedule alone.",
+      "image": "learning/cases/joint-futures/probe/figure.png"
     }
   }
 }

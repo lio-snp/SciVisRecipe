@@ -112,3 +112,7 @@ For multiresolution extension, keep the subtraction on the observed grid separat
 - When the direction of an edge differs from the direction of an update, [distinguish incidence from computation](../learning/cases/group-update/README.md). Start at the updated object and count each contribution once. If membership alone is known, omit directed topology. Preserve the position of the nonlinearity.
 
 Both records include a fresh synthetic brief, a negative input and a replay through the selection and rendering commands. Their bounds apply to these views only.
+
+### Crossing paths and simultaneous positions
+
+Start with the [encounter](../learning/cases/joint-futures/README.md). For possible directions, place the actors and the fan of paths in one scene. For joint possibilities, keep each supplied pair together and compare alternatives at equal scale. When the reader needs simultaneity, mark the two sampled positions on a common clock. Remove just those marks to check whether timing survives. A shared origin alone supplies neither future observations nor the pairing of two marginal forecasts. The synthetic transfer supports two movers, two or three paired alternatives and an interior sample. Use a separate analysis for closest approach between samples.

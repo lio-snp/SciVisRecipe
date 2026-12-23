@@ -1,0 +1,54 @@
+{
+  "before_revision": "12a452e5d536e5c3686b1239b0685e77612ca1bb",
+  "brief_sha256": "50d0a84d2e0797647c1d6a2bd0d1e5557e5dd200ec565dd2898ce0a950d7d484",
+  "before": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Missing observables: future_truth, paired_paths"
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "joint-futures"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Provide planar coordinates at every common sample."
+  }
+}

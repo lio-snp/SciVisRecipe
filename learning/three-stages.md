@@ -159,3 +159,7 @@ On 15 December 2026, three independent contexts received one synthetic spectrum 
 Two independent model readers saw anonymized PNGs in opposite orders without code, captions or the brief. Their copies matched the frozen drawings. Both chose A spontaneously and the prior B after receiving the question. Both saw the shift in the revised B and questioned the unexplained change to a zero origin.
 
 The [single-item check](../docs/selection.md#carry-the-operation-into-the-first-drawing) was added **after** that failure. A separate proof kept the shifted pair on the 120–130 GHz scale. A fresh model reader recovered the shift and residuals, but needed the caption for the meaning of the order and nominal step. Keep the earlier display for direct verification. Reserve the expanded transition for teaching the alignment. No target paper, human preference, comparative verdict on the correction or milestone credit.
+
+### When a published illustration contains no lettering
+
+For a wordless C option, inspect the source boundary and the rendered export. Store a row keyed by the option name in `C/wordless.json` with the PDF `sha256`, `source_boundary` and `render_check`. The narrow check accepts a simple Matplotlib PDF with an empty indirect font dictionary. It cannot establish that outlined letters or raster text are absent. Check the actual image and the separate caption. A and both B arms keep their first-draw checks. See [the walker study](cases/joint-futures/README.md).

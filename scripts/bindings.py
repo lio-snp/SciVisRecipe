@@ -223,6 +223,48 @@ def group_update(data):
     return dict(data, terms=terms, total=total, updated=max(0, total))
 
 
+def joint_futures(data):
+    """Two tracks per alternative, one shared past and one simultaneous observation time."""
+    past, times = data["history_times"], data["times"]
+    mark = data["mark_time"]
+    finite([*past, *times, mark])
+    clock_values = past + times[1:]
+    if (len(past) < 2 or len(times) < 3 or past[-1] != times[0]
+            or any(a >= b for a, b in zip(clock_values, clock_values[1:]))
+            or mark not in times[1:-1] or data["interpolation"] != "linear"):
+        raise ValueError("Supply increasing clocks, a shared origin and an interior simultaneous sample.")
+    labels = data["entities"]
+    cases = data["scenarios"]
+    names = [case["id"] for case in cases]
+    if (len(labels) != 2 or len(cases) not in (2, 3)
+            or not all(isinstance(v, str) and v.strip() for v in
+                       [*labels, *names, data["unit"], data["time_unit"]])
+            or len(set(labels)) != 2 or len(set(names)) != len(cases)):
+        raise ValueError("Identify both objects, two or three joint alternatives and units.")
+
+    def check(paths, clock):
+        if len(paths) != 2:
+            raise ValueError("Keep each pair together.")
+        for path in paths:
+            if len(path) != len(clock) or any(len(point) != 2 for point in path):
+                raise ValueError("Provide planar coordinates at every common sample.")
+            finite(value for point in path for value in point)
+            if path[-1] == path[-2]:
+                raise ValueError("Use a separate treatment for a stationary terminal object.")
+
+    check(data["past"], past)
+    origins = [track[-1] for track in data["past"]]
+    marked = []
+    for case in cases:
+        check(case["paths"], times)
+        if [p[0] for p in case["paths"]] != origins:
+            raise ValueError("Both tracks must continue the same supplied histories in identity order.")
+        marked.append([path[times.index(mark)] for path in case["paths"]])
+    if all(pair == marked[0] for pair in marked):
+        raise ValueError("No change at the chosen instant. Try another question.")
+    return dict(data, marked=marked)
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -232,6 +274,14 @@ def bind(task, candidates):
     ids = {c["id"] for c in candidates}
     observations = set(spec.get("observables", []))
     if (task["position"] == "introduction" and task["relation"] == "contrast"
+            and task["role"] == "compare_alternatives" and "time-alignment" in ids
+            and {"values", "shared_frame"} <= set(task["inputs"]) and "joint_continuations" in observations):
+        if observations & {"future_truth", "known_samples", "pointwise_spread"}:
+            raise ValueError("Keep observed targets and marginal uncertainty separate from joint alternatives.")
+        key, via, compute = "joint-futures", "time-alignment", joint_futures
+        needed = {"observed_prefix", "common_origin", "joint_continuations", "synchronized_positions"}
+        parts, devices = ["trajectory", "node"], ["linked-event"]
+    elif (task["position"] == "introduction" and task["relation"] == "contrast"
             and task["role"] == "compare_alternatives" and "time-alignment" in ids
             and "values" in task["inputs"] and "known_samples" in observations):
         if "common_origin" in observations:

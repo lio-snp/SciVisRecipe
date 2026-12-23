@@ -1,0 +1,243 @@
+{
+  "claim": "Identical tracks on a projection screen can yield different simultaneous positions when two light spots move at different speeds.",
+  "prior": "If two trails cross, the spots necessarily overlap at that crossing.",
+  "gap": "With identical recorded motion, where could the two spots be two seconds later under three playback schedules?",
+  "position": "introduction",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "audience": "general",
+  "purpose": "research",
+  "objects": [
+    "time_series",
+    "event"
+  ],
+  "inputs": [
+    "time_index",
+    "clock_alignment",
+    "ordered_states",
+    "values",
+    "shared_frame"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "Two light spots moving on the same screen.",
+    "tension": "The two tracks cross in every schedule, but the spots need not meet there at two seconds.",
+    "basis": "Invented planar positions with synchronized clocks. Each schedule specifies both moving spots. No physical observations or probabilities.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "observed_prefix",
+      "common_origin",
+      "joint_continuations",
+      "synchronized_positions"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "callout"
+    ],
+    "placement": "single",
+    "samples": {
+      "entities": [
+        "Amber",
+        "Blue"
+      ],
+      "unit": "m",
+      "time_unit": "s",
+      "history_times": [
+        -2,
+        -1,
+        0
+      ],
+      "past": [
+        [
+          [
+            -3,
+            -1.5
+          ],
+          [
+            -2.5,
+            -1.25
+          ],
+          [
+            -2,
+            -1.0
+          ]
+        ],
+        [
+          [
+            -3,
+            1.5
+          ],
+          [
+            -2.5,
+            1.25
+          ],
+          [
+            -2,
+            1.0
+          ]
+        ]
+      ],
+      "times": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mark_time": 2,
+      "interpolation": "linear",
+      "scenarios": [
+        {
+          "id": "I",
+          "paths": [
+            [
+              [
+                -2,
+                -1.0
+              ],
+              [
+                -1,
+                -0.5
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                0.5
+              ],
+              [
+                2,
+                1.0
+              ]
+            ],
+            [
+              [
+                -2,
+                1.0
+              ],
+              [
+                -1.8,
+                0.9
+              ],
+              [
+                -1.2,
+                0.6
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                2,
+                -1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "II",
+          "paths": [
+            [
+              [
+                -2,
+                -1.0
+              ],
+              [
+                -1,
+                -0.5
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                0.5
+              ],
+              [
+                2,
+                1.0
+              ]
+            ],
+            [
+              [
+                -2,
+                1.0
+              ],
+              [
+                -1,
+                0.5
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                -0.5
+              ],
+              [
+                2,
+                -1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "III",
+          "paths": [
+            [
+              [
+                -2,
+                -1.0
+              ],
+              [
+                -1,
+                -0.5
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                0.5
+              ],
+              [
+                2,
+                1.0
+              ]
+            ],
+            [
+              [
+                -2,
+                1.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1.2,
+                -0.6
+              ],
+              [
+                1.8,
+                -0.9
+              ],
+              [
+                2,
+                -1.0
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

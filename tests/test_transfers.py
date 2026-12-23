@@ -14,7 +14,7 @@ from scripts.planning import ROOT, select
 
 
 CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window",
-         "nested-draws", "shared-origin", "ordered-pairs", "known-sites", "group-update")
+         "nested-draws", "shared-origin", "ordered-pairs", "known-sites", "group-update", "joint-futures")
 
 
 def folder(case):
@@ -30,6 +30,20 @@ def views(task):
 
 
 class TransferTests(unittest.TestCase):
+    def test_paired_snapshots_need_both_objects_at_one_time(self):
+        task = brief("joint-futures")
+        marked = views(task)[0]["binding"]["marked"]
+        self.assertEqual([a == b for a, b in marked], [False, True, False])
+        sample = task["presentation"]["samples"]
+        sample["mark_time"] = 1.5
+        self.assertFalse(views(task))
+        sample["mark_time"] = 2
+        sample["scenarios"][0]["paths"].reverse()
+        self.assertFalse(views(task))
+        sample["scenarios"][0]["paths"].reverse()
+        task["presentation"]["observables"].append("future_truth")
+        self.assertFalse(views(task))
+
     def test_repeated_support_and_reduction_order(self):
         task = brief("known-sites")
         bound = views(task)[0]["binding"]
