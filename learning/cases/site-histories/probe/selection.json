@@ -1,0 +1,54 @@
+{
+  "before_revision": "6ffc57369977fa3fbc009384d2cf9fe3901fe019",
+  "brief_sha256": "1711537af4a0149f961b36a4d70166fc27c814e0b5deaea55f63c5282bc3e5e2",
+  "before": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "site-histories"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Provide 3 to 32 aligned samples per trace."
+  }
+}

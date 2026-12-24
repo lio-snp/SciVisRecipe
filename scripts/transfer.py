@@ -348,11 +348,73 @@ def joint_paths(fig, d, cfg):
             "at that instant. A crossing of paths alone does not.")
 
 
+def station_network(fig, d, cfg):
+    from matplotlib.patches import FancyArrowPatch, Circle
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 252), ylim=(0, 134))
+    ax.set_axis_off()
+    c = cfg["colors"]
+    times = d["times"]
+    low = min(min(s) for s in d["signals"].values())
+    span = max(max(s) for s in d["signals"].values()) - low or 1
+    points = {d["hub"]: (126, 67)}
+    for names, x in [(d["left"], 37), (d["right"], 215)]:
+        for name, y in zip(names, [100, 34]):
+            points[name] = x, y
+    for a, b in d["links"]:
+        ax.add_patch(FancyArrowPatch(points[a], points[b], shrinkA=33, shrinkB=33,
+                                     arrowstyle="-|>", mutation_scale=9, lw=.8, color=c["ink"]))
+    for name, (x, y) in points.items():
+        ax.add_patch(Circle((x, y), 30, lw=.75, fill=False, ec=c["ink"]))
+        ax.text(x, y+17, name, ha="center", va="center")
+        ax.plot([x-21, x+21], [y-13]*2, color=c["ink"], lw=.4)
+        ax.plot([x-21+42*(t-times[0])/(times[-1]-times[0]) for t in times],
+                [y-13+21*(v-low)/span for v in d["signals"][name]], color=c["primary"], lw=1.15)
+    return (f"Synthetic histories on the same clock ({times[0]} to {times[-1]} {d['unit']}) "
+            "and amplitude scale. Arrows show supplied connections only. A matching trace "
+            "does not establish a direct link or a causal effect.")
+
+
+def track_control(fig, d, cfg):
+    from matplotlib.patches import FancyArrowPatch
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 252), ylim=(0, 132))
+    ax.set_axis_off()
+    c = cfg["colors"]
+    size = max(max(map(abs, row)) for row in d["tracks"].values()) or 1
+
+    def arrow(a, b, color="ink"):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=7,
+                                     shrinkA=0, shrinkB=0, lw=.7, color=c[color]))
+
+    for y, key in zip([82, 50, 18], sorted(d["tracks"])):
+        ax.text(7, y, key, va="center", ha="center")
+        for x, values in [(17, d["tracks"][key]), (188, d["output"][key])]:
+            ax.plot([x, x+60], [y, y], color=".72", lw=.45)
+            ax.plot([x+60*i/(len(values)-1) for i in range(len(values))],
+                    [y+13*v/size for v in values], color=c["ink"], lw=.95)
+        arrow((82, y), (106, y))
+        ax.text(127, y, rf"$\times\ s_{{{key}}}$", color=c["primary"],
+                va="center", ha="center", fontsize=cfg["pt"]["formula"]+1)
+        arrow((148, y), (182, y))
+    ax.plot([14, 14, 78], [14, 103, 103], color=c["ink"], lw=.5)
+    arrow((46, 103), (46, 115))
+    ax.text(44, 120, r"Mean square $p$", ha="center", va="center")
+    arrow((82, 120), (101, 120))
+    ax.text(138, 120, r"$s=\sigma(Wp)$", va="center", ha="center",
+            fontsize=cfg["pt"]["formula"]+1, color=c["primary"])
+    ax.plot([114, 110, 110, 114], [95, 95, 5, 5], lw=.6, color=c["primary"])
+    ax.plot([140, 144, 144, 140], [95, 95, 5, 5], lw=.6, color=c["primary"])
+    arrow((127, 112), (127, 97), "primary")
+    return ("Synthetic tracks, with common amplitude and time scales. The vector p contains one "
+            "mean square per input. Matrix rows and columns follow sorted track IDs. A joint "
+            "logistic controller supplies one gain per track. No samples cross tracks.")
+
+
 def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"joint-futures": (joint_paths, 90),
+    artists = {"site-histories": (station_network, 134), "track-gains": (track_control, 132),
+               "joint-futures": (joint_paths, 90),
                "known-sites": (recovery, 173), "group-update": (reduction, 160),
                "shared-origin": (forecast, 151), "ordered-pairs": (directions, 166),
                "event-clock": (traces, 184), "reverse-coupling": (circuit, 152),

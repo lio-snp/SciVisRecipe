@@ -265,6 +265,61 @@ def joint_futures(data):
     return dict(data, marked=marked)
 
 
+def aligned_traces(signals, count):
+    if not isinstance(signals, dict) or len(signals) != count:
+        raise ValueError(f"This placement needs {count} distinct traces.")
+    lengths = set()
+    for name, series in signals.items():
+        if not isinstance(name, str) or len(name) != 1 or not name.isascii() or not name.isalnum():
+            raise ValueError("Use distinct single-letter or digit keys at column width.")
+        if not isinstance(series, list):
+            raise ValueError("Each trace must be an ordered array.")
+        finite(series)
+        lengths.add(len(series))
+    if len(lengths) != 1 or not 3 <= min(lengths) <= 32:
+        raise ValueError("Provide 3 to 32 aligned samples per trace.")
+
+
+def site_histories(data):
+    signals, times, links = data["signals"], data["times"], data["links"]
+    aligned_traces(signals, 5)
+    increasing(times)
+    if (len(times) != len(next(iter(signals.values())))
+            or not isinstance(data["unit"], str) or not data["unit"].strip()):
+        raise ValueError("A common increasing clock and time unit are required.")
+    if len(links) != 4 or any(not isinstance(e, list) or len(e) != 2 for e in links):
+        raise ValueError("Supply four directed pairs.")
+    for hub in signals:
+        left = [a for a, b in links if b == hub]
+        right = [b for a, b in links if a == hub]
+        if len(left) == len(right) == 2 and set(left + right) == set(signals) - {hub}:
+            return dict(data, hub=hub, left=left, right=right)
+    raise ValueError("This layout needs two incoming and two outgoing neighbors at one junction.")
+
+
+def track_gains(data):
+    tracks, weights = data["tracks"], data["weights"]
+    aligned_traces(tracks, 3)
+    if not isinstance(weights, list) or len(weights) != len(tracks):
+        raise ValueError("Supply one coefficient row per track.")
+    tracks = dict(sorted(tracks.items()))
+    power = [sum(v*v for v in row) / len(row) for row in tracks.values()]
+    finite(power)
+    gains, output = {}, {}
+    for (name, row), coeff in zip(tracks.items(), weights):
+        if not isinstance(coeff, list) or len(coeff) != len(tracks):
+            raise ValueError("Supply a square coefficient matrix.")
+        finite(coeff)
+        if not any(c for key, c in zip(tracks, coeff) if key != name):
+            raise ValueError("Every gain must receive a complete row with cross-track influence.")
+        z = sum(w*p for w, p in zip(coeff, power))
+        finite([z])
+        r = math.exp(-abs(z))
+        gains[name] = (1 if z >= 0 else r) / (1 + r)
+        output[name] = [v * gains[name] for v in row]
+    return dict(data, power=power, gains=gains, output=output)
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -273,7 +328,17 @@ def bind(task, candidates):
         return None
     ids = {c["id"] for c in candidates}
     observations = set(spec.get("observables", []))
-    if (task["position"] == "introduction" and task["relation"] == "contrast"
+    routed = (task["relation"] == "dependence" and task["role"] == "explain_mechanism"
+              and "typed-flow" in ids and {"edge_types", "id_map", "values"} <= set(task["inputs"]))
+    if routed and task["position"] == "introduction" and "local_histories" in observations:
+        key, via, compute = "site-histories", "typed-flow", site_histories
+        needed = {"directed_links", "local_histories", "common_clock"}
+        parts, devices = ["node", "trajectory", "edges"], ["branch-expansion"]
+    elif routed and task["position"] == "method" and "joint_gains" in observations:
+        key, via, compute = "track-gains", "typed-flow", track_gains
+        needed = {"local_waveforms", "mean_square", "joint_gains", "same_track_product"}
+        parts, devices = ["operation", "trajectory", "edges"], ["branch-expansion"]
+    elif (task["position"] == "introduction" and task["relation"] == "contrast"
             and task["role"] == "compare_alternatives" and "time-alignment" in ids
             and {"values", "shared_frame"} <= set(task["inputs"]) and "joint_continuations" in observations):
         if observations & {"future_truth", "known_samples", "pointwise_spread"}:
@@ -350,6 +415,8 @@ def bind(task, candidates):
         parts, devices = ["operation", "edges"], ["branch-expansion"]
     else:
         return None
+    if key in {"site-histories", "track-gains"} and observations - needed:
+        raise ValueError("Separate additional operations or inferred links from this illustration.")
     missing = needed - observations
     if missing:
         raise ValueError("Missing observables: " + ", ".join(sorted(missing)))

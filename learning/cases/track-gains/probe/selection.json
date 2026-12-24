@@ -1,0 +1,54 @@
+{
+  "before_revision": "6ffc57369977fa3fbc009384d2cf9fe3901fe019",
+  "brief_sha256": "84d2ca6724a50297508cb66529a216db015e5b2b48e87578bf38c315acf0f866",
+  "before": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "track-gains"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "typed-flow",
+        "score": {
+          "objects": 6,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Supply a square coefficient matrix."
+  }
+}

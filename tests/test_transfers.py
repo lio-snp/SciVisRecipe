@@ -14,7 +14,8 @@ from scripts.planning import ROOT, select
 
 
 CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window",
-         "nested-draws", "shared-origin", "ordered-pairs", "known-sites", "group-update", "joint-futures")
+         "nested-draws", "shared-origin", "ordered-pairs", "known-sites", "group-update", "joint-futures",
+         "site-histories", "track-gains")
 
 
 def folder(case):
@@ -30,6 +31,34 @@ def views(task):
 
 
 class TransferTests(unittest.TestCase):
+    def test_history_edges_are_supplied_and_clock_is_shared(self):
+        task = brief("site-histories")
+        sample = task["presentation"]["samples"]
+        self.assertEqual(views(task)[0]["binding"]["hub"], "B")
+        self.assertEqual(sample["signals"]["A"], sample["signals"]["C"])
+        self.assertNotIn(["A", "C"], sample["links"])
+        sample["links"].reverse()
+        self.assertEqual(views(task)[0]["binding"]["hub"], "B")
+        sample["links"][0] = sample["links"][1]
+        self.assertFalse(views(task))
+        task = brief("site-histories")
+        task["presentation"]["samples"]["times"][1] = 0
+        self.assertFalse(views(task))
+
+    def test_joint_controller_does_not_mix_waveforms(self):
+        task = brief("track-gains")
+        sample = task["presentation"]["samples"]
+        initial = views(task)[0]["binding"]
+        sample["tracks"] = dict(reversed(list(sample["tracks"].items())))
+        self.assertEqual(initial["gains"], views(task)[0]["binding"]["gains"])
+        sample["tracks"]["B"][0] = 1
+        changed = views(task)[0]["binding"]
+        self.assertLess(changed["gains"]["A"], initial["gains"]["A"])
+        for x, y in zip(sample["tracks"]["A"], changed["output"]["A"]):
+            self.assertAlmostEqual(y, x * changed["gains"]["A"])
+        task["presentation"]["observables"].append("mixed_samples")
+        self.assertFalse(views(task))
+
     def test_paired_snapshots_need_both_objects_at_one_time(self):
         task = brief("joint-futures")
         marked = views(task)[0]["binding"]["marked"]

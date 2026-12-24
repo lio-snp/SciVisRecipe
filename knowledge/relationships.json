@@ -425,6 +425,20 @@
       "breaks": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths.",
       "alternative": "If joint correspondence is unknown, show separate marginal forecasts and decline to depict a specific encounter. For an observed outcome, consider a forecast comparison instead.",
       "appearance": "Use consistent identity colors and one shared scale. Show supplied movement up to the open markers, then a paired snapshot on each continuation. Keep the key outside the paths."
+    },
+    "site-histories": {
+      "problem": "Can two locations have matching histories without a direct connection?",
+      "requires": "Two incoming and two outgoing neighbors at one hub, named sites, four directed links and five traces on one increasing clock.",
+      "breaks": "Do not infer edges from co-movement, physical distance from layout or amplitude from disk size. Drop decorative shadows and category colors.",
+      "alternative": "Without synchronization show the supplied topology alone. For exact lag lookup align the traces on a separate axis.",
+      "appearance": "Use equal open disks, unobstructed arrowheads and one shared time and amplitude mapping."
+    },
+    "track-gains": {
+      "problem": "Where can channels influence one another while each output keeps its own sample pattern?",
+      "requires": "Three aligned traces, one mean square per trace, a square cross-track coefficient matrix and a constant logistic gain per output.",
+      "breaks": "Never route mixed samples through a diagonal gain diagram. Do not copy the colored strips or treat identity colors as measured gain.",
+      "alternative": "Show an explicit mixing operator for cross-channel addition. Local time-varying gains require aligned gain traces.",
+      "appearance": "Bracket the three product operands under one control output. Use a single accent on controls, keeping waveforms dark."
     }
   },
   "examples": {
@@ -523,6 +537,18 @@
       "reading": "How can a fixed pair of histories lead to different joint motions, and which positions belong together at one instant?",
       "rendered_example": "Synthetic light spots traverse identical tracks under three timing schedules. At two seconds the centers coincide in the middle schedule alone.",
       "image": "learning/cases/joint-futures/probe/figure.png"
+    },
+    "site-histories": {
+      "reference": "gwn-node-traces",
+      "reading": "Can two locations have matching histories without a direct connection?",
+      "rendered_example": "Synthetic station signals A and C match even though the path between them passes through B.",
+      "image": "learning/cases/site-histories/probe/figure.png"
+    },
+    "track-gains": {
+      "reference": "se-control-route",
+      "reading": "Where can channels influence one another while each output keeps its own sample pattern?",
+      "rendered_example": "Synthetic audio tracks retain each track waveform after scalar multiplication. Other tracks affect the control through mean square only.",
+      "image": "learning/cases/track-gains/probe/figure.png"
     }
   }
 }

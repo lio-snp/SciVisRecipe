@@ -232,6 +232,18 @@
       "transfer": "Keep both participants in the same space. Separate alternatives when pairing matters. Mark both positions at a common sampled instant.",
       "avoid": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths. Do not copy the original overlapping fans into a precise paired lookup. Check marker clearance and label length at placement.",
       "fingerprint": "98347a426834356e52c6767af12c842eb5cc71996e983ff232fd93f7dab70173"
+    },
+    "site-histories": {
+      "use": "visual",
+      "transfer": "Put a short history at its own site and leave only supplied directions between sites. Use equal scales when asking about matches.",
+      "avoid": "Do not infer edges from co-movement, physical distance from layout or amplitude from disk size. Drop decorative shadows and category colors.",
+      "fingerprint": "1bb2a10f2f124ab028b14829d0a68dce4c1356fa1711f41d78f54aba27bd4b99"
+    },
+    "track-gains": {
+      "use": "visual",
+      "transfer": "Separate the joint controller from the retained signals. Align each unchanged operand with its own product and output on a shared scale.",
+      "avoid": "Never route mixed samples through a diagonal gain diagram. Do not copy the colored strips or treat identity colors as measured gain.",
+      "fingerprint": "b46cf7261aa3cb2b3d9137080e8afefcb3c92de45fc19fa355853c3b059d991b"
     }
   }
 }

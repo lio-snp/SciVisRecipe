@@ -1,0 +1,1 @@
+Synthetic tracks, with common amplitude and time scales. The vector p contains one mean square per input. Matrix rows and columns follow sorted track IDs. A joint logistic controller supplies one gain per track. No samples cross tracks.

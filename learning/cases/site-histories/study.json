@@ -1,0 +1,277 @@
+{
+  "baseline": "6ffc57369977fa3fbc009384d2cf9fe3901fe019",
+  "data_sha256": "8faf9ebc2c3d59bef353686cc9dd044b7960625d88937cc6dad94f5812bf6533",
+  "first_read_sha256": "7fe19dd2f021dfb3f4a255bd4e7c0f0f4f3bcdeb6cb44b2ac12d92f2527e4772",
+  "second_read_sha256": "d95047f930394beedfe231000c8ded0b179f64db9cc0232bb7ce0c94ebe0a5f6",
+  "anonymous_order": [
+    "x/C/options/two.png",
+    "x/C/options/one.png",
+    "x-original.png",
+    "x/B/figure.png",
+    "x/C/options/three.png",
+    "x/A/figure.png"
+  ],
+  "review": {
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Match the curved graph and illustrative fills.",
+        "cost": "Different disk sizes prevent direct comparison of heights."
+      },
+      "two": {
+        "change": "Equalize trace geometry and remove fills.",
+        "cost": "Less visual grouping and no addressable identifiers."
+      },
+      "three": {
+        "change": "Highlight two opposing trends with midpoint guides.",
+        "cost": "Separation makes alignment harder than in A."
+      }
+    },
+    "exposure": "Independent fresh A, B and reader contexts. Coordinator knew source. Reader saw randomly ordered images alone, then captions, synthetic data and source page. No OS isolation or model-prior guarantee.",
+    "first_read": "The reader kept A for named convergence and two contrasting histories. B made timing visible but the cited step was hard to locate.",
+    "scientific_check": "All eight supplied directions preserved. Site 4 and 8 lack a direct edge. The conceptual paper does not supply the synthetic trace values.",
+    "gap_to_original": "The paper uses fluid signals and very little ink. The angular examples reveal actual samples. B lacks the original irregular topology and spends space on the clock.",
+    "writeback": "Reviewed only the new synthetic site-histories probe as a scoped visual precedent. Source aesthetics stay historical.",
+    "new_task_probe": "Unlinked stations A and C match on a common clock. An incomplete trace blocks drawing.",
+    "limits": "One model reader. Different synthetic data, no independent generalization or owner endorsement.",
+    "A": "Named graph with histories and a marked comparison.",
+    "B": "Pre-search graph retained. Shared-axis and convergence experiments were rejected."
+  },
+  "intent": {
+    "reader_task": "Recognize a forecasting problem in which nine sites have different signal histories on a known directed network, then compare connected sites at the same instant.",
+    "invariant": "Preserve all nine site identities, the eight directed edges and every site's thirteen observations in order, with identical time spacing and amplitude scale throughout.",
+    "change": "The signal rises and falls differently at each site while the network stays fixed. From time 1 to 2, site 3 rises and site 7 falls even though both feed site 6.",
+    "false_reading": "An arrow could be mistaken for a time lag, causal influence or learned predictive relationship. Keep arrowheads outside the traces and identify the arrows as supplied links in the separate caption.",
+    "evidence": "The supplied synthetic histories show site 3 moving from -0.869 to -0.128 and site 7 from 0.85 to -0.163 at the same step. The directed links 3 to 6, 4 to 6 and 7 to 6 converge, and each of those sources also has another outgoing edge. No forecast outcome is observed.",
+    "priority": "explain",
+    "secondary": "Exact readings and site numbers can stay in the caption or source. Keep each trace legible and let the reader follow fan-in and fan-out directly.",
+    "unaided": "Draw a single compact graph whose nodes are equal-scale indigo sparklines in thin black rectangular outlines. Arrange the sites as 2, 1, 3 across the top, 5, 4, 6 across the middle and 9, 8, 7 across the bottom. This puts every directed link in an open horizontal or vertical gap, with three distinct arrowheads entering site 6. Keep time running left to right inside each node, repeat a faint midpoint time guide and use one short shared time key below the graph. Leave the surrounding scene open."
+  },
+  "requests": [
+    {
+      "E07": {
+        "correspondence": "Each reading belongs to both an ordered history and a site in a spatial network. A composition that preserves identity across two neighborhoods could embed time locally within each node and let the directed links determine the larger layout.",
+        "test": "Can a reader follow the same source to two destinations and locate corresponding samples in all three histories without consulting a key? Reject a coordinate transform that changes the temporal order or suggests additional links."
+      },
+      "E22": {
+        "correspondence": "A competing approach gives priority to comparing responses across objects at the same settings. Here the settings are shared instants. Aligning all histories on a common horizontal scale could make opposing changes easier to see than a graph-first layout.",
+        "test": "Check whether a reader can see the rise at site 3 and fall at site 7 from time 1 to 2 while still tracing their links to site 6. Reject a comparison that loses the topology or makes adjacent traces look connected."
+      },
+      "E36": {
+        "correspondence": "This is a near miss. The three incoming links at site 6 resemble a neighborhood aggregation diagram, but the supplied graph gives no rule for combining signals. The route geometry may still separate incoming links clearly.",
+        "test": "Can the reader distinguish three incoming paths without seeing an averaging operator, a computed output or a privileged target? Keep site 6 visually equivalent to every other observed site and discard any implied update rule."
+      }
+    }
+  ],
+  "options": {
+    "one": {
+      "idea": "Use the site histories themselves as the graph nodes. Two paths run left across the outer rows while three independent arrows meet at the middle right. The vertical guide fixes the same middle instant in each history.",
+      "style": "Each thin rectangular frame encloses one indigo history with a common time range and amplitude scale. Short black links occupy only the gaps. The bottom time labels align with the first and last samples in the middle column.",
+      "cost": "The graph is compact, but comparing the same instant across columns requires following the repeated local guides. The grid could suggest geography unless the caption identifies it as a schematic.",
+      "sources": [],
+      "focus": [
+        0.36,
+        0.01,
+        0.997,
+        0.89
+      ],
+      "result": [
+        0.857,
+        0.448
+      ]
+    },
+    "two": {
+      "idea": "Make simultaneous changes the first comparison. Each dot in the directed graph anchors a row of thirteen observations. The arc brings the third row directly into the sixth, bypassing intervening rows.",
+      "style": "E22's common scales and open sample markers carry over to vertically aligned tracks sharing a single time axis. Each site sits beside its own trace. The narrow placement favors a stack over a row of individual panels. The white markers denote observed samples throughout.",
+      "cost": "A single row has limited height for amplitude changes. The long arc must be followed to its endpoint and short vertical links take more care to read than in a spread network.",
+      "sources": [
+        "E22"
+      ],
+      "focus": [
+        0.025,
+        0.195,
+        0.727,
+        0.715
+      ],
+      "result": [
+        0.212,
+        0.551
+      ]
+    },
+    "three": {
+      "idea": "Start at the site with three incoming edges and follow each neighboring site outward to its other destination. Each site retains its entire ordered history, so the two upper sites can be compared before following their links to the central site.",
+      "style": "Equal circles hold indigo histories against a common zero level. Three separated paths draw on E36's convergence geometry. The central circle has the same status as the others. The arithmetic, signs and retained-state path have no counterpart here. A local time scale fits in the open gap to the left.",
+      "cost": "The focus on connectivity makes the center more prominent than other observed sites. Round nodes leave less space for the traces, and their horizontal positions require the reader to align time mentally.",
+      "sources": [
+        "E36"
+      ],
+      "focus": [
+        0.235,
+        0.007,
+        0.766,
+        0.64
+      ],
+      "result": [
+        0.5,
+        0.488
+      ]
+    }
+  },
+  "plan": {
+    "selected": "one",
+    "style_evidence": "The assigned appearance profile supplies the white page, ArialMT time labels, narrow black plot outlines, indigo histories and black arrows. In the final render each of the eight edge directions fits between frames. The three incoming arrowheads terminate on distinct sides of the middle-right node.",
+    "history_delta": "The unaided proposal already put histories inside the nodes. E22 prompted a test of a single shared horizontal axis and E36 prompted a test of separate paths into a central node. Neither replaced the original layout. The comparison clarified why the two outer sources belong in the same column.",
+    "first_read": "Follow the upper-right and lower-right histories as they change in opposite directions at the second step. Each branches to the left and also points to the same middle-right site, which has its own distinct history.",
+    "alternative": "Option two aligns every recorded instant across the nine rows. Option three brings the shared destination to the center and sends the remaining branches around it.",
+    "tradeoff": "The compact layout requires matching a repeated midpoint guide when comparing sites in different columns. Its long, unobstructed arrows and nine complete local histories make the directed structure and signal variation readable together.",
+    "preference": "separate-dense-paths",
+    "preference_reason": "The three incoming links enter from above, below and left without merging into one stroke. The same routing rule preserves outgoing branches. Directed edges are part of the supplied scientific object, so arrowheads are necessary here.",
+    "scene": null,
+    "no_scene_reason": "The selected arrangement of histories and links was specified in the unaided proposal. The released visual examples informed the two competing layouts. No retrieved example supplied the selected composition.",
+    "reverse": {
+      "one": {
+        "alone": "Six complete histories remain. The top and bottom sites on the right both branch left and toward the middle, where a third arrow enters from the left. The two outer histories rise and fall differently at aligned positions.",
+        "removed": "Three destination histories remain on the left with isolated arrow fragments. Both the branching sources and the shared destination disappear.",
+        "verdict": "The retained region independently shows directed branching and convergence on sites with different histories.",
+        "answers": true
+      },
+      "two": {
+        "alone": "The curved link still enters a dot that also receives vertical links. The aligned observations show opposing early changes, but the window cuts the traces short and clips outgoing links.",
+        "removed": "The time labels and fragments of nine tracks survive. The central node and the arc establishing the shared destination disappear.",
+        "verdict": "The crop supports shared timing and convergence but leaves the full branching comparison incomplete.",
+        "answers": false
+      },
+      "three": {
+        "alone": "Two full upper histories feed a third. Their other paths are clipped, as is the third incoming path near the bottom of the region.",
+        "removed": "Three outer pairs retain local variation and single directed links. Their relationship to the common destination is lost.",
+        "verdict": "Convergence is visible, but the isolated view cannot show where either source branches.",
+        "answers": false
+      }
+    },
+    "consulted": {
+      "E07": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "Only a logic description was available. It traces one indexed observation across two coordinate systems and identifies changed neighbors.",
+        "principle": "Preserve identity when reindexing observations.",
+        "where": "Considered for mapping a time sample to the network layout.",
+        "limit": "Site identity and time are already distinct dimensions of the data. No change of coordinates or cyclical neighborhood is supplied.",
+        "without": "The original row and column placement retains all eight supplied edges and the original sample order without a second coordinate view."
+      },
+      "E22": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The released image aligns four near-square response plots with two marked series, a shared key and different small images tucked into clear lower corners.",
+        "principle": "Use matched sample positions and scales when comparing repeated changes across objects.",
+        "where": "Option two turned the aligned comparison into stacked tracks with a dot aligned to each site history.",
+        "limit": "Nine sites compress the tracks at this width and give the vertical links little room for their arrowheads. The data contain one history per site and no second method.",
+        "without": "Option one keeps the original common scale and complete local histories while making room for graph branches directly between the plots."
+      },
+      "E36": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The released image sends a straight retained-state path and two angled contributions into a plus sign, followed by a floor operation. Brackets group the outer inputs.",
+        "principle": "Let the reader trace each input to the place where the paths meet.",
+        "where": "Option three tested the geometry of convergence with the shared destination at the center of a circular-node graph.",
+        "limit": "The supplied links have no pooling rule, persistent state update or privileged target. A central operation would suggest a computation the data cannot establish.",
+        "without": "An ordinary site with its own history receives arrows on three sides, making the common destination visible without suggesting an update."
+      }
+    }
+  },
+  "A": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "8b5e122eaf4f071ec7f161a8f984cf02babe50c180ff83d441f277a1edd6f4f0",
+        "size": [
+          629,
+          380
+        ],
+        "points": [
+          151.2,
+          91.3
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "two": {
+        "pixels": "e3fa6a3575a578b200eee398ee15cbb5d5ad396608c0872ec0b583314d17a987",
+        "size": [
+          629,
+          380
+        ],
+        "points": [
+          151.2,
+          91.3
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "three": {
+        "pixels": "72f43ed36153248151a217c7e7351f37a55fa5b051c4c6a38fea982f42e17d0f",
+        "size": [
+          629,
+          380
+        ],
+        "points": [
+          151.2,
+          91.3
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      }
+    },
+    "selected_sha256": "bd6c9b8cf6f9db7faa76edb54da57301ff90f558e29f820cb00ad4ab0cc2470d"
+  },
+  "B": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "e36c135875d1a8e46feb88d890e9ee7fdbcb461d2b6b37eb29040c135c91997f",
+        "size": [
+          630,
+          380
+        ],
+        "points": [
+          151.2,
+          91.3
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "two": {
+        "pixels": "61a066f9de6c73649b48e81da7ebc0fa1176e2e5a7c67a2d8a33547665f74d94",
+        "size": [
+          630,
+          380
+        ],
+        "points": [
+          151.2,
+          91.3
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "three": {
+        "pixels": "ca3ff8d08d71d37b607a24f7f1793ca50032e80503fead88d0714538c42a774c",
+        "size": [
+          630,
+          380
+        ],
+        "points": [
+          151.2,
+          91.3
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      }
+    },
+    "selected_sha256": "a31541c3900bd6f9fea38fdb81584ee112c9ec4c5a39fe0fddffcdbf1bdd0dca"
+  }
+}

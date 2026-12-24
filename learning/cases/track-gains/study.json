@@ -1,0 +1,320 @@
+{
+  "baseline": "6ffc57369977fa3fbc009384d2cf9fe3901fe019",
+  "data_sha256": "2d947eae8f49067417e4643c861f49ce6ea629e26965206b30129ca27a3b9f6a",
+  "first_read_sha256": "a44b857f1b19eb53066d6a4cb726b12323896cc8d71a074461b7aecfa42f9edd",
+  "second_read_sha256": "93770fe828cbd8b6615f113d72c92b699a7bc738cf3ba07aa9de85d3f5c6da8f",
+  "anonymous_order": [
+    "y/C/options/three.png",
+    "y/C/options/one.png",
+    "y/A/figure.png",
+    "y/B/figure.png",
+    "y-original.png",
+    "y/C/options/two.png"
+  ],
+  "review": {
+    "selected": "three",
+    "choices": {
+      "one": {
+        "change": "Match the tensor silhouettes and four corresponding channel positions.",
+        "cost": "Channel colors do not show the product or its magnitude."
+      },
+      "two": {
+        "change": "Highlight one channel through the entire operator.",
+        "cost": "Stable color can suggest unchanged values."
+      },
+      "three": {
+        "change": "Follow the second map and its actual scaled result.",
+        "cost": "Other outputs and overall shape are implicit."
+      }
+    },
+    "exposure": "Independent fresh A, B and reader contexts. Coordinator knew source. Reader saw randomly ordered images alone, then captions, synthetic data and source page. No OS isolation or model-prior guarantee.",
+    "first_read": "The reader kept B. Text on the two branches made the global statistic and the retained signal distinguishable. A came close after captions.",
+    "scientific_check": "Means 2,1,1,1 and logits 1.5,-1,0.5,-0.5. Channel 2 peaks scale to 0.538. The gates are independent logistic outputs, with no sum constraint.",
+    "gap_to_original": "The original connects a compact channel vector to full-size planes. B makes scaling explicit but loses the instant shape comparison.",
+    "writeback": "Reviewed only the new synthetic track-gains probe as a scoped visual precedent. Source aesthetics stay historical.",
+    "new_task_probe": "Three audio gains share a controller, with no sample mixing. A short row blocks drawing.",
+    "limits": "One model reader. Different synthetic data, no independent generalization or owner endorsement.",
+    "A": "Larger maps and a boxed joint mapping.",
+    "B": "Pre-search split retained. Five logic records, zero released images. Equal means and per-channel tests were rejected for the overview."
+  },
+  "intent": {
+    "reader_task": "Trace how the entire image can influence a response at one location and identify which path supplies the spatial pattern at that location.",
+    "invariant": "The unpooled U reaches the multiplication with channel order and all spatial locations intact. Within a channel, every site receives the same positive factor, preserving zero locations and relative intensities.",
+    "change": "The other branch averages each map over height and width. A learned joint mapping mixes the means and applies a sigmoid per channel. The resulting scalars attenuate the original maps by different amounts.",
+    "false_reading": "Avoid implying that pooling discards the only copy of the maps, that each channel computes its gate in isolation, that gates vary across pixels, or that their sum must be one.",
+    "evidence": "The four synthetic 2 by 3 maps have means (2, 1, 1, 1). The hidden responses (1.5, 1) yield gates near (0.818, 0.269, 0.622, 0.378). The last three maps share a mean but receive distinct factors, and all four factors sum to about 2.087. The two entries of value 2 in the second map both become about 0.538.",
+    "priority": "explain",
+    "secondary": "Keep exact matrix entries and the numerical check in the caption. Let the reader compare corresponding spatial patterns and the different attenuation of equal-mean maps directly.",
+    "unaided": "Use one wide fork and join. At left, X passes through a transform into U, shown as four small 2 by 3 maps in a fixed two by two arrangement. A straight lower route carries U intact to a multiplication sign. Above it, a branch leaves the same junction, takes a spatial mean per map, then passes z through the joint mapping with the sigmoid equation attached. Drop s onto the multiplication from above. Place the indexed sitewise product beside the join and show Y at right in the same arrangement and on the same intensity scale as U, making uniformly dimmed patterns directly comparable."
+  },
+  "requests": [
+    {
+      "E24": {
+        "correspondence": "The global summary must meet information that still has an address. The spatial means of U determine a joint vector of gates, while the unpooled map supplies each pixel value.",
+        "test": "Can the composition show the two distinct scopes of reuse? All spatial sites contribute to each channel mean, then a single gate for that channel reaches every site in the original map. Reject a layout suggesting a new gate at each pixel."
+      },
+      "E08": {
+        "correspondence": "An alternative is to organize the drawing around what survives a fork and a join. The same U supplies both branches, and the spatial pattern survives through the direct path to the product.",
+        "test": "Trace one nonzero site from U through the join to Y and trace the second operand back to the same U. Can a reader distinguish scalar multiplication from an additive skip connection without consulting the caption?"
+      },
+      "E19": {
+        "correspondence": "A signed channel reduction is a useful near miss. It shares an image grid and a reduction with this problem but collapses channels while keeping positions. Spatial averaging here preserves channels and collapses positions only on the conditioning path.",
+        "test": "Check whether the visible organization makes the reduced axes unmistakable. A layout that turns several maps into one map or suggests that corresponding pixels cancel would invert the operation."
+      }
+    },
+    {
+      "E11": {
+        "correspondence": "Signal scaling provides a way to order the explanation by what happens to the spatial pattern and what happens to its magnitude. Several distinct U maps share a mean, but their original patterns survive and receive different learned gains.",
+        "test": "Can a reader compare repeated samples before and after scaling while seeing exactly where the statistics enter? Reject a reversible normalization or any implication that the means restore the original magnitudes."
+      },
+      "E10": {
+        "correspondence": "Tracing the receptive field of one sequence output could anchor the explanation in a single site of Y. Its local value comes from precisely one matching U address, while its gain can depend on responses from all image positions.",
+        "test": "Can the ordering reveal both the matching local operand and the broader source of the gate at a glance? A temporal mask, addition of a residual, or a distinct gate for each spatial site would misstate the operation."
+      }
+    }
+  ],
+  "options": {
+    "one": {
+      "idea": "Follow one U into two paths. The upper path collapses the spatial axes, and the lower path delivers the unchanged maps to the product. The site indices identify the operand shared by all locations in a channel.",
+      "style": "An open horizontal circuit links two four-map arrays. Identical order and a common white-to-purple scale from zero to three expose the preserved spatial patterns. The equations sit at their operations.",
+      "cost": "The reader must infer the relative sizes of the gates from the change in intensity. The small maps favour the full route over an individual channel.",
+      "sources": [],
+      "focus": [
+        0.128,
+        0.008,
+        0.988,
+        0.956
+      ],
+      "result": [
+        0.879,
+        0.715
+      ]
+    },
+    "two": {
+      "idea": "Ask how maps with the same mean can receive different gains. All four means enter the learned mapping, then the two examples trace the separate local maps and their own scalar multipliers to different outputs.",
+      "style": "Two operands meet at the product on the left. At right, equal means align under the original maps while each gate sits on its own operation. The two selected channels use the common zero-to-three intensity scale.",
+      "cost": "Only channels two and three are expanded. The reader has to connect the general operation to its examples by matching subscripts.",
+      "sources": [
+        "E24",
+        "E10",
+        "E11"
+      ],
+      "focus": [
+        0.588,
+        0.004,
+        0.998,
+        0.982
+      ],
+      "result": [
+        0.944,
+        0.686
+      ]
+    },
+    "three": {
+      "idea": "Read down a channel to see one scalar act on all six sites, then move across the four channels to compare how the same joint mapping controls each of them.",
+      "style": "The fork feeds row labels for the maps and gains. Four vertical correspondences bind the rounded multipliers to their own before and after patterns on the same scale from zero to three.",
+      "cost": "Each arrow carries a rounded gain, which adds numerical detail. The reader has to follow the row labels to connect each product to the shared source.",
+      "sources": [
+        "E24",
+        "E19"
+      ],
+      "focus": [
+        0.373,
+        0.019,
+        0.992,
+        0.977
+      ],
+      "result": [
+        0.633,
+        0.817
+      ]
+    }
+  },
+  "plan": {
+    "selected": "one",
+    "scene": null,
+    "no_scene_reason": "All five releases permit reasoning only. The selected arrangement already appears in the initial proposal. No released image or compositional precedent informed its layout.",
+    "style_evidence": "The appearance packet sets black operation paths and regular text on white. The four spatial grids use one linear white-to-purple intensity scale across U and Y. Each 420.2 by 87.4 pt PDF embeds ArialMT, STIXGeneral-Regular and STIXGeneral-Italic. Inspection of the initial renders exposed arrowheads touching equations. The repaired renders separate the arrows from the symbols.",
+    "history_delta": "The initial proposal survived the comparison. The logic records prompted two extra tests, a pair of maps with equal means and an explicit gain per map. Both make attenuation easier to compare, but neither isolated example explains where the gates originate. No released layout or appearance was used.",
+    "first_read": "At the dot after U, follow the same four maps directly to multiplication and through spatial averaging to a learned gate vector. A single subscript c on the gain ties it to every spatial site of its map. Matching light and dark patterns survive in Y.",
+    "alternative": "Three gives the clearest per-channel comparison, with every gain next to the map it multiplies. Two makes the equal means of channels two and three explicit.",
+    "tradeoff": "One requires a longer eye movement between smaller maps and leaves exact gate sizes to the caption. The uninterrupted path from U to the product and the indexed equation make the scope of spatial pooling explicit in one connected reading.",
+    "preference": "separate-dense-paths",
+    "preference_reason": "A single lower route carries U unchanged and a separate upper route computes s. They meet only at the product. This keeps both operands traceable at the small placement height.",
+    "reverse": {
+      "one": {
+        "alone": "The crop shows four maps, the common fork, spatial means, joint mapping, direct spatial path and indexed product. It explains how a whole image can affect one retained site.",
+        "removed": "Only X and the transform arrow remain. The gate computation and its connection to spatial detail disappear.",
+        "verdict": "The connected mechanism answers the central question without the introductory transform. Its broad crop includes almost the entire drawing, so removal alone is weak evidence.",
+        "answers": true
+      },
+      "two": {
+        "alone": "Two equal means accompany distinct gains and differently attenuated maps. The crop omits the source of those gains.",
+        "removed": "The remaining fork and joint mapping still explain the operation. The equal-mean example is lost.",
+        "verdict": "The paired example explains a secondary observation. Different gains with identical means alone cannot establish channel interaction.",
+        "answers": false
+      },
+      "three": {
+        "alone": "Each of four maps has one multiplier and a corresponding output with the same zero locations. Their common dependence on the pooled vector is absent.",
+        "removed": "The fork and gate equation remain with open ends. The reader cannot locate the product or see how the spatial pattern survives.",
+        "verdict": "The matched columns are essential to this alternative but alone explain only how a supplied gate acts.",
+        "answers": false
+      }
+    },
+    "consulted": {
+      "E24": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic note distinguishes a shared summary from an operand particular to each address.",
+        "principle": "Identify exactly which quantity is shared and over which indices.",
+        "where": "Tested in the separate map examples of two and three.",
+        "limit": "The present scalar varies by channel and stays constant over space. A distinct decision per address would suggest the wrong scope.",
+        "without": "The original indexed equation already expresses the sharing rule."
+      },
+      "E08": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The note concerns the identity of operands through cropping and concatenation.",
+        "principle": "Check the meaning of a join before interpreting the surviving indices.",
+        "where": "Considered at the junction of U and s.",
+        "limit": "The gate lacks spatial extent and multiplies the map. No crop or concatenation occurs.",
+        "without": "The problem directly specifies a sitewise product, sufficient to determine the join."
+      },
+      "E19": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The signed reduction retains spatial addresses and removes the channel axis.",
+        "principle": "Check which indices disappear in a reduction.",
+        "where": "Used as a counterexample when testing the channel columns in three.",
+        "limit": "A spatial mean removes both spatial axes from the descriptor while keeping each channel.",
+        "without": "The h and w indices of the mean specify the reduction without a signed example."
+      },
+      "E10": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The note asks which inputs can reach a particular output and which local identity is retained.",
+        "principle": "Trace the two operands backward from one output.",
+        "where": "Tested with the two selected output maps in two.",
+        "limit": "A temporal receptive field would require assumptions about the unspecified transform. The maps have no temporal ordering.",
+        "without": "The direct map path and global mean already identify both operands."
+      },
+      "E11": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The note follows corresponding signal samples through local scaling and the return of statistics.",
+        "principle": "Separate changes to magnitudes from changes to sample identity.",
+        "where": "Considered for the equal-mean comparison in two.",
+        "limit": "Here learned gains attenuate existing maps. No inverse scaling restores the original values.",
+        "without": "A shared linear intensity scale on the supplied U and Y already makes the surviving pattern visible."
+      }
+    }
+  },
+  "A": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "6008a8dcf15305f83bc8732367459832e471f48a3dc679352ab0abcee8f8ab7c",
+        "size": [
+          1750,
+          364
+        ],
+        "points": [
+          420.2,
+          87.4
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "463d6bfa595970caab19705e59f12848f22c11dbb1fb44cc5c3fc8e392c7371f",
+        "size": [
+          1750,
+          364
+        ],
+        "points": [
+          420.2,
+          87.4
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "ea810a2973c65661116813a6d1e47b1d1f855cb2efb36b53081a9c8d8f2c97dd",
+        "size": [
+          1750,
+          364
+        ],
+        "points": [
+          420.2,
+          87.4
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "bef4a42c3de48cb7f0ff1b3fa66b35f3466f263137c85c196d2067fac64af6f3"
+  },
+  "B": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "417cb332154d3178aa06aeafccba072776062d6b8a45d35f4f5166d2ee1ad312",
+        "size": [
+          1750,
+          364
+        ],
+        "points": [
+          420.2,
+          87.4
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "aa391d5e2c958c260e5525c4549c319858fd4cd33dfec9abc8631724e5409bb3",
+        "size": [
+          1750,
+          364
+        ],
+        "points": [
+          420.2,
+          87.4
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "e3245e0db2255558c783667c04f6a6fbb1409c7edfd850da7840c68a06deb303",
+        "size": [
+          1750,
+          364
+        ],
+        "points": [
+          420.2,
+          87.4
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "a4a65e2894a8e37b8215a5af21be291b9e37f61ea3bf738b4794c7002fc5a12c"
+  }
+}

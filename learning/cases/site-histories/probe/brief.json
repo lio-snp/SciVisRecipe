@@ -1,0 +1,131 @@
+{
+  "claim": "A shared route does not guarantee matching vibration histories.",
+  "prior": "Only linked stations will pulse together.",
+  "gap": "Which stations have matching histories despite no direct conduit?",
+  "position": "introduction",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "graph",
+    "time_series",
+    "sample"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "id_map",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "Five monitoring stations on a branching line.",
+    "tension": "Only linked stations will pulse together.",
+    "basis": "Invented sensor readings on one clock with documented one-way links. Similarity alone cannot establish transport.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "directed_links",
+      "local_histories",
+      "common_clock"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "node"
+    ],
+    "placement": "single",
+    "samples": {
+      "times": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "unit": "s",
+      "signals": {
+        "A": [
+          0,
+          1,
+          5,
+          2,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "B": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          5,
+          2,
+          0
+        ],
+        "C": [
+          0,
+          1,
+          5,
+          2,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "D": [
+          0,
+          1,
+          2,
+          5,
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        "E": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          5,
+          2,
+          1,
+          0
+        ]
+      },
+      "links": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "D",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "E"
+        ]
+      ]
+    }
+  }
+}

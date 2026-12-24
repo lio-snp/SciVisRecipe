@@ -1,0 +1,1 @@
+Synthetic histories on the same clock (0 to 8 s) and amplitude scale. Arrows show supplied connections only. A matching trace does not establish a direct link or a causal effect.

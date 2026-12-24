@@ -1,0 +1,97 @@
+{
+  "claim": "A mixer sets gains jointly across tracks but never copies the waveform between tracks.",
+  "prior": "A coupled controller necessarily mixes the samples too.",
+  "gap": "Where does cross-track influence enter and what stays local?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "dependence",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "graph",
+    "representation",
+    "sample"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "edge_types",
+    "id_map",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "Three synchronized synthetic audio tracks.",
+    "tension": "A coupled controller necessarily mixes the samples too.",
+    "basis": "Take each track mean square, multiply the vector by a supplied matrix, apply the logistic function and multiply each full track by its own scalar.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "local_waveforms",
+      "mean_square",
+      "joint_gains",
+      "same_track_product"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "tracks": {
+        "A": [
+          0,
+          0.2,
+          1,
+          -0.9,
+          0.5,
+          0,
+          0.25,
+          -0.25,
+          0
+        ],
+        "B": [
+          0,
+          -0.7,
+          0.7,
+          -0.7,
+          0.7,
+          -0.7,
+          0.7,
+          -0.7,
+          0
+        ],
+        "C": [
+          0,
+          0.3,
+          0.1,
+          -0.3,
+          -0.2,
+          0.3,
+          1,
+          -1,
+          0
+        ]
+      },
+      "weights": [
+        [
+          3,
+          -6,
+          0
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          -2,
+          4,
+          -1
+        ]
+      ]
+    }
+  }
+}

@@ -2,6 +2,12 @@
 
 ## Resume here
 
+- **25 December · 22 complete cases.** Checkpoints 5, 10, 15 and 20 processed. Next at 25. [Run](runs/2026-12-25-01.md) · [Reading log](runs/2026-12-25-reading.md) · [Station histories](cases/site-histories/README.md) · [Track gains](cases/track-gains/README.md). Both selected B layouts were already present before search. No measured retrieval advantage. Both new bindings work on structured synthetic probes only.
+- Next regular day start with a fresh opening and a method overview from different teams. Seek an additional results study with auditable eligibility gaps. Keep the earlier empty-interval question open. Check whether a designer requests a usable visual and changes a first layout. A narrowly hidden branch was more diagnostic here than masking the whole scene. Test that condition prospectively. No automatic preference changes.
+- Keep previous exclusions. Exclude today's five papers, close variants, the invented graph, channel maps, audio and vibration probes and controls from independent testing. Track the other screened titles as first-page exposure. Source-like color strips and illustrative disk sizes stay historical. Seven other close readings remain observations.
+
+### Through 24 December
+
 - **24 December · 20 complete cases.** Checkpoints 5, 10, 15 and 20 processed. Next at 25. [Checkpoint 20](runs/2026-12-24-01.md) · [Joint futures](cases/joint-futures/README.md). One opening verification, no additional regular case. The two added examples were available but never requested. No measured library advantage or owner approval.
 - Next regular day start with an opening and a method overview from two fresh teams. Keep the empty eligibility interval as a separate results question. Exclude Social GAN, related variants, the plaza encounter, paired spot schedules and negative control along with earlier exposures. Try smaller removal regions. Keep the distinction between directional and paired questions conditional. Do not count the synthetic probe.
 

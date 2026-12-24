@@ -116,3 +116,11 @@ Both records include a fresh synthetic brief, a negative input and a replay thro
 ### Crossing paths and simultaneous positions
 
 Start with the [encounter](../learning/cases/joint-futures/README.md). For possible directions, place the actors and the fan of paths in one scene. For joint possibilities, keep each supplied pair together and compare alternatives at equal scale. When the reader needs simultaneity, mark the two sampled positions on a common clock. Remove just those marks to check whether timing survives. A shared origin alone supplies neither future observations nor the pairing of two marginal forecasts. The synthetic transfer supports two movers, two or three paired alternatives and an interior sample. Use a separate analysis for closest approach between samples.
+
+### Keep local evidence at the point of use
+
+When a reader asks whether similar activity implies a direct link, keep a short history inside each site. Use one clock and amplitude mapping. Draw only the supplied edges. Without either the trace or the edge, the question changes. For exact time lookup consider aligned rows. The [station example](../learning/cases/site-histories/README.md) binds `local_histories`, `common_clock` and `directed_links` for a five-site junction.
+
+When one quantity controls another, follow an output sample backwards. Does a global statistic supply a coefficient or replace the sample? Keep the retained sample on the direct path and put the controller above the product. The [audio example](../learning/cases/track-gains/README.md) binds `local_waveforms`, `mean_square`, `joint_gains` and `same_track_product`. A shared controller need not use every input for every gain. For waveform mixing, show the actual weighted sum instead.
+
+Both examples require a synthetic, single-column vector brief, the dependence relation, a mechanism explanation and explicit edge types, identities and values. Each extends the eligible typed flow without changing its score. A free-text question supports inspection. Rendering requires a structured brief with enough evidence.
