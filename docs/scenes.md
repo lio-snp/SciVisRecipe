@@ -124,3 +124,12 @@ When a reader asks whether similar activity implies a direct link, keep a short 
 When one quantity controls another, follow an output sample backwards. Does a global statistic supply a coefficient or replace the sample? Keep the retained sample on the direct path and put the controller above the product. The [audio example](../learning/cases/track-gains/README.md) binds `local_waveforms`, `mean_square`, `joint_gains` and `same_track_product`. A shared controller need not use every input for every gain. For waveform mixing, show the actual weighted sum instead.
 
 Both examples require a synthetic, single-column vector brief, the dependence relation, a mechanism explanation and explicit edge types, identities and values. Each extends the eligible typed flow without changing its score. A free-text question supports inspection. Rendering requires a structured brief with enough evidence.
+
+### A moving criterion or a changing support
+
+Ask what stays fixed before borrowing a picture. The two examples below share an eligible operator map. Their evidence contracts differ. They do not change rankings or the academic profile.
+
+- [Fixed bearings](../learning/cases/bearing-gap/README.md). Keep the same directions in view when a minimum advantage changes. Supply unit references, bearings and a cosine lead. A training margin alone does not establish movement or a rejection policy.
+- [Survey footprint](../learning/cases/tile-support/README.md). Follow one site through three disjoint reductions. Spatial size and channel count can move in opposite directions. An overlapping kernel changes the footprint. A shape list alone cannot establish it.
+
+Use each linked synthetic brief with `scripts/find.py --task` before `scripts/transfer.py`. Free questions expose unranked precedents for inspection. Only the structured evidence supports the drawings. Preserve the distinction between a retrieved idea and a design that was already in the unaided plan.

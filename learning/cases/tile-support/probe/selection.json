@@ -1,0 +1,54 @@
+{
+  "before_revision": "690f756fc2926703e5d77d8faf586f93deb5db70",
+  "brief_sha256": "4bdd73d5c14ef5d479fa63a2b948f73887db4963519ed23df19a961e71ac79cd",
+  "before": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "tile-support"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Require three disjoint 2 by 2 reductions, growing channels and a valid output site."
+  }
+}

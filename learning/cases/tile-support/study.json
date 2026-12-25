@@ -1,0 +1,303 @@
+{
+  "baseline": "690f756fc2926703e5d77d8faf586f93deb5db70",
+  "data_sha256": "19152164aee8d7eb0c4e7876b351635556df8cb209cabde6dd35033f9472b831",
+  "first_read_sha256": "85e667ff3f5d9a9ab4fb6eef83d0dbba4c41e880321e9d2ab6fedd46ad6cfb49",
+  "second_read_sha256": "4ed34ff64dfef4894d2e03f22743fae5b535e1ff3569bbbc7b46aed4a704e915",
+  "anonymous_order": [
+    "y-original.png",
+    "y/C/options/three.png",
+    "y/B/figure.png",
+    "y/A/figure.png",
+    "y/C/options/two.png",
+    "y/C/options/one.png"
+  ],
+  "review": {
+    "selected": "three",
+    "choices": {
+      "one": {
+        "change": "Recover receding channel depth, local footprints and repeated stride.",
+        "cost": "Repeated links and numbers compete for space."
+      },
+      "two": {
+        "change": "Expand only the first support.",
+        "cost": "No explicit overlap."
+      },
+      "three": {
+        "change": "Separate the two-site footprint from the tensor sequence.",
+        "cost": "Local correspondence needs the caption."
+      }
+    },
+    "exposure": "Fresh independent designers and reader for each question. Coordinator saw source pages. Anonymous random first read, then key, page, task, data and external captions. No OS isolation or prior identification guarantee. The second source also has a prior v2 catalog entry outside the design pool.",
+    "first_read": "Reader preferred B for the link between an overview and the local example. A also showed overlap without historical guidance.",
+    "scientific_check": "The synthetic stride, padding and output padding give exact doubling. Two full 5 by 5 footprints share 15 sites in C3. B has one clipped footprint. Neither weights nor activations are known.",
+    "gap_to_original": "The original encodes the local expansion inside the shape sequence. B needs another row. The RGB sketch can distract.",
+    "writeback": "Released the synthetic tile-support transfer only under its specific evidence conditions. Source styling remains observational.",
+    "new_task_probe": "A survey site covers 64 original locations. An overlapping kernel blocks disjoint tracing.",
+    "limits": "Synthetic use, one model reader per problem. No independent efficacy or owner endorsement.",
+    "A": "An uninterrupted overview with two overlapping supports below.",
+    "B": "E10 prompted reverse tracing and E07 with E17 prompted an intersection. The unaided concept won."
+  },
+  "intent": {
+    "reader_task": "Follow a single latent draw into a color image and explain how two adjacent spatial sites contribute to some of the same output positions as the grid grows.",
+    "priority": "explain",
+    "invariant": "One sample follows one path. Each learned stage applies a transposed convolution with a 5 × 5 spatial kernel and stride 2. The support rule repeats across the four stages, with no implication that their weights are shared.",
+    "change": "Projection and reshape convert 100 coordinates to 4 × 4 × 1024. The four successive H × W × C shapes are 8 × 8 × 512, 16 × 16 × 256, 32 × 32 × 128 and 64 × 64 × 3. Both spatial extents double at every step. The final channel reduction produces RGB.",
+    "false_reading": "Disjoint enlarged tiles would suggest copying or nearest-neighbor interpolation. A full square extending beyond an image boundary would include nonexistent output positions. A realistic thumbnail could be mistaken for evidence of generation quality.",
+    "evidence": "Use the supplied synthetic shape trace and exact geometric support only. On the first transition, zero-based input sites (row 1, column 0) and (row 1, column 1) reach output rows 0 through 4 and columns 0 through 2 and 0 through 4 respectively. The first footprint is clipped at the left boundary. Both sites can contribute to all 15 positions of their intersection. Neither weights nor activation values are supplied.",
+    "secondary": "Keep exact H × W × C labels beside the corresponding tensors. Leave the uniform sampling law, padding choices, schematic scale and synthetic-data qualification to the external caption or text.",
+    "unaided": "Before consulting any history, I would use one left-to-right path across the 394 × 157 pt canvas. A latent vector passes through a short projection and reshape arrow into a deep, small-faced tensor. Four short operation arrows connect progressively wider square faces with receding channel depth, ending in a thin RGB plane. Put dimensions directly below each object and a shared operation label above the four transitions. Enlarge the first pair of spatial faces in the open space below that transition with fine unheaded guides. Mark two adjacent input sites in distinct colors and match their outlines to nested footprints on the same 8 × 8 output grid, hatching the shared cells and terminating the left footprint at the grid edge. This detail explains overlap and clipping that silhouettes alone cannot show."
+  },
+  "requests": [
+    {
+      "E10": {
+        "correspondence": "Local dependence can be read in two directions. Starting at one output reveals its possible sources. Here the reader must start with two input sites and follow each forward into an overlapping region.",
+        "test": "Can a reader trace one marked site to every output it can reach and then identify both contributors at a shared cell? Check whether the direction of the example or its unchanged return path would imply a skip connection in the generator."
+      },
+      "E12": {
+        "correspondence": "Repeated refinement must preserve a legible account of what each stage contributes on the finer grid. This may connect a local operation to the full progression of spatial scales.",
+        "test": "Can a reader identify the scales immediately before and after each learned operation while following one path? Reject any transferred subtraction or residual addition that would invent a second input to a stage."
+      },
+      "E07": {
+        "correspondence": "A change of coordinates can retain correspondence between a small set of marked items and their neighborhoods. The input site identities should remain recoverable when their footprints are overlaid in a new spatial frame.",
+        "test": "When one footprint lies entirely inside the other, can a reader distinguish the two sources, their intersection and the positions reached by only one? Check that the encoding does not suggest a one-to-one rearrangement of cells."
+      },
+      "E17": {
+        "correspondence": "A boundary can change which local positions are included, even if a global summary looks adequate. The near miss here is interpreting an edge-clipped footprint as a smaller learned kernel.",
+        "test": "Can the reader locate the exact grid edge that removes two columns while recognizing the same nominal support at both sites? Reject interval or confidence-band conventions if they imply measured uncertainty or a change in learned weights."
+      }
+    }
+  ],
+  "options": {
+    "one": {
+      "idea": "Follow one latent vector to a schematic RGB image. Read the first transition again at larger scale, tracing A and B into a single 8 × 8 output with both shared and B-only regions.",
+      "style": "A shared baseline and shrinking oblique depths keep all four stages in view. Two marked sites repeat in the detail. The interrupted boundary locates omitted columns and the hatch identifies the intersection.",
+      "cost": "The enlargement repeats the first transition. The dimensions carry exact sizes because face area and depth are schematic. Reading the nested footprints depends on both outline and hatch.",
+      "sources": [],
+      "focus": [
+        0.147,
+        0.54,
+        0.552,
+        0.99
+      ],
+      "result": [
+        0.42,
+        0.64
+      ]
+    },
+    "two": {
+      "idea": "Read backwards from one marked output cell to the exact four contributing positions on its input grid, then follow two of those positions forward to see the overlap. E10 supplies this reachability test only.",
+      "style": "Enlarge the first transition inline. A black point and outlined two-by-two input neighborhood bind the inverse reading to the forward path. The remaining stages share one bracket.",
+      "cost": "The scale resets at the third tensor, so apparent size alone is unreliable. The reader must distinguish all four possible contributors to the dot from the two selected footprints. There is no identity bypass.",
+      "sources": [
+        "E10"
+      ],
+      "focus": [
+        0.127,
+        0.115,
+        0.527,
+        0.7
+      ],
+      "result": [
+        0.3775,
+        0.3232
+      ]
+    },
+    "three": {
+      "idea": "Change the primary local scene into a set intersection. Carry A and B into separate output-coordinate views and check the fifteen common sites directly against both operands.",
+      "style": "E07 contributes the logic of retaining item identity across coordinates. From the visible E17 comparison, use aligned coordinate domains and stable marks to compare corresponding positions. Replace the two temporal plots with the actual spatial grids and add their intersection.",
+      "cost": "Three views of one output domain occupy the lower row. The intersection is a comparison of possible spatial support only. It does not compute the output values or describe another network layer.",
+      "sources": [
+        "E07",
+        "E17"
+      ],
+      "focus": [
+        0.263,
+        0.49,
+        0.929,
+        0.999
+      ],
+      "result": [
+        0.8,
+        0.676
+      ]
+    }
+  },
+  "plan": {
+    "selected": "one",
+    "style_evidence": "The full-size export shows one continuous row of widening spatial faces and receding depth. Each shape sits immediately below its tensor. The enlargement repeats the marked sites on countable grids, with a dashed extension beyond the edge and hatching on the shared positions. The PDF embeds ArialMT and STIX at 394 by 157 pt.",
+    "history_delta": "The pre-search idea survives. E10 prompted the competing reverse query in two, and E07 and E17 prompted separate output views in three. Comparing those alternatives favored the original single forward detail. No precedent supplied the selected composition or styling.",
+    "first_read": "One draw becomes a progressively wider, shallower representation ending in RGB. At the first doubling, neighboring sites cover some of the same positions and the left edge cuts off part of one footprint.",
+    "alternative": "Three makes the arithmetic of the overlap easiest to audit. Two can answer the additional inverse question about one output cell.",
+    "tradeoff": "One repeats the first transition and requires a reader to recognize nested outlines. It keeps the architecture continuous and puts both contributions and the clipped edge on one output grid without adding a second kind of operation.",
+    "preference": "direct-paper-labels",
+    "preference_reason": "The two short callouts terminate inside the common region and the two B-only columns. The dashed extension carries its own local clipping label. This avoids a detached key or a heading for the enlargement.",
+    "reverse": {
+      "one": {
+        "alone": "The A and B cells are adjacent. Following the arrow reveals a five-row hatched overlap inside a wider peach block and the dashed clipped area outside the left boundary.",
+        "removed": "The architecture and small footprint outlines remain. The label A loses its visible anchor, and the absent dashed extension makes the edge loss hard to distinguish from a smaller kernel.",
+        "verdict": "The detail explains the forward operation independently and adds a necessary boundary comparison to the complete architecture.",
+        "answers": true
+      },
+      "two": {
+        "alone": "A black dot is linked to the four possible sources. Two colored members of that group also have overlapping footprints. The solid black outline competes with the colored pair.",
+        "removed": "The first two spatial objects disappear. Their dimensions and a textual count remain, but the source neighborhood and its shared receiver vanish.",
+        "verdict": "The inverse check works but competes with the intended forward reading. Returning to a much smaller 16 by 16 icon after the enlarged 8 by 8 grid interrupts the visible progression.",
+        "answers": true
+      },
+      "three": {
+        "alone": "The aligned output grids establish the intersection and the loss of two columns. The original two input addresses are outside the crop.",
+        "removed": "The two neighboring input sites remain and their enlarged arrow has no destination. The tiny faces above cannot recover the exact clipped extent.",
+        "verdict": "The intersection is explicit, but interpreting the local mapping requires another view. The set operation can be mistaken for a computational step in the generator.",
+        "answers": false
+      }
+    },
+    "consulted": {
+      "E10": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record asks which source positions can reach a given output and where a retained item returns. No PNG was released.",
+        "principle": "Check reachable addresses separately from the nominal support span.",
+        "where": "Two maps the output at row 1, column 1 to the four sites at input rows and columns 0 and 1.",
+        "limit": "Following the receiver backwards adds a competing task. No identity bypass is present here.",
+        "without": "Omitting the reverse query preserves the one-way architecture and leaves enough room to show the two forward supports."
+      },
+      "E12": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record distinguishes a residual subtraction from the later addition of a component on a second domain. No PNG was released.",
+        "principle": "Trace a contribution into its assembled output and distinguish the operations on each domain.",
+        "where": "Considered for the first transition between the projected representation and the output grid.",
+        "limit": "No residual subtraction or numerical component values are supplied. The task specifies potential geometric influence.",
+        "without": "The support can be checked directly without drawing fictitious operands or a residual path."
+      },
+      "E07": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record follows indexed items into two coordinate systems to expose different neighborhoods. No PNG was released.",
+        "principle": "Maintain source identity when changing the frame used to inspect a neighborhood.",
+        "where": "Three carries each marked input into a separately labeled output footprint.",
+        "limit": "The mapping here is one-to-many and the two regions share a single output coordinate system. Repetition separates the source sites from the comparison.",
+        "without": "One common output grid locates the intersection and the positions exclusive to B directly."
+      },
+      "E17": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The released image shows two side-by-side time plots on the same window-end domain. Black dashed and blue solid traces retain their identities across panels. Only the coverage plot carries the target.",
+        "principle": "Place matched quantities in aligned frames when their juxtaposition is the inference.",
+        "where": "Three tests parallel spatial grids with matching row and column coordinates for the two sites.",
+        "limit": "The footprints use identical units and nest at a single edge. A separate view for each quantity plus the intersection asks the reader to align three grids.",
+        "without": "One overlay exposes both the shared and exclusive columns with less visual travel and no extra set operator."
+      }
+    },
+    "scene": null,
+    "no_scene_reason": "The selected scene was specified before retrieval. The only released visual comparison served a different two-metric question. The remaining records were logic-only and supplied no composition."
+  },
+  "A": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "068c8021d8e4edeacc9073833dbaead801232fecb7e70070799e82b92b701f24",
+        "size": [
+          1641,
+          654
+        ],
+        "points": [
+          394.0,
+          157.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "77d72ee1424c823b975b4b1d97e7123247b6884b2eff6fb3d80ffa00feab811d",
+        "size": [
+          1641,
+          654
+        ],
+        "points": [
+          394.0,
+          157.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "9ebaa00e65bba0b8400f3e8ce2e4814d77bc2ed08df5dfcf96b4ffa1194521cd",
+        "size": [
+          1641,
+          654
+        ],
+        "points": [
+          394.0,
+          157.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "959a42ed868f9c30f857f43bd3125727f232d7f6cba48670877685d396927741"
+  },
+  "B": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "01a7c8f67a7ee0ce734c5881acb12a9ca09499ee6b0cf4ffe5a19f1d23ccb855",
+        "size": [
+          1641,
+          654
+        ],
+        "points": [
+          394.0,
+          157.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "ac0cd1168eb89a708b904d72bb9dafaa302bcef0d8994aff1f566864a435dd6b",
+        "size": [
+          1641,
+          654
+        ],
+        "points": [
+          394.0,
+          157.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "133c652f4375701e94199d8f6541031ad68d4f9f01dde852cd4233b4358281a0",
+        "size": [
+          1641,
+          654
+        ],
+        "points": [
+          394.0,
+          157.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "f32e66949f4984e1ab6f5509633e76b8bf17a313f77dd21ff8176e084bb9a0d0"
+  }
+}

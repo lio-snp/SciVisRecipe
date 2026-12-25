@@ -15,7 +15,7 @@ from scripts.planning import ROOT, select
 
 CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window",
          "nested-draws", "shared-origin", "ordered-pairs", "known-sites", "group-update", "joint-futures",
-         "site-histories", "track-gains")
+         "site-histories", "track-gains", "bearing-gap", "tile-support")
 
 
 def folder(case):
@@ -31,6 +31,29 @@ def views(task):
 
 
 class TransferTests(unittest.TestCase):
+    def test_lead_changes_eligibility_without_rotating_measurements(self):
+        task = brief("bearing-gap")
+        sample = task["presentation"]["samples"]
+        data = views(task)[0]["binding"]
+        self.assertEqual(data["lost"], [30, 41])
+        self.assertAlmostEqual(sum(data["bounds"]), sample["separation_deg"])
+        sample["lead"] = 0
+        self.assertFalse(views(task))
+        sample["lead"] = .24
+        task["presentation"]["observables"].append("learned_drift")
+        self.assertFalse(views(task))
+
+    def test_exact_tile_requires_disjoint_complete_footprints(self):
+        task = brief("tile-support")
+        sample = task["presentation"]["samples"]
+        self.assertEqual(views(task)[0]["binding"]["half_open_boxes"][0], [8, 16, 16, 24])
+        sample["target"] = [0, 3]
+        self.assertEqual(views(task)[0]["binding"]["half_open_boxes"][0], [0, 8, 24, 32])
+        for key, value in (("target", [0, 4]), ("kernel", 3), ("sides", [30, 16, 8, 4])):
+            changed = deepcopy(task)
+            changed["presentation"]["samples"][key] = value
+            self.assertFalse(views(changed))
+
     def test_history_edges_are_supplied_and_clock_is_shared(self):
         task = brief("site-histories")
         sample = task["presentation"]["samples"]

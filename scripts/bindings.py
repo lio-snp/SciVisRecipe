@@ -320,6 +320,42 @@ def track_gains(data):
     return dict(data, power=power, gains=gains, output=output)
 
 
+def bearing_gap(data):
+    angle, lead, rays = data["separation_deg"], data["lead"], data["bearings_deg"]
+    finite([angle, lead, *rays])
+    if not 55 <= angle <= 85 or not 0 < lead < 1:
+        raise ValueError("Use a resolved acute sector and a positive cosine lead.")
+    mid = angle / 2
+    ratio = lead / (2 * math.sin(math.radians(mid)))
+    if ratio >= 1:
+        raise ValueError("No interior handoff limits.")
+    delta = math.degrees(math.asin(ratio))
+    rays = sorted(rays)
+    if (not 7 <= delta <= mid - 10 or not rays or rays[0] < 4 or rays[-1] > angle - 4
+            or any(b - a < 5 for a, b in zip(rays, rays[1:]))
+            or any(min(abs(v - cut) for cut in (mid-delta, mid, mid+delta)) < 2 for v in rays)):
+        raise ValueError("Widen or rescale the sector to separate samples from each decision ray.")
+    lost = [v for v in rays if abs(v - mid) < delta]
+    if not lost or len(lost) == len(rays):
+        raise ValueError("Show both retained and lost eligibility.")
+    return dict(**data, bounds=[mid - delta, mid + delta], lost=lost)
+
+
+def tile_support(data):
+    sizes, bands, target = data["sides"], data["channels"], data["target"]
+    if (len(sizes) != 4 or len(bands) != 4 or len(target) != 2
+            or any(type(x) is not int for x in [*sizes, *bands, *target, data["kernel"], data["stride"]])
+            or data["kernel"] != 2 or data["stride"] != 2
+            or not 2 <= sizes[-1] <= 6 or not 1 <= bands[0] < bands[-1] <= 999
+            or any(a != 2*b for a, b in zip(sizes, sizes[1:]))
+            or any(a >= b for a, b in zip(bands, bands[1:]))
+            or not all(0 <= x < sizes[-1] for x in target)):
+        raise ValueError("Require three disjoint 2 by 2 reductions, growing channels and a valid output site.")
+    r, c = target
+    footprint = [[r*s, (r+1)*s, c*s, (c+1)*s] for s in (8, 4, 2, 1)]
+    return dict(**data, half_open_boxes=footprint)
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -330,7 +366,17 @@ def bind(task, candidates):
     observations = set(spec.get("observables", []))
     routed = (task["relation"] == "dependence" and task["role"] == "explain_mechanism"
               and "typed-flow" in ids and {"edge_types", "id_map", "values"} <= set(task["inputs"]))
-    if routed and task["position"] == "introduction" and "local_histories" in observations:
+    transform = (task["relation"] == "transformation" and task["role"] == "explain_mechanism"
+                 and "operator-map" in ids and "values" in task["inputs"])
+    if transform and task["position"] == "introduction" and "cosine_advantage" in observations:
+        key, via, compute = "bearing-gap", "operator-map", bearing_gap
+        needed = {"unit_directions", "fixed_bearings", "cosine_advantage"}
+        parts, devices = ["feature-vector", "node"], ["mapping"]
+    elif transform and task["position"] == "method" and "disjoint_support" in observations:
+        key, via, compute = "tile-support", "operator-map", tile_support
+        needed = {"square_extents", "channel_counts", "disjoint_support", "target_site"}
+        parts, devices = ["matrix", "edges"], ["mapping"]
+    elif routed and task["position"] == "introduction" and "local_histories" in observations:
         key, via, compute = "site-histories", "typed-flow", site_histories
         needed = {"directed_links", "local_histories", "common_clock"}
         parts, devices = ["node", "trajectory", "edges"], ["branch-expansion"]
@@ -415,7 +461,7 @@ def bind(task, candidates):
         parts, devices = ["operation", "edges"], ["branch-expansion"]
     else:
         return None
-    if key in {"site-histories", "track-gains"} and observations - needed:
+    if key in {"bearing-gap", "tile-support", "site-histories", "track-gains"} and observations - needed:
         raise ValueError("Separate additional operations or inferred links from this illustration.")
     missing = needed - observations
     if missing:

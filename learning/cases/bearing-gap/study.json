@@ -1,0 +1,337 @@
+{
+  "baseline": "690f756fc2926703e5d77d8faf586f93deb5db70",
+  "data_sha256": "7083cb17032755cef7d08b21a82596e6ef56c02e2e099cf6fe652ff2b1241c74",
+  "first_read_sha256": "3d065b957003ed50d8216e213da93c73b01c0370fd8f95bcbb47a1952209bc84",
+  "second_read_sha256": "1beb3c1a1f043127980db569808b5aa5ec4bda1f5d15904cc54cc91867e37e36",
+  "anonymous_order": [
+    "x/B/figure.png",
+    "x/C/options/one.png",
+    "x/C/options/two.png",
+    "x-original.png",
+    "x/A/figure.png",
+    "x/C/options/three.png"
+  ],
+  "review": {
+    "selected": "three",
+    "choices": {
+      "one": {
+        "change": "Pair the conventional boundary with an idealized empty sector.",
+        "cost": "End-state clouds cannot identify the original shortfalls."
+      },
+      "two": {
+        "change": "Leave directions fixed and ring six small leads.",
+        "cost": "The tie and limits sit in different frames."
+      },
+      "three": {
+        "change": "Overlay the three rays and label the limits directly.",
+        "cost": "The direction of the incentive remains implicit."
+      }
+    },
+    "exposure": "Fresh independent designers and reader for each question. Coordinator saw source pages. Anonymous random first read, then key, page, task, data and external captions. No OS isolation or prior identification guarantee. The second source also has a prior v2 catalog entry outside the design pool.",
+    "first_read": "Reader preferred C3 without a caption. With the actual opening task the reader chose A for the incentives and B for derivation.",
+    "scientific_check": "Training equalities at 12.5 and 32.5 degrees flank a tie at 22.5. Six input directions miss the condition. C1 uses invented compact target clouds. No measured displacement or abstention.",
+    "gap_to_original": "The empty wedge explains the desired separation immediately. B changes the question toward a score derivation. C3 loses the paired desired outcome.",
+    "writeback": "Released the synthetic bearing-gap transfer only under its specific evidence conditions. Source styling remains observational.",
+    "new_task_probe": "Two bearings lose eligibility. The missing lead blocks placement.",
+    "limits": "Synthetic use, one model reader per problem. No independent efficacy or owner endorsement.",
+    "A": "A magnified sector shows directions of the training incentive.",
+    "B": "E17 supplied the common-coordinate comparison, rotated from neighboring windows to aligned rows. No historical palette transfer."
+  },
+  "intent": {
+    "reader_task": "Locate correctly classified directions whose cosine lead is still too small for training, then point toward greater separation for each class.",
+    "invariant": "All 24 synthetic directions and both unit prototypes stay fixed. Increasing angle runs from W2 at 0 degrees toward W1 at 45 degrees. The ordinary cosine tie stays at 22.5 degrees.",
+    "change": "Training asks for a cosine lead of m. The class 2 equality lies at 12.5 degrees and the class 1 equality at 32.5 degrees. Near the tie, class 2 benefits from smaller angles and class 1 from larger angles.",
+    "false_reading": "The two margin equalities could be mistaken for a test-time rejection zone, or encouragement arrows for tracked point movements. Keep the ordinary decision boundary visible, attach training cues to the class conditions, and show each initial sample only once.",
+    "evidence": "Class 2 examples at 13, 16 and 19 degrees and class 1 examples at 26, 29 and 31 degrees win their own cosine comparison but fall short of m. All remaining examples clear their respective margin. These are constructed directions with no measured change or gain.",
+    "secondary": "Exact angle lookup and the numeric value of m can go in the caption. The ordering of the three equalities and the identity of the affected points must remain visible.",
+    "unaided": "Use a single horizontal angular strip spanning approximately -10 to 60 degrees at 242 by 92.2 pt. Place class 2 on the left and class 1 on the right, with distinct fixed prototype marks at 0 and 45 degrees. Plot each sample at its true angle on a common baseline. A dashed line at the original tie splits the two classes. Above the samples, underline the three near-tie points on each side in the accent color. Below the samples draw two outward-facing training arrows starting at their respective equality marks, each labeled with its own cosine-lead condition. Keep arrow endpoints away from individual samples. The aligned rows let the reader see each affected direction against both rules.",
+    "priority": "explain"
+  },
+  "requests": [
+    {
+      "E18": {
+        "correspondence": "A new tolerance changes what is sufficient for the same sensor observations. Here a positive cosine lead can be insufficient under the training rule even though the original winner stays fixed.",
+        "test": "Can the reader pick a single example on either side, check it against both criteria at the same location, and see that no class label flips? Drop any geometry that implies a radial distance penalty."
+      },
+      "E17": {
+        "correspondence": "Local misses inside an aggregate success story suggest identifying the exceptions directly among their peers. Six winning examples fail the stricter criterion and eighteen clear it.",
+        "test": "Hide counts and the caption. Can the reader mark the three shortfalls per class? A continuous band that reads as uncertainty or an inference-time rejection region would fail this test."
+      },
+      "E21": {
+        "correspondence": "A training-only requirement leaves the forward decision intact. The distinction is relevant even though this case needs neither an auxiliary head nor a second prediction.",
+        "test": "Cover the training cues. The original cosine comparison must still classify every example. Restore them and check that each class has a visible direction of encouragement."
+      },
+      "E20": {
+        "correspondence": "Signs separate two sides of a shared center and determine opposite tendencies. This is a near miss because the two releases describe actual trajectories whereas these examples are initial directions only.",
+        "test": "Can one tell which way each class would benefit without inferring a tracked movement, a fixed destination, or new observations? Reject any transfer that joins example points into paths."
+      }
+    }
+  ],
+  "options": {
+    "one": {
+      "idea": "Read one row of fixed directions from low to high angle. The tie divides the winners. Hollow marks over the two short accent lines identify the six winners whose leads fall short. Arrows start at the training equalities and point into the two adequate regions.",
+      "style": "A single angular ruler, direct class names, a dashed tie and open circles for small leads keep the two rules visible at once.",
+      "cost": "The direction ordering is exact, but the vertical size of the cosine lead is implicit. The caption must define each score.",
+      "sources": [],
+      "focus": [
+        0.208,
+        0.114,
+        0.751,
+        0.784
+      ],
+      "result": [
+        0.426,
+        0.425
+      ]
+    },
+    "two": {
+      "idea": "Follow a direction from the winning cosine in the upper plot to the size of that win below. The horizontal training threshold crosses the lead curve twice, leaving three hollow points on each side of the tie.",
+      "style": "E17 aligns two quantities by a common coordinate and limits the threshold to the relevant measurement. Here the two frames stack vertically at the same angle. The smooth curves are analytic cosine functions. Only the markers represent supplied examples.",
+      "cost": "The second scale makes the mechanism explicit but leaves less room for the examples. The 13 degree point nearly coincides with the threshold, so its open center also identifies it as a shortfall.",
+      "sources": [
+        "E17"
+      ],
+      "focus": [
+        0.265,
+        0.095,
+        0.808,
+        0.977
+      ],
+      "result": [
+        0.451,
+        0.761
+      ]
+    },
+    "three": {
+      "idea": "Follow the angular separation around a single arc. The fixed prototype ticks bracket a central sector of correct but insufficient wins. Each curved arrow indicates the direction of larger training lead on its own side.",
+      "style": "The direction circle is rotated so the ordinary tie lies at the top and angle increases counterclockwise. Membership is tested on this one arc. The arrows belong to the training conditions, away from individual points. E18 and E21 inform the membership and training distinction. E20 supplies a check against implying observed motion. None supplies appearance.",
+      "cost": "A reader must use the prototype labels to orient the reversed left to right angle order. The circle center falls outside the artwork.",
+      "sources": [
+        "E18",
+        "E21",
+        "E20"
+      ],
+      "focus": [
+        0.276,
+        0.068,
+        0.773,
+        0.763
+      ],
+      "result": [
+        0.47,
+        0.365
+      ]
+    }
+  },
+  "plan": {
+    "selected": "two",
+    "style_evidence": "At 242 by 92.2 pt the two thin black frames share an angle scale. The blue and violet cosine curves cross directly above the minimum lead. Six hollow markers meet the eye against filled neighbors, and only the lead carries a dashed horizontal threshold. The embedded regular Arial and STIX labels stay clear of the curves.",
+    "history_delta": "Before retrieval I would have marked a central interval on a direction ruler. The paired reading in E17 led me to draw the score functions and their separation on a common angular scale. This lets a reader see why the small leads occur. The training arrows remain entirely in the lower plot.",
+    "first_read": "At the upper crossing the two scores tie. Just to either side, one score is already higher, yet three directions of each color fall below the training margin. The arrows climb the two sides of the lead curve away from the tie.",
+    "alternative": "One is the most compact way to identify the six examples by angle. Three preserves the circular order and gives a geometric reading of the central sector.",
+    "tradeoff": "Two asks the reader to move between two scales. At 13 degrees the marker nearly touches the threshold. Its open center preserves the distinction. In exchange, the two curves make the score difference visible and the arrows remain in the diagnostic crop.",
+    "preference": "direct-paper-labels",
+    "preference_reason": "The object labels identify each score near its curve. The training margin is named directly above its guide. The external caption can define the score and distinguish encouragement from motion.",
+    "reverse": {
+      "one": {
+        "alone": "The two open triples, the tie and the limits remain. The arrowheads and most class identifiers fall outside the crop.",
+        "removed": "The prototype ticks, outward arrows and training inequalities remain, but no near-tie examples survive.",
+        "verdict": "Strong location reading. The crop does not explain the size of the lead or show the directions of encouragement.",
+        "answers": false
+      },
+      "two": {
+        "alone": "The cosine crossing sits above the minimum lead. Six open examples remain below the guide between the two equalities. The two arrowheads point toward higher leads.",
+        "removed": "Only the outer cosine branches, prototype ends and clearly adequate examples remain. Neither a tie nor a failure can be identified.",
+        "verdict": "The central comparison establishes a score winner with an insufficient lead on both sides and retains the two training directions.",
+        "answers": true
+      },
+      "three": {
+        "alone": "Two groups of three hollow marks sit on either side of the tie inside the marked arc. Only the shafts of the arrows remain.",
+        "removed": "Each prototype and the outer samples remain. There is no region showing why some wins would be too close.",
+        "verdict": "The arc localizes the affected directions, but interpreting the order and finding the training cues requires the outer labels and arrowheads.",
+        "answers": false
+      }
+    },
+    "consulted": {
+      "E17": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "In the released PNG the same window indices run along the bottoms of two adjacent frames. The blue and dashed black traces keep their identities. A horizontal 90 percent guide appears only in the coverage frame.",
+        "principle": "Register two measurements on one common coordinate and put the threshold on the quantity that is tested.",
+        "where": "The upper cosines and lower winning lead share the angle horizontally. The margin crosses only the lower function, immediately above the six failing examples.",
+        "limit": "These are exact functions of angle. There are no empirical rolling windows or estimated uncertainty. Vertical stacking replaces side by side frames at this width.",
+        "without": "A single row of membership marks leaves the size of a correct win implicit. The aligned curves expose the vanishing difference near the tie."
+      },
+      "E18": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The text compares two equal lengths against a directional quadratic tolerance. No source image was supplied.",
+        "principle": "Check an unchanged observation against the relevant rule.",
+        "where": "A directional tolerance could have been shown around the angular samples.",
+        "limit": "A second radial coordinate would have no score meaning. The active comparison here is a difference of cosines.",
+        "without": "The lead curve and the horizontal test already locate the shortfalls."
+      },
+      "E20": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The text describes trajectories that retain their side of a potential field. No source image was supplied.",
+        "principle": "Two directions can correspond to a common scalar reading.",
+        "where": "The two sides of the minimum could be read as trajectories diverging from a common release.",
+        "limit": "The supplied observations describe initial directions only. No examples are tracked in time.",
+        "without": "The arrows label higher lead on each side without joining any pair of samples."
+      },
+      "E21": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The text gives an auxiliary training objective on a shared representation. No source image was supplied.",
+        "principle": "Keep the quantity used for a decision distinct from a training requirement.",
+        "where": "An auxiliary branch could have named the purpose of the margin.",
+        "limit": "There is no second network output or new target here. Both rules use the same pair of scores.",
+        "without": "The label on the lower guide already identifies the training requirement."
+      }
+    },
+    "scene": {
+      "lead": "E17",
+      "source_box": [
+        0.142,
+        0.209,
+        0.906,
+        0.776
+      ],
+      "target_box": [
+        0.265,
+        0.095,
+        0.808,
+        0.977
+      ],
+      "entry": {
+        "source": "Locate the black trace dropping below the dashed coverage guide near window 710 in the left frame.",
+        "target": "Find the crossing of the two score curves at the dashed tie in the upper frame."
+      },
+      "operation": {
+        "source": "Find the same window on the width trace at right, preserving method identity. Compare the coverage value with the guide only in the left frame.",
+        "target": "Read the same direction directly below each near-tie win. Compare the winning lead to the guide only in the lower frame."
+      },
+      "consequence": {
+        "source": "Corrected after freeze. The black trace has larger width and a deeper coverage miss at this window.",
+        "target": "Three blue and three violet examples already have positive leads below the required margin. The two arrows point up opposite branches toward larger leads."
+      },
+      "without_labels": "The crossing stays above the bottom of the V. Two clusters of hollow markers lie below the horizontal guide. Arrows rise in opposite directions above them.",
+      "secondary_home": "Keep the score definition, the synthetic status of the directions and the absence of measured motion in the external caption. Put the equality angles beside the corresponding guides."
+    }
+  },
+  "A": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "3b3fee95eb6db36f19ee1355fce443717ed61d0c164efa0b17846f41d2bf4b2f",
+        "size": [
+          1008,
+          384
+        ],
+        "points": [
+          242.0,
+          92.2
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "33790f8c7f40001c30398f4953a45ef6d7993dc796fa5b566731143d7c6e6dbb",
+        "size": [
+          1008,
+          384
+        ],
+        "points": [
+          242.0,
+          92.2
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "896b7090f00d6dd224c86622cb1479f663bcb8610b146c4c0d098692c86d5baf",
+        "size": [
+          1008,
+          384
+        ],
+        "points": [
+          242.0,
+          92.2
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "316471e15b1c1590874634c0f08e4dba43bc90d180b08726ac736e9a58ee4086"
+  },
+  "B": {
+    "selected": "two",
+    "candidates": {
+      "one": {
+        "pixels": "bbd0f0279f96466c0afde6b0c8f6a475a033548dcf7e08e0720a7eadeb5564dd",
+        "size": [
+          1008,
+          384
+        ],
+        "points": [
+          242.0,
+          92.2
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "two": {
+        "pixels": "c4e68421262fab92ee7b23423136b3e5dbf527580aa58e3d06a625e2aeb18324",
+        "size": [
+          1008,
+          384
+        ],
+        "points": [
+          242.0,
+          92.2
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "3b2b6ee97e2e4113a81ea696234bb58896b3b07b1bbf4a537e4714a82c33b319",
+        "size": [
+          1008,
+          384
+        ],
+        "points": [
+          242.0,
+          92.2
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "22bad10bf9331c1e22006094fc7c433dc0a8d57627d1bbedcb3ff35e422f285f"
+  },
+  "post_freeze_erratum": {
+    "field": "plan.scene.consequence.source",
+    "status": "superseded",
+    "correction": "At window 710 the dashed black EnbPI trace has greater mean width and lower coverage than blue SPCI. Check the full synthetic rolling-pair image. The crop excludes tick labels. Preserve only the common coordinate and metric-specific guide.",
+    "impact": "No width or coverage values were used in the angle drawing. Original private plan and compose files stay frozen."
+  }
+}

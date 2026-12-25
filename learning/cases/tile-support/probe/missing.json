@@ -1,0 +1,62 @@
+{
+  "claim": "A coarser survey site represents an exact ground footprint even as its spectral descriptors grow.",
+  "prior": "Extra descriptors imply finer ground detail.",
+  "gap": "Which original pixels can contribute to one final sample?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "One square survey tile with multiple spectral bands.",
+    "tension": "Extra descriptors imply finer ground detail.",
+    "basis": "Each reduction mixes all bands in disjoint two by two tiles, stride two from the upper left. The target uses zero-based row and column. No padding or spatial mixing elsewhere.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "square_extents",
+      "channel_counts",
+      "disjoint_support",
+      "target_site"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "sides": [
+        32,
+        16,
+        8,
+        4
+      ],
+      "channels": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "stride": 2,
+      "kernel": 3,
+      "target": [
+        1,
+        2
+      ]
+    }
+  }
+}

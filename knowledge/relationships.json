@@ -439,6 +439,20 @@
       "breaks": "Never route mixed samples through a diagonal gain diagram. Do not copy the colored strips or treat identity colors as measured gain.",
       "alternative": "Show an explicit mixing operator for cross-channel addition. Local time-varying gains require aligned gain traces.",
       "appearance": "Bracket the three product operands under one control output. Use a single accent on controls, keeping waveforms dark."
+    },
+    "bearing-gap": {
+      "problem": "When can a direction have a nearer match yet fail a required lead?",
+      "requires": "Two fixed unit references in a common sector with signed cosine comparisons and a stated minimum lead.",
+      "breaks": "No inference of observed feature movement, universal angular margin or test-time rejection from a training loss. Avoid invented radial differences.",
+      "alternative": "With a scalar score alone use a threshold comparison. Without a known rule decline to place boundaries.",
+      "appearance": "The changed region gets one pale fill. Hollow marks distinguish lost eligibility without relocating examples."
+    },
+    "tile-support": {
+      "problem": "As resolution and channel count trade places, what area still contributes to one location?",
+      "requires": "Known extents, channel counts, alignment, kernel, stride and output site. The probe is restricted to non-overlapping reduction.",
+      "breaks": "No transfer of disjoint footprints to overlapping or padded kernels. Do not infer weights, physical volume or linear scale from schematic shapes.",
+      "alternative": "Show actual overlapping supports or use symbolic sizes when only the shape schedule is known.",
+      "appearance": "Keep one spatial face readable throughout. Let depth carry channel count qualitatively. Use a single highlight for the support."
     }
   },
   "examples": {
@@ -549,6 +563,18 @@
       "reading": "Where can channels influence one another while each output keeps its own sample pattern?",
       "rendered_example": "Synthetic audio tracks retain each track waveform after scalar multiplication. Other tracks affect the control through mean square only.",
       "image": "learning/cases/track-gains/probe/figure.png"
+    },
+    "bearing-gap": {
+      "reference": "am-softmax-sector",
+      "reading": "When can a direction have a nearer match yet fail a required lead?",
+      "rendered_example": "Synthetic directional handoff. Two of six bearings have an insufficient lead.",
+      "image": "learning/cases/bearing-gap/probe/figure.png"
+    },
+    "tile-support": {
+      "reference": "dcgan-support-v1",
+      "reading": "As resolution and channel count trade places, what area still contributes to one location?",
+      "rendered_example": "Synthetic spectral survey with three disjoint reductions. A single output site covers an eight by eight region.",
+      "image": "learning/cases/tile-support/probe/figure.png"
     }
   }
 }

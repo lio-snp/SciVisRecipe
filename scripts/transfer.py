@@ -409,11 +409,70 @@ def track_control(fig, d, cfg):
             "logistic controller supplies one gain per track. No samples cross tracks.")
 
 
+def sectors(fig, d, cfg):
+    import math
+    from matplotlib.patches import Wedge
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 252), ylim=(0, 126))
+    ax.set_axis_off()
+    ink, blue = cfg["colors"]["ink"], cfg["colors"]["auxiliary"]
+    angle = d["separation_deg"]
+    for i, origin in enumerate((9, 137)):
+        def point(v, r):
+            theta = math.radians(v)
+            return origin + r*math.cos(theta), 12 + r*math.sin(theta)
+        if i:
+            ax.add_patch(Wedge((origin, 12), 99, *d["bounds"], color=blue, alpha=.14))
+        for v in (0, angle):
+            ax.annotate("", point(v, 101), (origin, 12),
+                        arrowprops=dict(arrowstyle="-|>", lw=.75, color=ink, shrinkA=0))
+        for v in d["bounds"] if i else [angle/2]:
+            ax.plot(*zip((origin, 12), point(v, 99)), color=ink, ls="--", lw=.65)
+        for v in d["bearings_deg"]:
+            lost = i and v in d["lost"]
+            ax.plot(*point(v, 83), "o", ms=4, mfc="white" if lost else ink, mec=blue if lost else ink)
+        ax.text(origin+105, 12, "A", va="center")
+        ax.text(*point(angle, 104), "B", ha="center")
+    return (f"Synthetic bearings. Both receivers keep their direction. Left, choose the higher cosine. "
+            f"Right, require a lead above {d['lead']:g}. Open circles lose eligibility. "
+            "The radius has no physical meaning.")
+
+
+def tiles(fig, d, cfg):
+    from matplotlib.patches import Polygon, Rectangle
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 252), ylim=(0, 110))
+    ax.set_axis_off()
+    ink, blue = cfg["colors"]["ink"], cfg["colors"]["auxiliary"]
+    previous = 0
+    for i, (side, bands, box) in enumerate(zip(d["sides"], d["channels"], d["half_open_boxes"])):
+        s = (57, 39, 27, 21)[i]
+        w = (5, 9, 14, 20)[i]
+        x, y = (4, 82, 146, 205)[i], 53-s/2
+        ax.add_patch(Polygon([(x, y+s), (x+w, y+s+w*.55), (x+s+w, y+s+w*.55),
+                              (x+s+w, y+w*.55), (x+s, y)], fc=cfg["colors"]["grid"], ec=ink, lw=.6))
+        ax.plot([x+s, x+s+w], [y+s, y+s+w*.55], lw=.55, color=ink)
+        ax.add_patch(Rectangle((x, y), s, s, fc="white", ec=ink, lw=.65))
+        r0, r1, c0, c1 = box
+        ax.add_patch(Rectangle((x+s*c0/side, y+s*(1-r1/side)), s*(c1-c0)/side, s*(r1-r0)/side,
+                               fc=blue, ec="none"))
+        ax.text(x+(s+w)/2, 7, f"{side} × {side} × {bands}", ha="center", fontsize=cfg["pt"]["annotation"])
+        ax.text(x+s/2, 98, f"{r1-r0} × {c1-c0}", ha="center", color=blue)
+        if i:
+            ax.annotate("", (x-1, 53), (previous+1, 53),
+                        arrowprops=dict(arrowstyle="-|>", color=ink, lw=.65, shrinkA=0, shrinkB=0))
+        previous = x+s+w
+    r0, r1, c0, c1 = d["half_open_boxes"][0]
+    return ("Synthetic survey. Each non-overlapping reduction mixes all bands in a 2 × 2 tile. "
+            f"Blue traces the support of output {tuple(d['target'])} back to rows {r0}–{r1-1} "
+            f"and columns {c0}–{c1-1} from zero. Top numbers count sites. Bottom labels give height, "
+            "width and bands. Shapes are schematic.")
+
+
 def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"site-histories": (station_network, 134), "track-gains": (track_control, 132),
+    artists = {"bearing-gap": (sectors, 126), "tile-support": (tiles, 110),
+               "site-histories": (station_network, 134), "track-gains": (track_control, 132),
                "joint-futures": (joint_paths, 90),
                "known-sites": (recovery, 173), "group-update": (reduction, 160),
                "shared-origin": (forecast, 151), "ordered-pairs": (directions, 166),

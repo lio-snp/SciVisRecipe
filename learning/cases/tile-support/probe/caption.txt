@@ -1,0 +1,1 @@
+Synthetic survey. Each non-overlapping reduction mixes all bands in a 2 × 2 tile. Blue traces the support of output (1, 2) back to rows 8–15 and columns 16–23 from zero. Top numbers count sites. Bottom labels give height, width and bands. Shapes are schematic.

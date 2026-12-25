@@ -1,0 +1,1 @@
+Synthetic bearings. Both receivers keep their direction. Left, choose the higher cosine. Right, require a lead above 0.24. Open circles lose eligibility. The radius has no physical meaning.

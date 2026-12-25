@@ -1,0 +1,53 @@
+{
+  "claim": "The nearer receiver can lack enough directional advantage for a handoff.",
+  "prior": "Every off-center bearing has a clear winner.",
+  "gap": "Which rays lose eligibility when a nonzero lead is required?",
+  "position": "introduction",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "Two fixed receiving directions and the same incoming bearings.",
+    "tension": "Every off-center bearing has a clear winner.",
+    "basis": "Unit directions in a plane. Compare nearest by cosine with a strict minimum cosine advantage in the sector between them. Invented example.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "unit_directions",
+      "fixed_bearings",
+      "cosine_advantage"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "separation_deg": 72,
+      "lead": 0.24,
+      "bearings_deg": [
+        8,
+        18,
+        30,
+        41,
+        53,
+        65
+      ]
+    }
+  }
+}

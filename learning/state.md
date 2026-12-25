@@ -2,6 +2,12 @@
 
 ## Resume here
 
+- **26 December · 24 complete cases.** Checkpoints through 20 processed. [Run](runs/2026-12-26-01.md) · [Reading ledger](runs/2026-12-26-reading.md) · [Directional limits](cases/bearing-gap/README.md) · [Local support](cases/tile-support/README.md). The one visible precedent each B opened changed the angular derivation but did not supply the preferred opening or the method overview.
+- Next regular study start with a new opening and a method from different teams. Prioritize spatially integrated operations. Keep the results question on empty eligibility intervals open. Register 25 as soon as it is crossed and run its independent check on the following round. No checkpoint credit for today's synthetic uses.
+- Keep all previous exclusions. Exclude today's five papers, versions, analogous redraws and both structured probes from independent validation. Track the screened papers as first-page exposure. No change in author preferences. Review what is visible separately from what was actually used.
+
+### Through 25 December
+
 - **25 December · 22 complete cases.** Checkpoints 5, 10, 15 and 20 processed. Next at 25. [Run](runs/2026-12-25-01.md) · [Reading log](runs/2026-12-25-reading.md) · [Station histories](cases/site-histories/README.md) · [Track gains](cases/track-gains/README.md). Both selected B layouts were already present before search. No measured retrieval advantage. Both new bindings work on structured synthetic probes only.
 - Next regular day start with a fresh opening and a method overview from different teams. Seek an additional results study with auditable eligibility gaps. Keep the earlier empty-interval question open. Check whether a designer requests a usable visual and changes a first layout. A narrowly hidden branch was more diagnostic here than masking the whole scene. Test that condition prospectively. No automatic preference changes.
 - Keep previous exclusions. Exclude today's five papers, close variants, the invented graph, channel maps, audio and vibration probes and controls from independent testing. Track the other screened titles as first-page exposure. Source-like color strips and illustrative disk sizes stay historical. Seven other close readings remain observations.
