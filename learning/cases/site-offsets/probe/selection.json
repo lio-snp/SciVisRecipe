@@ -1,0 +1,54 @@
+{
+  "before_revision": "353c9514bc8a6bd4f5c26dc59b4bf570f2e40ef5",
+  "brief_sha256": "a7cc7dfc3210f0c388948322a0ef17a59c710638c38febe55759e93c679fdfdb",
+  "before": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "site-offsets"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 0,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Every site needs one planar offset in each alternative."
+  }
+}

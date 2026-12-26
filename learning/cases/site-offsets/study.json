@@ -1,0 +1,283 @@
+{
+  "baseline": "353c9514bc8a6bd4f5c26dc59b4bf570f2e40ef5",
+  "data_sha256": "72949d87cde42feaaad258927b698d85a0fe21a6267933cb136b512942aac744",
+  "first_read_sha256": "3ef36b781476c51c51df4f796f54c509bb27d25dcb6ae3fdfd955914260dc6d3",
+  "second_read_sha256": "f22e3f0cce9f1365bec3f5190cc067114035e76901853890361e4c6f84ada9fa",
+  "anonymous_order": [
+    "x-original.png",
+    "x/C/options/three.png",
+    "x/C/options/two.png",
+    "x/B/figure.png",
+    "x/A/figure.png",
+    "x/C/options/one.png"
+  ],
+  "review": {
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Show every origin and destination on a registered grid.",
+        "cost": "The shortest displacement is hard to resolve."
+      },
+      "two": {
+        "change": "Follow each row, emphasizing one.",
+        "cost": "No displacement vectors or column edges."
+      },
+      "three": {
+        "change": "Identify a corner and center pair only.",
+        "cost": "Other origins must be inferred."
+      }
+    },
+    "exposure": "Separate fresh designers and fresh reviewer per task. The coordinator inspected the original. Randomized anonymous first read locked before revealing the paper, evidence and descriptions. Procedural separation only. No identity or model-prior guarantee.",
+    "first_read": "Reader favored A to introduce one displacement, C1 to compare them all. After context C1 for the full problem and A over B.",
+    "scientific_check": "The free top row bends, while both structured alternatives keep it straight. The two structured fields use different scale factors. No observed path, learned value or performance measurement.",
+    "gap_to_original": "B loses the individual start sites. C1 preserves pairing but a short offset is still hard to resolve. The source center shifts too.",
+    "writeback": "Released only the scoped synthetic site-offsets illustration. Keep the source style local.",
+    "new_task_probe": "Pointing moves the central star while radial distortion does not. A missing pair blocks the drawing.",
+    "limits": "One model reviewer per task. Synthetic application only, no owner endorsement or causal estimate.",
+    "A": "Track one site through four meshes.",
+    "B": "E03 and E07 reasoning prompted a three-point invariant. E37 motion paths rejected."
+  },
+  "intent": {
+    "reader_task": "See why a rigid 3 by 3 neighborhood cannot follow a change of input shape and how independent offsets allow both regular transformations and irregular sampling.",
+    "invariant": "A single output uses nine indexed sites in every example. All positions refer to the same origin and Cartesian unit, with positive y upward.",
+    "change": "A learned displacement moves each fixed site to its matching destination. Coordinated offsets can stretch the lattice and change its orientation, while independent offsets can break row alignment and even move the central site.",
+    "false_reading": "Avoid implying successive time steps, extra samples, a mandatory fixed center, or one global transformation that explains all nine free locations.",
+    "evidence": "The rescaled pattern has unequal horizontal and vertical spacing. The tilted pattern retains straight rows and columns. The three free top sites have unequal heights and no longer lie on one line. The free middle site moves from (0, 0) to (0.35, -0.1). All four patterns are synthetic.",
+    "secondary": "Exact coordinates, offset values and index lookup can stay outside the artwork. No accuracy comparison is supported.",
+    "unaided": "Before seeing precedents, I would use one 242 by 65 pt strip. Place a compact fixed stencil at left beside a dominant free example with open reference sites, thin directed offsets and filled destinations. Place the two regular special cases side by side at right with common spacing units and short labels below. Use identical marker sizes and equal x and y scales throughout. Leave gaps between examples without connecting arrows. Show straight rows in the two regular cases through alignment alone.",
+    "priority": "explain"
+  },
+  "requests": [
+    {
+      "E07": {
+        "correspondence": "Rearranging the same items can reveal a different neighborhood. The nine site indices persist when their sampling coordinates change.",
+        "test": "Can the reader locate the displaced center and follow a corner to its destination without interpreting the layout as a change of coordinate units?"
+      },
+      "E03": {
+        "correspondence": "A symmetry preserves selected geometric relations. Straight rows and parallel columns survive anisotropic scaling and rotation but may disappear under independent offsets.",
+        "test": "At final size, can the reader point to a row that remains straight in both regular configurations and bends in the free configuration without relying on the labels?"
+      },
+      "E37": {
+        "correspondence": "A shared starting arrangement with several alternative motions looks like a close match. A trajectory convention could misleadingly turn independent sampling patterns into a sequence.",
+        "test": "Hide the caption and check whether any line suggests travel between configurations or sampling along a path. A useful mark must associate only one original site with its own destination."
+      }
+    }
+  ],
+  "options": {
+    "one": {
+      "idea": "Start with the fixed stencil and superimpose its nine reference sites on the freely displaced pattern. The stretched and tilted patterns at right show two regular special cases at the same scale.",
+      "style": "Open origins, solid destinations and short black displacement arrows. Each coordinate unit occupies 9.65 pt throughout. The key names mark roles only.",
+      "cost": "The center offset spans just 3.51 pt. Its adjacent open and filled marks leave no room for an arrow. Matching individual sites in the two regular examples depends on their order.",
+      "sources": [],
+      "focus": [
+        0.202,
+        0.019,
+        0.442,
+        0.787
+      ],
+      "result": [
+        0.2864,
+        0.0652
+      ]
+    },
+    "two": {
+      "idea": "Follow the lower left index in the fixed stencil and in three alternative supports. E07 supplies the logic of tracing one indexed point. Each arrow starts at that site's original position in the local frame.",
+      "style": "The amber mark identifies the same index across views. Unselected learned locations stay purple. Arrows are confined to one configuration each, so they cannot imply travel between examples.",
+      "cost": "Only one of the nine displacements is explicit. The open reference mark in each alternative could be counted as an additional sample if the arrow is overlooked.",
+      "sources": [
+        "E07"
+      ],
+      "focus": [
+        0.741,
+        0.017,
+        0.981,
+        0.796
+      ],
+      "result": [
+        0.8037,
+        0.7482
+      ]
+    },
+    "three": {
+      "idea": "Ask which geometric property survives. Compare two straight transformed grids with the fixed grid and the irregular grid. E03 motivates the symmetry check and E07 motivates preserving the identities of the top three sites.",
+      "style": "Use a faint mesh for index adjacency and a blue line through the same row in all configurations. The row bends only in the free example. All four views share the same Cartesian scale.",
+      "cost": "Mesh segments show index adjacency and could be mistaken for physical links. The external caption needs to identify this convention. The direction of each displacement is implicit.",
+      "sources": [
+        "E03",
+        "E07"
+      ],
+      "focus": [
+        0.584,
+        0.017,
+        0.983,
+        0.791
+      ],
+      "result": [
+        0.8277,
+        0.0652
+      ]
+    }
+  },
+  "plan": {
+    "selected": "three",
+    "first_read": "The same three sites form a straight row in the scaled, tilted and fixed supports. In the rightmost support their middle site rises well above the line through its two neighbors. A single rotation and rescaling cannot produce that bend.",
+    "style_evidence": "At 242 by 65 pt the blue stroke remains visible against the pale mesh in all four supports. The open fixed sites and solid learned sites survive reduction. The PDF embeds ArialMT for the 7.5 pt key. A second render increased the white margin above the two highest sites.",
+    "history_delta": "The unaided draft showed every offset it could fit. E07 prompted a test of a single index across supports. E03 prompted a check of preserved geometry. Together they motivated following one row of three indices, the smallest group that can show a loss of collinearity. The mesh and layout are original.",
+    "alternative": "One is the stronger choice for explaining how each vector starts at a fixed address. Its two regular examples rely on the reader to find corresponding rows unaided.",
+    "tradeoff": "Three shows the geometric limit of a whole-grid transform immediately but leaves individual displacement directions implicit. The caption explains that thin segments connect neighboring indices and have no sampling weight.",
+    "preference": "direct-paper-labels",
+    "preference_reason": "Use one compact key for mark roles and leave the four configuration names to the external caption. This reserves the narrow strip for the actual supports.",
+    "scene": null,
+    "no_scene_reason": "E03 and E07 were available only as reasoning descriptions. E37 depicts paired motion in time, which would introduce a false temporal relation. The spatial arrangement comes from the supplied synthetic coordinates.",
+    "reverse": {
+      "one": {
+        "alone": "Eight arrows radiate from an open 3 by 3 stencil toward irregular destinations. The central pair almost touches.",
+        "removed": "The remaining fixed, stretched and tilted samples are all regular, with no evidence of independent deformation.",
+        "verdict": "Explains the offset operation directly. The small center move and lack of highlighted corresponding rows weaken the geometric comparison.",
+        "answers": true
+      },
+      "two": {
+        "alone": "One arrow locates an amber destination among eight purple neighbors. The original arrangement of the other eight is missing.",
+        "removed": "The selected index can still be followed through two regular transforms, but the example outside that family is gone.",
+        "verdict": "The individual match is legible, but one move in isolation does not establish what the other indices can do.",
+        "answers": false
+      },
+      "three": {
+        "alone": "The fixed and irregular grids retain nine sites each. Three aligned blue-linked sites in the former form a peak in the latter.",
+        "removed": "The two remaining blue rows are both straight despite their different angles. The fixed reference and the failure of collinearity disappear together.",
+        "verdict": "The isolated comparison shows exactly which relation can break. The two regular cases place that failure in context.",
+        "answers": true
+      }
+    },
+    "consulted": {
+      "E03": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The released text asks which directions of displacement preserve an ideal boundary. No source image was supplied.",
+        "principle": "Identify a geometric property that a restricted family preserves and show a counterexample.",
+        "where": "The blue row stays straight in each global transform and bends in the free pattern.",
+        "limit": "Only this reasoning transfers. There is no boundary classification or empirical invariance test here.",
+        "without": "Without the straight versus bent row contrast, the viewer would have to infer which property the free support violates."
+      },
+      "E07": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The released text follows the same index and its neighbors across coordinate arrangements. No image was supplied.",
+        "principle": "Hold index membership fixed while comparing spatial relationships.",
+        "where": "Indices zero, one and two are linked in blue in every support. The pale mesh preserves the remaining row and column adjacencies.",
+        "limit": "All configurations use the same Cartesian unit. No temporal cycle, axis relabeling or source typography is implied.",
+        "without": "Without a stable index group, the reader could select a different triplet in the irregular support."
+      },
+      "E37": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The released PNG shows two crossing tracks in three views. Colored discs mark paired positions at the stated instant, coinciding only in the middle view.",
+        "principle": "Synchronized occupancy requires evidence of a shared instant.",
+        "where": "Tested conceptually against the independent support alternatives and excluded from the selected mesh.",
+        "limit": "The synthetic site lists have no time coordinate or joint motion. Motion trails would imply unsupported intermediate positions.",
+        "without": "Omitting the tracks keeps comparison spatial. All site identities needed for the row test remain visible."
+      }
+    }
+  },
+  "A": {
+    "selected": "two",
+    "candidates": {
+      "one": {
+        "pixels": "be51e7d1c64cd8d29b1894d56b014d1996c176b6cf67676a710d5281b0b4bcd8",
+        "size": [
+          1008,
+          270
+        ],
+        "points": [
+          242.0,
+          65.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "two": {
+        "pixels": "d17671969e630223d58df81cd6032643f8e2ade962cae7a95026697740c1ce40",
+        "size": [
+          1008,
+          270
+        ],
+        "points": [
+          242.0,
+          65.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      },
+      "three": {
+        "pixels": "d3e5863ed5fdcd3c9719c75c56cb5204285c7b067f9e2ac73f6baeda532357b8",
+        "size": [
+          1008,
+          270
+        ],
+        "points": [
+          242.0,
+          65.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "f83bb9b0d380ee54ed0afd274620f0ce66e4abebf539b08454040009f6217b93"
+  },
+  "B": {
+    "selected": "three",
+    "candidates": {
+      "one": {
+        "pixels": "83d1cb76e18a1b2773f7f7d56254f0a6a6f5a6def59782cc1119983ff569e7f5",
+        "size": [
+          1008,
+          270
+        ],
+        "points": [
+          242.0,
+          65.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "two": {
+        "pixels": "9f2beae3f8a0ecfe8de1c3e4fa09c5ec3edb2d10dd5963b5ee20b5d95e0e5314",
+        "size": [
+          1008,
+          270
+        ],
+        "points": [
+          242.0,
+          65.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic"
+        ]
+      },
+      "three": {
+        "pixels": "26dcb4dd6cbf1f1ad16a39b21d77b6334d999921888154374fce7f4d90d160f9",
+        "size": [
+          1008,
+          270
+        ],
+        "points": [
+          242.0,
+          65.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      }
+    },
+    "selected_sha256": "18487afa53cb0daa967ff088694d38ea974b2317c38d0effcae3bd87160ab868"
+  }
+}

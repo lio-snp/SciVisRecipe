@@ -1,0 +1,165 @@
+{
+  "claim": "Uniform pointing error and radial distortion move the same stars in different ways.",
+  "prior": "A shift of the sensor can explain all residuals.",
+  "gap": "Which source stays in place under one error and moves under the other?",
+  "position": "introduction",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "An ideal star field in common detector coordinates.",
+    "tension": "A shift of the sensor can explain all residuals.",
+    "basis": "Two separate synthetic perturbations of the same nine positions. Endpoints paired by identity, not successive exposures.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "matched_sites",
+      "common_units",
+      "alternative_offsets"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "sites": [
+        [
+          -2,
+          -1.6
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1.6
+        ],
+        [
+          0,
+          -1.6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1.6
+        ],
+        [
+          2,
+          -1.6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1.6
+        ]
+      ],
+      "alternatives": [
+        {
+          "name": "Pointing",
+          "offsets": [
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ],
+            [
+              0.95,
+              0.73
+            ]
+          ]
+        },
+        {
+          "name": "Distortion",
+          "offsets": [
+            [
+              -1.207,
+              -0.9656
+            ],
+            [
+              -0.736,
+              0.0
+            ],
+            [
+              -1.207,
+              0.9656
+            ],
+            [
+              0.0,
+              -0.3768
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.3768
+            ],
+            [
+              1.207,
+              -0.9656
+            ],
+            [
+              0.736,
+              0.0
+            ],
+            [
+              1.207,
+              0.9656
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

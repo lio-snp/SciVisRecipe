@@ -15,7 +15,7 @@ from scripts.planning import ROOT, select
 
 CASES = ("event-clock", "reverse-coupling", "linked-quantiles", "shared-latent", "decision-window",
          "nested-draws", "shared-origin", "ordered-pairs", "known-sites", "group-update", "joint-futures",
-         "site-histories", "track-gains", "bearing-gap", "tile-support")
+         "site-histories", "track-gains", "bearing-gap", "tile-support", "site-offsets", "pooled-support")
 
 
 def folder(case):
@@ -31,6 +31,22 @@ def views(task):
 
 
 class TransferTests(unittest.TestCase):
+    def test_center_is_stationary_only_in_radial_case(self):
+        task = brief("site-offsets")
+        data = views(task)[0]["binding"]
+        center = data["sites"].index([0, 0])
+        self.assertEqual([r["ends"][center] for r in data["alternatives"]], [[.95, .73], [0, 0]])
+        task["presentation"]["observables"].remove("common_units")
+        self.assertFalse(views(task))
+
+    def test_count_is_not_membership(self):
+        task = brief("pooled-support")
+        groups = views(task)[0]["binding"]["groups"]
+        self.assertEqual([g["count"] for g in groups], [30, 30, 10])
+        self.assertNotEqual(groups[0]["extent"], groups[1]["extent"])
+        task["presentation"]["observables"].append("unequal_weights")
+        self.assertFalse(views(task))
+
     def test_lead_changes_eligibility_without_rotating_measurements(self):
         task = brief("bearing-gap")
         sample = task["presentation"]["samples"]

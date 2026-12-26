@@ -1,0 +1,123 @@
+{
+  "view": "pooled-support",
+  "via": "operator-map",
+  "version": "pooled-support@1",
+  "binding": {
+    "axes": [
+      "Run",
+      "Sensor",
+      "Time"
+    ],
+    "shape": [
+      6,
+      6,
+      5
+    ],
+    "groups": [
+      {
+        "name": "Across runs",
+        "extent": [
+          6,
+          1
+        ],
+        "count": 30
+      },
+      {
+        "name": "Across sensors",
+        "extent": [
+          1,
+          6
+        ],
+        "count": 30
+      },
+      {
+        "name": "Local pair",
+        "extent": [
+          1,
+          2
+        ],
+        "count": 10
+      }
+    ]
+  },
+  "references": [
+    "gn-statistics"
+  ],
+  "size_pt": [
+    252,
+    106
+  ],
+  "appearance": {
+    "version": 5,
+    "family": "academic-default",
+    "regular": {
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "unavailable": []
+    },
+    "math": "stix",
+    "pt": {
+      "panel_label": 10,
+      "panel_title": 9.5,
+      "axis_label": 8.5,
+      "tick": 7.5,
+      "legend": 7.5,
+      "module": 8.5,
+      "annotation": 7.5,
+      "formula": 10.5,
+      "symbol": 8,
+      "condition": 9.5,
+      "object": 8.5,
+      "conclusion": 9.5,
+      "source": 7.5
+    },
+    "dpi": 300,
+    "colors": {
+      "ink": "#000000",
+      "paper": "#FFFFFF",
+      "grid": "#D9DDE0",
+      "primary": "#483E8C",
+      "auxiliary": "#1B76D2",
+      "accent": "#DC8969"
+    },
+    "plot_frames": {
+      "axis_pt": 0.48,
+      "legend_edge": "grid",
+      "legend_pad_em": 0.28
+    },
+    "boundary_pt": 0.7,
+    "arrow_pt": 0.75,
+    "before": "Read appearance.json first. For Matplotlib call paper.apply() before making artists. With other tools bind the same resolved values. Check the actual PDF face, not just the requested name.",
+    "defaults": [
+      "Before drawing, substitute a sentence for each proposed panel. Keep the panel only if the reader would lose a specific visible relationship. A sentence, the caption or the existing scene may already answer the question.",
+      "Use a white ground, regular near-caption-size text and narrow black contours. Keep operation boxes compact. Prefer open labels or white fill. Where identity needs a fill, consider a dark solid with legible white text.",
+      "Use short, sharp black arrows for actual operations. Keep ordinary adjacency unheaded. Reserve color for stable identity, contrast or an intentional scale.",
+      "Do not introduce panel headlines, card shadows, uniform bold or uppercase headings, gray explanatory subtitles, decorative dividers, or a repeated pastel fill with a darker matching outline.",
+      "Show the object and consequence without a lookup table. A scientific matrix may be the object. Put evidence notes, prose and qualifications in the manuscript caption.",
+      "Use four thin ink spines on ordinary rectangular plots. Keep ticks on the left and bottom. When a series key is needed, use one compact white legend with a light gray outline. Leave graph scenes, event strips and manuscript captions unboxed. Preserve gaps at axis breaks.",
+      "Use a compact axis for a sparse trace. Do not stretch a handful of points to fill the page. Give space to the scientific object and preserve the true sampling interval and scale.",
+      "Omit numeric tiles, colored output strips and progress bars from every alternative. Keep a native matrix or graph node when its structure is the evidence.",
+      "Avoid number-to-number arrows without the determining operation, detached coefficient plots that require mapping IDs back to an object, and two-point forks that repeat endpoint labels. Omit redundant details instead of converting them into another chart.",
+      "Do not bundle parallel strokes to distinguish variants. Keep one legible path or separate the views. Remove repeated symbols and put secondary definitions in the caption.",
+      "When comparing a few matched response traces, try one row of near-square panels with small samples in clear corners. Keep short neutral identifiers above matched objects only when needed to distinguish them. Never cover data or shrink text for symmetry.",
+      "Once a new figure is warranted, compare three distinct first drawings at the same placement. Vary the question answered first, spatial organization or correspondence. Do not use filler panels to meet a count. Keep drafts and inspect the placed result."
+    ],
+    "review": [
+      "Remove the inset or second encoding. Identify the inference that disappears. If only a number disappears, put it beside its object or in the caption. If nothing disappears, leave it out.",
+      "Hide the caption and secondary labels. What can a reader point to that explains the change? If the drawing needs a full calculation to identify the contrast, simplify it or show the calculation separately. Keep a necessary scientific label.",
+      "Repair unexplained substitutions, clipped or illegible labels, false arrows, inconsistent identities and flattened vector text before selection.",
+      "Choose useful ticks and units. Prefer simple integer labels where precision permits. Check collection size and visual center in the actual paper before accepting a narrow panel.",
+      "Inspect every candidate at final size before selection. Reject ornamental cells, miniature gauges, redundant number displays and crowded routes. If a reference uses them, describe that departure and preserve the underlying relation in the redraw.",
+      "Record any purposeful departure with its scope. Never attribute the common settings to retrieval.",
+      "Treat a source as evidence of its own design. Check each borrowed feature against current author constraints before drawing. Keep only the scientific relation when its appearance conflicts. Record the conflict and replacement."
+    ],
+    "precedence": [
+      "Scientific validity, evidence boundaries and mandatory publication constraints",
+      "Current explicit author feedback within its scope",
+      "Project first-drawing defaults",
+      "Compatible source and example choices",
+      "Unsubstantiated model preferences"
+    ]
+  },
+  "evidence": "synthetic"
+}

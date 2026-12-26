@@ -2,6 +2,12 @@
 
 ## Resume here
 
+- **27 December · 26 complete cases. Checkpoint 25 due next.** Checkpoints through 20 processed. [Run](runs/2026-12-27-01.md) · [Reading log](runs/2026-12-27-reading.md) · [Sampling](cases/site-offsets/README.md) · [Shared statistics](cases/pooled-support/README.md).
+- Use 353c9514bc8a6bd4f5c26dc59b4bf570f2e40ef5 for the old library. Compare A, B-old and B on a genuinely unseen problem before revealing C. Prefer a mechanism with a stable addressed item and competing memberships. Do not force either new visual precedent. Inspect whether it is opened, appears in any candidate, and survives selection.
+- Keep prior exclusions and add today's reading log, variants, study data and two application tasks. Keep first-page exposure distinct. Neither new synthetic application counts toward the checkpoint. Preserve the open question on empty eligibility intervals.
+
+### Through 26 December
+
 - **26 December · 24 complete cases.** Checkpoints through 20 processed. [Run](runs/2026-12-26-01.md) · [Reading ledger](runs/2026-12-26-reading.md) · [Directional limits](cases/bearing-gap/README.md) · [Local support](cases/tile-support/README.md). The one visible precedent each B opened changed the angular derivation but did not supply the preferred opening or the method overview.
 - Next regular study start with a new opening and a method from different teams. Prioritize spatially integrated operations. Keep the results question on empty eligibility intervals open. Register 25 as soon as it is crossed and run its independent check on the following round. No checkpoint credit for today's synthetic uses.
 - Keep all previous exclusions. Exclude today's five papers, versions, analogous redraws and both structured probes from independent validation. Track the screened papers as first-page exposure. No change in author preferences. Review what is visible separately from what was actually used.

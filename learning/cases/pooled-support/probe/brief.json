@@ -1,0 +1,76 @@
+{
+  "claim": "Two baseline estimates pool the same number of readings from different sources.",
+  "prior": "Equal counts imply the same reference.",
+  "gap": "Which samples enter the calibration for the first sensor in the first run?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "One monitored sensor run with repeated measurements.",
+    "tension": "Equal counts imply the same reference.",
+    "basis": "Every run records all sensors at all times. Average over every time within each included run and sensor. Equal weights, no missing observations. Compare nested prefixes at a fixed corner.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "complete_crossing",
+      "shared_replicates",
+      "pool_membership"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "axes": [
+        "Run",
+        "Sensor",
+        "Time"
+      ],
+      "shape": [
+        6,
+        6,
+        5
+      ],
+      "groups": [
+        {
+          "name": "Across runs",
+          "extent": [
+            6,
+            1
+          ]
+        },
+        {
+          "name": "Across sensors",
+          "extent": [
+            1,
+            6
+          ]
+        },
+        {
+          "name": "Local pair",
+          "extent": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

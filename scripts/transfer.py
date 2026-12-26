@@ -467,11 +467,70 @@ def tiles(fig, d, cfg):
             "width and bands. Shapes are schematic.")
 
 
+def offsets(fig, d, cfg):
+    sites = d["sites"]
+    blue = cfg['colors']['auxiliary']
+    axes = fig.subplots(1, 3, sharex=True, sharey=True)
+    fig.subplots_adjust(.02, .18, .98, .98, wspace=.12)
+    for ax, case in zip(axes, [None, *d['alternatives']]):
+        ax.set_aspect("equal", adjustable="box")
+        ax.axis('off')
+        ax.margins(.12)
+        ax.scatter(*zip(*sites), s=10, edgecolors='black', linewidths=.65, facecolors='white', zorder=3)
+        ax.text(.5, -.06, case['name'] if case else 'Reference', transform=ax.transAxes,
+                ha='center', va='top', fontsize=cfg['pt']['annotation'])
+        if case:
+            for a, b in zip(sites, case['ends']):
+                ax.plot(*zip(a, b), color=blue, linewidth=.8)
+                ax.plot(*b, 'o', color=blue, ms=3.25 if a != b else 1.6, mew=0, zorder=4)
+    return ("Synthetic alternatives on common coordinates. Rings mark the reference sites. "
+            "Each blue dot is paired to its own ring. A centered dot denotes zero displacement. "
+            "The two changes are independent, not consecutive.")
+
+
+def pools(fig, d, cfg):
+    from matplotlib.patches import Polygon
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 252), ylim=(0, 106))
+    ax.axis('off')
+    blue = cfg['colors']['auxiliary']
+    nx, ny, nz = d['shape']
+    for i, group in enumerate(d['groups']):
+        x0 = 42 + 84*i
+        a, b = group['extent']
+
+        def project(x, y, z):
+            return x0+30*(x/nx-y/ny), 14+14*(x/nx+y/ny)+44*z/nz
+
+        def face(origin, u, v, member):
+            x, y, z = origin
+            corners = [project(x+u[0]*r+v[0]*s, y+u[1]*r+v[1]*s, z+u[2]*r+v[2]*s)
+                       for r, s in ((0, 0), (1, 0), (1, 1), (0, 1))]
+            ax.add_patch(Polygon(corners, facecolor=blue if member else '#f3f4f5',
+                                 edgecolor='#252525', lw=.38))
+        dx, dy, dz = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+        for x in range(nx):
+            for y in range(ny):
+                face((x, y, nz), dx, dy, x < a and y < b)
+            for z in range(nz):
+                face((x, 0, z), dx, dz, x < a)
+        for y in range(ny):
+            for z in range(nz):
+                face((0, y, z), dy, dz, y < b)
+        for off, label, angle in ((17, d['axes'][0], 23), (-17, d['axes'][1], -23)):
+            ax.text(x0+off, 12, label, ha='center', va='center', fontsize=7.5, rotation=angle)
+        ax.text(x0-36, 50, d['axes'][2], ha='center', va='center', rotation=90, fontsize=7.5)
+        ax.text(x0, 95, group['name'], ha='center', fontsize=8)
+    return ("Synthetic complete measurements. Blue identifies each reference set from the same "
+            "front corner, including all repeats along the vertical axis. Counts in order are "
+            + ", ".join(str(group['count']) for group in d['groups']) + ".")
+
+
 def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"bearing-gap": (sectors, 126), "tile-support": (tiles, 110),
+    artists = {"site-offsets": (offsets, 96), "pooled-support": (pools, 106),
+               "bearing-gap": (sectors, 126), "tile-support": (tiles, 110),
                "site-histories": (station_network, 134), "track-gains": (track_control, 132),
                "joint-futures": (joint_paths, 90),
                "known-sites": (recovery, 173), "group-update": (reduction, 160),

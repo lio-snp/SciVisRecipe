@@ -133,3 +133,9 @@ Ask what stays fixed before borrowing a picture. The two examples below share an
 - [Survey footprint](../learning/cases/tile-support/README.md). Follow one site through three disjoint reductions. Spatial size and channel count can move in opposite directions. An overlapping kernel changes the footprint. A shape list alone cannot establish it.
 
 Use each linked synthetic brief with `scripts/find.py --task` before `scripts/transfer.py`. Free questions expose unranked precedents for inspection. Only the structured evidence supports the drawings. Preserve the distinction between a retrieved idea and a design that was already in the unaided plan.
+
+### What must stay registered?
+
+For a change of position, keep a reference at each original site only when the alternatives actually have paired coordinates in common units. For a change of membership, keep the queried item and axes fixed. A repeated cell earns space when it identifies a real contributor or exclusion. A link can mean adjacency or displacement. Reserve the arrowhead for the latter and keep alternatives out of a time sequence.
+
+Try [independent perturbations of one star field](../learning/cases/site-offsets/README.md) and [equal counts from different sensor sets](../learning/cases/pooled-support/README.md). These are synthetic single-column applications of an eligible operator map. The first takes two alternative lists of paired offsets. The second takes three corner-anchored rectangular subsets with every repeat included. Use the explicit sample contracts in the linked briefs. A natural-language question opens a collection for inspection. It does not parse coordinates or decide the scientific mapping.

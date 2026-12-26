@@ -1,0 +1,1 @@
+Synthetic complete measurements. Blue identifies each reference set from the same front corner, including all repeats along the vertical axis. Counts in order are 30, 30, 10.

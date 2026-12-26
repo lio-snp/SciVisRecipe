@@ -1,0 +1,322 @@
+{
+  "baseline": "353c9514bc8a6bd4f5c26dc59b4bf570f2e40ef5",
+  "data_sha256": "c64356c1264ef8cd5c7373f63918dc28e200a219d829d6f245219f535240cdb7",
+  "first_read_sha256": "6f8f5b617b335f9f9926146938a876008f2febf5a5c3764e7d0cbcb26e74c8b1",
+  "second_read_sha256": "2971aebfe9905d951edfba1d0452b78d36f5633e52d25a161642727397db4fd8",
+  "anonymous_order": [
+    "y-original.png",
+    "y/A/figure.png",
+    "y/C/options/two.png",
+    "y/C/options/one.png",
+    "y/C/options/three.png",
+    "y/B/figure.png"
+  ],
+  "review": {
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Preserve viewing angle and method order.",
+        "cost": "The exact target is implicit."
+      },
+      "two": {
+        "change": "Mark the target and order within-sample sets by inclusion.",
+        "cost": "The target obscures part of a face and spatial positions remain flattened."
+      },
+      "three": {
+        "change": "Flatten to sample versus channel.",
+        "cost": "A square hides the spatial extent."
+      }
+    },
+    "exposure": "Separate fresh designers and fresh reviewer per task. The coordinator inspected the original. Randomized anonymous first read locked before revealing the paper, evidence and descriptions. Procedural separation only. No identity or model-prior guarantee.",
+    "first_read": "The reader favored A for common coordinates and visible spatial membership, B for the within-sample comparison. After context B narrowly won for tracing the channel boundary. A remained stronger for verifying all spatial positions.",
+    "scientific_check": "For six samples, six channels, six spatial positions and a group of three channels the four pools in paper order include 36, 36, 6 and 18 values, target included.",
+    "gap_to_original": "B switches coordinates to expand a row. The paper holds the corner and projection fixed. C2 makes the target explicit but still collapses two spatial axes into one.",
+    "writeback": "Released only the scoped synthetic pooled-support illustration. Keep the source style local.",
+    "new_task_probe": "Two counts of 30 have different memberships. A seventh run in six blocks the drawing.",
+    "limits": "One model reviewer per task. Synthetic application only, no owner endorsement or causal estimate.",
+    "A": "Four sample by channel planes with spatial subcells.",
+    "B": "E07 and E10 support index identity and contributor exclusion. E41 changed option two only. No inherited composition in three."
+  },
+  "intent": {
+    "reader_task": "Point to every feature value that contributes to the mean and variance for a marked value under each normalization rule.",
+    "invariant": "The same 6-sample, 6-channel input, target (n,c,h,w) = (0,0,0,0), and all 2 by 3 spatial positions per selected sample-channel pair are used throughout.",
+    "change": "Batch Norm spans samples at channel 0. Within sample 0, Instance Norm uses channel 0, Group Norm uses channels 0 through 2, and Layer Norm uses all six channels.",
+    "false_reading": "A three-channel group could be mistaken for three samples, or the marked spatial point could be mistaken for the only spatial position pooled in each channel.",
+    "evidence": "At a fixed corner, the selected footprint runs vertically for Batch Norm. For Instance, Group, and Layer Norm it spans one, three, and six cells horizontally along the same sample row. A spatial key resolves each selected cell into six included positions with one target marked.",
+    "secondary": "The exact counts of pooled values and tensor dimensions can be stated in the external caption. The input illustrates membership only and carries no measured activations or accuracy.",
+    "unaided": "Before seeing precedents I would place four aligned six-by-six grids in one row, ordered Batch, Instance, Group, Layer. Samples run down and channels run right, with one shared pair of axis labels. Keep a small target mark at the top left of every grid and use a single dark fill for the pooling set. Use a separate small two-by-three enlargement of the target cell at the left to identify its top-left spatial position and explain that each filled cell includes every spatial position. Place the method names under the grids.",
+    "priority": "explain"
+  },
+  "requests": [
+    {
+      "E07": {
+        "correspondence": "Changing which items count as neighbors while preserving their identities parallels selecting a sample or a channel neighborhood in one tensor.",
+        "test": "Can a reader point to the same target in every view and explain which coordinate stays fixed when the selected set changes direction?"
+      },
+      "E10": {
+        "correspondence": "Tracing the exact support of one output back to contributing positions parallels identifying all values used for one feature's statistics.",
+        "test": "Can a reader identify both the last included and first excluded channel for Group Norm without inferring a temporal ordering or a separate return path?"
+      },
+      "E11": {
+        "correspondence": "Potentially misleading match. Local scaling also uses local statistics, but its effect on signal amplitudes could distract from the question of who shares the statistics.",
+        "test": "Remove all signal values and before-and-after amplitude cues. Does any visible relation still identify exactly which inputs are pooled? Reject any comparison that requires invented activations."
+      },
+      "E24": {
+        "correspondence": "An order-independent summary reused at individual addresses resembles one pair of statistics shared by the values in a selected group.",
+        "test": "Can the display distinguish the scope of one shared summary from the particular location receiving it, without implying a single global statistic over the tensor?"
+      }
+    },
+    {
+      "E41": {
+        "correspondence": "Spatial extent is easy to lose when each channel becomes a single cell. A receptive field view could make every selected 2 by 3 patch explicit while preserving the identity of the target pixel.",
+        "test": "Can a reader see both spatial axes inside the support and identify all six contributing positions per selected channel without assuming that the resolution changes?"
+      },
+      "E39": {
+        "correspondence": "An operation with cross-channel influence and preserved sample patterns could suggest a view organized around the boundary between channel groups within a single sample.",
+        "test": "Can the drawing expose how channel 2 contributes but channel 3 is excluded, while keeping the other samples distinct and avoiding a false implication of learned mixing weights?"
+      }
+    }
+  ],
+  "options": {
+    "one": {
+      "idea": "Compare the selected rows and columns in four matched sample-by-channel grids. The enlarged corner cell shows why even the smallest set contains six spatial values.",
+      "style": "One shared axis pair and four fixed target marks. A solid violet region covers precisely the selected cells. The spatial key resolves the target location inside the first cell.",
+      "cost": "Readers must carry the two-by-three expansion from the key to every selected cell. The empty rows occupy much of each sample-local view.",
+      "sources": [],
+      "focus": [
+        0.605,
+        0.125,
+        0.804,
+        0.95
+      ],
+      "result": [
+        0.694,
+        0.218
+      ]
+    },
+    "two": {
+      "idea": "Expose the whole pooling set on adjacent faces of the same tensor. The first channel spans samples on the left face. Groups of one, three or six channels span the top face at sample zero.",
+      "style": "E41 separates spatial extent from channels. Here six spatial positions recede in depth, while samples and channels occupy the front plane. An identical viewing angle makes the support orientation comparable. No reduction sequence, kernel or learned weights are implied.",
+      "cost": "The two-by-three plane becomes one depth axis. Perspective compresses the cells on the top face, so the front edge gives the clearest channel count.",
+      "sources": [
+        "E41"
+      ],
+      "focus": [
+        0.53,
+        0.105,
+        0.752,
+        0.953
+      ],
+      "result": [
+        0.65,
+        0.319
+      ]
+    },
+    "three": {
+      "idea": "Identify the cross-sample column first. Expand its intersecting sample row into three alternatives with six explicit spatial patches each. The boundary between the third and fourth channels distinguishes Group Norm.",
+      "style": "E07 motivates following one indexed position into a different coordinate view. E10 motivates showing actual contributors and exclusions. A bracket links the source row to the alternatives without suggesting a sequence of operations.",
+      "cost": "The left and right views use different spatial detail. The reader must follow the sample bracket to see why the other five samples disappear from the right side.",
+      "sources": [
+        "E07",
+        "E10"
+      ],
+      "focus": [
+        0.286,
+        0.343,
+        0.99,
+        0.57
+      ],
+      "result": [
+        0.734,
+        0.455
+      ]
+    }
+  },
+  "plan": {
+    "selected": "three",
+    "style_evidence": "The fixed appearance settings provide the white ground, regular Arial labels, STIX channel indices and violet fill. At a 467 by 133 pixel preview the target remains distinct and the three filled patches end cleanly before the fourth. The unfilled spatial grids are faint at that scale, but their separation and channel labels remain legible. Embedded PDF fonts were checked.",
+    "history_delta": "The initial design repeated a complete sample-by-channel grid four times and explained one cell separately. E07 prompted retaining the sample index across a change of coordinates, while E10 prompted showing the excluded positions beside the contributors. The chosen view expands only the first sample and places each channel's own spatial positions inside its footprint. Both records supplied logic only.",
+    "first_read": "Start at the peach target in the batch column. Follow the top-row bracket to sample 0. Group Norm fills all six spatial positions of channels 0 through 2, stopping before channel 3. The rows immediately above and below use one and six channels respectively.",
+    "alternative": "The oblique view in two keeps all three dimensions in every alternative. The aligned flat grids in one make the same-sample versus same-channel distinction particularly clean.",
+    "tradeoff": "The bracket requires a change of scale from one matrix cell to a full spatial patch. In return, the exclusions and the six contributors per selected channel can be read directly without decoding the depth axis or consulting a separate spatial key.",
+    "preference": "coverage-outline",
+    "preference_reason": "The membership task hinges on tracing local contributions to a shared pair of statistics. Showing three whole spatial patches beside the three excluded patches preserves both the grouping boundary and the population within each channel.",
+    "reverse": {
+      "one": {
+        "alone": "A corner dot and three filled cells occupy half of the top row. The crop omits the key explaining what one cell contains.",
+        "removed": "The column, single-cell and full-row masks survive. No visible boundary identifies the three-channel subset.",
+        "verdict": "The crop conveys the size of the group in cells but cannot show which spatial sites the cells contain.",
+        "answers": false
+      },
+      "two": {
+        "alone": "The violet region spans three columns across the receding top face. The crop gives no axis key to distinguish depth from a different channel arrangement.",
+        "removed": "Three prisms remain with the same target. Their supports show only a single column, one depth line or a full face.",
+        "verdict": "The support has a visible extent, but the crop requires decoding the flattened spatial dimension.",
+        "answers": false
+      },
+      "three": {
+        "alone": "The target sits inside the first of three filled two-by-three patches. Three more patches remain empty, making both the cutoff and full spatial participation visible.",
+        "removed": "Instance and Layer Norm still identify the extremes on sample 0. Neither establishes whether the group stops after the second, third or fourth channel.",
+        "verdict": "The isolated group row makes the exact membership legible. The bracket and indexed columns in the full drawing establish the sample and channel names.",
+        "answers": true
+      }
+    },
+    "scene": null,
+    "no_scene_reason": "The selected composition was drawn for the sample-by-channel comparison. E07 and E10 contributed reasoning about correspondence and inclusion only. The available visual precedents depict spatial reduction or learned gain, neither of which occurs here.",
+    "consulted": {
+      "E07": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The released text follows a single indexed position across different coordinate neighborhoods. No image was supplied.",
+        "principle": "Retain a stable address when changing the scale of the view.",
+        "where": "The bracket picks sample zero from the left grid. The peach mark reappears at the first spatial site of its first channel in each row.",
+        "limit": "There is no periodic time axis or temporal reordering in the input.",
+        "without": "Without the bracket and repeated point, the rows could describe three independent samples."
+      },
+      "E10": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The text asks which inputs can reach one output and separates actual membership from the nominal span. No image was supplied.",
+        "principle": "Make the first excluded location as easy to identify as the last included one.",
+        "where": "The group row keeps channels 3 through 5 visible as empty patches adjacent to filled channel 2.",
+        "limit": "There is no padding, residual route or learned filter to reconstruct here.",
+        "without": "Cropping to only active patches would hide the remaining channels and weaken the comparison with the full layer."
+      },
+      "E11": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The text follows the loss and return of signal distinctions after scaling disjoint windows. No image was supplied.",
+        "principle": "A value transformation requires observations on both sides of the operation.",
+        "where": "Considered for the spatial patch interiors and excluded.",
+        "limit": "The packet supplies tensor shape and population rules only.",
+        "without": "Membership stays explicit without fabricated amplitudes or attention values."
+      },
+      "E24": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The text describes one shared summary combined with different local operands. No image was supplied.",
+        "principle": "Separate the summary from a receiving operand when the combination itself is the question.",
+        "where": "Considered at the target marker and left out.",
+        "limit": "The task ends at membership for one target. Routing a shared summary to every location could imply one global pair of statistics.",
+        "without": "The mark and violet footprint already distinguish the target from its contributors."
+      },
+      "E39": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "Three traces feed a common controller above aligned rows. A bracket contains three products with distinct scalar gains.",
+        "principle": "Separate control inputs from retained signals when each signal is multiplied by its own gain.",
+        "where": "Considered for the aligned rows on the right. No controller or product paths were used.",
+        "limit": "The rows are competing normalization rules, with no evidence of a diagonal gain model.",
+        "without": "The single sample can be compared directly without suggesting learned gains."
+      },
+      "E41": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "Four oblique blocks trade spatial face area for depth. A blue region shrinks as arrows connect successive stages.",
+        "principle": "Distinct dimensions can expose support within a tensor.",
+        "where": "Tested only in option two with a fixed tensor and an oblique spatial axis.",
+        "limit": "The supplied shape stays fixed. Flattening the spatial patch into depth makes the two-by-three arrangement harder to recover.",
+        "without": "Flat spatial patches retain both coordinate directions and place the channel boundary at the same horizontal position in all three sample-local views."
+      }
+    }
+  },
+  "A": {
+    "selected": "one",
+    "candidates": {
+      "one": {
+        "pixels": "610f04e2f29b83e5468d3af1f9af6ca579adf76366e8e775619e9db3c33da6a5",
+        "size": [
+          1458,
+          416
+        ],
+        "points": [
+          350.0,
+          100.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "two": {
+        "pixels": "cf4da36d5d7d24c38b7c8c6877429a7778f7e6e779cc887c53462bdb5fc5d8a9",
+        "size": [
+          1458,
+          416
+        ],
+        "points": [
+          350.0,
+          100.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "three": {
+        "pixels": "fc55bd223d1e3cc37100dc8b1877fb6836389bc2c696e747a51abca91bb84238",
+        "size": [
+          1458,
+          416
+        ],
+        "points": [
+          350.0,
+          100.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      }
+    },
+    "selected_sha256": "e4060285b447ed98d53b44e12119dfe8c7cb0f55c1ef41ef85c2ae5ff0e35b3a"
+  },
+  "B": {
+    "selected": "three",
+    "candidates": {
+      "one": {
+        "pixels": "66156b6b4cd1dd6378ac5a1e4d4e22f6e319510e1dcb69b612f48ba65e6063c5",
+        "size": [
+          1458,
+          416
+        ],
+        "points": [
+          350.0,
+          100.0
+        ],
+        "pdf_faces": [
+          "ArialMT"
+        ]
+      },
+      "two": {
+        "pixels": "f2d776c249b6055bd9f2c0603418e99e3593f856b92b0a2f3c04ec4bff1c40d5",
+        "size": [
+          1458,
+          416
+        ],
+        "points": [
+          350.0,
+          100.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic"
+        ]
+      },
+      "three": {
+        "pixels": "44298e0c66c9e6926266cf4eb931b29dd590d034525928fc55ba5ba10610789d",
+        "size": [
+          1458,
+          416
+        ],
+        "points": [
+          350.0,
+          100.0
+        ],
+        "pdf_faces": [
+          "ArialMT",
+          "STIXGeneral-Italic",
+          "STIXGeneral-Regular"
+        ]
+      }
+    },
+    "selected_sha256": "bdcbff8ca9bcb12f419f628236ff44d121a5eacf94449e63d4950c0e6f6015de"
+  }
+}

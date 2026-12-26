@@ -1,0 +1,1 @@
+Synthetic alternatives on common coordinates. Rings mark the reference sites. Each blue dot is paired to its own ring. A centered dot denotes zero displacement. The two changes are independent, not consecutive.

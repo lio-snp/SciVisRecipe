@@ -356,6 +356,50 @@ def tile_support(data):
     return dict(**data, half_open_boxes=footprint)
 
 
+def distinct_names(items, limit):
+    labels = [item['name'] for item in items]
+    if (any(not isinstance(label, str) or not label.strip() or len(label) > limit for label in labels)
+            or len(set(labels)) != len(labels)):
+        raise ValueError("Use distinct short identities.")
+
+
+def site_offsets(data):
+    sites, cases = data['sites'], data['alternatives']
+    if not 3 <= len(sites) <= 12 or len(cases) != 2:
+        raise ValueError("Compare two alternatives for 3 to 12 paired sites.")
+    distinct_names(cases, 14)
+    for points in [sites, *(case['offsets'] for case in cases)]:
+        if len(points) != len(sites) or any(len(p) != 2 for p in points):
+            raise ValueError("Every site needs one planar offset in each alternative.")
+        finite([v for point in points for v in point])
+    if len({tuple(p) for p in sites}) != len(sites):
+        raise ValueError("Supply distinct reference positions.")
+    results = []
+    for case in cases:
+        ends = [[x+u, y+v] for (x, y), (u, v) in zip(sites, case['offsets'])]
+        finite([v for point in ends for v in point])
+        if len({tuple(p) for p in ends}) != len(sites):
+            raise ValueError("Coincident destinations need a separate multiplicity encoding.")
+        results.append(dict(name=case['name'], ends=ends))
+    return dict(sites=sites, alternatives=results)
+
+
+def pooled_support(data):
+    axes, shape, groups = data['axes'], data['shape'], data['groups']
+    if (len(shape) != 3 or any(type(v) is not int or not 2 <= v <= 8 for v in shape)
+            or len(axes) != 3 or len(groups) != 3):
+        raise ValueError("Use three complete axes of 2–8 values and three comparison groups.")
+    distinct_names([dict(name=a) for a in axes], 6)
+    distinct_names(groups, 16)
+    selected = []
+    for group in groups:
+        a, b = group['extent']
+        if type(a) is not int or type(b) is not int or not (1 <= a <= shape[0] and 1 <= b <= shape[1]):
+            raise ValueError("A corner pool must be nonempty and fit both axes.")
+        selected.append(dict(name=group['name'], extent=[a, b], count=a*b*shape[2]))
+    return dict(axes=axes, shape=shape, groups=selected)
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -368,7 +412,15 @@ def bind(task, candidates):
               and "typed-flow" in ids and {"edge_types", "id_map", "values"} <= set(task["inputs"]))
     transform = (task["relation"] == "transformation" and task["role"] == "explain_mechanism"
                  and "operator-map" in ids and "values" in task["inputs"])
-    if transform and task["position"] == "introduction" and "cosine_advantage" in observations:
+    if transform and task["position"] == "introduction" and "alternative_offsets" in observations:
+        key, via, compute = "site-offsets", "operator-map", site_offsets
+        needed = {"matched_sites", "common_units", "alternative_offsets"}
+        parts, devices = ["node", "edges"], ["mapping"]
+    elif transform and task["position"] == "method" and "pool_membership" in observations:
+        key, via, compute = "pooled-support", "operator-map", pooled_support
+        needed = {"complete_crossing", "shared_replicates", "pool_membership"}
+        parts, devices = ["matrix"], ["mapping"]
+    elif transform and task["position"] == "introduction" and "cosine_advantage" in observations:
         key, via, compute = "bearing-gap", "operator-map", bearing_gap
         needed = {"unit_directions", "fixed_bearings", "cosine_advantage"}
         parts, devices = ["feature-vector", "node"], ["mapping"]
@@ -461,7 +513,7 @@ def bind(task, candidates):
         parts, devices = ["operation", "edges"], ["branch-expansion"]
     else:
         return None
-    if key in {"bearing-gap", "tile-support", "site-histories", "track-gains"} and observations - needed:
+    if key in {"site-offsets", "pooled-support", "bearing-gap", "tile-support", "site-histories", "track-gains"} and observations - needed:
         raise ValueError("Separate additional operations or inferred links from this illustration.")
     missing = needed - observations
     if missing:

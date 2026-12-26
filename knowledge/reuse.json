@@ -256,6 +256,18 @@
       "transfer": "Give spatial extent and channel count different dimensions of the same object. Trace a real support footprint, reversing direction for aggregation.",
       "avoid": "No transfer of disjoint footprints to overlapping or padded kernels. Do not infer weights, physical volume or linear scale from schematic shapes.",
       "fingerprint": "aac253cc87b5368c32ce46452e1cedc8f04c108a05f28ec86aede038b936c6f7"
+    },
+    "site-offsets": {
+      "use": "visual",
+      "transfer": "Repeat the same origin sites beside their own destinations. Use a nested point for no movement and separate the alternatives on a common scale.",
+      "avoid": "No guessed identity from proximity. Avoid implying a time sequence, adding a decorative lattice or merging coincident endpoints.",
+      "fingerprint": "bc5e0fb30d90b3e22463780db5e9c9cfd450b349ce8ab252aaca951463698db6"
+    },
+    "pooled-support": {
+      "use": "visual",
+      "transfer": "Hold a common corner and viewing angle fixed. Change the included observations on the same named axes. Use cells only for actual observations.",
+      "avoid": "No decorative cells, hidden interior selections, missing observations, unequal weights or inference of numerical magnitude from color.",
+      "fingerprint": "aad6eeb8faf3ed6d647aeddb582acac90c05fb483c0cbb0dca89b42261b7dcaa"
     }
   }
 }

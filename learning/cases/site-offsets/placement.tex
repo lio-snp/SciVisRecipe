@@ -1,0 +1,14 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=414bp,paperheight=358bp,hmargin=24bp,vmargin=12bp]{geometry}
+\usepackage{graphicx,subcaption}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[!ht]
+\centering
+\subcaptionbox{Fixed}{\includegraphics{options/one-fixed.pdf}}\quad
+\subcaptionbox{Free}{\includegraphics{options/one-free.pdf}}\quad
+\subcaptionbox{Scaled}{\includegraphics{options/one-rescaled.pdf}}\quad
+\subcaptionbox{Turned}{\includegraphics{options/one-rotated_after_rescaling.pdf}}
+\caption{Synthetic sampling positions. Each blue point is paired with its own green origin. The last two fields show structured alternatives to free offsets. The final field includes both rescaling and rotation.}
+\end{figure}
+\end{document}
