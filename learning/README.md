@@ -1,5 +1,7 @@
 # What should a figure let a reader check?
 
+At [checkpoint 25](runs/2026-12-27-02.md), compare a [predeclared setting with the best tested point on the same curve](cases/matched-peak/README.md). In the [pressure sweep](../research/probe-pressure/README.md), check the two tied minima on the left and the single open diamond on the right. Judge marker size against the line, neighboring points and the actual legend type.
+
 At [checkpoint 20](runs/2026-12-24-01.md), compare [possible directions with matched positions](cases/joint-futures/README.md). The two extra examples in the updated library went unopened. Try removing the synchronized markers from the light spots.
 
 Apply the [current reuse rules](../docs/reuse.md) before opening past work or admitting a new example. The studies below document historical designs. Only reviewed features can guide a fresh drawing.

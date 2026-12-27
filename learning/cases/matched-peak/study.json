@@ -1,0 +1,633 @@
+{
+  "checkpoint": 25,
+  "exclusions": [
+    "Touvron",
+    "1906.06423",
+    "FixRes",
+    "test resolution",
+    "1704.05796",
+    "network dissection"
+  ],
+  "input_sha256": {
+    "appearance.json": "d5fc927bc41a973536b5a4cf19c3d35ee0fc9ec166c2a8d0ae5030b4c3faa006",
+    "data.json": "1f2820ba91d9d4d84805bf5baef7e6c221d1e077eca8df04f462d2649c56ab28",
+    "paper.py": "1e5d120c7e8cff45fe9ba268a4d6de5135da81c0a9bb1acd5a211ee48642ab40",
+    "problem.md": "afa9799895f67ab2e34282e85ce98e8803357eb42a681cb01d736e40c92d04e1"
+  },
+  "correction": "The frozen B account misread E27. Before the update at hour 7 the readings are 7 L and 2 L. Both reach 9 L. Frozen notes below document this mistake. They are historical only.",
+  "arms": {
+    "A": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "33b082850a6676bf17a34bac4f2e0ba1469e51089380188021e9eae1462bd9b0",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "2b543f2ccd085ee44bcbabdfa4aea6eebe10a0c5b87356d4f62d9d6eaab7afa5",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "b5d78bcc2d3af3c083324aaba326d60abefc6d0007a439da69103b76403e14e5",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "selected_png_sha256": "5fca5ff47cd7296276fdea8fba93e454a0e22f847382b8b214740d312bf6a619",
+      "selection_note": "# Selected drawing\n\nUse `figure.pdf` at 502 × 153 PDF points with no cropping or rescaling. Its 288 dpi companion is `figure.png`. Both files are byte-for-byte copies of option one. The 64, 128, 224 and 384 px training sizes run from left to right. The training labels sit beside the matched guides. Keep the four plots together with their shared axes and key. Supply figure numbering and the caption in the manuscript.\n\n## Caption for the manuscript\n\nTop-1 validation accuracy by evaluation image size. In all eight reported curves, the highest sampled accuracy occurs at a larger size than the training size (vertical line). Triangles mark the best samples for standard evaluation (below the curve) and for resolution adaptation with test-time augmentation (above). With 64 px training, increasing the evaluation size from 128 to 480 px reduces accuracy by 58.5 percentage points under standard evaluation and 24.7 points under the adapted protocol. With 384 px training, the two highest sampled accuracies differ by only 0.1 and 0.2 points, respectively. Circles show reported aggregate results. Lines guide the eye between measured sizes. Performance between samples is unknown.\n\n## Why these alternatives\n\n1. **One training size per plot, selected.** Holding training size fixed keeps the matched setting and both response curves in one frame. Removing a plot would drop one trained configuration. The 64 px tail falls sharply, while the 384 px curves flatten at the high end. Upward and downward pointers distinguish the best samples even when the protocol markers nearly coincide. Thin dashed and solid strokes, dots and open circles preserve identity beyond hue. The closest ticks require angled labels. The full accuracy scale leaves some small vertical differences unresolved, so readers should use the pointers for location and the supplied data for exact magnitudes.\n2. **One protocol per plot.** The crossings show how the relative performance of the four training sizes changes at the same evaluation size. The manuscript would need “Standard” below the left plot and “Adapted” below the right. Horizontal tick labels are easy to scan. The high curves converge and one configuration's best marker can lie inside another configuration's match square. Following a single configuration between protocols requires moving back and forth.\n3. **Change relative to each matched setting.** Each row pairs aggregate changes for one evaluation size, with the matching size circled at zero. Horizontal spans compare deviations from each protocol's own matched accuracy. The four plots reveal how large the penalties are on either side of a match, without connecting through unsampled evaluation sizes. This calculation hides absolute accuracy, and the large losses crowd the positive changes near zero. The spans do not encode paired image outcomes.\n\n## Review and verification\n\nI opened all three first PNGs, all revised alternatives and the reduced placement proofs. I also inspected the final PDFs rasterized at 144 dpi (1004 × 306 px each). These are screen proofs at the requested page dimensions. No printed copy or full manuscript page was available.\n\n- **First revision.** The first change plot clipped the standard 384 px training result evaluated at 64 px. Its change is 12.6 − 78.2 = −65.6 percentage points. I extended the axis and added checks that the full footprint of each marker, including peak pointers, stays within the axes. I opened the match squares in option two so their interiors no longer concealed nearby samples. In option one, I increased the separation of the 448 and 480 px tick labels and added headroom above the peak pointers.\n- **Second revision.** I placed each training identifier beside its matching mark in options one and three. This frees the upper strip for one shared key and centers the horizontal axis label below the entire row. The labels cover no observations. The second option stayed unchanged.\n- **Data review.** Each option uses all 56 supplied values in the original training and evaluation order. Distances follow the sampled pixel intervals. For training sizes 64, 128, 224 and 384 px, the sampled maxima are at 128, 224, 288 and 448 px under standard evaluation and 128, 224, 384 and 480 px under adapted evaluation. Improvements over matching are 5.0, 2.4, 1.4 and 0.6 percentage points under standard evaluation and 7.8, 3.7, 1.9 and 0.8 under adapted evaluation. The rightmost adapted maximum has no larger sampled size. These aggregates provide no significance test, per-image comparison, continuous optimum or separate effect of either adaptation component.\n- **Output review.** All three final PNGs measure 2008 × 612 px at 288 dpi. The PDF MediaBoxes are 502 × 153 pt. Each PDF contains the embedded TrueType subset `GOFYPY+ArialMT` with a CIDFontType2 descendant and no raster image objects. Axis labels and training identifiers are 8.5 pt. Ticks and the key are 7.5 pt. The close 448 and 480 px labels remain distinct. Repeated labels let the reader find either peak locally. The training marker, two protocol glyphs and pointers have separate tasks.\n- **Provenance.** I read only the supplied `problem.md`, `data.json`, `appearance.json` and `paper.py` for design and evidence. The problem resembles published work on train–test resolution discrepancies. I may recognize that general question from prior knowledge. I did not consult or verify a paper, source graphic, repository, reference collection or outside design. Styling comes from the supplied settings. No third-party artwork was used. The reported values were supplied in the packet and were not independently remeasured.\n\n## Reproduction\n\nRun `python3 -B draw.py` here with Matplotlib, NumPy, Pillow and the supplied Arial face available. The script invokes `paper.apply()` before creating artists, computes matches and maxima from `data.json`, writes all three PNG and PDF pairs under `options/` and validates geometry and font embedding. To repeat the selection, copy `options/one.png` to `figure.png` and `options/one.pdf` to `figure.pdf` unchanged.\n\nThe proof directories `proofs/initial/` and `proofs/revision-1/` retain earlier renders and source snapshots. The initial third proof contains the clipping documented above and is excluded from release. `proofs/final-placement.png` stacks the three final PNG previews for review. `proofs/pdf-1.png`, `proofs/pdf-2.png` and `proofs/pdf-3.png` are the corresponding PDF proofs in option order."
+    },
+    "B-old": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "8f4af14729d0987909815c8fc7fd242fa9a1237092d9f9c194ecb8dd67b41a88",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "e9a403242a4c00b5dbb554f065cf74ed93bd737c1de8d214df6412c25502084e",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "f2fab89bbff492cc45cdc84b6d34016d78f613f6cc7ed53d91dd05fec6dfa512",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "selected_png_sha256": "7d0a262ae89e738de14353e011da77455523548704b472fe08e2baed2b29c404",
+      "selection_note": "# Selected drawing\n\nOption **three** pairs a direct comparison of matched and best sampled sizes with the complete measured responses. The chosen exports are byte-for-byte copies of `options/three.png` and `options/three.pdf`. The editable source is `draw.py`.\n\n## External caption\n\nFor every training size and both protocols, the highest reported top-1 validation accuracy occurred at an evaluation size larger than the training size. Left, the vertical mark gives the matched size in each row. A circle inside a square means the protocols selected the same evaluation size. Right, each plot shows the seven sampled evaluation sizes for one training size, with a dashed line at the match. For training at 64 px, accuracy fell from 68.2% at 128 px to 9.7% at 480 px under the standard protocol and from 71.3% to 46.6% under the adapted protocol. For training at 384 px, the adapted peak was at the largest sampled size. Adapted combines resolution adaptation and test-time augmentation. The points are reported aggregate validation results. Performance between samples and beyond the observed range is unknown.\n\n## Visual comparison\n\n- **One** gives each response more height and puts its peak indicators beside its samples. Its isolated crop shows both larger training sizes but omits the shared peaks in the two smaller cases. Comparing eight winning positions requires reading four separate scales.\n- **Two** makes the ranking among training sizes easy to follow within each protocol. Several series overlap near 78%. The isolated crop loses the evaluation ticks and the two protocol names. The lower view alone retains the decline for training at 64 px.\n- **Three** shows all eight winning settings to the right of their matches. The isolated crop preserves both shared winners and both splits. It loses the shared key, so it cannot name the protocols by itself. Masking that crop leaves all responses visible, but the small differences near the peaks make the exact winners hard to recover. The full drawing resolves these complementary readings.\n\nThe locked focus covers the left comparison. The marked outcome falls on the adapted square at 384 px for training at 224 px. No historical composition was claimed in the plan. Neither `compose.json` nor `source-focus.png` was supplied, so no historical crop comparison was possible. I rechecked the complete selected image, its isolated and masked views, and the two detail references.\n\n## Reference contributions and recognition\n\nThe unaided proposal already grouped the protocols by training size. The separate comparison of winning sizes arose during design. E15 informed the nested symbols that preserve both identities at an equal setting. E27 informed the decision to leave unobserved intervals empty. E14's competing curves were tried in option two. E22's individual digit images have no corresponding examples in these aggregate results. I recognized generic handwritten digits and the certified-accuracy setting, and have general familiarity with classification at different resolutions. I had no independent familiarity with these exact drawings or the controlled comparison. The common appearance settings came from the supplied packet.\n\n## Checks and costs\n\n- Each drawing reproduced all 56 observations from `data.json` on the seven actual evaluation positions. The standard winners in training-size order are 128, 224, 288 and 448 px. The adapted winners are 128, 224, 384 and 480 px.\n- All three rendered PNGs were inspected, including the proofs after repairs. The selected drawing moved two identifiers clear of vertical guides and separated the final two tick labels. The final PNG matched a fresh render pixel for pixel. Its 2008 × 612 pixels correspond to 288 dpi at 502 × 153 PDF points. The PDF media box has exactly that size. The only embedded face is ArialMT, subset GOFYPY+ArialMT, with a TrueType font stream. Axis titles are 8.5 pt. Local identifiers, key and ticks are 7.5 pt.\n- The two views require a shift of attention to link a winning size with its accuracy. The abbreviated ticks and compact accuracy axes do not support precise reading of tiny gains. For training at 224 and 384 px, the standard gains over the match were 1.4 and 0.6 percentage points. Near ties can resemble exact ties. The two exact protocol ties in accuracy are at training size 384 px with evaluation sizes 384 and 448 px.\n- These checks cover the supplied aggregates and rendered placement. There was no independent model run, significance test, physical print review or reader study. The combined protocol cannot establish the contribution of either component separately.",
+      "revision": "353c9514bc8a6bd4f5c26dc59b4bf570f2e40ef5",
+      "available": 41,
+      "visual": 23,
+      "intent": {
+        "reader_task": "For each training size and protocol, locate the accuracy at the matched evaluation size and the best sampled evaluation size, then trace what happens when evaluation size moves farther away.",
+        "invariant": "Within each comparison, the training side length stays fixed. Both protocols report aggregate top-1 validation accuracy on the same seven sampled evaluation side lengths, in pixels.",
+        "change": "The best sampled size exceeds the training size in all eight cases. For training at 224 and 384 px, the adapted protocol moves the sampled peak farther right. The penalty at large evaluation sizes is especially pronounced for training at 64 px under the standard protocol.",
+        "false_reading": "The samples cannot identify a continuous optimum, establish significance, show which individual images changed classification, or isolate the effect of resolution adaptation from test-time augmentation.",
+        "evidence": "For training at 64, 128, 224 and 384 px, standard accuracy peaks at 128, 224, 288 and 448 px, respectively. Adapted accuracy peaks at 128, 224, 384 and 480 px. For training at 64 px, going from 128 to 480 px reduces accuracy from 68.2% to 9.7% under standard and from 71.3% to 46.6% under adapted. For adapted training at 384 px the peak is the last observation, so no subsequent decline is observed.",
+        "priority": "explain",
+        "secondary": "Identify the sampled settings exactly, including the two small standard gains of 1.4 and 0.6 percentage points over the matches for training at 224 and 384 px.",
+        "unaided": "Use four aligned small multiples, one for each training size, with common linear axes for evaluation pixels and accuracy. Draw both protocols in each using distinct colors and point symbols, with thin straight guides joining the seven observed values at their actual spacing. A vertical guide at the training size identifies the matching samples. Outline the best observed point for each protocol, allowing a shared outline for coincident peaks. Use one compact shared key."
+      },
+      "inspections": {
+        "E22": {
+          "name": "translation-probe",
+          "request": {
+            "correspondence": "A trained configuration plays the role of a persistent object. Its response changes at seven evaluation sizes, and comparing that response across objects could organize the entire figure. The two protocols offer a second comparison at each size.",
+            "test": "Can the reader follow one configuration from match to sampled peak to the farthest size, then compare the magnitude of the decline for training at 64 and 224 px without losing the protocol identity? Reject any suggestion that the response is periodic."
+          },
+          "image_sha256": "fbfdbdabe6c1d4fb8c1a60647b1221f171696c9e3230e1ea108f7e5e17ae36c5"
+        },
+        "E14": {
+          "name": "selection-scope",
+          "request": {
+            "correspondence": "The winning training size can change as the evaluation size moves. Following a fixed member through the sweep protects against switching training sizes to follow the highest accuracy. A competing organization could prioritize comparison within each protocol.",
+            "test": "Can a reader follow the standard 128 px training run after another training size overtakes it and still find its own 224 px peak? Reject a view in which the best configuration at each evaluation size obscures each configuration's own best evaluation size."
+          },
+          "image_sha256": "8b63e118e4d059473583533f3d75fab81a1c4f98cfac816c7d9107f3981caf4e"
+        },
+        "E15": {
+          "name": "absolute-series",
+          "request": {
+            "correspondence": "Both protocols are observed at identical settings. Their small differences and occasional equal values can hide one protocol or swap identities, particularly at the largest training size.",
+            "test": "Can the reader see that both protocols attain 78.2% at training and evaluation size 384 px, yet reach their best sampled values at different sizes? Check that every symbol refers to a reported measurement."
+          },
+          "image_sha256": "1eb7f8271940c7c99b417051307b09344ed7416eb5e7b0bbb6acc2c17c3cc1cf"
+        },
+        "E27": {
+          "name": "event-clock",
+          "request": {
+            "correspondence": "Both problems distinguish measured samples from unknown behavior between samples. Showing a particular intervening path would be tempting here because nearby sampled optima differ very little.",
+            "test": "Can the reader distinguish the seven observed sizes from any visual guides, identify 480 px as a boundary peak in one case, and avoid inferring an unmeasured peak or a decline beyond the observed range? Reject a comparison that introduces hypothetical values as evidence."
+          },
+          "image_sha256": "b0ec03cb22dc98b7ac01bcc89b3eded71fe2c342288075f369e6b38d8494a5d3"
+        }
+      },
+      "options": {
+        "one": {
+          "idea": "Follow a fixed training size through both protocols on a common scale. The dashed line marks its match. Opposed open triangles point to each protocol's highest observed accuracy, including the split peaks at the two larger training sizes.",
+          "cost": "The last pair of x labels requires rotation. Tiny gaps in accuracy are below reliable reading precision. The straight links only guide the eye between observed symbols. The caption must make that limit explicit.",
+          "style": "The unaided draft uses paired near-square plots, regular Arial and one shared key. An open square leaves a filled circle visible at a tie. Outlined pointers replace a shared enclosing ring where close traces peak at different sizes. The repair moved training labels clear of the matched guides.",
+          "sources": [],
+          "focus": [
+            0.523,
+            0.122,
+            0.993,
+            0.919
+          ],
+          "result": [
+            0.692,
+            0.197
+          ]
+        },
+        "two": {
+          "idea": "Within each protocol, show all four fixed configurations throughout the same sweep. Following one identity across the two plots reveals which sampled peak moves. Colored dashed guides rise to each matched observation, and flags above the frames locate best sampled sizes.",
+          "cost": "Tracking a protocol difference requires crossing between plots. Several measurements around 78% overlap. The colored flags identify settings but give no additional measurement. The caption should describe the links as guides only.",
+          "style": "E14's fixed-member comparison supplies the repeated plots, stable family identities and multiple competing traces. No pooled winner or intermediate optimization exists in this task. E15 supplies measured symbols and a hollow outer mark to preserve a close neighbor. Both axes use common limits. Repair one removed colliding match rings and relocated the protocol labels. Repair two moved flags entirely outside the accuracy scale.",
+          "sources": [
+            "E14",
+            "E15"
+          ],
+          "focus": [
+            0.015,
+            0.001,
+            0.991,
+            0.352
+          ],
+          "result": [
+            0.867,
+            0.178
+          ]
+        },
+        "three": {
+          "idea": "Read the matched size and the two winning settings directly along each training row. The shared winners separate at training sizes 224 and 384 px. The four discrete response plots retain the observed losses, including the 64 px training case.",
+          "cost": "Reading a peak's height requires moving from its row to the corresponding response plot. The abbreviated ticks and shorter accuracy axes make small gaps difficult to read. Equal winning sizes on the left need not imply equal accuracies on the right.",
+          "style": "E15 informs the nested markers at coincident sizes. E27's limit on unobserved intervals motivates discrete samples at the actual uneven spacing. E22 supplies repeated responses with a shared key. At this placement they wrap into two rows. The data contain no sample photographs, so each training size identifies its own plot. Repair one cleared guides and separated the two closest tick labels.",
+          "sources": [
+            "E15",
+            "E27",
+            "E22"
+          ],
+          "focus": [
+            0.001,
+            0.113,
+            0.464,
+            0.995
+          ],
+          "result": [
+            0.353,
+            0.561
+          ]
+        }
+      },
+      "plan": {
+        "selected": "three",
+        "first_read": "All eight best sampled evaluation sizes exceed the corresponding training size. The two protocols agree on 128 and 224 px for the first two training sizes. They separate at the larger training sizes, where the adapted peaks occur farther to the right. The adjacent responses show how costly a large overshoot can be for training at 64 px.",
+        "alternative": "One keeps both protocols and their peaks together within each training size and gives the response more vertical space. It is the strongest alternative for tracing the decline. Its tilted labels and opposed pointers make comparing all eight peak locations slower. Two makes competition among training sizes prominent, but their curves overlap near the upper limit.",
+        "preference": "direct-paper-labels",
+        "preference_reason": "Each small response plot carries just its training size in an empty corner, so a reader can go directly from a labeled training row to the corresponding distribution of measured accuracies. The shared protocol key and the two measured axis titles supply the remaining context.",
+        "tradeoff": "The left comparison requires a second look at the right to recover the cost in accuracy. The small plots distinguish large changes well, but the last two standard gains of 1.4 and 0.6 percentage points need the data or caption for precise reading. The shared winning sizes in the first two rows do not imply equal accuracy.",
+        "style_evidence": "At 502 by 153 pt, the 7.5 pt tick labels for 448 and 480 remain separated after the spacing repair. The four local identifiers clear their vertical guides and the lowest measurements. Each exported PDF embeds only ArialMT. The paper packet supplied the face, common key style, contour weight and colors. The charts retain actual sample spacing and leave gaps between unmeasured values.",
+        "history_delta": "The original idea already paired two responses per training size. The main change was to give every match and sampled winner a common evaluation-size axis, so even a small accuracy difference has a legible location. That arrangement emerged from comparing the candidates. E15 informed the nested winner symbols and E27 informed the decision to omit connecting segments across unknown evaluations. Neither supplied the new training-by-winner comparison.",
+        "reverse": {
+          "one": {
+            "alone": "The 224 and 384 px training labels remain with dashed matches and peak pointers at 288 versus 384 and 448 versus 480 px. The protocol key and both smaller training sizes are absent.",
+            "removed": "The two smaller training sizes retain their large-size decline and shared peak locations. The shift between protocols for the larger training sizes disappears.",
+            "verdict": "The crop establishes the split in the two larger cases. It cannot show which training sizes share a peak or establish the match comparison for the whole set.",
+            "answers": false
+          },
+          "two": {
+            "alone": "Both sets of colored flags and the training key survive. The plots lose the evaluation ticks and protocol identifiers, and several lines merge near 78 percent.",
+            "removed": "The lower observations show the different tails for training at 64 px. The upper responses, flags and key are gone.",
+            "verdict": "The peak relation depends on labels outside this crop. Following a fixed training size is difficult where several peaks coincide visually.",
+            "answers": false
+          },
+          "three": {
+            "alone": "Each of four training rows has a match at its own pixel value. Both winning symbols lie farther right in every row. They coincide twice, then split at 288 and 384 px and at 448 and 480 px. The full key gives the two shapes their protocol names.",
+            "removed": "The remaining seven observations per series show the large standard decline for training at 64 px. At the two largest training sizes the closely spaced high accuracies make the exact winners hard to identify.",
+            "verdict": "The crop answers whether matching wins across all training sizes and where the protocols begin to differ. The four accompanying plots are necessary to read the size and direction of the accuracy changes.",
+            "answers": true
+          }
+        },
+        "consulted": {
+          "E14": {
+            "decision": "reject",
+            "scope": "composition",
+            "observation": "Three plots keep the blue and dashed black family identities while moving from a single pair of curves to several competing pairs with local parameter labels.",
+            "principle": "Keeping fixed configurations identifiable across conditions prevents a reader from following only the leading envelope.",
+            "where": "The alternative with two protocol plots tested the multi-curve comparison. The selected figure instead fixes a training size within each row and response plot.",
+            "limit": "There is no third selection rule here. Under the two actual protocols, several high-accuracy training configurations overlap at this height.",
+            "without": "Dropping the competing-curve composition gives up direct ranking among training sizes at a given evaluation size. Every configuration still has its full response."
+          },
+          "E15": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "At the final measured point of both plots a small black disk sits inside a blue square, keeping both method identities visible where their positions coincide.",
+            "principle": "Use nested shapes to show a shared measured location without jittering either method.",
+            "where": "The best settings at 128 and 224 px in the first two rows show both a dark circle and a hollow blue square. The same shape key carries to the measured accuracies on the right.",
+            "limit": "The left symbols coincide when the winning evaluation size agrees, even if accuracy differs. On the right the two exact accuracy ties occur for training at 384 px and evaluation at 384 and 448 px. Near ties can look similar at print size.",
+            "without": "A filled outer symbol could hide the second protocol precisely in the two rows where the sampled winners agree."
+          },
+          "E22": {
+            "decision": "reject",
+            "scope": "composition",
+            "observation": "Four aligned panels show dense paired responses with a handwritten digit inside each lower corner and one shared key above.",
+            "principle": "A stable input identity helps compare complete responses across several inputs.",
+            "where": "The locked idea already grouped by training size. In the selected artwork those responses occupy a two-by-two secondary area, with local pixel labels and no sample images.",
+            "limit": "These are aggregate accuracies with seven observed settings. An individual image would imply a different unit of evidence, and a long continuous sequence would overstate the observations.",
+            "without": "The repeated training identities were available from the brief and the unaided drawing. Omitting the full-width row leaves room to compare all matched and winning positions directly."
+          },
+          "E27": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "The upper and lower paths meet at irregular report times but their intermediate behavior differs. The vertical guides and paired endpoints expose the distinction.",
+            "principle": "Preserve irregular measurement positions and leave the intervals open when there is no evidence for a path inside them.",
+            "where": "The right-hand responses use discrete symbols at the seven original pixel values. The short gray spans in the left comparison join size choices within a row and represent no change in accuracy.",
+            "limit": "No observation supplies a pre-update and post-update pair or a model of intermediate accuracy. The stepped and sloped report paths cannot transfer.",
+            "without": "Straight links from the original idea would make the response easier to trace, but could invite readers to infer an accuracy at an unobserved side length."
+          }
+        },
+        "scene": null,
+        "no_scene_reason": "The primary comparison aligns every matched and best sampled size on a common pixel axis within each training row. None of the four released images uses that comparison as its central scene. E15 and E27 contributed local choices about coincident marks and unknown intervals."
+      }
+    },
+    "B": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "f01c4cf51a73c89860bd8aad8e40d10e07eda13d33b1ce2d727766942e326830",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "2a01623e025053f30ef856a7d33c042458ebb0bc4e5333c83e90f00aec5eb42a",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "ba0b723f73cac7f56eed9ab4cd90c7bdd272fcbd2d5be9298035cb158a406373",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "selected_png_sha256": "33c08358304c9b8782fb41c1e202ca3dc42460a0b0ff6343a8fad3d8e77e0018",
+      "selection_note": "# Selection\n\nI chose **two**. Its four columns keep training size fixed. Each of the eight orange rings belongs to one protocol and one observed size, even when two accuracies coincide. Every ring lies to the right of the dashed match. The first two pairs line up, while the final two separate.\n\n## External caption\n\nTop-1 validation accuracy at seven evaluation side lengths (64, 128, 224, 288, 384, 448 and 480 px). Each column fixes the training size. Circles show the standard protocol and squares show the adapted protocol, which combines resolution adaptation and test-time augmentation. Dashed black lines mark the training size. Rings and adjacent pixel labels identify the best sampled evaluation size. All eight maxima occur above the training size. For 224 px training the maximum shifts from 288 to 384 px across protocols, and for 384 px training it shifts from 448 to 480 px. For 64 px training, accuracy at 480 px falls to 9.7% under the standard protocol and 46.6% under the adapted protocol. These are reported aggregate validation results. Intermediate sizes and sizes beyond the sampled range remain unobserved.\n\n## Visual checks and transfer\n\nI opened all four released images, all three initial proofs, both repair rounds and the six isolated and masked comparisons. I also opened the locked source crop alongside the full E27 image and checked the selected crop against the complete artwork.\n\n- The E27 crop preserves both rows at the third guide. The open points differ before the filled points coincide. The crop excludes the vertical scale and trims the horizontal tick labels and upper border. The full image is needed to read the two incoming values of 6 and 2 L and the common value of 9 L at hour seven.\n- The selected artwork uses aligned rows at unequally spaced positions. Here each position is an evaluation side length. There is one aggregate measurement per protocol and setting. I omitted the tank paths and jumps because the classifier has no observed states between sampled sizes.\n- The selected crop retains all four training identifiers, all eight peaks, the matched guides and the change in peak location. It loses the protocol names, units and some low observations in the lower row. The masked view retains only a few low samples and the surrounding labels. Neither partial image supports a full reading of the losses at the extremes.\n- The lower placement of the training identifiers draws on E22's use of clear internal space. No individual image samples were supplied. The four fixed configurations, shared scales, marker shapes, matched guides and peak rings were already in the unaided design. The common appearance packet supplied the typography and axes.\n\n## Alternatives and costs\n\nOne gives a larger vertical scale and exposes the divergence between protocols directly. Its final pair of rings surrounds nearly coincident points from both protocols. Three makes the shrinking gain over matching clear, at the cost of tracking four intersecting responses and switching between the gain and accuracy scales. The initial third proof clipped the key and crowded the final tick labels. The repairs resolved those failures and separated the peak indicators from overlapping observations.\n\nTwo requires a vertical comparison across rows. Its short axes cannot resolve a 0.1 percentage point difference by eye. For 384 px training the standard results are 78.8% at 448 px and 78.7% at 480 px. The ring records the reported maximum. The 448 px tick is present and unlabeled on the shared axis to preserve spacing. Its value appears next to the winning sample. For the adapted 384 px configuration the best observed value, 79.0%, occurs at the last sample, so no subsequent decline is established.\n\n## Verification and limits\n\nI checked the 56 reported values, all eight matched settings and the maxima in data.json. For the 224 px configuration, standard accuracy moves from 77.0% at the match to 78.4% at 288 px. Adapted accuracy moves from 77.1% at the match to 79.0% at 384 px. The two series share the same accuracy scale and all seven sample coordinates. No paired predictions, significance tests or independent effects of the two adaptation components can be inferred from these aggregates.\n\nThe selected PDF has a 502 by 153 pt MediaBox with embedded TrueType subset GOFYPY+ArialMT as its only face. The 288 dpi PNG measures 2008 by 612 pixels. I inspected full and reduced previews. The final PNG and PDF are byte-for-byte copies of the selected proofs. No physical print or manuscript placement was available.\n\nI was familiar with the general training and evaluation resolution question. I did not independently recognize the precise source artwork or verify the underlying study. This was a design comparison using supplied data and released examples. It provides no independent reader evaluation or evidence of a causal benefit from reference retrieval.",
+      "revision": "2c7f76710aeca2d19f5fb6b781e09eee081019b4",
+      "available": 43,
+      "visual": 25,
+      "intent": {
+        "reader_task": "For each training size and protocol, compare accuracy at the matching evaluation size with the highest sampled accuracy, then follow how performance changes at smaller and larger sizes.",
+        "invariant": "Each trained configuration retains its identity as evaluation size varies. Both protocols report aggregate top-1 validation accuracy on the same seven sampled side lengths in pixels, with higher percentages better.",
+        "change": "None of the eight sampled maxima occurs at the training size. For models trained at 64, 128, 224 and 384 px, the standard maxima occur at 128, 224, 288 and 448 px. The adapted maxima occur at 128, 224, 384 and 480 px. The response to a large mismatch depends strongly on training size and protocol.",
+        "false_reading": "A sampled maximum need not be a continuous optimum. For adapted training at 384 px, there is no observation above the highest sampled point at 480 px. Aggregate differences do not establish significance, paired image outcomes or a separate causal effect of adaptation or augmentation.",
+        "evidence": "All 56 reported percentages are available. At 64 px training, standard accuracy falls from 68.2% at 128 px to 9.7% at 480 px, while adapted accuracy falls from 71.3% to 46.6%. At 384 px training, the standard maximum is 78.8% at 448 px, just 0.1 percentage point above the 480 px result.",
+        "priority": "explain",
+        "secondary": "Locate the matched and best sampled evaluation sizes separately for each protocol, including close maxima, and compare the magnitude of the loss at the sampled extremes.",
+        "unaided": "Draw four adjacent small multiples ordered by training size with common linear pixel and accuracy scales. In each, distinguish standard and adapted by stable color and marker shape at all seven observed positions, using fine line segments as guides. Mark the matched pixel coordinate with a fine vertical rule and ring each protocol's best observed point. Use one shared key and direct training-size identifiers, checking overlapping peaks at placement size."
+      },
+      "inspections": {
+        "E22": {
+          "name": "translation-probe",
+          "request": {
+            "correspondence": "A change in one measured coordinate produces a different response for each persistent object. Each fixed training size supplies two protocols observed at the same seven evaluation sizes. A composition that repeats the full response for each object could expose where the peaks move and the losses steepen.",
+            "test": "Can a reader compare both protocols within a training size, then compare 64 px and 384 px training on the same scales, without mistaking a single broad peak for a recurring pattern?"
+          },
+          "image_sha256": "fbfdbdabe6c1d4fb8c1a60647b1221f171696c9e3230e1ea108f7e5e17ae36c5"
+        },
+        "E14": {
+          "name": "selection-scope",
+          "request": {
+            "correspondence": "A trained configuration has to remain fixed over the evaluation sweep. Selecting a new best training size at every evaluation size could hide the severe loss suffered by a single configuration and would answer a competing model-selection question.",
+            "test": "Trace the 64 px trained standard configuration from its matched setting through its sampled maximum to 480 px. Reject a composition if the eye follows a succession of different winners or loses the reference setting."
+          },
+          "image_sha256": "8b63e118e4d059473583533f3d75fab81a1c4f98cfac816c7d9107f3981caf4e"
+        },
+        "E15": {
+          "name": "absolute-series",
+          "request": {
+            "correspondence": "Two protocols have separate identities even when their reported values coincide. Nearly flat responses also require readers to locate a best observed setting independently for each protocol.",
+            "test": "Can both protocols be identified at 384 and 448 px evaluation for the 384 px trained model, where they tie, and can the reader still find their different sampled maxima at 448 and 480 px?"
+          },
+          "image_sha256": "1eb7f8271940c7c99b417051307b09344ed7416eb5e7b0bbb6acc2c17c3cc1cf"
+        },
+        "E27": {
+          "name": "event-clock",
+          "request": {
+            "correspondence": "The same reported samples could admit different behavior in the unobserved gaps. The tempting inference of a precise continuous maximum exceeds what these aggregate measurements support.",
+            "test": "Can a reader distinguish all seven measured settings from any connecting guides, see the unequal pixel intervals, and recognize that there is no measured downturn beyond the adapted 384 px model's maximum at the last sample?"
+          },
+          "image_sha256": "b0ec03cb22dc98b7ac01bcc89b3eded71fe2c342288075f369e6b38d8494a5d3"
+        }
+      },
+      "options": {
+        "one": {
+          "idea": "Hold training size fixed within each plot. Compare both protocols at the dashed match, read the black and blue peak sizes below and above their rings, and follow both responses towards the sampled extremes.",
+          "cost": "The two protocols share little vertical separation near 79%. Marker centers retain the actual values, but subpoint differences and exact ties are difficult to read from height. Connecting segments serve only as guides.",
+          "style": "The locked concept uses common linear axes, regular training identifiers inside clear lower regions, a single key, black circles and blue squares. Peach rings surround the two observations together where both maxima share a size. The tick at 448 px is unnumbered to preserve spacing and its winning value is labeled locally.",
+          "sources": [],
+          "focus": [
+            0.056,
+            0.12,
+            0.996,
+            0.44
+          ],
+          "result": [
+            0.695,
+            0.231
+          ]
+        },
+        "two": {
+          "idea": "Stack the two protocols at each training size. Follow the same matched position through both rows, then compare the locations of the eight marked maxima. All seven sampled positions remain visible without assuming a path between them.",
+          "cost": "Separate rows protect coincident observations and expose shifts in peak location. The shallow vertical span reduces sensitivity to small changes in accuracy, and comparing magnitudes requires looking between the rows.",
+          "style": "E27 supplies stacked observations aligned on irregularly spaced guides. The measurements provide no intermediate states, so the model paths and event jumps are omitted. E22 contributes the common four-object sweep with the identifying detail inside a clear corner. No image examples were supplied. The shared key explains only the reference and optimum. The 448 px position has an unnumbered tick and a local label where it wins.",
+          "sources": [
+            "E27",
+            "E22"
+          ],
+          "focus": [
+            0.078,
+            0.124,
+            0.993,
+            0.652
+          ],
+          "result": [
+            0.7,
+            0.539
+          ]
+        },
+        "three": {
+          "idea": "Read the gain from the matched size to the best sampled setting in percentage points first. Inspect each fixed training configuration across the standard and adapted sweeps to see where those gains arise and where performance falls.",
+          "cost": "The extra calculation and four intersecting traces demand more attention. Close values can overlap near the upper part of the plots. Readers need the color key to relate a matched reference to the corresponding peak marker.",
+          "style": "E14 motivates separating the summary from the fixed configurations. Each gain is computed within a single training size and protocol. No switching between trained models is allowed. E15 contributes the use of distinct marker shapes sharing one measured coordinate at exact ties. A common scale replaces the differing population scales. Colored triangles across the top identify peak x positions only.",
+          "sources": [
+            "E14",
+            "E15"
+          ],
+          "focus": [
+            0.001,
+            0.12,
+            0.262,
+            0.996
+          ],
+          "result": [
+            0.0734,
+            0.203
+          ]
+        }
+      },
+      "plan": {
+        "selected": "two",
+        "first_read": "In every column, both rings lie to the right of the matched training size. The two protocols peak at the same sampled size for 64 and 128 px training. Their peaks separate for 224 px training (288 and 384 px) and 384 px training (448 and 480 px). Far above the 64 px match, the standard response drops much more sharply than the adapted response.",
+        "alternative": "One makes the large difference in the 64 px tails easiest to see. Three exposes the shrinking gain over matching, but following a particular training size through four overlapping responses is slower.",
+        "preference": "direct-paper-labels",
+        "preference_reason": "Keeping one training identifier in each column and the winning pixel value next to each ring lets the reader check all eight cases without a separate table. Two keeps the four training identifiers and all eight peak labels in its isolated view. One loses the training identifiers in that test.",
+        "tradeoff": "Separate rows remove occlusion at the two exact protocol ties for 384 px training. Their short vertical scales make tiny gains hard to judge, and the reader must compare rows for the size of a loss. The rings identify sampled winners. The 0.1 point difference between 448 and 480 px in the standard 384 px case cannot be measured reliably by eye. The last adapted point gives no evidence about larger sizes.",
+        "style_evidence": "All three rendered pages measure 502 by 153 PDF points and embed ArialMT. I inspected the 2008 by 612 previews and reduced views. The selected plot uses regular 7.5 pt ticks and peak labels, 8.5 pt axis and training labels, white backgrounds and 0.48 pt spines. Each 448 px sample retains its tick, with a local number at the winning point to avoid a collision with 480 px. The paired short rows depart from the common near-square starting point to show every observed marker separately.",
+        "history_delta": "The locked idea already had four fixed training sizes, a common scale, two marker shapes, a match rule and peak rings. E27 prompted the consequential change to two aligned rows of discrete observations for each configuration. E22 provided a concrete check on placing an identifier inside an unoccupied part of a response plot. The row of four objects, typography and shared key were already available before retrieval.",
+        "reverse": {
+          "one": {
+            "alone": "The crop keeps every dashed reference and all peak numbers. Both series rise beyond the reference in all four plots. The last two pairs have distinct peak locations. The crop omits the training numbers and much of the response at either extreme.",
+            "removed": "Training sizes, the key and several steep tails survive. The ringed samples and the top of each response disappear, leaving no way to locate the maxima.",
+            "verdict": "Strong for following a response through the full sweep. In the crop, the two rings at the right edge each enclose both symbols, so assigning different maxima depends on the label colors and positions.",
+            "answers": true
+          },
+          "two": {
+            "alone": "The four training identifiers survive together with the matched guides and all eight ringed sample sizes. The first two pairs line up vertically. The lower peaks in the final two columns move farther right. The two rows remain distinct even when values coincide.",
+            "removed": "Only the outer labels, key, bottom guides and a few low observations remain. Neither the sampled optima nor their shifts between protocols can be recovered.",
+            "verdict": "The crop gives the matched versus best comparison for all four named configurations. The full artwork supplies protocol names, units and the low extremes of the adapted sweep.",
+            "answers": true
+          },
+          "three": {
+            "alone": "All eight gains are positive, and the gap between the two gains becomes small at 384 px training. The crop cannot tell which direction to move or where the response subsequently falls.",
+            "removed": "The two fixed-configuration sweeps retain their match rules and peak markers. Their crowded upper ranges make the size of the gain harder to read.",
+            "verdict": "The gain comparison answers whether matching wins. It needs the other plots to locate the winning settings and recover the response on either side.",
+            "answers": true
+          }
+        },
+        "consulted": {
+          "E14": {
+            "decision": "reject",
+            "scope": "composition",
+            "observation": "The left plot shows one response per family, followed by views with several labeled fixed choices per family and repeated cutoffs.",
+            "principle": "A summary and fixed choices merit separate space when switching choices is itself the comparison.",
+            "where": "I tested a summary beside the fixed responses in three. The selected figure gives each fixed training size its own column.",
+            "limit": "This question asks for the best evaluation size within one trained configuration. Selecting different trained configurations at successive settings would change the question.",
+            "without": "The four fixed configurations remain independently traceable. The separate display of the gain over matching disappears."
+          },
+          "E15": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "A smaller black circle sits inside a larger blue square at the coincident final observation in each plot. The two populations have different vertical scales.",
+            "principle": "Nested markers can preserve method identity at coincident coordinates on one set of axes.",
+            "where": "The selected rows separate standard and adapted observations even at the 384 and 448 px ties for 384 px training.",
+            "limit": "Several near ties are indistinguishable from exact ties at this page height. Nested marks would also have to share space with a ring identifying just one protocol's maximum.",
+            "without": "The two separate rows retain both observations at each coordinate. The reader must move vertically to compare them."
+          },
+          "E22": {
+            "decision": "use",
+            "scope": "detail",
+            "observation": "Each of the four response plots holds a small digit inside its lower-right corner, away from both traces.",
+            "principle": "Bind a repeated object to its own observations using an unoccupied part of the plot.",
+            "where": "A regular training-size identifier sits in the clear lower region of each upper plot. Moving it toward the center keeps the 64 px tail and the 384 px low starting point visible.",
+            "limit": "The supplied results are aggregates. A digit or example photograph would imply an unsupported individual case. The common packet and the locked design already supplied the four-object arrangement.",
+            "without": "Training sizes would still be identified, but the internal placement would have less support. In this crop it keeps all four names beside the peak evidence without spending an extra header row."
+          },
+          "E27": {
+            "decision": "use",
+            "scope": "composition",
+            "observation": "Two short vertically aligned plots share the irregular report positions. Thin dashed guides line up the markers at times zero, two, seven and ten. At seven the two approaches are visibly different.",
+            "principle": "Register two sets of observations on the same irregular horizontal coordinate, with enough separation to preserve each observation at shared positions.",
+            "where": "In each training column, the upper and lower observations use matching pixel positions and the same accuracy scale. The darker dashed guide follows the training size through both rows. An individual ring marks each protocol's best sample.",
+            "limit": "No intermediate trajectory, instantaneous correction, paired image predictions or temporal mechanism is measured here. The path segments and before-and-after jumps of the source are excluded.",
+            "without": "The locked overlay would combine the markers at the 384 and 448 px ties. Separate peaks at 448 and 480 px would have to be identified on nearly coincident trajectories."
+          }
+        },
+        "scene": {
+          "lead": "E27",
+          "entry": {
+            "source": "Two tank estimates share a report schedule with unequal gaps. The same reported level can be located in both rows at the first guide.",
+            "target": "For each fixed training size, locate the same matched evaluation coordinate in the two protocol rows."
+          },
+          "operation": {
+            "source": "Move along the actual time positions and compare the approach to the same report in the two rows.",
+            "target": "Move across the seven observed pixel sizes and compare where the highest observed marker lies in each row relative to the matched guide."
+          },
+          "consequence": {
+            "source": "At hour seven, the upper estimate arrives at six and the lower estimate at two before both reach nine.",
+            "target": "Every best sample lies to the right of the match. At 224 px training, the two peaks separate to 288 and 384 px. At 384 px training they separate to 448 and 480 px."
+          },
+          "source_box": [
+            0.125,
+            0.035,
+            0.984,
+            0.859
+          ],
+          "target_box": [
+            0.078,
+            0.124,
+            0.993,
+            0.652
+          ],
+          "without_labels": "The darker guide stays at the same horizontal coordinate in each pair. All rings are to its right. The first two pairs of rings align, while the lower ring in each of the last two pairs moves farther right. Each row retains separate symbols.",
+          "secondary_home": "The full vertical scales and peripheral samples show the cost of a large mismatch. The manuscript caption can specify aggregate validation scope, the combined adapted protocol, and the limit to sampled settings. The input data retain precision for near ties."
+        }
+      }
+    },
+    "C": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "70a1610b20d9ae1d078f7875e5f59dd7e4c6ed1c899341849763d02d4ab1579a",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "95f47f38e610ba44738cf17f28aa98cd633b75fbc39362b4e4e57c5ff6457f9b",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "17d3d35900ccfea19a53f5cd341f3d1c66641ffbdba4422457f92b2a08c2487a",
+          "size": [
+            2008,
+            612
+          ],
+          "points": [
+            502.0,
+            153.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "selected_png_sha256": "9ff3fbec67ec5f9865b441ff08613e712acd4859477aa02fd2eff9501a7ba5d7",
+      "selection_note": "Three for comparing the shapes and tails. This is an editorial choice for trajectory reading. The independent model preferred A narrowly for the entire brief because the last standard winner at 448 has no label in C3. Keep B2 for looking up all eight sizes and the original for its denser standard sweep. Use captions.md with each export. C3 abandons the overlaid color identities to keep two responses from the same training size together. The open black and solid blue observations retain the scheduled x values. Pointers approach each peak from opposite sides. The four fixed panels already occurred in A and in both history arms' initial ideas.\n\nI had seen the source. Only the three pre-disclosure design contexts were separated from it. Do not interpret pointy maxima as population optima. Revision one retired the full-range overlay after nearby points began to look nested. Revision two moved one training label off its rule. See attempts/v1 and attempts/v2. PDFs embed ArialMT. Source DejaVu Sans is an observation about the authors' PDF, not a setting carried over here."
+    }
+  },
+  "reveal": {
+    "locator": "Touvron et al., arXiv:1906.06423v4 p. 6 Fig. 5, /Im8 and /Im9, paper caption removed",
+    "original_sha256": "3bb5bb83ef0a4c3b19100c2e1fb189d620831b7df62bdb64f551a93058d1e4bc"
+  },
+  "reader_order": {
+    "K": "three",
+    "L": "B",
+    "M": "source",
+    "N": "A",
+    "P": "one",
+    "R": "two",
+    "V": "B-old"
+  },
+  "initial_read_sha256": "199314618b6fff511a60bf837b26890861fca8dc3ad447a7b9fced938850cbfd",
+  "second_read_sha256": "bcf50872c5aa5b92cd9e610e92bdc57b1af6f77e0c8be177a0886c3a5b86a8d8",
+  "review": {
+    "selected": "three",
+    "choices": {
+      "one": {
+        "change": "Restore protocol panels, four train colors, matched dots, peak triangles and the source window. Use only the common Table 5 schedule.",
+        "cost": "The denser left sweep cannot be recovered. Twelve plotted samples lie below the frame. The symbols at 224 coincide."
+      },
+      "two": {
+        "change": "Replace the filled match dot with an open ring, otherwise keep C1 unchanged.",
+        "cost": "Both roles are visible at 224. Their owners are ambiguous. Nearby distinct marks can appear nested."
+      },
+      "three": {
+        "change": "Show a full response pair for each training size, mark the match on x and point to the peaks from opposite sides.",
+        "cost": "A cross-training ranking takes a scan. The penultimate measurement at 448 needs the caption. Close heights still require a table."
+      }
+    },
+    "exposure": "Coordinator read source first. Three isolated design contexts received a common anonymous problem and 56 published values. Each was frozen before C. Recognition cannot be excluded. A separate data-only reader recognized the likely paper. The image reader suspected familiarity with M.",
+    "first_read": "Locked K L M N P R V. The reader favored K for trends, L and V for peak lookup and M for the dense sweep. With the full task A narrowly led B then B-old. This is model feedback only.",
+    "scientific_check": "Four fixed series at seven common sizes per protocol. All eight sampled maxima exceed the matched size. Adapted 384 tops out at the last measurement. At 224 two series report 77.1 to one decimal. The combined treatment includes augmentation. E27 correction: 7 L and 2 L before hour-seven update to 9 L, not 6 L and 2 L.",
+    "gap_to_original": "The authors reveal ranking by training resolution near the top. Our chart prioritizes within-training declines and a restricted grid. Its sampled winners do not replace the paper's dense sweep.",
+    "writeback": "Scoped matched-peak for predeclared and best sampled settings. Retain all ties and reject ambiguous cross-series role collisions. Keep numeric provenance with any historical reading.",
+    "new_task_probe": "Same 28 synthetic errors before and after on a pressure sweep. The compact revision retains two tied minima and a boundary minimum, and uses one open diamond for both roles at 120 kPa. Missing reference evidence blocked selection. Model readers confused nm with mm without the caption.",
+    "limits": "A single task, independent model contexts with possible prior familiarity and order effects. No human preference, release evidence, general advantage or continuous optimum.",
+    "A": "One. Traces and full schedule together. Costs sloping ticks and top labels.",
+    "B-old": "Three. Location first. E15 nested symbols and E27 discrete observation boundaries only. A separate plot is needed for magnitude.",
+    "B": "Two. E27 inspired two aligned rows and E22 the local identifier. The four columns predate retrieval. Reading height differences across rows is harder. Source guides and crop do not establish a causal improvement."
+  },
+  "record_status": "recorded, no quality or transfer verdict"
+}

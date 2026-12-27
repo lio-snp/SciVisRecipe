@@ -403,5 +403,13 @@
     "parents": [],
     "reason": "Keep treatment identity stable as the intervention changes. Preserve the raw learning path if schedule or convergence is the question.",
     "artifact": "learning/cases/depth-contrast/recipe.json"
+  },
+  {
+    "ref": "matched-peak@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [{"ref": "sampled-pair@1", "kind": "adapt"}],
+    "reason": "Distinguish each series' own predeclared reference from every observed extremum on the same schedule.",
+    "artifact": "research/probe-pressure/decision.json"
   }
 ]

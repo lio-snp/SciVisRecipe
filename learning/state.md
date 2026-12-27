@@ -2,6 +2,13 @@
 
 ## Resume here
 
+- **27 December · checkpoint 25 reviewed.** The regular total remains 26. Checkpoints 5, 10, 15, 20 and 25 have been processed. None is pending. Next threshold 30. [Run and exposure](runs/2026-12-27-02.md) · [Frozen choices](cases/matched-peak/study.json) · [Pressure sweep](../research/probe-pressure/README.md).
+- Exclude Touvron et al. (1906.06423), Bau et al. (1704.05796), their variants, all tasks and treatment data in this run, and the pressure and spacing probes from future independent tests. Retain past exclusions. Both libraries opened the same four images. Neither new image was tried. No update advantage established.
+- Resume the regular rotation with separate opening, method and empirical slots. Aim for four complete cases, minimum three, and 10–14 deep readings, minimum eight. Start tracking the new three-regular-day window at the next regular session. This checkpoint adds no regular day. Prioritize missing eligibility intervals and a representation-to-behavior test. Keep semantic marker changes conditional. Inspect the rendered key, ordinary turn, nearest points and overlaps before selection.
+- The source reading misreported the upper estimate at hour 7 in the event-clock example. It was 7 L, moving to 9 L. Keep the full scale when checking a crop. The first read of a pressure axis confused nm and mm. Test adjacent units at column size. No owner verdict on these designs.
+
+### Earlier on 27 December
+
 - **27 December · 26 complete cases. Checkpoint 25 due next.** Checkpoints through 20 processed. [Run](runs/2026-12-27-01.md) · [Reading log](runs/2026-12-27-reading.md) · [Sampling](cases/site-offsets/README.md) · [Shared statistics](cases/pooled-support/README.md).
 - Use 353c9514bc8a6bd4f5c26dc59b4bf570f2e40ef5 for the old library. Compare A, B-old and B on a genuinely unseen problem before revealing C. Prefer a mechanism with a stable addressed item and competing memberships. Do not force either new visual precedent. Inspect whether it is opened, appears in any candidate, and survives selection.
 - Keep prior exclusions and add today's reading log, variants, study data and two application tasks. Keep first-page exposure distinct. Neither new synthetic application counts toward the checkpoint. Preserve the open question on empty eligibility intervals.

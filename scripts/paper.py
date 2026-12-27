@@ -44,6 +44,16 @@ def apply(cfg=None):
         **{f"legend.{k}": v for k, v in legend_options(cfg).items()},
         "savefig.dpi": cfg["dpi"],
     })
+    if "trace_scale_em" in cfg:
+        scale = cfg["trace_scale_em"]
+        em = sizes["legend"]
+        mpl.rcParams.update({
+            "lines.linewidth": scale["line"] * em,
+            "lines.marker": "None",
+            "lines.markersize": scale["marker"] * em,
+            "lines.markeredgewidth": scale["edge"] * em,
+            "legend.markerscale": 1.0,
+        })
     return cfg
 
 

@@ -3096,5 +3096,26 @@
     "artwork": "Link only. No assumed redistribution permission.",
     "font_family": "Not identified from appearance.",
     "font_size_pt": "Unverified"
+  },
+  "matched-peak": {
+    "paper": "Fixing the train-test resolution discrepancy",
+    "source": "https://arxiv.org/pdf/1906.06423v4",
+    "locator": "PDF p. 6, Fig. 5, checked against Table 5 on p. 12",
+    "pdf_page": 6,
+    "figure": 5,
+    "pdf_sha256": "feee8bc12dd3b72d155d5a0f6570ab9ac78e3f9b3f5a6fa888ead5d4a007e8e2",
+    "role": "Results",
+    "relationship": "Does each series attain its best tested response at its own predeclared setting?",
+    "composition": "Two plots share a response scale. Four training resolutions retain their colors across the unadapted and adapted evaluations.",
+    "local_detail": "Black dots locate testing at each training resolution. Red triangles locate the best tested accuracy along each trace. The table lists fewer test settings than the dense left trace.",
+    "text": "Each lower-right key distinguishes both the four training resolutions and the two marker roles. The adjacent caption identifies the evaluation protocols.",
+    "transfer": "Locate the independent reference and the observed extremum on the same trace. Keep native spacing and show all ties, including coincidence with the reference.",
+    "limit": "A pointwise winner across methods answers another question. Never infer an untested optimum, promote a boundary to an interior maximum or derive a reference from the outcomes.",
+    "viewed": "2026-12-27",
+    "evidence": "source-inspected",
+    "method": "Inspected rendered pages 6 and 12 before adapting the distinction to a synthetic pressure sweep.",
+    "artwork": "Link only. No redistribution permission assumed.",
+    "font_family": "Unverified",
+    "font_size_pt": "Unverified"
   }
 }

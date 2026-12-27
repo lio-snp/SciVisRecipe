@@ -1222,6 +1222,27 @@
       "later_evidence": null,
       "lesson": "Trace one distant reachable input and one deliberately skipped index. Distinguish observed gaps from padded taps. Verify that both inputs to the sum end at the same address.",
       "use": "check"
+    },
+    {
+      "id": "trace-mark-proportion",
+      "use": "owner",
+      "targets": [
+        "metric-profile",
+        "time-alignment"
+      ],
+      "author": "owner",
+      "revision": "2c7f767",
+      "dimension": "marks",
+      "decision": "scoped preference",
+      "source": "Author feedback during checkpoint 25, 27 December 2026. Scope is line plots with series keys.",
+      "applies": {
+        "question": "ordered"
+      },
+      "exclude": {},
+      "inherit": false,
+      "adjustment": 0,
+      "later_evidence": null,
+      "lesson": "Balance line weight, the visible extent of point symbols and legend text at final width. Avoid stacking symbols at bends. Use a single legible mark for a shared role or separate the series if identity is ambiguous. No specific numerical setting has owner approval."
     }
   ]
 }

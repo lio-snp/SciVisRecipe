@@ -1,0 +1,12 @@
+{
+  "choice": "absolute-series.sampled",
+  "why": "Use one mark per observation to compare each factory setting with that probe’s measured minimum. Keep all observed ties and use a single hollow diamond when the roles coincide. The earlier concentric symbols outweighed the legend text.",
+  "previews": {
+    "absolute-series.sampled": {
+      "path": "previews/absolute-series.sampled",
+      "observation": "At 10 °C two solid diamonds preserve the tied minima on the dashed trace. At 35 °C one hollow diamond marks both roles at 120 kPa. The small legend repeats the same shapes. The caption supplies temperatures and nm.",
+      "sha256": "ee860011905d4a02f46ceebda7b4a09d8389745e38c63c01abeb0610a7a45680",
+      "proof_sha256": "5caab6dbed7310287b1c7f4a997bc82649a570bc23cfd9448e61b0f4fa276c0e"
+    }
+  }
+}

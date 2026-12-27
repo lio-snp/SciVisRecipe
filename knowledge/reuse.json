@@ -1,5 +1,5 @@
 {
-  "policy": "cc3808f516a67c83acfc193a7e05974cdfa7e5c2c6e37fc9f4cd6d6bf74f2b97",
+  "policy": "b368b0a5302be6c9d0da777e27082d094a2a1c8fea6795d9b381958c2c8b9afe",
   "rejections": [
     "sparse-trace-scale",
     "unboxed-results",
@@ -98,8 +98,8 @@
     "absolute-series": {
       "use": "visual",
       "transfer": "Preserve paired samples and exact ties at the same operating points. Read each panel on its own scale.",
-      "avoid": "Do not compare slopes across unequal scales. Avoid claiming behavior between observations.",
-      "fingerprint": "5ccc01882d3e093f424942251c9a6f9e95a01012097f0e3633b4f3d8ab0e86e5"
+      "avoid": "Do not compare slopes across unequal scales. Avoid claiming behavior between observations. Learn the sample support. Recheck the point shape where two series meet. Stacked shapes are not a default for a new sweep.",
+      "fingerprint": "7f1de8b520c1e6a2cb7afb2144f560d88a140a81fefe9b4d687e4277e1bf4b6f"
     },
     "prediction-bands": {
       "use": "visual",
@@ -140,8 +140,8 @@
     "translation-probe": {
       "use": "visual",
       "transfer": "Compare matched response traces in one row. Nest small samples in clear corners of nearly square panels with one shared key.",
-      "avoid": "Never obscure an extremum or extend a sparse trace to imitate the aspect. A crowded placement needs reflow.",
-      "fingerprint": "e655b147fd39a61a7a2f904659207f1ee72b3dd20230c4bf0c3b3c8cd6d74928"
+      "avoid": "Never obscure an extremum or extend a sparse trace to imitate the aspect. A crowded placement needs reflow. Preserve the object sequence. Check the line, repeated point diameter and key as a set at the new width.",
+      "fingerprint": "0b75b55af3412faa346a18061f0ac99347f5f3352531ba221c2a4012100742b6"
     },
     "head-join": {
       "use": "visual",
@@ -268,6 +268,12 @@
       "transfer": "Hold a common corner and viewing angle fixed. Change the included observations on the same named axes. Use cells only for actual observations.",
       "avoid": "No decorative cells, hidden interior selections, missing observations, unequal weights or inference of numerical magnitude from color.",
       "fingerprint": "aad6eeb8faf3ed6d647aeddb582acac90c05fb483c0cbb0dca89b42261b7dcaa"
+    },
+    "matched-peak": {
+      "use": "visual",
+      "transfer": "Preserve method identity while locating each method’s independently specified reference and its own observed extrema. Use a shared response scale and one compact symbol per observation. An open diamond carries both roles when they coincide.",
+      "avoid": "Avoid nested symbols, inferred optima, hidden tied readings and markers that mask another series. Keep the protocol order with the neighboring caption.",
+      "fingerprint": "95bb458dee480ce567c281649a9571166772c72dd4fbe3bdfbb678ec4c392667"
     }
   }
 }

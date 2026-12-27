@@ -80,6 +80,8 @@ Decide separately whether the reader needs an identifier, condition, object name
 
 Identify each text owner before choosing a boundary. Compare an open treatment with the proposed group in a dense scene. Trace modules through their ports, distinguish a function from its surrounding operation and keep explanatory groups out of the computation. Check the reference’s material, visual weight, empty space and lettering against the actual location in the new drawing.
 
+For line plots, compare an ordinary segment, a turn and the tightest overlap at paper size. Match the key to the actual strokes and point sizes. Prefer a single compact symbol per observation. Resolve two meanings at one point explicitly. Reduce redundant marks before reducing label size. Check both color and grayscale. See the [pressure sweep](research/probe-pressure/README.md) for a worked example of these proportions.
+
 Leave panel headers off by default. For ordinary Cartesian comparisons use four thin spines and a lightly outlined shared legend when needed. Keep endpoints clear of the frame. For independently captioned subfigures, export separate bare assets. Let the manuscript generate letters, subcaptions and the figure caption. Keep these out of plot code and manual report overlays. When order suffices, draw only the axes, data and necessary keys and generate the caption from the actual row or column order. Add a neutral header only when the specific comparison would otherwise be ambiguous, for example in a standalone figure. Preserve axis labels, units and essential scientific annotations.
 
 ## 4. Draw and render

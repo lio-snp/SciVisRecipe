@@ -88,6 +88,12 @@ For a [worked example](../research/sensor-budget/README.md), declare `question=o
 
 The new proposal marks every observation. Request `sampled` in `reading.primary` only if that reading is essential. Otherwise compare the available alternatives first. Within-population scales can exaggerate between-population differences. Take the caption with the plot or explicitly request `reading.panel_header` for a standalone graphic. If labels collide, adjust placement or use another proposal. Avoid this treatment for aggregates, sparse eligibility, changing comparators or unknown settings. The pre-existing ratio and table options retain their own evidence requirements.
 
+### Compare each series with its own reference setting
+
+Does the factory setting give each instrument its smallest measured error? Read [the pressure sweep](../research/probe-pressure/README.md) and [the source comparison](../learning/cases/matched-peak/README.md#reading). Use the paired native schedule above. Include `reference_ids` in the input inventory, set `comparison.reading.own_best` to true and supply `comparison.reference_settings` with a named `source`, `predeclared: true` and a `values` mapping from every method ID to its own numeric setting. Keep `reference.kind` at `none` because these positions are not denominators. Each setting must appear on every schedule. Verify the independent source yourself.
+
+For `direction=lower` or `higher`, compare the recorded minimum or maximum within each method and population. Use one compact mark per observation. An open circle identifies the predeclared setting, a solid diamond identifies a best tested setting, and an open diamond represents both roles together. Include the Both key only when those roles coincide. Retain every tie on the same trace and repeat the response unit in the caption. A boundary observation supports no claim about the untested region. Missing declarations defer selection and missing scheduled observations block rendering. Separate methods if a role would mask another curve. For a best member chosen afresh at each setting, recover the pool instead.
+
 ### Separate pointwise selection from commitment
 
 Ask whether a single configuration can match the best at each budget. Inspect the [three nested comparisons](../learning/cases/selection-scope/README.md). The [courier example](../research/delivery-window/README.md) has two meaningful levels of choice. A deployment claim also needs evidence about the selection data and when the choice was locked. A test-set envelope alone cannot establish that claim.

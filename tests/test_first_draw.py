@@ -134,8 +134,10 @@ class FirstDrawing(unittest.TestCase):
         import importlib.util
         from matplotlib import rc_context
         from matplotlib.colors import to_rgba
+        from matplotlib.axes import Axes
         from matplotlib.figure import Figure
         spec = importlib.util.spec_from_file_location("shared_start", self.run_dir/"A/paper.py")
+        assert spec is not None and spec.loader is not None
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         with rc_context({"axes.spines.right": False, "axes.spines.top": False,
@@ -143,6 +145,7 @@ class FirstDrawing(unittest.TestCase):
             cfg = module.apply()
             fig = Figure()
             ax = fig.subplots()
+            assert isinstance(ax, Axes)
             try:
                 self.assertEqual(ax.xaxis.label.get_fontfamily(), [cfg["regular"]["family"]])
                 self.assertEqual(ax.xaxis.label.get_math_fontfamily(), "stix")
@@ -161,6 +164,26 @@ class FirstDrawing(unittest.TestCase):
                 self.assertFalse(ax.legend(["Trial"], frameon=False).get_frame_on())
             finally:
                 fig.clear()
+
+    def test_key_proportions_survive_external_theme(self):
+        from matplotlib import rc_context
+        from matplotlib.axes import Axes
+        from matplotlib.figure import Figure
+        from scripts import paper
+        common = json.loads((self.run_dir / "A/appearance.json").read_text())
+        with rc_context({"lines.linewidth": 4, "lines.markersize": 16, "legend.markerscale": 2}):
+            for size in (7.5, 9):
+                common["pt"]["legend"] = size
+                paper.apply(common)
+                ax = Figure().subplots()
+                assert isinstance(ax, Axes)
+                line, = ax.plot([0, 1], marker="o", label="One")
+                key = ax.legend()
+                self.assertEqual(key.texts[0].get_fontsize(), size)
+                self.assertAlmostEqual(line.get_linewidth(), .11 * size)
+                self.assertAlmostEqual(line.get_markersize(), .34 * size)
+                self.assertAlmostEqual(line.get_markeredgewidth(), .08 * size)
+                self.assertAlmostEqual(key.get_lines()[0].get_markersize(), line.get_markersize())
 
     def test_guidance_only_in_open_discovery(self):
         from scripts.discovery import browse
@@ -195,7 +218,8 @@ class FirstDrawing(unittest.TestCase):
                 Image.new("RGB",(50,40),(0,0,i)).save(c/f"options/{k}.png")
                 (c/f"options/{k}.pdf").write_bytes(
                     b"%PDF-1.4\n/MediaBox [0 0 50 40] /BaseFont /"+expected.encode()+b"\n")
-            review = dict.fromkeys("exposure first_read scientific_check gap_to_original writeback new_task_probe limits A B".split(), "fixture")
+            fields = "exposure first_read scientific_check gap_to_original writeback new_task_probe limits A B"
+            review: dict[str, object] = dict.fromkeys(fields.split(), "fixture")
             review.update(selected="two",choices={k:dict(change=k,cost="detail") for k in rehearse.OPTIONS})
             rehearse.save(c/"review.json",review)
             (c/"choice.md").write_text("test")

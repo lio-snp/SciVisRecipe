@@ -1,0 +1,1 @@
+Synthetic optical displacement errors for two probes measuring the same target. The predeclared settings are factory pressures. Read 10 °C then 35 °C. Displacement RMSE is measured in nm. The response scale is shared. Lower is better. Each series marks all its best tested settings. An open diamond marks both roles. Only symbols denote observations. Segments are guides.

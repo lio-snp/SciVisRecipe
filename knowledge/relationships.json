@@ -234,6 +234,27 @@
     }
   },
   "extensions": {
+    "matched-peak@1": {
+      "parent": "sampled-pair@1",
+      "reference": "matched-peak",
+      "locator": "Figure 5, p. 6 and Table 5, p. 12",
+      "url": "https://arxiv.org/pdf/1906.06423v4#page=6",
+      "source": "learning/cases/matched-peak/README.md#reading",
+      "requires": ["reference_ids"],
+      "lesson": "Within each series compare its predeclared setting with every best observed setting.",
+      "hold": "Fix each method's own reference before comparing its measured responses across settings.",
+      "location": "Use one symbol at each observation. An open circle marks the reference, a solid diamond the observed best and one open diamond both roles.",
+      "check": "Verify the reference against its source and all extrema against native rows, including ties, coincidences and boundaries.",
+      "omit": "Keep conditions and measurement scope in the caption. Never infer a continuous optimum or a winner across methods.",
+      "drawing": {
+        "sample_pt": 2.1,
+        "reference_pt": 3.6,
+        "diamond_pt": 3.2,
+        "both_pt": 2.75,
+        "stroke_pt": 0.75,
+        "handle_em": 1.65
+      }
+    },
     "observed-support@1": {
       "parent": "matched-bands@1",
       "reference": "deep-ensembles-support",
@@ -467,6 +488,13 @@
       "breaks": "No decorative cells, hidden interior selections, missing observations, unequal weights or inference of numerical magnitude from color.",
       "alternative": "For noncontiguous members expose the full index plane. With weights show their values separately.",
       "appearance": "One highlight for membership, fine edges for countable observations. Use compact identity names, with the explanation outside."
+    },
+    "matched-peak": {
+      "problem": "Does each series attain its best tested response at its own predeclared setting?",
+      "requires": "Two complete paired response series with numeric settings, native values, known direction and a separately predeclared observed reference per series.",
+      "breaks": "A missing reference, sample or selection rule blocks the comparison. Equal best readings need every tested location. Separate the traces when one would cover a role on the other.",
+      "alternative": "For one displacement report both values in text. For a winner chosen anew at each setting recover the full eligible pool instead.",
+      "appearance": "Keep line styles distinct. Give each observation one compact mark. Use an open circle at a predeclared setting, a solid diamond at an observed best and an open diamond when both roles coincide. Include only roles present and keep panel order in the caption."
     }
   },
   "examples": {
@@ -601,6 +629,12 @@
       "reading": "How can two estimates use equally many observations yet draw on different sources?",
       "rendered_example": "Synthetic sensor references. Thirty readings from six runs differ from thirty readings from six sensors.",
       "image": "learning/cases/pooled-support/probe/figure.png"
+    },
+    "matched-peak": {
+      "reference": "matched-peak",
+      "reading": "Does each series attain its best tested response at its own predeclared setting?",
+      "rendered_example": "Synthetic optical probes at 10 and 35 °C, in reading order. Every probe has a factory pressure. Both tied minima at the cooler temperature and the coincident roles at the warmer temperature stay visible.",
+      "image": "learning/cases/matched-peak/probe/figure.png"
     }
   }
 }

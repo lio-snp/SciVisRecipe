@@ -1,0 +1,54 @@
+{
+  "claim": "A probe's factory pressure need not minimize its displacement error over the tested pressures.",
+  "prior": "Both probes should be most precise at their respective factory settings.",
+  "gap": "Do both optical probes measure most precisely at their own factory pressure, or would the recorded errors favor running them elsewhere?",
+  "position": "experiment",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "objects": ["metric"],
+  "audience": "specialist",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "inputs": ["matched_conditions", "metric_values", "metric_units", "ordered_states", "paired_ids", "reference_ids"],
+  "comparison": {
+    "duty": "main_results",
+    "question": "ordered",
+    "subfield": "optical metrology",
+    "structure": "two probes measuring one target in a pressure chamber",
+    "variable": "absolute pressure",
+    "axis": "Chamber pressure (kPa)",
+    "facets": "Chamber temperature",
+    "metric": "Displacement RMSE",
+    "unit": "nm",
+    "direction": "lower",
+    "measure": "absolute",
+    "reference": {"kind": "none", "name": "No denominator"},
+    "pairing": "One target motion per temperature and pressure, recorded by both probes.",
+    "transform": "native",
+    "method": "Probe A",
+    "methods": ["Probe A", "Probe B"],
+    "identity": {"Probe A": "#1B76D2", "Probe B": "#000000"},
+    "eligibility": "none",
+    "uncertainty": "none",
+    "precision": 2,
+    "missing": "Require every planned reading. Do not infer values between pressures.",
+    "must": ["order", "trend", "identity", "magnitude"],
+    "reading": {
+      "first": "Find each probe's own factory setting and all tested settings yielding its smallest error.",
+      "primary": ["trajectories", "identity", "order", "absolute", "trend"],
+      "own_best": true,
+      "caption": "Synthetic optical displacement errors for two probes measuring the same target. The predeclared settings are factory pressures.",
+      "verify": "Check both factory settings against the schedule and compare all reported errors within each probe and temperature, including ties and endpoints."
+    },
+    "settings": {
+      "10 °C": [60, 75, 85, 100, 120, 145, 160],
+      "35 °C": [60, 75, 85, 100, 120, 145, 160]
+    },
+    "reference_settings": {
+      "source": "Synthetic factory specification fixed before constructing the chamber responses",
+      "predeclared": true,
+      "values": {"Probe A": 75, "Probe B": 120}
+    },
+    "width_pt": 440
+  }
+}

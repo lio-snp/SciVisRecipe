@@ -81,6 +81,18 @@ def _num(value):
     return f"{value/1000:g}k" if abs(value) >= 1000 else f"{value:g}"
 
 
+def _best_settings(plan, panel, xs):
+    """Keep all equal extrema of each series on its own observed domain."""
+    choose = {"lower": min, "higher": max}[plan["direction"]]
+    result = {}
+    for method, ref in plan["reference_settings"]["values"].items():
+        values = {x: panel[x, method][0] for x in xs}
+        best = choose(values.values())
+        result[method] = dict(reference_x=ref, reference_value=values[ref], best_value=best,
+                              best_x=[x for x in xs if values[x] == best])
+    return result
+
+
 def draw(plan, rows, spec):
     """Draw all traces, preserving values at unsupported settings as descriptive context."""
     panels, xs = _series(plan, rows)
@@ -90,6 +102,7 @@ def draw(plan, rows, spec):
     if variant not in ("overlay", "aligned", "sampled"):
         raise ValueError("Unknown series layout.")
     sampled = variant == "sampled"
+    roles = spec["drawing"].get("landmarks") if sampled else None
     replay = spec["style"] in ("auto", "legacy", "previous-auto")
     # Sampled captions already name every panel in order. Other multi-panel
     # views need a short ID to match each curve to its condition or table row.
@@ -110,7 +123,8 @@ def draw(plan, rows, spec):
     status_h = 4 * len(methods) + 5 if strip else 0
     plot_h = 108 if sampled else (86 if not split else 50 * len(methods))
     stride = plot_h + status_h + (26 if caption_only else 39)
-    legend_rows = ceil((len(methods) + 2 * qualified) / (4 if width >= 430 else 2))
+    legend_cols = (5 if roles else 4) if width >= 430 else 2
+    legend_rows = ceil((len(methods) + (3 if roles else 2 * qualified)) / legend_cols)
     header = 0 if inset else 15 * legend_rows + 6
     height = header + nrows * stride + 10
     page = Page(height, spec)
@@ -146,7 +160,22 @@ def draw(plan, rows, spec):
         page.used.update(settings=plan["settings"], ties={}, panel_order=list(panels))
         del page.used["marked_conditions"]
 
+    if roles:
+        spec["transfer"]["extension"] = plan["lesson"]["extension"]
+        page.used.update(reference_settings=plan["reference_settings"], direction=plan["direction"],
+                         by_method={})
+        symbols = {
+            "Sample": dict(marker="o", ms=roles["sample_pt"], mew=0),
+            "Predeclared": dict(marker="o", ms=roles["reference_pt"], mfc="white", mew=roles["stroke_pt"]),
+            "Best tested": dict(marker="D", ms=roles["diamond_pt"], mew=0),
+            "Both": dict(marker="D", ms=roles["both_pt"], mfc="white", mew=roles["stroke_pt"]),
+        }
+        active = set()
+
     def style(name):
+        if roles:
+            return dict(color=plan["identity"][name], ls="-" if name == methods[0] else "--",
+                        lw=drawing["line_pt"])
         if sampled:
             return dict(color=plan["identity"][name], ls="-", lw=drawing["line_pt"])
         return dict(
@@ -156,6 +185,8 @@ def draw(plan, rows, spec):
         )
 
     def point(name):
+        if roles:
+            return symbols["Sample"]
         if sampled:
             size = drawing["square_pt" if shapes[name] == "s" else "circle_pt"]
             return dict(marker=shapes[name], ms=size, mew=0)
@@ -164,7 +195,10 @@ def draw(plan, rows, spec):
     def frame(names, x, top, h, bottom, cut=None):
         ax = fig.add_axes((x / width, 1 - (top + h) / height, span / width, h / height))
         ax.set_xlim(*limits)
-        values = [panel[t, m][0] for t in xs for m in names]
+        if roles:
+            values = [value for group in panels.values() for value, _ in group.values()]
+        else:
+            values = [panel[t, m][0] for t in xs for m in names]
         low, high = min(values), max(values)
         pad = max(high - low, abs(low) * 0.06, 1e-12) * (0.18 if h < 40 else 0.105)
         ax.set_ylim(low - pad, high + pad)
@@ -240,11 +274,34 @@ def draw(plan, rows, spec):
                 square, circle = methods
                 ties = [t for t in xs if panel[t, square][0] == panel[t, circle][0]]
                 page.used["ties"][facet] = ties
+                if roles:
+                    results = _best_settings(plan, panel, xs)
+                    page.used["by_method"][facet] = results
+                    if any(t in ties for row in results.values()
+                           for t in [row["reference_x"], *row["best_x"]]):
+                        raise ValueError("Coincident method values hide a role. Separate the traces.")
                 for name in methods:
                     ax.plot(xs, [panel[t, name][0] for t in xs], **style(name))
                     visible = [t for t in xs if name == square or t not in ties]
-                    ax.plot(visible, [panel[t, name][0] for t in visible], ls="none",
-                            color=plan["identity"][name], zorder=3, **point(name))
+                    if roles:
+                        row = results[name]
+                        # Partition before painting so a combined role replaces both single marks.
+                        by_role: dict[str, list[float]] = {label: [] for label in symbols}
+                        for t in visible:
+                            ref = t == row["reference_x"]
+                            best = t in row["best_x"]
+                            label = ("Both" if best else "Predeclared") if ref else ("Best tested" if best else "Sample")
+                            by_role[label].append(t)
+                        for label, points in by_role.items():
+                            if points:
+                                active.add(label)
+                                ax.plot(points, [panel[t, name][0] for t in points], ls="none",
+                                        color=plan["identity"][name], zorder=3, **symbols[label])
+                    else:
+                        ax.plot(visible, [panel[t, name][0] for t in visible], ls="none",
+                                color=plan["identity"][name], zorder=3, **point(name))
+                if roles:
+                    continue
                 ax.plot(ties, [panel[t, circle][0] for t in ties], ls="none", marker="o",
                         color=plan["identity"][circle], ms=drawing["tie_pt"], mec="white",
                         mew=0.42, zorder=4)
@@ -284,6 +341,10 @@ def draw(plan, rows, spec):
                         )
                     )
     handles = [Line2D([], [], label=m, **style(m), **point(m)) for m in methods]
+    if roles:
+        page.used["role_key"] = [label for label in symbols if label != "Sample" and label in active]
+        handles.extend(Line2D([], [], color=ink, ls="none", label=label, **symbols[label])
+                       for label in page.used["role_key"])
     if qualified:
         for status in (True, False):
             handles.append(
@@ -310,10 +371,11 @@ def draw(plan, rows, spec):
         handles=handles,
         loc="center",
         bbox_to_anchor=position,
-        ncol=1 if inset else min(len(handles), 4 if width >= 430 else 2),
+        ncol=1 if inset else min(len(handles), legend_cols),
         prop=font("legend"),
         labelcolor=ink,
-        handlelength=2.9,
+        handlelength=roles["handle_em"] if roles else 2.9,
+        **({"handletextpad": 0.4} if roles else {}),
         labelspacing=0.62,
         columnspacing=1.5,
     )
@@ -337,5 +399,11 @@ def sampled_caption(plan, used):
     for facet in used["panel_order"]:
         tied = ", ".join(str(x) for x in used["ties"][facet])
         panels.append(f"{facet} (equal at {tied})" if tied else facet)
+    if "by_method" in used:
+        both = "An open diamond marks both roles. " if "Both" in used["role_key"] else ""
+        return (f'{plan["reading"]["caption"]} Read {" then ".join(panels)}. '
+                f'{plan["metric"]} is measured in {plan["unit"]}. The response scale is shared. '
+                f'{plan["direction"].capitalize()} is better. Each series marks all its best tested settings. '
+                f'{both}{plan["support"]}')
     return (f'{plan["reading"]["caption"]} Read {" then ".join(panels)}. '
             f'Compare within panels. Scales may differ. {plan["support"]}')

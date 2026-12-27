@@ -1,0 +1,549 @@
+{
+  "recipe": "metric-profile",
+  "profile": "empirical",
+  "layout": "controlled_contrast",
+  "publication": "double",
+  "style": "academic-default",
+  "width_pt": 440,
+  "dpi": 300,
+  "typography": "academic",
+  "palette": "academic",
+  "marks": "academic",
+  "text": "local",
+  "mathtext": "stix",
+  "roles": {
+    "panel_label": {
+      "size_pt": 10,
+      "weight": 700,
+      "family": "Arial",
+      "postscript": "Arial-BoldMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "panel_title": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "axis_label": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "tick": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "legend": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "module": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "annotation": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "formula": {
+      "size_pt": 10.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "symbol": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 7.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    }
+  },
+  "colors": {
+    "ink": "#000000",
+    "slate": "#68737D",
+    "anchor": "#483E8C",
+    "focal": "#DC8969",
+    "warm_sand": "#DC8969",
+    "jade": "#1B76D2",
+    "blue": "#1B76D2",
+    "violet": "#806FA3",
+    "grid": "#D9DDE0",
+    "paper": "#FFFFFF",
+    "white": "#FFFFFF",
+    "black": "#000000",
+    "primary": "#483E8C",
+    "auxiliary": "#1B76D2",
+    "accent": "#DC8969"
+  },
+  "entities": {},
+  "strokes": {
+    "primary": {
+      "width_pt": 1.25,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "reference": {
+      "width_pt": 1,
+      "dash_pt": [
+        4,
+        2
+      ],
+      "color": "slate"
+    },
+    "boundary": {
+      "width_pt": 0.7,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "extension": {
+      "width_pt": 1.1,
+      "dash_pt": [
+        3,
+        2
+      ],
+      "color": "focal"
+    },
+    "axis": {
+      "width_pt": 0.75,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "leader": {
+      "width_pt": 0.65,
+      "dash_pt": [],
+      "color": "slate"
+    },
+    "inset": {
+      "width_pt": 0.7,
+      "dash_pt": [
+        2.5,
+        2
+      ],
+      "color": "slate"
+    },
+    "loss": {
+      "width_pt": 0.9,
+      "dash_pt": [
+        4,
+        1.5,
+        1,
+        1.5
+      ],
+      "color": "blue"
+    },
+    "grid": {
+      "width_pt": 0.45,
+      "dash_pt": [],
+      "color": "grid"
+    },
+    "transform": {
+      "width_pt": 0.75,
+      "color": "ink",
+      "dash_pt": []
+    }
+  },
+  "fills": {
+    "base": {
+      "color": "jade",
+      "opacity": 0.13,
+      "stroke": "boundary"
+    },
+    "added_region": {
+      "color": "warm_sand",
+      "opacity": 0.38,
+      "stroke": "extension"
+    },
+    "context": {
+      "color": "paper",
+      "opacity": 1,
+      "stroke": "leader"
+    },
+    "observed_sample": {
+      "color": null,
+      "opacity": 1,
+      "stroke": null
+    }
+  },
+  "connectors": {
+    "axis": {
+      "stroke": "axis",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "positive coordinate direction"
+    },
+    "vector": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "geometric displacement"
+    },
+    "transform": {
+      "stroke": "transform",
+      "head": "filled",
+      "length_pt": 4,
+      "width_pt": 3.2,
+      "meaning": "input to output"
+    },
+    "dependency": {
+      "stroke": "reference",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "conditioning input to consumer"
+    },
+    "supervision": {
+      "stroke": "loss",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "target to loss"
+    },
+    "projection": {
+      "stroke": "leader",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 3,
+      "meaning": "map to labeled space or axis"
+    },
+    "correspondence": {
+      "stroke": "leader",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "same instance in linked views"
+    },
+    "magnification": {
+      "stroke": "inset",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "source extent to inset edge"
+    }
+  },
+  "plot_frames": {
+    "axis_pt": 0.48,
+    "legend_edge": "grid",
+    "legend_pad_em": 0.28
+  },
+  "states": {
+    "covered": {
+      "face": "entity",
+      "edge_pt": 0.45
+    },
+    "missed": {
+      "face": "white",
+      "edge_pt": 0.95
+    },
+    "active": {
+      "face": "entity",
+      "edge_pt": 0.8
+    },
+    "frozen": {
+      "face": "white",
+      "edge_pt": 0.8
+    },
+    "uncertain": {
+      "face": "white",
+      "edge_pt": 0.8,
+      "overlay": "x"
+    }
+  },
+  "selected": {
+    "shape": "ring",
+    "size_pt": 8,
+    "edge": "ink",
+    "edge_pt": 0.8,
+    "face": null
+  },
+  "importance": {
+    "primary": "ink",
+    "secondary": "slate",
+    "guide": "grid"
+  },
+  "scales": {
+    "sequential": "viridis",
+    "diverging": "RdBu_r",
+    "normalized_intensity": "gray",
+    "natural_image": "preserve source channels"
+  },
+  "evidence": "synthetic",
+  "visual_lesson": "sampled-pair@1",
+  "drawing": {
+    "line_pt": 0.82,
+    "square_pt": 4.2,
+    "circle_pt": 3.25,
+    "tie_pt": 2.35,
+    "landmarks": {
+      "sample_pt": 2.1,
+      "reference_pt": 3.6,
+      "diamond_pt": 3.2,
+      "both_pt": 2.75,
+      "stroke_pt": 0.75,
+      "handle_em": 1.65
+    }
+  },
+  "identities": {
+    "Probe A": "#1B76D2",
+    "Probe B": "#000000"
+  },
+  "transfer": {
+    "reference": "selectivenet-f2",
+    "locator": "Fig. 2 (a,b), PDF p. 7",
+    "url": "https://proceedings.mlr.press/v97/geifman19a/geifman19a.pdf",
+    "hold": "Within each population match the input cohort, setting and metric definition. The methods can act on different subsets. Fix each method's own reference before comparing its measured responses across settings.",
+    "vary": "Change the operating setting. Allow populations to have different measured domains.",
+    "omit": "Keep conditions and measurement scope in the caption. Never infer a continuous optimum or a winner across methods.",
+    "location": "Use one symbol at each observation. An open circle marks the reference, a solid diamond the observed best and one open diamond both roles.",
+    "extension": {
+      "parent": "sampled-pair@1",
+      "reference": "matched-peak",
+      "locator": "Figure 5, p. 6 and Table 5, p. 12",
+      "url": "https://arxiv.org/pdf/1906.06423v4#page=6",
+      "source": "learning/cases/matched-peak/README.md#reading",
+      "requires": [
+        "reference_ids"
+      ],
+      "lesson": "Within each series compare its predeclared setting with every best observed setting.",
+      "hold": "Fix each method's own reference before comparing its measured responses across settings.",
+      "location": "Use one symbol at each observation. An open circle marks the reference, a solid diamond the observed best and one open diamond both roles.",
+      "check": "Verify the reference against its source and all extrema against native rows, including ties, coincidences and boundaries.",
+      "omit": "Keep conditions and measurement scope in the caption. Never infer a continuous optimum or a winner across methods.",
+      "drawing": {
+        "sample_pt": 2.1,
+        "reference_pt": 3.6,
+        "diamond_pt": 3.2,
+        "both_pt": 2.75,
+        "stroke_pt": 0.75,
+        "handle_em": 1.65
+      },
+      "version": "matched-peak@1"
+    }
+  },
+  "review_checks": [
+    "Check every tick against measured x. Verify apparent ties from the underlying pairs. Name unplotted exceptions and avoid comparing pixel gaps across local scales. Verify the reference against its source and all extrema against native rows, including ties, coincidences and boundaries."
+  ],
+  "option": "absolute-series.sampled",
+  "height_pt": 165.0,
+  "used": {
+    "roles": [
+      {
+        "role": "axis_label",
+        "color": "ink"
+      }
+    ],
+    "connectors": [],
+    "markers": [],
+    "line_overrides": [],
+    "method_order": [
+      "Probe A",
+      "Probe B"
+    ],
+    "variant": "sampled",
+    "breaks": [],
+    "panel_order": [
+      "10 \u00b0C",
+      "35 \u00b0C"
+    ],
+    "settings": {
+      "10 \u00b0C": [
+        60,
+        75,
+        85,
+        100,
+        120,
+        145,
+        160
+      ],
+      "35 \u00b0C": [
+        60,
+        75,
+        85,
+        100,
+        120,
+        145,
+        160
+      ]
+    },
+    "ties": {
+      "10 \u00b0C": [],
+      "35 \u00b0C": []
+    },
+    "reference_settings": {
+      "source": "Synthetic factory specification fixed before constructing the chamber responses",
+      "predeclared": true,
+      "values": {
+        "Probe A": 75,
+        "Probe B": 120
+      }
+    },
+    "direction": "lower",
+    "by_method": {
+      "10 \u00b0C": {
+        "Probe A": {
+          "reference_x": 75,
+          "reference_value": 3.4,
+          "best_value": 1.5,
+          "best_x": [
+            100
+          ]
+        },
+        "Probe B": {
+          "reference_x": 120,
+          "reference_value": 2.85,
+          "best_value": 2.25,
+          "best_x": [
+            145,
+            160
+          ]
+        }
+      },
+      "35 \u00b0C": {
+        "Probe A": {
+          "reference_x": 75,
+          "reference_value": 4.7,
+          "best_value": 2.0,
+          "best_x": [
+            160
+          ]
+        },
+        "Probe B": {
+          "reference_x": 120,
+          "reference_value": 1.45,
+          "best_value": 1.45,
+          "best_x": [
+            120
+          ]
+        }
+      }
+    },
+    "role_key": [
+      "Predeclared",
+      "Best tested",
+      "Both"
+    ],
+    "min_text_pt": 7.5,
+    "source_sha256": "0d4b3caaa16a16ba32db68530ff35f69124eda5b4b8742c2e95c364416086cc0",
+    "mark": "absolute-series"
+  },
+  "export": {
+    "pdf_faces": [
+      "ArialMT"
+    ],
+    "svg_outlines": [
+      "ArialMT"
+    ]
+  }
+}

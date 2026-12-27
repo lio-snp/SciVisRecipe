@@ -121,6 +121,10 @@ def required(c):
             raise ValueError("Set reading.panel_header to true or false.")
         if not isinstance(r.get("observed_support", False), bool):
             raise ValueError("Set reading.observed_support to true or false.")
+        if not isinstance(r.get("own_best", False), bool):
+            raise ValueError("Set reading.own_best to true or false.")
+        if r.get("own_best"):
+            needs.add("own_best")
         if r.get("observed_support"):
             needs.add("observed_support")
         for channel in ("primary", "local", "table"):
@@ -208,6 +212,23 @@ def valid_settings(settings):
         and all(a < b for a, b in zip(xs, xs[1:]))
         for facet, xs in settings.items()
     )
+
+
+def reference_issues(c, methods, settings):
+    """Each predeclared setting belongs to a method, independent of its measured response."""
+    ref = c.get("reference_settings")
+    if (not isinstance(ref, dict) or ref.get("predeclared") is not True
+            or not isinstance(ref.get("source"), str)
+            or ref["source"].strip().casefold() in {"", "unknown", "none", "n/a"}):
+        return ["Provide predeclared settings and their independent source."]
+    values = ref.get("values")
+    if (not isinstance(values, dict) or set(values) != set(methods)
+            or any(type(x) not in (float, int) or not isfinite(x)
+                   or any(x not in grid for grid in settings.values()) for x in values.values())):
+        return ["Supply one measured reference setting per method in every population."]
+    if c["direction"] not in ("higher", "lower"):
+        return ["State whether higher or lower values are better within each method."]
+    return []
 
 
 def event_issues(c):
@@ -306,6 +327,9 @@ def allocate(c, mark, variant, view, shown, needed, issues):
                         or c["uncertainty"] != "none" or c["pairing"] == "none"
                         or c["question"] != "ordered" or c.get("annotations")):
                     issues.append("Use two matched native series without a filter or reference.")
+                if "own_best" in needed:
+                    issues.extend(reference_issues(c, methods, settings))
+                    shown.add("own_best")
                 shown.update(local)
             elif len({tuple(xs) for xs in settings.values()}) > 1:
                 issues.append("This arrangement needs the same settings in every population.")
@@ -548,21 +572,29 @@ def decide(task, candidates, blocked, use_feedback):
             lesson = studies.get(version)
             if lesson and mark not in reviewed:
                 faults.append("Review the changed lesson before using its rendering settings")
-            if lesson and mark == "prediction-bands" and "observed_support" in needed:
-                key = "observed-support@1"
+            observed = mark == "prediction-bands" and "observed_support" in needed
+            own_best = mark == "absolute-series" and variant == "sampled" and "own_best" in needed
+            if lesson and (observed or own_best):
+                key = "matched-peak@1" if own_best else "observed-support@1"
                 ext = load("relationships")["extensions"][key]
                 if ext["parent"] != version:
-                    faults.append("Incompatible support extension.")
+                    faults.append("Incompatible lesson extension.")
                 lesson = dict(
                     lesson, extension=dict(ext, version=key),
                     references=[*lesson["references"], ext["reference"]],
                     inputs=sorted(set(lesson["inputs"]) | set(ext["requires"])),
                     requires=[*lesson.get("requires", []), *ext["requires"]],
-                    readings=[*lesson["readings"], "observed_support"],
+                    readings=[*lesson["readings"], "own_best" if own_best else "observed_support"],
                     hold=lesson["hold"] + " " + ext["hold"],
                     check=lesson["check"] + " " + ext["check"],
                     drawing=dict(lesson["drawing"], landmarks=ext["drawing"]),
                 )
+                if own_best:
+                    if reviewed.get(ext["reference"], {}).get("reuse", {}).get("use") != "visual":
+                        faults.append("Review the reference and best-setting marks before use.")
+                    lesson.update(lesson=ext["lesson"], location=ext["location"], omit=ext["omit"])
+                    view = dict(view, first=ext["lesson"],
+                                compress="Share the response scale and one key for method and marker roles.")
             extra = set(lesson.get("requires", [])) if lesson else set()
             missing_here = sorted(set(missing) | (extra - set(task["inputs"])))
             if (version or row.get("uncertainty_kind") == "prediction") and (
