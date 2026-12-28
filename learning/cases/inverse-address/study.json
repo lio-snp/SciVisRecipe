@@ -1,0 +1,414 @@
+{
+  "baseline": "26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3",
+  "data_sha256": "d5f6cab041429ba55290de97f26f0bbaa1ffadb63c70dc1e0e12e72013ad48a1",
+  "first_read_sha256": "69e0c58b4d49c740936132080651bef9d901c3022ee962f76469ed41830a3ae5",
+  "second_read_sha256": "511b97deeef03c13dc09ce3fcee7b6de67f9bdc8fe37a8ab0c2ea10fc558c1e3",
+  "anonymous_order": {
+    "J": "B",
+    "K": "Source",
+    "L": "C3",
+    "M": "A",
+    "N": "C2",
+    "P": "C1"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "A for the marked address, B for module order. The paper best distinguishes the whole component. Recognition of the layout is possible.",
+    "scientific_check": "For output g=(0.24,0.48), input p=(0.2108,0.2016) gives about 0.94476. Checked all 2601 samples to 0.000009.",
+    "gap_to_original": "The source splits values from addresses and encloses one replaceable module. B separates lattices but not their relation to the actual stroke. C3 sacrifices the outer module boundary for a traceable read.",
+    "writeback": "Follow one output site back to a source address. Carry the original value path independently to the sampler and show the result.",
+    "new_task_probe": "An integer detector shift of (5,-3) sends output (11,10) to input (6,13), returning 65.55. No interpolation in this use. Withhold without the shift.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A2 ties a particular address to both images. A backward arrow risks suggesting value feedback.",
+    "B": "The unaided design superimposed grids on both images and traced a single address backwards. The E01 crop trial made the four neighbors explicit, but its close view left the complete map implicit. The E07 reasoning suggested keeping one index visible in two independent frames. The resulting separate grids expose global scale and rotation and reserve the lower route for U.",
+    "selected": "three",
+    "choices": {
+      "one": {
+        "change": "Use narrow tensor faces and a thin value path",
+        "cost": "The glyph nearly disappears"
+      },
+      "two": {
+        "change": "Widen the displayed face",
+        "cost": "The raster shape changes"
+      },
+      "three": {
+        "change": "Show two grids plus one corresponding read",
+        "cost": "Weaken the module silhouette"
+      }
+    }
+  },
+  "history": {
+    "E07": {
+      "name": "cycle-fold",
+      "mode": "logic"
+    },
+    "E08": {
+      "name": "crop-join",
+      "mode": "logic"
+    },
+    "E01": {
+      "name": "sample-first",
+      "mode": "visual"
+    },
+    "E10": {
+      "name": "causal-path",
+      "mode": "logic"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "Trace one location of the fixed output grid through a predicted affine map to a read address in U, then follow the sampled value back to its location in V.",
+    "invariant": "The output lattice stays regular. U supplies both the input to the localization network and the original feature values used by the sampler.",
+    "change": "Six parameters predicted from U rotate, contract and translate the query lattice in input coordinates. Bilinear interpolation at those addresses yields a larger, upright, centered F in V.",
+    "false_reading": "A supplied pose pushes input pixels forward into the output, or the localization network generates the output intensities itself.",
+    "evidence": "Use the supplied 51 by 51 synthetic U and V at a shared intensity scale. At the center of G, the given affine matrix predicts (0.23, -0.18) in U. The corresponding output value is 0.80236. This is an illustrative prediction with zero padding.",
+    "priority": "explain",
+    "secondary": "Show both the orientation and extent of the transformed query grid. Distinguish interpolation at a fractional input location from returning the value of the nearest input pixel.",
+    "unaided": "Place the tilted F in U at left and the aligned F in V at right at equal magnification. Overlay a sparse rotated lattice on U and a matching regular lattice G on V. Across the gap, show the localization network predicting theta from U, with an address arrow pointing from G back to the rotated lattice. Below, a separate rightward path takes the original U through a bilinear sampler into V. Match a marked central query to its off-center input address and enlarge its four input neighbors at the sampler."
+  },
+  "requested": {
+    "E07": {
+      "correspondence": "An output index retains its identity as the coordinate system changes. The same mark can bind a regular grid location to a rotated and translated address in U.",
+      "test": "Can I follow one index across both lattices without guessing that the feature itself moves along the address arrow? Check whether correspondence survives the change in scale as well as orientation."
+    },
+    "E08": {
+      "correspondence": "The same U provides evidence to the localization network and supplies original values at the sampler. The two branches must remain distinguishable at their meeting point.",
+      "test": "Trace both paths from U. At the join, can a reader tell which branch controls the lookup and which branch supplies the feature values, without implying a residual addition?"
+    },
+    "E01": {
+      "correspondence": "A selected landmark ties a sampling operation to the local appearance. Here a fractional location in U selects four nearby values for a single output.",
+      "test": "Does a close view of the landmark reveal the position of the query relative to its actual neighbors? Drop the inset if that relation is already legible in the input scene."
+    },
+    "E10": {
+      "correspondence": "This is a near miss. Four source neighbors can contribute to one output, but the central query and its read address generally differ.",
+      "test": "Try tracking the center of G. Reject any same-position shortcut that implies a copy of the center of U or hides the predicted displacement to (0.23, -0.18)."
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Lay the fixed output grid over V and its transformed footprint over U. The middle arrows carry a marked output query back to its input address. A lower path brings the original values through a bilinear sampler to the aligned F.",
+      "cost": "The grids occupy some of the letters. A reader needs to distinguish the blue lattice over V from the values underneath it. The four-neighbor enlargement is compact.",
+      "style": "Arial labels and STIX math on white, narrow black operation borders and arrows. Blue identifies the lattice, peach follows the central query and purple encodes the same feature intensity scale at both ends.",
+      "sources": [],
+      "focus": [
+        0.315,
+        0.236,
+        0.991,
+        0.914
+      ],
+      "result": [
+        0.84667,
+        0.46721
+      ]
+    },
+    "two": {
+      "idea": "Use a magnified source landmark to show exactly where the predicted address falls among four original pixel centers. Follow the sampled value to the marked query in the upright output.",
+      "cost": "The local support can be inspected directly, but the full rotated input footprint is implicit. The enlarged neighborhood uses space that could otherwise show the global map.",
+      "style": "E01 supplies the outlined landmark, dashed magnification guides and circular crop geometry. The four values are the supplied source pixels. Black arrows denote operations. The reference's bold tags, repeated crop comparison and score column are omitted.",
+      "sources": [
+        "E01",
+        "E10"
+      ],
+      "focus": [
+        0.293,
+        0.195,
+        0.992,
+        0.87
+      ],
+      "result": [
+        0.845,
+        0.5123
+      ]
+    },
+    "three": {
+      "idea": "Give G and its transformed addresses separate coordinate frames at equal scale. One marked index survives the coordinate change. U drives the network and supplies the values directly at a distinct sampler input.",
+      "cost": "Readers match the colored point between separated grids and the feature images. The local four-pixel interpolation rule is named but its neighborhood is omitted.",
+      "style": "Use only the correspondence logic of E07 and the separate-operand logic of E08. Thin blue lines show sample positions, a peach mark traces one query and black borders indicate frame extents. Both F images remain clear of grid lines.",
+      "sources": [
+        "E07",
+        "E08"
+      ],
+      "focus": [
+        0.28,
+        0.243,
+        0.991,
+        0.957
+      ],
+      "result": [
+        0.86333,
+        0.5
+      ]
+    }
+  },
+  "locked_plan": {
+    "selected": "three",
+    "first_read": "The regular output grid is addressed first. Its center maps to an off-center point in a smaller rotated grid in input coordinates. Those addresses enter the top of the bilinear sampler, original values enter from the left, and the highlighted value appears at the center of the upright F.",
+    "alternative": "One is the closest alternative. Overlaying the mapped grid on the source directly registers the F with its read footprint, but the return arrow from the output image can look like feedback from values in V. Two gives the clearest view of four neighboring samples at a fractional address.",
+    "preference": "direct-paper-labels",
+    "preference_reason": "Short labels on the grids and the value path separate what is sampled from where to sample. The two actual operations have compact boundaries. Extra section titles would displace the grid pair at the required width.",
+    "tradeoff": "A reader must match the peach point between the coordinate frames and their corresponding images. The chosen view sacrifices the enlarged four-pixel detail to make the transformation of the complete grid, the separate source-value path and the aligned result visible at once.",
+    "style_evidence": "The 300 by 122 point PDFs embed ArialMT and STIXGeneral faces. All 1200 by 488 PNGs and 400 by 163 placement previews were inspected. The second repair moved the network arrow clear of theta and placed the central mark on an actual grid intersection. Blue identifies query geometry and purple encodes the same intensity range across U and V. These appearance settings came from the shared author defaults.",
+    "history_delta": "The unaided design superimposed grids on both images and traced a single address backwards. The E01 crop trial made the four neighbors explicit, but its close view left the complete map implicit. The E07 reasoning suggested keeping one index visible in two independent frames. The resulting separate grids expose global scale and rotation and reserve the lower route for U.",
+    "reverse": {
+      "one": {
+        "alone": "The marked g in the upright F sends an address through the affine formula. A four-neighbor sampler accepts U and returns V. The location of p in the full source frame is outside this crop.",
+        "removed": "The tilted F, its rotated read footprint and the localization network remain. No link shows how the output location determines the read or how a value returns.",
+        "answers": true,
+        "verdict": "The local read and return can be followed. Separating G from the completed V makes the direction easier to interpret."
+      },
+      "two": {
+        "alone": "The output location feeds the affine formula. Its result p is visibly between four source pixel centers in a magnified patch. Sampling points back to the upright F.",
+        "removed": "A small square and dashed guides remain on the tilted input. Neither the fractional location nor the resulting feature can be seen.",
+        "answers": true,
+        "verdict": "Convincing for a single interpolated pixel. The local crop leaves the rotation and contraction of the entire sampling grid implicit."
+      },
+      "three": {
+        "alone": "A marked point in the fixed square grid moves to an offset location in a smaller tilted grid. This grid and the incoming values from U meet at distinct sampler ports. The result is marked in the upright F.",
+        "removed": "The tilted input feeds a localization network that predicts a two by three array. The transformation of G, its use at the sampler and the resulting alignment disappear together.",
+        "answers": true,
+        "verdict": "The isolated region keeps the complete coordinate change, two sampler inputs and the consequence together. The surrounding image and network show what supplied the values and predicted the transform."
+      }
+    },
+    "consulted": {
+      "E01": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The visible image outlines a patch at a cup rim, links it with two dashed guides to a circular enlargement and registers two displacements at the same center.",
+        "principle": "Use a magnified landmark to expose the relation between a query and the nearby sampled material.",
+        "where": "Two tested this arrangement with a real patch from U and four source centers. The selected design uses the available width for complete coordinate frames.",
+        "limit": "The circular crop makes a single read visible while hiding the common orientation and scale of the other addresses. Its shifts and score column do not apply.",
+        "without": "Without the enlargement the exact four-pixel neighborhood is less apparent, but the full address map and feature change can be followed in three."
+      },
+      "E07": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record calls for one indexed item to remain identifiable under a change of coordinates. It supplied no artwork for inspection.",
+        "principle": "Preserve the identity of a central query at its actual coordinates in each frame.",
+        "where": "The peach disk is at the center of G, at the transformed point (0.23, -0.18) in the input frame and U, and at the center of V. Sparse grid lines include the marked index.",
+        "limit": "Only the indexed correspondence transfers. There is no periodic record or claim about temporal neighbors here.",
+        "without": "With the four matching marks removed, the lattice rotation remains visible but the source address of the central output is no longer directly identifiable."
+      },
+      "E08": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record concerns channel concatenation after a crop and requires distinguishable operands to survive a join. No artwork was provided.",
+        "principle": "Verify what a join actually preserves before carrying identities through it.",
+        "where": "At the sampler, U provides values and the grid provides coordinates. The selected diagram ends both paths at the sampler without a concatenated channel representation.",
+        "limit": "Bilinear interpolation combines nearby values into one value. The global affine prediction has no separate spatial channel to preserve.",
+        "without": "Dropping the proposed concatenation correspondence preserves the meaning of both input paths and avoids suggesting that coordinates appear as channels in V."
+      },
+      "E10": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record asks for backward reachability and a same-address return of an unchanged item. It supplied no inspectable artwork.",
+        "principle": "Check the actual contributors to a given output before depicting a direct identity edge.",
+        "where": "Two tested a local interpolation neighborhood. Three retains a central output index with a displaced input read and no identity shortcut.",
+        "limit": "The output center reads from an off-center fractional input location. It does not copy an input at the same address.",
+        "without": "Excluding the unchanged-item shortcut keeps the address displacement clear. Individual neighbor weights are left to the caption or method text."
+      }
+    },
+    "scene": null,
+    "no_scene_reason": "The only visual composition available, E01, is built around a magnified landmark. Two showed why it works for local interpolation, but it replaces the full transformed lattice needed for this overview. The selected layout is independently drawn. E07 contributes only the logic of tracking one indexed location."
+  },
+  "proofs": {
+    "A": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "6bbda52fa891d56198f7a17c86b4d07dcd193d26abacc9a48fa0a4167938afe6",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "ce199f333b815c037141e01862bd127af009cc32c0ceb42c46cd3a90c1a61b9d",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "43b29eb6f57cc30ddcb35028de60ce55178c2c1558889ec0089ad254067bf0ff",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "png": "97c8911c05a29c0c1b3a8dde21ce117c1169f720f81d73d770af818da1e7702b",
+      "pdf": "e3e01379a53048222b2798d61bda98007320aaf122b334b134dd3ffe6097a520"
+    },
+    "B": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "d7aefb24262bf39990483bb744de82ed1a8037fc2c662ec955fe0f57834eb00d",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "33fd857d0d93a9c8849b33406ef183c326cd0057377a68f89cce2e0dc7276aee",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "fee5b8fa6658eb5abd5ca799b13803b2bb968d5c00f2a56b9928b93e03542004",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "png": "6eeedef9ee0df4d24bb97c5642de5da7c653b06cfd3daaf0825dd35b2713baf3",
+      "pdf": "2f3a8a66095149064d5e0c6f2602bbf529eb28f2912255a81a3f38c2d3ce025f"
+    },
+    "C": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "32c4c2b365779ebf0aae527f9f9efe3eafe01b366b7a796efe524652a3324030",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular",
+            "STIXNonUnicode-Italic"
+          ]
+        },
+        "two": {
+          "pixels": "25705dfa79f2060a011db53e194b765d1fb2fe29f20f7d5022f7d1dae57cab3c",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular",
+            "STIXNonUnicode-Italic"
+          ]
+        },
+        "three": {
+          "pixels": "a3845fe51daa5e516d35a26082d587357538aa4cafddac3f28728a40dfc57001",
+          "size": [
+            1200,
+            488
+          ],
+          "points": [
+            300.0,
+            122.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular",
+            "STIXNonUnicode-Italic"
+          ]
+        }
+      },
+      "png": "b8e02689809fb44f83144ac352ffc745b63b79a2541ff1d5a6b8a7b6b3430d75",
+      "pdf": "28ca08160f94d739d1c7896cd22db0549ba28f2fa7b268a448b922f5d554345a"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Which detector pixel provides a particular registered read?",
+        "pool_size": 48,
+        "inspected": [
+          "inverse-address",
+          "cycle-fold"
+        ],
+        "use": {
+          "inverse-address": "visual",
+          "cycle-fold": "logic"
+        },
+        "source_note": "inverse-address"
+      },
+      {
+        "question": "After an image shift, where did the intensity under my cursor come from?",
+        "pool_size": 48,
+        "inspected": [
+          "inverse-address",
+          "cycle-fold"
+        ],
+        "use": {
+          "inverse-address": "visual",
+          "cycle-fold": "logic"
+        },
+        "source_note": "inverse-address"
+      }
+    ],
+    "decision": "Index tracking helps, but a periodic fold does not supply a detector offset.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  }
+}

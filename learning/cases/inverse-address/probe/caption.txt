@@ -1,0 +1,1 @@
+The synthetic detector image U (left) moves by (5, -3) pixels to give V (right). The output address q selects p by subtracting the shift. Both rings mark the same intensity (65.55 units). Coordinates start at zero at lower left. White regions have no source pixel.

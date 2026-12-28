@@ -411,5 +411,18 @@
     "parents": [{"ref": "sampled-pair@1", "kind": "adapt"}],
     "reason": "Distinguish each series' own predeclared reference from every observed extremum on the same schedule.",
     "artifact": "research/probe-pressure/decision.json"
+  },
+  {
+    "ref": "paired-error@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "sampled-pair@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Keep observation times registered across fitting and held-out responses. Reserve markers for a distinct point role and preserve the late horizon.",
+    "artifact": "research/paired-error/decision.json"
   }
 ]

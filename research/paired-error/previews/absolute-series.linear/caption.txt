@@ -1,0 +1,1 @@
+Synthetic suspended sediment concentration errors for the same inversion on two meshes. Reserved stations never enter the fit. Segments connect saved iterations. Top to bottom, held-out and fitting samples. The iteration axis is linear.

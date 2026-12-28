@@ -69,6 +69,34 @@
           "full_support"
         ]
       },
+      "checkpoints": {
+        "lesson": "sampled-pair@1",
+        "extension": "paired-error@1",
+        "first": "Track each condition across both sample groups at matching positions on a logarithmic iteration axis.",
+        "loss": "Late iterations are compressed. Read exact durations from the saved states.",
+        "support": "Top to bottom, held-out and fitting samples. The iteration axis is logarithmic.",
+        "compress": "Share one condition key, response range and bottom iteration labels.",
+        "local": ["held_out", "fitting"]
+      },
+      "linear": {
+        "lesson": "sampled-pair@1",
+        "extension": "paired-error@1",
+        "first": "Compare the duration of error changes across the two sample groups in solver iterations.",
+        "loss": "Early turns crowd together when late checkpoints are far apart.",
+        "support": "Top to bottom, held-out and fitting samples. The iteration axis is linear.",
+        "compress": "Use the same linear iteration axis on both rows. Check for compressed early turns.",
+        "local": ["held_out", "fitting"]
+      },
+      "by-condition": {
+        "lesson": "sampled-pair@1",
+        "extension": "paired-error@1",
+        "first": "Within each condition follow the separation between held-out and fitting responses.",
+        "location": "Use one condition per row. A shared key identifies held-out errors by a solid line and fitting errors by a dashed line.",
+        "loss": "Comparing conditions on the same sample group requires looking across rows.",
+        "support": "One condition per row. The iteration axis is logarithmic.",
+        "compress": "Use a single line-style key to distinguish sample groups on both rows.",
+        "local": ["held_out", "fitting"]
+      },
       "sampled": {
         "lesson": "sampled-pair@1",
         "first": "Compare the two values at each measured setting, then follow each method across settings.",

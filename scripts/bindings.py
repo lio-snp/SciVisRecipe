@@ -400,6 +400,117 @@ def pooled_support(data):
     return dict(axes=axes, shape=shape, groups=selected)
 
 
+def signature_sources(data):
+    classes, query, matrix = data["classes"], data["query"], data["calibration"]
+    if (len(classes) != 3 or len(matrix) != 2 or data["metric"] != "euclidean"
+            or data["bands"] != ["Red", "NIR"] or data["unit"] != "%"):
+        raise ValueError("Supply three soil types, a two-band calibration and a common percentage scale.")
+    distinct_names(classes, 1)
+    if not all(c["name"].isascii() and c["name"].isalpha() for c in classes):
+        raise ValueError("Use one letter per soil type.")
+    points = [query, *matrix, *(c["descriptor"] for c in classes)]
+    for c in classes:
+        if len(c["replicates"]) < 2:
+            raise ValueError("Each type needs repeated field readings.")
+        points.extend(c["replicates"])
+    for point in points:
+        if len(point) != 2:
+            raise ValueError("Each reading, descriptor and calibration row must have two entries.")
+        finite(point)
+    means = [[sum(axis)/len(axis) for axis in zip(*c["replicates"])] for c in classes]
+    mapped = [[sum(a*b for a, b in zip(row, c["descriptor"])) for row in matrix] for c in classes]
+    readings = [query, *mapped, *(p for c in classes for p in c["replicates"])]
+    if any(not 0 <= v <= 100 for p in readings for v in p):
+        raise ValueError("Reflectance must be in [0, 100] percent.")
+    comparisons = []
+    for reps in (means, mapped):
+        distances = [math.dist(query, p) for p in reps]
+        first, second, _ = sorted(distances)
+        if not first or math.isclose(first, second) or len(set(map(tuple, reps))) < 3:
+            raise ValueError("Ties and coincident markers require a different encoding.")
+        winner = classes[distances.index(first)]["name"]
+        comparisons.append(dict(representatives=reps, distances=distances, winner=winner))
+    return dict(data, comparisons=comparisons)
+
+
+def check_spot(spot, width, height):
+    x, y, sigma, peak = spot
+    finite(spot)
+    if not (0 <= x < width and 0 <= y < height and sigma > 0 and peak > 0):
+        raise ValueError("Supply an interior spot with positive width and peak.")
+
+
+def gaussian(x, y, spot):
+    cx, cy, sigma, peak = spot
+    return peak * math.exp(-.5 * (math.hypot(x-cx, y-cy)/sigma)**2)
+
+
+def detector_field(data):
+    n = data["side"]
+    return [[sum(gaussian(x, y, spot) for spot in data["spots"]) for x in range(n)] for y in range(n)]
+
+
+def detector_read(data):
+    n, spots = data["side"], data["spots"]
+    dx, dy = data["offset"]
+    x, y = data["target"]
+    if (any(type(v) is not int for v in (n, dx, dy, x, y)) or not 5 <= n <= 64
+            or data["sampling"] != "integer" or data["outside"] != "masked"
+            or not (dx or dy) or len(spots) != 2):
+        raise ValueError("Supply two spots and a nonzero integer translation with masked boundaries.")
+    for spot in spots:
+        check_spot(spot, n, n)
+    source = [x-dx, y-dy]
+    if not all(0 <= i < n for i in [x, y, *source]):
+        raise ValueError("The selected target and its inverse read must both be in bounds.")
+    field = detector_field(data)
+    peak = max(map(max, field))
+    finite([peak])
+    if not peak:
+        raise ValueError("No measurable intensity on the grid.")
+    return dict(data, source=source, value=field[y-dy][x-dx], peak=peak)
+
+
+def pressure_field(data, spot):
+    """Common 1 mm cells. Mask the holes at integration and at drawing time."""
+    w, h = data["plate_mm"]
+    return [[gaussian(x+.5, y+.5, spot) for x in range(w)] for y in range(h)]
+
+
+def material_means(data):
+    w, h = data["plate_mm"]
+    loads, holes = data["loads"], data["holes_mm"]
+    lo, hi = data["scale"]
+    limit = data["threshold"]
+    finite([lo, hi, limit])
+    if (any(type(v) is not int or not 10 <= v <= 240 for v in (w, h))
+            or not holes or len(loads) != 2 or data["summary"] != "material_mean"
+            or data["unit"] != "kPa" or not 0 == lo < limit < hi):
+        raise ValueError("Use a perforated plate, two loads and one material mean threshold in kPa.")
+    distinct_names(loads, 16)
+    for i, (x, y, r) in enumerate(holes):
+        finite([x, y, r])
+        if (not 0 < r < min(x, y, w-x, h-y)
+                or any(math.hypot(x-u, y-v) <= r+s for u, v, s in holes[:i])):
+            raise ValueError("Holes must be disjoint and inside the plate.")
+    results = []
+    material = [(x, y) for y in range(h) for x in range(w)
+                if all(math.hypot(x+.5-u, y+.5-v) > r for u, v, r in holes)]
+    if not material:
+        raise ValueError("No material remains at this sampling resolution.")
+    for case in loads:
+        check_spot(case["spot"], w, h)
+        if case["spot"][3] > hi:
+            raise ValueError("A response exceeds the shared scale.")
+        field = pressure_field(data, case["spot"])
+        values = [field[y][x] for x, y in material]
+        mean = math.fsum(values)/len(values)
+        if (round(mean, 1) > float(f"{limit:g}")) != (mean > limit):
+            raise ValueError("The alarm comparison needs more display precision.")
+        results.append(dict(case, mean=mean, peak=max(values), alarm=mean > limit))
+    return dict(data, loads=results, area_mm2=len(material))
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -412,7 +523,20 @@ def bind(task, candidates):
               and "typed-flow" in ids and {"edge_types", "id_map", "values"} <= set(task["inputs"]))
     transform = (task["relation"] == "transformation" and task["role"] == "explain_mechanism"
                  and "operator-map" in ids and "values" in task["inputs"])
-    if transform and task["position"] == "introduction" and "alternative_offsets" in observations:
+    field = transform and "field" in spec["materials"]
+    if transform and task["position"] == "introduction" and "library_descriptors" in observations:
+        key, via, compute = "two-origins", "operator-map", signature_sources
+        needed = {"replicate_signatures", "library_descriptors", "common_units", "euclidean_distance"}
+        parts, devices = ["node", "edges"], ["mapping"]
+    elif field and task["position"] == "method" and "inverse_read" in observations:
+        key, via, compute = "inverse-address", "operator-map", detector_read
+        needed = {"detector_samples", "forward_offset", "output_pixel", "inverse_read"}
+        parts, devices = ["field", "edges"], ["mapping", "field-probe"]
+    elif field and task["position"] == "analysis" and "area_mean" in observations:
+        key, via, compute = "registered-fields", "operator-map", material_means
+        needed = {"common_mask", "response_profiles", "shared_scale", "area_mean", "threshold"}
+        parts, devices = ["field", "mask"], ["field-probe", "term"]
+    elif transform and task["position"] == "introduction" and "alternative_offsets" in observations:
         key, via, compute = "site-offsets", "operator-map", site_offsets
         needed = {"matched_sites", "common_units", "alternative_offsets"}
         parts, devices = ["node", "edges"], ["mapping"]
@@ -513,7 +637,8 @@ def bind(task, candidates):
         parts, devices = ["operation", "edges"], ["branch-expansion"]
     else:
         return None
-    if key in {"site-offsets", "pooled-support", "bearing-gap", "tile-support", "site-histories", "track-gains"} and observations - needed:
+    if key in {"two-origins", "inverse-address", "registered-fields", "site-offsets", "pooled-support",
+               "bearing-gap", "tile-support", "site-histories", "track-gains"} and observations - needed:
         raise ValueError("Separate additional operations or inferred links from this illustration.")
     missing = needed - observations
     if missing:

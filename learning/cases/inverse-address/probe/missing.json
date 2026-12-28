@@ -1,0 +1,66 @@
+{
+  "claim": "An integer registration shifts a detector spot while preserving its intensity at the matched location.",
+  "prior": "The forward displacement also tells us where to read the detector.",
+  "gap": "Where does one registered pixel obtain its intensity when the image moves right and down?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "One output pixel of a translated detector image.",
+    "tension": "The forward displacement also tells us where to read the detector.",
+    "basis": "Synthetic two-spot exposure sampled on integer pixel centers with y increasing upwards. A supplied forward offset defines the inverse read. No interpolation. Unavailable reads remain masked.",
+    "materials": [
+      "vector",
+      "field"
+    ],
+    "observables": [
+      "detector_samples",
+      "forward_offset",
+      "output_pixel",
+      "inverse_read"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "side": 21,
+      "spots": [
+        [
+          7,
+          14,
+          2.6,
+          76
+        ],
+        [
+          13,
+          6,
+          1.8,
+          45
+        ]
+      ],
+      "target": [
+        11,
+        10
+      ],
+      "sampling": "integer",
+      "outside": "masked"
+    }
+  }
+}

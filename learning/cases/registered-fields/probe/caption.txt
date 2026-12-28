@@ -1,0 +1,1 @@
+Point load (left) and spread load (right) on the same synthetic plate. Sampled peaks are 94.8 and 69.0 kPa. The alarm triggers when mean pressure exceeds 15 kPa. The mean uses 9812 cells of 1 mm² whose centers lie outside the white holes.

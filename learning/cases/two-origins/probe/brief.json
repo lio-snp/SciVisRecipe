@@ -1,0 +1,129 @@
+{
+  "claim": "Changing the source of the soil signatures can change the closest soil type for the same sample.",
+  "prior": "Once the two reflectance bands are fixed, the source of a reference signature has little effect.",
+  "gap": "Which soil type is closest to the test sample when field observations give way to library descriptors?",
+  "position": "introduction",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "A single test sample with red and near-infrared reflectance measured in percent.",
+    "tension": "Once the two reflectance bands are fixed, the source of a reference signature has little effect.",
+    "basis": "Compare arithmetic means of field replicates with a linear calibration of library descriptors. Use Euclidean distances in percentage points in both cases.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "replicate_signatures",
+      "library_descriptors",
+      "common_units",
+      "euclidean_distance"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "query": [
+        21,
+        16
+      ],
+      "bands": [
+        "Red",
+        "NIR"
+      ],
+      "unit": "%",
+      "metric": "euclidean",
+      "calibration": [
+        [
+          0.8,
+          0.2
+        ],
+        [
+          0.2,
+          0.8
+        ]
+      ],
+      "classes": [
+        {
+          "name": "A",
+          "replicates": [
+            [
+              11,
+              15
+            ],
+            [
+              15,
+              11
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "descriptor": [
+            11,
+            16
+          ]
+        },
+        {
+          "name": "B",
+          "replicates": [
+            [
+              22,
+              25
+            ],
+            [
+              26,
+              28
+            ],
+            [
+              27,
+              22
+            ]
+          ],
+          "descriptor": [
+            25,
+            20
+          ]
+        },
+        {
+          "name": "C",
+          "replicates": [
+            [
+              31,
+              13
+            ],
+            [
+              35,
+              9
+            ],
+            [
+              36,
+              14
+            ]
+          ],
+          "descriptor": [
+            36,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

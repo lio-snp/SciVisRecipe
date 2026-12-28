@@ -88,6 +88,14 @@ For a [worked example](../research/sensor-budget/README.md), declare `question=o
 
 The new proposal marks every observation. Request `sampled` in `reading.primary` only if that reading is essential. Otherwise compare the available alternatives first. Within-population scales can exaggerate between-population differences. Take the caption with the plot or explicitly request `reading.panel_header` for a standalone graphic. If labels collide, adjust placement or use another proposal. Avoid this treatment for aggregates, sparse eligibility, changing comparators or unknown settings. The pre-existing ratio and table options retain their own evidence requirements.
 
+### Compare reserved and fitting errors through a run
+
+When the question is whether both errors fall together, follow the [sediment inversion](../research/paired-error/README.md). Supply an ordered comparison with `variable=iteration`, two conditions, distinct colors, native absolute errors, lower direction and no comparator, uncertainty, anchors or filter. Include `held_out` and `fitting` in `reading.primary` and use those same two keys in `settings`. Both must give the identical increasing schedule of at least three positive checkpoints. Include the ordinary paired and matched inputs above plus `sample_ids`.
+
+Append `unit,sample_id` to the absolute-series CSV. Use one stable sample group ID per role and a shared `pair_id` for the four records at each checkpoint. The state key changes at every checkpoint. Use `d=1`, `ok=1` and native nonnegative errors. The adapter checks identifiers and schedule completeness. Verify actual sample membership and exclusion from fitting upstream.
+
+Compare the two error rows on linear and logarithmic iteration axes with the two condition rows. A logarithmic axis preserves early changes over a large range but compresses late intervals. Inspect the condition with no reversal too. Avoid extrapolating between saved states or deriving stopping rules from reserved measurements.
+
 ### Compare each series with its own reference setting
 
 Does the factory setting give each instrument its smallest measured error? Read [the pressure sweep](../research/probe-pressure/README.md) and [the source comparison](../learning/cases/matched-peak/README.md#reading). Use the paired native schedule above. Include `reference_ids` in the input inventory, set `comparison.reading.own_best` to true and supply `comparison.reference_settings` with a named `source`, `predeclared: true` and a `values` mapping from every method ID to its own numeric setting. Keep `reference.kind` at `none` because these positions are not denominators. Each setting must appear on every schedule. Verify the independent source yourself.

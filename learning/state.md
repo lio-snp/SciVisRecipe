@@ -2,6 +2,13 @@
 
 ## Resume here
 
+- **28 December · 30 complete cases. Checkpoint 30 due next.** Checkpoints through 25 processed. [Regular study](runs/2026-12-28-01.md) · [Exposure](runs/2026-12-28-reading.md) · [Marker comparison](cases/paired-error/README.md) · [Station example](../research/paired-error/README.md).
+- Use `26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3` for the old library. Freeze A, B-old and B on a fresh question before C. Track availability, retrieval, use in a trial, retention and reader disagreements separately. Do not force a new precedent.
+- Preserve earlier exclusions. Add today's portfolio, variants, first-page exposures, synthetic tasks and their applications. The three-regular-day window has completed one day. Include a real bar-chart comparison and an end-to-end architecture in the next two regular sessions. An internal sampler alone does not cover that architecture. The question of missing eligibility intervals remains open.
+- The latest five regular days have 12 B selections, split 5 composition, 4 detail or reasoning and 3 no retained use. Remember the distance error on a sheared plane, the disappearing address in a detached grid and the near-zero collisions in a sparsely marked line. No quantity or visual choice has new owner endorsement.
+
+### Through 27 December
+
 - **27 December · checkpoint 25 reviewed.** The regular total remains 26. Checkpoints 5, 10, 15, 20 and 25 have been processed. None is pending. Next threshold 30. [Run and exposure](runs/2026-12-27-02.md) · [Frozen choices](cases/matched-peak/study.json) · [Pressure sweep](../research/probe-pressure/README.md).
 - Exclude Touvron et al. (1906.06423), Bau et al. (1704.05796), their variants, all tasks and treatment data in this run, and the pressure and spacing probes from future independent tests. Retain past exclusions. Both libraries opened the same four images. Neither new image was tried. No update advantage established.
 - Resume the regular rotation with separate opening, method and empirical slots. Aim for four complete cases, minimum three, and 10–14 deep readings, minimum eight. Start tracking the new three-regular-day window at the next regular session. This checkpoint adds no regular day. Prioritize missing eligibility intervals and a representation-to-behavior test. Keep semantic marker changes conditional. Inspect the rendered key, ordinary turn, nearest points and overlaps before selection.

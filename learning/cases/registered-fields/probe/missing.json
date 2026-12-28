@@ -1,0 +1,77 @@
+{
+  "claim": "A broad response can trigger a load alarm even when a narrower peak reaches a higher value.",
+  "prior": "The largest peak determines which load case triggers an alarm.",
+  "gap": "Why does the weaker peak trigger an alarm on the same plate?",
+  "position": "analysis",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "The same perforated test plate under two alternative loads.",
+    "tension": "The largest peak determines which load case triggers an alarm.",
+    "basis": "Two smooth synthetic pressure profiles on the same plate. Compare the area mean over material only with one fixed alarm threshold in kPa.",
+    "materials": [
+      "vector",
+      "field"
+    ],
+    "observables": [
+      "common_mask",
+      "response_profiles",
+      "shared_scale",
+      "area_mean",
+      "threshold"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "plate_mm": [
+        120,
+        90
+      ],
+      "loads": [
+        {
+          "name": "Point load",
+          "spot": [
+            35,
+            50,
+            11,
+            95
+          ]
+        },
+        {
+          "name": "Spread load",
+          "spot": [
+            76,
+            42,
+            26,
+            69
+          ]
+        }
+      ],
+      "unit": "kPa",
+      "scale": [
+        0,
+        100
+      ],
+      "threshold": 15,
+      "summary": "material_mean"
+    }
+  }
+}

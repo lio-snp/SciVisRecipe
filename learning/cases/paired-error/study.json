@@ -1,0 +1,422 @@
+{
+  "baseline": "26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3",
+  "data_sha256": "fc6e05d644b20612d000820183b63b06f3b71180bc68f3d7efc9851f276b0220",
+  "first_read_sha256": "d7c7ba244dbab99b691c88102a88349032147386f1ad2f4f8305b7413ebcc622",
+  "second_read_sha256": "1b3a3a037a602acb0b570d6b1954d6a48feea5be5013f763eea6b93ec266ab50",
+  "anonymous_order": {
+    "J": "B",
+    "K": "C2",
+    "L": "Source",
+    "M": "C3",
+    "N": "C1",
+    "P": "A"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "B for the clean-test rise while the fitting error falls. The identity text in both frozen arms differs from detached manuscript subcaptions of the original.",
+    "scientific_check": "323 checkpoints per path from epoch 1 through 4000. At 20 percent all three show a reversal. The 10 percent middle test path nearly levels. A shape comparison does not identify a cause.",
+    "gap_to_original": "The paper separates the axes and lets the manuscript name each setting. A overlays six paths, B registers the rows but inserts condition text. The control removes only that text. The small local source key is a cost.",
+    "writeback": "Keep observation times registered across fitting and held-out responses. Reserve markers for a distinct point role and preserve the late horizon.",
+    "new_task_probe": "A synthetic solver on reserved stations gives 2.50, 4.50, 1.40 at iterations 16, 64, 1024 while fitting gives 2.16, 0.96, 0.15. Removing sample identities prevents pairing.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A1 retains a common scale while the six overlapping curves obscure small reversals.",
+    "B": "My original sketch superimposed all six paths in each setting. Seeing the two synchronized plots in E31 suggested moving training below testing at the same horizontal coordinates. Its complete paths answered the concern about a checkpoint-only analogy. The lack of preselected decisions rules out its shaded window. The three matched columns and logarithmic epochs were already part of my initial proposal.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Pair raw errors at every checkpoint",
+        "cost": "The repeated small key needs inspection at print size"
+      },
+      "two": {
+        "change": "Add a single hollow marker every sixteenth observation, including in the key",
+        "cost": "Near-zero tails merge and the symbols suggest selected events"
+      },
+      "three": {
+        "change": "Replace training error with the gap",
+        "cost": "The lower row no longer shows the raw decline"
+      }
+    }
+  },
+  "history": {
+    "E25": {
+      "name": "depth-contrast",
+      "mode": "logic"
+    },
+    "E22": {
+      "name": "translation-probe",
+      "mode": "visual"
+    },
+    "E15": {
+      "name": "absolute-series",
+      "mode": "visual"
+    },
+    "E31": {
+      "name": "decision-window",
+      "mode": "visual"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "For each classifier and class count, identify which training-label corruption levels show a temporary increase in clean-test error during continued training improvement, then check where each ends.",
+    "invariant": "Within each setting, all three corruption levels share the same positive epoch observations and clean test labels. Train and test report fractions of errors, with smaller values better.",
+    "change": "Training error falls toward zero. At 20% corruption the test curves rise between about 20 and 70 epochs and later fall below their early trough. At 10% the two 10-class settings show a much smaller rise and the 100-class setting is nearly flat there. Clean runs show a sustained decline amid fluctuations.",
+    "false_reading": "Do not infer persistent worsening from a mid-run peak, label each noisy uptick a reversal, or attribute a difference across settings solely to classifier architecture.",
+    "evidence": "Synthetic educational histories only. Across the three settings in file order, median 20% test error for epochs 20 through 30, 55 through 75 and 3200 through 4000 goes from .235 to .295 to .200, .543 to .595 to .479 and .248 to .302 to .193. All three matching training medians decrease between these windows. Plot every observation.",
+    "priority": "lookup",
+    "secondary": "Assess how large the temporary rise is against the surrounding variation and whether the late error is lower than the early minimum region.",
+    "unaided": "Put each classifier and class count in a separate compact plot, side by side. Use log-scaled epoch positions from 1 through 4000 and linear error fractions with a legible local range. Carry three corruption colors into paired solid clean-test and dashed training traces. Identify each setting above its axes and share a single narrow key. Let the crest and its full declining tail stay uninterrupted."
+  },
+  "requested": {
+    "E25": {
+      "correspondence": "Optimization and held-out behavior can diverge temporarily during the same run. The training-label corruption level remains fixed within that run.",
+      "test": "Can I compare the directions of the two curves at matching epochs and follow both through recovery, without mistaking the run for a sweep over capacity?"
+    },
+    "E22": {
+      "correspondence": "A repeated response across objects resembles the same corruption contrast within each classifier and class count. Reusing the same horizontal positions could reveal where a bend recurs.",
+      "test": "Can the reader locate the weak rise in the two 10-class cases and the flatter 100-class case with the same epoch mapping, without imposing periodicity or rescaling each trace independently?"
+    },
+    "E15": {
+      "correspondence": "Curve identity must survive near ties and crossings, especially as the training paths converge. The observation spacing matters here as it does for a measured sweep.",
+      "test": "Can the identity cue scale to hundreds of uneven observations per path while keeping the small test rise and overlapping training paths legible? Reject a symbol for every point if it obscures the shapes."
+    },
+    "E31": {
+      "correspondence": "Two held-out readings at selected decisions are a plausible but incomplete analogue of a mid-run versus late comparison.",
+      "test": "If this view only compares chosen checkpoints, can any reader distinguish a sustained decline from a rise and recovery with the same endpoints? Reject it if the intervening trajectory disappears."
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Read the test and training paths together on a single error scale within each of the three settings. Compare the test crest against the falling training trace of the same color and continue through epoch 4000.",
+      "cost": "Crossings among six paths make the smaller 10% rise harder to follow. Coincident training tails conceal color identity, and local ranges preclude comparing slopes across settings.",
+      "style": "Unaided layout with three 103 pt square frames. A shared key maps solid and dashed lines to the split and color to corruption. Short setting identifiers are needed for the two different 10-class classifiers. The first repair gives every percentage the same unit.",
+      "sources": [],
+      "focus": [
+        0.137,
+        0.318,
+        0.995,
+        0.846
+      ],
+      "result": [
+        0.212,
+        0.478
+      ]
+    },
+    "two": {
+      "idea": "Separate test and train into vertically aligned rows at identical epoch positions. The larger upper plots show both the strength of the temporary rise and the decline that follows. The training trajectories directly underneath show continued improvement.",
+      "cost": "The eye travels between rows. Training differences near zero are compressed, and the vertical scale of the 100-class test panel starts higher than the other two.",
+      "style": "The paired time axes in E31 remain, with no decision window or selected stops. The repeated columns and single key follow E22. Local ranges follow E15 without overplotting 323 markers per curve. E25 supports the split comparison by logic only. The first repair separated the row labels and tightened the test range. The second made all three legend units identical.",
+      "sources": [
+        "E31",
+        "E22",
+        "E15",
+        "E25"
+      ],
+      "focus": [
+        0.137,
+        0.27,
+        0.995,
+        0.85
+      ],
+      "result": [
+        0.212,
+        0.368
+      ]
+    },
+    "three": {
+      "idea": "Give every classifier, class count and label corruption combination its own paired trajectories. Scan down a column to see when a reversal emerges or across a row to test whether it recurs.",
+      "cost": "The 30 pt row height compresses small changes in test error. The 10% fluctuation is close to line thickness in places. The row label is farther from the leftmost pair.",
+      "style": "A new arrangement separates conditions spatially and uses two stable split colors. Keep actual ties and local scales from the paired comparisons in E15. The split distinction follows E25 by logic only. Each column uses the same range down its three rows.",
+      "sources": [
+        "E15",
+        "E25"
+      ],
+      "focus": [
+        0.07,
+        0.408,
+        0.964,
+        0.847
+      ],
+      "result": [
+        0.195,
+        0.731
+      ]
+    }
+  },
+  "locked_plan": {
+    "selected": "two",
+    "first_read": "Across the test row, each purple path turns upward and then falls past its early trough. The blue path bends more weakly in the two 10-class settings and stays comparatively flat in the middle. The peach paths continue downward. At the same epochs the training paths below keep falling.",
+    "alternative": "The original overlay in one shows both fractions on one scale and gives taller individual peaks. Its dashed training curves cross the blue and peach test curves near the turns. Three isolates each pair, at the cost of compressing the small 10% reversal into a 30 pt high plot.",
+    "preference": "trace-mark-proportion",
+    "preference_reason": "This ordered comparison has 323 measured epochs per path. In the aligned rows a plain stroke and a matching key leave the noisy small turns visible. Plotting markers at every epoch would mask them. No owner approval of a specific stroke size is inferred.",
+    "tradeoff": "The two rows require a vertical eye movement. Read the labeled scales independently. The training tails coincide near zero, and the test scale for 100 classes is shifted upward. Absolute slopes across those frames are not the comparison.",
+    "style_evidence": "The supplied settings resolve to ArialMT in all three PDFs. At 384 by 157 pt, 7.5 pt ticks and key text are legible beside 0.825 pt paths. At a 512 px wide check the center blue plateau and outer blue bends remain separated from the falling training curves. The revised row labels have visible space between them. The key uses one term for label noise at each level. These typography and stroke choices came from the shared settings.",
+    "history_delta": "My original sketch superimposed all six paths in each setting. Seeing the two synchronized plots in E31 suggested moving training below testing at the same horizontal coordinates. Its complete paths answered the concern about a checkpoint-only analogy. The lack of preselected decisions rules out its shaded window. The three matched columns and logarithmic epochs were already part of my initial proposal.",
+    "reverse": {
+      "one": {
+        "alone": "The crop shows three solid purple crests, smaller outer blue bends and descending dashes. Some dashed paths intersect the solid paths around the first trough.",
+        "removed": "The shared key, column names, and a few initial declines remain. Neither reversal nor late recovery can be traced.",
+        "answers": true,
+        "verdict": "The bends survive but separating all six identities at the early crossings slows a within-setting lookup."
+      },
+      "two": {
+        "alone": "All three upper purple curves rise and then decline. The outer blue curves rise slightly and the center blue curve flattens. The matching lower curves descend throughout. The full key supplies the percentages and names.",
+        "removed": "The legend and setting labels identify the runs, but the surviving short starts cannot distinguish a permanent decline from a rise and recovery.",
+        "answers": true,
+        "verdict": "The only crop that keeps all three corruption conditions clear of training crossings while showing the corresponding descent underneath. It preserves the primary comparison and the late reversal."
+      },
+      "three": {
+        "alone": "The 10% and 20% rows retain the paired trajectories. The 10% rise is small at this height. The clean baseline is absent from the crop.",
+        "removed": "The clean row remains with its paired falls. Only fragments of the corrupted conditions survive, so recovery under corruption cannot be read.",
+        "answers": false,
+        "verdict": "Efficient for one corrupted pair at a time, but the crop cannot establish the clean comparison and the short panels weaken the 10% contrast."
+      }
+    },
+    "consulted": {
+      "E31": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "The released image has two vertically aligned plots. A gray span crosses both, with blue observations at each boundary. Energy rises as error falls between the marks, and both traces continue past them.",
+        "principle": "Match horizontal positions so the directions of two response histories can be read at the same time without intersecting each other.",
+        "where": "In each column, the larger test plot and the smaller training plot share every log epoch position.",
+        "limit": "The synthetic histories have no independently selected stops. Omit the gray interval and blue endpoint marks. Both measures are error fractions here, with separate ranges to resolve their bends.",
+        "without": "Returning all the paths to one frame restores several crossings near the subtle blue reversal. The direct vertical comparison of test and training direction disappears."
+      },
+      "E22": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "Four panels align a repeated response schedule under a single key. A small digit identifies the input inside each plot.",
+        "principle": "Keep series identity and horizontal landmarks stable as the reader scans comparable settings.",
+        "where": "A single three-color key covers the aligned columns, with each setting identified in regular text directly above its pair.",
+        "limit": "There are no image inputs to inset. Different absolute ranges require explicit test ticks, and the two rows take the place of each original square plot. Per-sample circles would hide dense observations.",
+        "without": "Independent keys or unmatched epoch positions would force readers to remap both color and timing before checking whether the rise recurs."
+      },
+      "E15": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The left and right plots show paired values on different vertical ranges. The coincident terminal points are visibly nested at their measured x position.",
+        "principle": "Use locally labeled ranges while preserving the positions of coincident observations.",
+        "where": "The 100-class test plot shifts its vertical bounds upward and labels its ticks. The three training paths retain their coincident late values in each lower plot.",
+        "limit": "The marker nesting of a short sweep cannot be repeated for 323 measurements. Do not separate true overlaps or compare absolute plot heights across different ranges.",
+        "without": "A common zero-to-maximum test scale would devote much of each upper frame to unused space and compress the small 10% bends."
+      },
+      "E25": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic-only record distinguishes held-out response from optimization and warns that subtraction can remove a shared bend. No artwork was available for this record.",
+        "principle": "Keep each run paired at actual epochs and inspect both original error histories before drawing an inference about agreement.",
+        "where": "Each color in the upper row is paired with the same condition and epochs in the lower row, with both values shown as fractions.",
+        "limit": "The settings are not a controlled capacity intervention. The figure cannot isolate an architectural cause, and no visual feature is attributed to this record.",
+        "without": "A single generalization-gap trace could increase when either one or both errors decline and could conceal the actual test reversal."
+      }
+    },
+    "scene": {
+      "lead": "E31",
+      "entry": {
+        "source": "A single timeline underlies the two observed response histories.",
+        "target": "Within one setting the upper and lower paths of the same color use identical epoch positions."
+      },
+      "operation": {
+        "source": "Read the two paths vertically at corresponding positions through the shaded interval and continue along time.",
+        "target": "Follow the clean-test path over the full run and look directly below its turn to check the slope of the training path. No interval is preselected."
+      },
+      "consequence": {
+        "source": "Energy rises through the marked interval as error declines. Both paths continue beyond its end.",
+        "target": "The purple test path rises as training error declines, then drops below its earlier trough. The blue turn is much weaker in the 10-class columns and nearly absent in the middle."
+      },
+      "source_box": [
+        0.192,
+        0.043,
+        0.977,
+        0.89
+      ],
+      "target_box": [
+        0.137,
+        0.27,
+        0.995,
+        0.85
+      ],
+      "without_labels": "The upper purple crests align with falling lower paths in every column. The outer upper blue traces bend while the central one flattens. The key and setting identifiers are needed to name the conditions.",
+      "secondary_home": "The upper right tails carry late recovery. The shared key names the corruption levels, and the external caption states that these synthetic within-setting comparisons do not isolate model choice."
+    }
+  },
+  "proofs": {
+    "A": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "70cca65f09193d7f0d7b24f84420c4540c8d6916cf4bef39955fbca28ab30b95",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "8f1d0fe1e0c40dd0604dd4dc039ea604c453cfcdfe422efe3b89e9c6cfeaed87",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "431a8cd76dadf1c3b08632814090e48dfaeb62a816af8bd4d88302df5bda320a",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "bbe695563ef504626431fd388d712e4ba875241715e43c0d72ab0057028aa1ef",
+      "pdf": "6cf5f81bb7d74723806619a3803123442a9daecd01c720b9b4cd04d64461cdd4"
+    },
+    "B": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "23cb61ee22a897646df8c0215c94a0510e6e708ef1ba956fdcfda0fee426444b",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "0b8d1ee15302839fbf403b66cb8e7a14a1c3c319ef0ecef40fdb176bb695eef9",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "6630ea46f297270bf58b15f62a2ffa2e2778287ca4e6c4b126b477d1cbb28935",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "902aac613ce5c89cdf7a00a1e57db80ef4abf35f3d035a58c0ebf9c0e955d85d",
+      "pdf": "7eaf5c474ed975620ea8c23d4dcac0256ee9a0a586a5f236f242fb5417ad04cc"
+    },
+    "C": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "6f71ccac8372d881ba40beb14e26bc45ad0cd781c7ea96b3decc944776d7d8c8",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "fd27b48c4992399671487b01e0401d3ab9758801eb28918c7951b0a6b9051a51",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "41ed2a046617bc29b8702a338dd465f41c6e5ad81da861b610fa5726285b78c1",
+          "size": [
+            1536,
+            628
+          ],
+          "points": [
+            384.0,
+            157.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "f69c6954dfb266b89f66fee35860866919df8ee60e11092ebcdda46514fb8e1e",
+      "pdf": "7689216ad7f5388ad073cdcc12d968c3f71eb1015682aec1e1826ad905047310"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Does a solver that fits fixed station measurements improve at reserved stations throughout optimization?",
+        "pool_size": 48,
+        "inspected": [
+          "paired-error",
+          "decision-window"
+        ],
+        "use": {
+          "paired-error": "visual",
+          "decision-window": "visual"
+        },
+        "source_note": "paired-error"
+      },
+      {
+        "question": "When does prediction off the sampled sites deteriorate while in-sample residuals shrink?",
+        "pool_size": 48,
+        "inspected": [
+          "paired-error",
+          "decision-window"
+        ],
+        "use": {
+          "paired-error": "visual",
+          "decision-window": "visual"
+        },
+        "source_note": "paired-error"
+      }
+    ],
+    "decision": "The earlier pair shares a clock. It tracks stops, not the two separate sample roles. Do not invent a selected window.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  }
+}

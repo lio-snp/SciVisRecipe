@@ -214,6 +214,23 @@ def valid_settings(settings):
     )
 
 
+def checkpoint_issues(c, methods):
+    """An iteration indexes the same saved state on both sample groups."""
+    settings = c.get("settings")
+    if (not valid_settings(settings) or set(settings) != {"held_out", "fitting"}
+            or settings["held_out"] != settings["fitting"]
+            or len(settings["held_out"]) < 3 or settings["held_out"][0] <= 0):
+        return ["Match both groups on at least three positive, increasing checkpoints."]
+    if (len(methods) != 2 or len({c["identity"][m].lower() for m in methods}) != 2
+            or c["variable"] != "iteration" or c["question"] != "ordered"
+            or c["measure"] != "absolute" or c["transform"] != "native" or c["direction"] != "lower"
+            or c["reference"]["kind"] != "none" or c["pairing"] == "none"
+            or c["eligibility"] != "none" or c["uncertainty"] != "none" or c.get("annotations")
+            or not {"held_out", "fitting"} <= set(c["reading"]["primary"])):
+        return ["Compare two distinct conditions using native errors on fitting and held-out samples."]
+    return []
+
+
 def reference_issues(c, methods, settings):
     """Each predeclared setting belongs to a method, independent of its measured response."""
     ref = c.get("reference_settings")
@@ -315,7 +332,13 @@ def allocate(c, mark, variant, view, shown, needed, issues):
             issues.append("Declare the complete ordered method key")
             methods = []
         shown |= {"trajectories", "crossings"}
-        if "settings" in c or variant == "sampled":
+        if view.get("extension") == "paired-error@1":
+            issues.extend(checkpoint_issues(c, methods))
+            shown.difference_update({"eligibility", "reference"})
+            shown.update(local)
+            if variant == "by-condition":
+                shown.discard("crossings")
+        elif "settings" in c or variant == "sampled":
             settings = c.get("settings")
             if not valid_settings(settings):
                 issues.append("Declare increasing measured settings for each population.")
@@ -567,6 +590,9 @@ def decide(task, candidates, blocked, use_feedback):
         veto = [f["id"] for f in feedback if f["decision"] == "reselect"]
         variants = row.get("variants", {}) if layouts else {}
         for variant, view in (variants or {"": {}}).items():
+            extension = view.get("extension")
+            if extension and not needed.intersection(view["local"]):
+                continue
             faults = list(issues)
             version = view.get("lesson", row.get("lesson"))
             lesson = studies.get(version)
@@ -574,6 +600,23 @@ def decide(task, candidates, blocked, use_feedback):
                 faults.append("Review the changed lesson before using its rendering settings")
             observed = mark == "prediction-bands" and "observed_support" in needed
             own_best = mark == "absolute-series" and variant == "sampled" and "own_best" in needed
+            if lesson and extension:
+                extra_rule = load("relationships")["extensions"][extension]
+                if extra_rule["parent"] != version:
+                    faults.append("Incompatible checkpoint extension.")
+                if reviewed.get(extra_rule["reference"], {}).get("reuse", {}).get("use") != "visual":
+                    faults.append("Review the paired response example before using its arrangement.")
+                extra_rule = dict(extra_rule, location=view.get("location", extra_rule["location"]))
+                lesson = dict(lesson, **extra_rule)
+                lesson.update(
+                    version=extension, extension=dict(extra_rule, version=extension),
+                    references=[*lesson["references"], extra_rule["reference"]],
+                    inputs=sorted(set(lesson["inputs"]) | set(extra_rule["requires"])),
+                    requires=sorted(set(studies[version]["requires"]) | set(extra_rule["requires"])),
+                    graphic=view["first"],
+                    inspection=extra_rule["source"], figure=extra_rule["image"],
+                    purpose=extra_rule["lesson"], limit=extra_rule["condition"],
+                )
             if lesson and (observed or own_best):
                 key = "matched-peak@1" if own_best else "observed-support@1"
                 ext = load("relationships")["extensions"][key]
@@ -626,6 +669,8 @@ def decide(task, candidates, blocked, use_feedback):
             )
             if layouts:
                 assessment.update(option=name, allocation=allocation)
+            if extension:
+                assessment.update(gain=view["first"], loss=view["loss"], calculation="None")
             records.append(assessment)
             if ok and avail is not None:
                 plan = recipe(c, mark, row)
@@ -633,6 +678,9 @@ def decide(task, candidates, blocked, use_feedback):
                     plan["evidence"] = task["evidence"]
                 plan["review_checks"] = [f["lesson"] for f in feedback]
                 if lesson:
+                    if extension:
+                        lesson["readings"] = sorted(primary)
+                        plan["table"] = "Use the native records for exact errors at each saved state."
                     plan["lesson"] = lesson
                     plan["review_checks"].append(lesson["check"])
                     plan["evidence"] = task["evidence"]

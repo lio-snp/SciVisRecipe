@@ -139,3 +139,13 @@ Use each linked synthetic brief with `scripts/find.py --task` before `scripts/tr
 For a change of position, keep a reference at each original site only when the alternatives actually have paired coordinates in common units. For a change of membership, keep the queried item and axes fixed. A repeated cell earns space when it identifies a real contributor or exclusion. A link can mean adjacency or displacement. Reserve the arrowhead for the latter and keep alternatives out of a time sequence.
 
 Try [independent perturbations of one star field](../learning/cases/site-offsets/README.md) and [equal counts from different sensor sets](../learning/cases/pooled-support/README.md). These are synthetic single-column applications of an eligible operator map. The first takes two alternative lists of paired offsets. The second takes three corner-anchored rectangular subsets with every repeat included. Use the explicit sample contracts in the linked briefs. A natural-language question opens a collection for inspection. It does not parse coordinates or decide the scientific mapping.
+
+### Follow a site through a change of evidence
+
+Start with the operation a reader could check on the page. These synthetic single-column examples use the existing operator map. The two field examples require both field and vector material. Keep the manuscript caption in the separate text file.
+
+- [Which soil type is nearest?](../learning/cases/two-origins/probe/brief.json) Keep the query, metric and units fixed. Compare replicate means with calibrated descriptors. Check equal axis scales before judging distances. Ties need a separate encoding.
+- [Where does a detector read?](../learning/cases/inverse-address/probe/brief.json) Follow the target back to the source by subtracting the forward translation. Then follow the intensity towards the target. This integer example leaves missing reads blank. Fractional sites need an interpolation rule.
+- [Which load triggers the alarm?](../learning/cases/registered-fields/probe/brief.json) Keep the plate, holes and pressure scale fixed. Compare the material means with one threshold. A local contour answers a different question.
+
+Use the commands above with each linked brief. Each adjacent `selection.json` records the unchanged composition score and the response to a missing input. These are exposed exercises. They provide no estimate of reader performance.

@@ -1,0 +1,442 @@
+{
+  "baseline": "26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3",
+  "data_sha256": "c200ac34c94afe9feb9e2e8b5d5b0bc5849d3d9f092bdb6aa959ad4dbefbdeff",
+  "first_read_sha256": "b0a97784d78e29a49a72919525f8f6908a113c88bdc86c58f678346de949bdbb",
+  "second_read_sha256": "f350227073dbddfb2330e5d6ade265e99e377f97c47f45a10411da43d190ffbf",
+  "anonymous_order": {
+    "J": "C2",
+    "K": "A",
+    "L": "C1",
+    "M": "Source",
+    "N": "C3",
+    "P": "B"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "B for a first comparison, A to read probabilities. The reader used the background to infer class 2 in C1, then confirmed that screen length alone would give class 3.",
+    "scientific_check": "Squared distances in class order are 0.0964, 0.0761 and 0.12169. The oblique projection of these NEW data makes the third look closest. This is not a finding about the original values.",
+    "gap_to_original": "The source makes two origins coexist with a partition. A and B omit the decision regions. I retain C1 for its archival role only. C2 restores equal units and is the deployable distance explanation.",
+    "writeback": "Change the incoming evidence and recompute representatives while fixing the query, metric, coordinates and decision rule.",
+    "new_task_probe": "Repeated red and infrared coordinate spaces exchange measured means for calibrated signatures. Nearest class changes from A to B. Withhold without calibration.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A2 keeps class probabilities available for lookup. Its compact numeric array distracts from the evidence substitution.",
+    "B": "The original proposal put the two input sources on opposite sides of one embedding. After seeing E42 I repeated the same geometry instead, so the missing supports and persistent shortest segment could be seen together. E23 suggested accenting one relation and leaving the remaining two legible. The shared equation specifies a common rule and performs no branch merge.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Retain the projection and pastel cells",
+        "cost": "Distances can be read backwards on screen"
+      },
+      "two": {
+        "change": "Use equal units on both axes",
+        "cost": "Lose the oblique sheet"
+      },
+      "three": {
+        "change": "Add mapped center identities to the corrected view",
+        "cost": "Long leaders split attention"
+      }
+    }
+  },
+  "history": {
+    "E42": {
+      "name": "site-offsets",
+      "mode": "visual"
+    },
+    "E43": {
+      "name": "pooled-support",
+      "mode": "visual"
+    },
+    "E40": {
+      "name": "bearing-gap",
+      "mode": "visual"
+    },
+    "E23": {
+      "name": "head-join",
+      "mode": "visual"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "Follow class 2 from either form of evidence to its representative, then identify why the same unlabelled query gives that class the largest probability by only a small margin.",
+    "invariant": "Both settings locate the three representatives in the same Euclidean embedding as x and use p(k|x) proportional to exp(-||x-c_k||^2). Only x is unlabelled.",
+    "change": "The arithmetic mean of five labelled embedded supports per class is replaced by g(v_k), a coordinate swap of one known descriptor per class. No labelled support examples enter the descriptor route.",
+    "false_reading": "Combining supports and descriptors would imply joint evidence. Comparing x to each raw descriptor would use the wrong coordinates. Matched representatives here are a property of these synthetic data, and class 2 is only a slight favourite.",
+    "evidence": "The means are (0.23, 0.46), (0.72, 0.74), (0.69, 0.23002). Swapping descriptor attributes recovers the same coordinates to four decimals. Squared distances from x are about 0.0964, 0.0761, 0.1217. Normalizing their negative exponentials gives about 0.334, 0.341, 0.325 in either setting.",
+    "priority": "explain",
+    "secondary": "Keep class identities and the query distinct, preserve equal geometric units, and make the alternatives clear without implying that matching positions or probabilities are guaranteed in general.",
+    "unaided": "Use a single equal-scale embedding in the centre, with x marked by a black cross and three unheaded distance segments ending at directly labelled class symbols. The left approach shows all fifteen small labelled supports in their true spatial clusters and locates the three means. The right approach starts from three known pairs of attributes and shows how g reverses their order. Short inward arrows labelled with the two operations and an explicit ‘or’ lead from opposite sides to the same representative geometry. Place the exponential-distance rule alongside the segments, with the numerical margin reserved for the external caption."
+  },
+  "requested": {
+    "E42": {
+      "correspondence": "Alternative settings must preserve the same query, identities and spatial scale without looking like stages in time.",
+      "test": "Check whether the placement of homologous points and visual treatment of alternatives could let a reader switch evidence sources without inferring motion from one setting to the next."
+    },
+    "E43": {
+      "correspondence": "Trace a representative to the evidence that produced it. The support mean uses five observations, whereas the descriptor route uses one attribute pair.",
+      "test": "Inspect how a reader can recover which items contribute to one estimate. Reject any device whose correspondence depends on matching the input counts or pairing individual observations."
+    },
+    "E40": {
+      "correspondence": "Three short distances to a common query differ only slightly. The reader should see which representative is closest while retaining the other two candidates.",
+      "test": "Check whether the actual lengths and endpoints convey relative proximity without a separate score comparison. Discard any hard lead threshold, since all three classes get probability mass."
+    },
+    "E23": {
+      "correspondence": "Near miss. Several paths leading to one object resemble two ways of obtaining the same representatives, but here the paths are mutually exclusive.",
+      "test": "Trace the final object backwards. If the design makes it depend on both sources simultaneously, reject the merge and retain only a way of identifying the same object across views."
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Read the two exclusive evidence sources towards a single equal-unit embedding. The support clouds at left and attribute pairs at right retain their class symbols, while the two operations face the same query geometry.",
+      "cost": "The shared scene economizes space but inward arrows rely on the words 'Either source' to distinguish alternative evidence from pooling.",
+      "style": "Three class shapes and colours tie supports to representatives. Unheaded segments encode Euclidean distances, with the shortest in blue. The two black arrowheads denote only the operations that generate representatives.",
+      "sources": [],
+      "focus": [
+        0.36,
+        0.06,
+        0.64,
+        0.985
+      ],
+      "result": [
+        0.563,
+        0.153
+      ],
+      "caption": "Synthetic recognition with alternative class evidence. Each open group Sₖ contains five labelled embedded examples sₖᵢ. Use either its arithmetic mean or, in the absence of labelled examples, the mapped class descriptor vₖ to locate cₖ. For these coordinates the two constructions agree to four decimals. The cross marks the only unlabelled point x. Normalizing the exponential of each negative squared distance makes class 2 the slight favourite.",
+      "review": "Inspected the full 1504 by 416 export and an approximately 96 dpi placement preview. The first proof crowded two group labels and lost math escapes in the probability rule. The revised labels clear the supports, and the rule now shows a conditional probability, proportionality sign and squared norm."
+    },
+    "two": {
+      "idea": "Compare registered instances of the same geometry. Removing the labelled points leaves x, all three class identities and their distance segments in place. Each side gives the construction rule where its evidence is used.",
+      "cost": "The common representation appears twice. The mapped coordinates are visible on the right, but the raw descriptor pairs are left to the caption. In the support view two segments pass behind open samples.",
+      "style": "E42 supplies spatial registration across alternatives. E23 supplies the fixed neighborhood and one shared formula below, without a join of simultaneous outputs. The two matched x marks denote the very same query. Open symbols are labelled examples and filled ones are representatives.",
+      "sources": [
+        "E42",
+        "E23"
+      ],
+      "focus": [
+        0.196,
+        0.065,
+        0.8,
+        0.985
+      ],
+      "result": [
+        0.711,
+        0.209
+      ],
+      "caption": "Two ways to locate the same three representatives in a synthetic embedding. At left each filled symbol is the mean of its five labelled open symbols. At right, with no labelled examples, g swaps each class descriptor’s attributes. The three descriptors are (0.46, 0.23), (0.74, 0.72) and (0.23, 0.69). The positions agree to four decimals here. The same unlabelled query x has its largest probability at class 2 in both settings.",
+      "review": "Inspected the full 1504 by 416 export and an approximately 96 dpi placement preview. Restored the probability formula and moved the right-hand labels to the corresponding symbols. All 15 open supports remain visible, including the two that lie over distance segments."
+    },
+    "three": {
+      "idea": "Start at the nearest representative and resolve its small probability advantage. Expand only class 2, showing how five labelled supports or a single descriptor produce its actual coordinates.",
+      "cost": "The worked connection concerns class 2 only. Classes 1 and 3 follow the same rules. The small support cloud is shown in a translated, enlarged local view, not at distances relative to x.",
+      "style": "E43 informs the inclusion of every contributing observation. E23 informs the short accent on the decisive connection. The probabilities stay beside their competitors. The paths are explicitly alternatives, and there is no aggregation of the two routes.",
+      "sources": [
+        "E43",
+        "E23"
+      ],
+      "focus": [
+        0.027,
+        0.032,
+        0.498,
+        0.837
+      ],
+      "result": [
+        0.272,
+        0.155
+      ],
+      "caption": "Synthetic example with two possible ways to construct each cₖ. For class 2, the five labelled supports in the separate view have mean (0.72, 0.74). With no labelled supports, swapping the attributes of v₂ yields the same pair. The other two classes use the same alternatives. The cross marks the only unlabelled query. Probabilities are computed by normalizing the exponentials of the three negative squared distances and agree to the displayed precision in these data.",
+      "review": "Inspected the full 1504 by 416 export and an approximately 96 dpi placement preview. Restored the formula, aligned the coordinate pair with c₂ and separated it from the probability. The second pass named the labelled points and descriptor directly on their operations."
+    }
+  },
+  "locked_plan": {
+    "selected": "two",
+    "first_read": "On the left five open squares surround the filled square for class 2. On the right the open squares disappear, yet the same short blue segment connects x to that square. The two local formulas explain how the representative is obtained and the equation underneath applies to both settings.",
+    "alternative": "One makes all three raw descriptors available, but its two inward arrows can suggest pooling. Three makes the small numerical lead explicit but expands the construction for only one class.",
+    "preference": "direct-paper-labels",
+    "preference_reason": "The label for each type of evidence sits beside its construction formula. Short c labels and one x in each view keep the geometry readable without a detached class key or a pair of prose headlines.",
+    "tradeoff": "Repeating the geometry costs room for the three descriptor pairs. They remain in the external caption. Two open support marks sit on distance segments in the left view, so the unobstructed right view helps trace those lengths. The near-equality of representative locations is specific to these synthetic inputs.",
+    "style_evidence": "I inspected all three at 1504 by 416 pixels and in a 501 by 139 pixel placement preview. The selected pair retains all 15 open supports. Shape, fill and position keep the filled endpoints distinguishable. The probability equation is intact in the isolated view. The PDFs have a 376 by 104 point media box and embedded ArialMT and STIX faces. The prescribed appearance settings supplied these type and stroke choices.",
+    "history_delta": "The original proposal put the two input sources on opposite sides of one embedding. After seeing E42 I repeated the same geometry instead, so the missing supports and persistent shortest segment could be seen together. E23 suggested accenting one relation and leaving the remaining two legible. The shared equation specifies a common rule and performs no branch merge.",
+    "reverse": {
+      "one": {
+        "alone": "The isolated centre shows x joined to three representatives. Class 2 is closest. Both evidence sources are missing and the equation loses characters at its edges.",
+        "removed": "The two sides still show support groups and descriptor pairs with opposing operations, but neither arrow reaches a query or a representative.",
+        "answers": false,
+        "verdict": "The centre shows proximity alone. The evidence contrast requires both outer areas."
+      },
+      "two": {
+        "alone": "All fifteen open examples are present on the left and absent on the right. The filled triangle, circle, square, query cross and distances recur in place. Class 2 is nearest in both and the whole probability equation survives.",
+        "removed": "Only the evidence counts, arithmetic mean and descriptor swap remain. The query, competing representatives and shared decision rule have disappeared.",
+        "answers": true,
+        "verdict": "The isolated pair carries the contrast and the invariant together. The flanking equations supply the exact operation behind the missing examples."
+      },
+      "three": {
+        "alone": "The isolated view gives class 2 a 34.1% probability against 33.4% and 32.5%. It gives the class 2 coordinate but omits both evidence sets and the common decision equation.",
+        "removed": "Five open squares, a descriptor and the two operations survive with the probability equation. Their target and all three probabilities disappear.",
+        "answers": false,
+        "verdict": "The focus supports lookup of a small lead. It leaves the change in evidence outside the comparison."
+      }
+    },
+    "consulted": {
+      "E42": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "In the middle and right fields the same nine open sites occupy matching positions. Equal shifts in the middle become a site-dependent pattern on the right, where the centre remains fixed.",
+        "principle": "Place alternatives beside each other at one scale and preserve the identities that the reader must compare.",
+        "where": "Two registered query geometries occupy the middle of the strip. The same five open symbols around each representative appear only on the left.",
+        "limit": "The examples have no displacement vectors. Every query segment is an unheaded Euclidean distance and the two settings are alternatives. Agreement of representative locations comes from the supplied numbers.",
+        "without": "One centre with inward arrows would require the reader to infer that the same grouping persists when the support points disappear."
+      },
+      "E23": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "One blue incoming edge is prominent against other visible inputs in each repeated neighborhood. A formula below the neighborhoods gives their joint operation.",
+        "principle": "Highlight the decisive relationship within its actual set of competitors and keep a shared expression close to the geometry.",
+        "where": "The blue segment to the square marks the shortest distance in each view. The other distances stay visible and the same probability rule appears once below both views.",
+        "limit": "There is no simultaneous concatenation, weighted message, self-loop or directional arrow in this task. The accent indicates the nearest class and does not quantify a probability gap.",
+        "without": "With three similarly short segments in black, the small lead of class 2 would require closer length comparisons at publication size."
+      },
+      "E40": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The same bearings recur between two arrowed directions, with a pale wedge and hollow samples showing loss of eligibility in the second view.",
+        "principle": "A bounded region is informative when a supplied rule changes eligibility at two known limits.",
+        "where": "I tested the idea against the query neighbourhood and left the space between the three distances unshaded.",
+        "limit": "The negative squared-distance rule gives positive probability to every class. A margin wedge would introduce an unsupported rejection criterion.",
+        "without": "The reader can compare all three distances without interpreting a region as an excluded class or a decision threshold."
+      },
+      "E43": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "Three cubes share the same corner and named axes. Different blue sections select equal counts along different directions.",
+        "principle": "When membership changes on a common indexed grid, a visible slice can expose exactly which observations contribute.",
+        "where": "I considered this for the evidence groups. The final left view locates actual embedded points, with the descriptor rule outside the right view.",
+        "limit": "Five supports and one two-attribute descriptor do not form two slices of a common cube. A spatial index would falsely pair the observations.",
+        "without": "The embedding retains the physical meaning of distance and the number of supports remains countable."
+      }
+    },
+    "scene": {
+      "lead": "E42",
+      "entry": {
+        "source": "The middle and right fields repeat the same nine open origin sites on a common scale.",
+        "target": "The two fields repeat the unlabelled query and three filled representative positions on the same embedding scale."
+      },
+      "operation": {
+        "source": "Compare a common offset with site-dependent offsets using each origin as the local reference.",
+        "target": "Compare each mean of five open support points with the corresponding mapped descriptor. Follow the same filled symbol across the two alternatives as its surrounding supports disappear."
+      },
+      "consequence": {
+        "source": "The central site stays fixed under the second displacement pattern, while the other destinations differ.",
+        "target": "The short blue segment from the query cross to the square remains shortest in both settings. Both use the same exponential of negative squared distance."
+      },
+      "source_box": [
+        0.39,
+        0.095,
+        0.955,
+        0.69
+      ],
+      "target_box": [
+        0.196,
+        0.065,
+        0.8,
+        0.985
+      ],
+      "without_labels": "The open groups vanish between matched views, but the cross, three filled endpoints and shortest blue connection persist. The local labels are needed to identify the replacement as a descriptor swap.",
+      "secondary_home": "The margins give the evidence counts and construction rules. The external caption supplies the actual descriptor pairs and limits positional agreement to the synthetic example."
+    }
+  },
+  "proofs": {
+    "A": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "c1d85c1fa217d323d15fdc72d276d5f91a7bc4d8b1b2670f612f85d511dc023a",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "7dc9c5dfcdbedef448fc5c72f852bb51d1569e8ee7cc7d2e95413ae7b438703c",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "66ec8c6996e85962c513e250eecd011693223dc775cd3b8397e4fff36a7c6940",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "png": "7cf9e666523482ad9d4f71a848c7975b529dcfc5b5da8807f3074e15932b394a",
+      "pdf": "7dfcb4e1486c830a31f0c0c3bb59a368614ab49f4a9c207fe97ebeab602df601"
+    },
+    "B": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "d899f37ea9bd4cff0da76ffadd7710b88383778ce70345bbb5388c9a6056ae01",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "41777befb7523a48b33ac7984d4b16d6dafb0a92acdeefa8158fc2eb06d242b4",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "75f7e4cca5714e7d448cc4204bce82659f03eca759faca88e4110295fc82cd5c",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "png": "d0ecfd399879b36e303005933052915db2b8e30c8e25c88f90f1bd5cedc6ea61",
+      "pdf": "a530f352351d022a2ea2f9daaac29617125e3194601cde9154e4ea7b1552a40c"
+    },
+    "C": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "58930c43b0a96e630dd8e3221f3957778169fbcc72bcf6e2ea32ede8b50c203f",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Bold",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "4434ee598fbdb9151a2a09ac19deb214a4d2c111792b453989bd73e2f10a5fc8",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Bold",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "e4d24c4c25f34faf47c2ca350456f3b4ec3a09b97720c803e83f3c0e23082113",
+          "size": [
+            1504,
+            416
+          ],
+          "points": [
+            376.0,
+            104.0
+          ],
+          "pdf_faces": [
+            "STIXGeneral-Bold",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "png": "079aa15f94d489c6dfc257d0b09bb612c9ab46ad7ce1f819f79279ab910b6112",
+      "pdf": "d38bbde2d7854d337b3f95e393f4888d8948fde428892577b9f7e9f89b830f74"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Will a soil sample keep its nearest class when calibrated signatures replace measurements?",
+        "pool_size": 48,
+        "inspected": [
+          "two-origins",
+          "site-offsets"
+        ],
+        "use": {
+          "two-origins": "visual",
+          "site-offsets": "visual"
+        },
+        "source_note": "two-origins"
+      },
+      {
+        "question": "Does swapping how I estimate the reference change the neighbor of the same specimen?",
+        "pool_size": 48,
+        "inspected": [
+          "two-origins",
+          "site-offsets"
+        ],
+        "use": {
+          "two-origins": "visual",
+          "site-offsets": "visual"
+        },
+        "source_note": "two-origins"
+      }
+    ],
+    "decision": "The earlier neighborhood keeps sites paired but does not check calibration or metric distortion.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  }
+}

@@ -1,0 +1,1 @@
+For the same synthetic soil sample (diamond), the nearest type is A with field means (left) and B with calibrated library descriptors (right). Open circles are field replicates. The solid segment is the shortest Euclidean distance in red and near-infrared reflectance. Both axes use percentage points.

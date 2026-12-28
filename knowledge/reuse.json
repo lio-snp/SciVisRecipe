@@ -274,6 +274,30 @@
       "transfer": "Preserve method identity while locating each method’s independently specified reference and its own observed extrema. Use a shared response scale and one compact symbol per observation. An open diamond carries both roles when they coincide.",
       "avoid": "Avoid nested symbols, inferred optima, hidden tied readings and markers that mask another series. Keep the protocol order with the neighboring caption.",
       "fingerprint": "95bb458dee480ce567c281649a9571166772c72dd4fbe3bdfbb678ec4c392667"
+    },
+    "paired-error": {
+      "use": "visual",
+      "transfer": "Keep observation times registered across fitting and held-out responses. Reserve markers for a distinct point role and preserve the late horizon.",
+      "avoid": "Do not pair unrelated runs, fabricate missing samples, infer individual paths from endpoints or interpret every small fluctuation as a reversal.",
+      "fingerprint": "3315efa06c46a398d67d237d3fe1cd723a675b24501053ebf2ea9fff40c942d9"
+    },
+    "two-origins": {
+      "use": "visual",
+      "transfer": "Change the incoming evidence and recompute representatives while fixing the query, metric, coordinates and decision rule.",
+      "avoid": "An arbitrary projection can change the nearest neighbor. Do not imply that the two inputs were jointly used or silently break ties.",
+      "fingerprint": "57b840060381c6bb9ea6e01a2bc15348b967bacfa2bb568d7ad4c2f2a11157e9"
+    },
+    "inverse-address": {
+      "use": "visual",
+      "transfer": "Follow one output site back to a source address. Carry the original value path independently to the sampler and show the result.",
+      "avoid": "Never reverse the address map or conflate addresses with values. A supplied transform is not evidence that a model inferred it.",
+      "fingerprint": "d25127d31f674c032c7dd02cffbdd93ed0580af1c4e001b4ca9f5e4f37bfafd1"
+    },
+    "registered-fields": {
+      "use": "visual",
+      "transfer": "Keep the same geometry, support and normalization and connect the field to the actual aggregation rule. Show any separate offset outside the field.",
+      "avoid": "A normalized image per class cannot compare absolute strength. A peak is not an area mean. These associations do not establish causal effects.",
+      "fingerprint": "d416987f6654a69f91c8477f498e8e91191e2d73871d30a08e89a8f94cfdf8b6"
     }
   }
 }

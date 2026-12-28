@@ -1,0 +1,14 @@
+{
+  "option": "absolute-series.linear",
+  "inputs": {
+    "brief": "a68c9c457236a2bc092b92c82646e8f762deb9d24a500c8b8a2a67c2ecde8e65",
+    "data": "31558d73be0da7a105204d9841d05e627efdd67441fb9e883ebbbf3c238a814a"
+  },
+  "files": {
+    "caption.txt": "f3186eae62687cc92d84e8d813bef24730e51edafbb6a35a081ed0cf297afb57",
+    "figure.pdf": "48fd5e01f8071689268a06bd8e317de7ac5f25a420586c80d3c87bb88c119db0",
+    "figure.png": "fa57f9f41b921c92def247782ece29a4a33bac8287bffdfda263c27b078b6182",
+    "figure.svg": "64b1e9f931fd86d34d411ac39d31ab11e59b640efd5f6a4dcb7f08c928e6bd5b",
+    "resolved.json": "e9d6e0ee6da7c384c9408019b130ec4f46ffd0446cd09b0b450adc9933ceee9e"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "before_revision": "26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3",
+  "brief_sha256": "7f700d098a189e9821167b7177015fc3341838b5244f76c25df6807052e2d99f",
+  "before": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "registered-fields"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Incomplete or invalid samples ('holes_mm')."
+  }
+}

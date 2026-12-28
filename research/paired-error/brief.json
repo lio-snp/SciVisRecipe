@@ -1,0 +1,48 @@
+{
+  "claim": "In a synthetic sediment transport inversion, continued fitting can briefly worsen the reconstruction at reserved stations.",
+  "prior": "Lower errors at the stations used to fit transport coefficients imply better estimates throughout the channel.",
+  "gap": "As the solver progresses, does the error at independent stations follow the fitting error on both meshes?",
+  "position": "analysis",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "objects": ["metric"],
+  "audience": "specialist",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "inputs": ["matched_conditions", "metric_values", "metric_units", "ordered_states", "paired_ids", "sample_ids"],
+  "comparison": {
+    "duty": "diagnostics",
+    "question": "ordered",
+    "subfield": "sediment transport",
+    "structure": "two station groups in one channel",
+    "variable": "iteration",
+    "axis": "Solver iteration",
+    "facets": "Station use",
+    "metric": "RMSE",
+    "unit": "mg/L",
+    "direction": "lower",
+    "measure": "absolute",
+    "reference": {"kind": "none", "name": "No comparator"},
+    "pairing": "Both meshes use the same fixed split of stations. Evaluate each saved state on both groups.",
+    "transform": "native",
+    "method": "Fine mesh",
+    "methods": ["Fine mesh", "Coarse mesh"],
+    "identity": {"Fine mesh": "#075C91", "Coarse mesh": "#C45813"},
+    "eligibility": "none",
+    "uncertainty": "none",
+    "precision": 2,
+    "missing": "Require both station groups and both meshes at every saved iteration.",
+    "must": ["order", "trend", "identity", "magnitude"],
+    "reading": {
+      "first": "Check for a temporary increase at reserved stations while the solver still improves its fit.",
+      "primary": ["trajectories", "absolute", "held_out", "fitting"],
+      "caption": "Synthetic suspended sediment concentration errors for the same inversion on two meshes. Reserved stations never enter the fit. Segments connect saved iterations.",
+      "verify": "Check the station split and all saved iterations. Retain the coarse mesh even if its reserved error stays flat. No trial uncertainty is available."
+    },
+    "settings": {
+      "held_out": [1, 2, 3, 5, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024],
+      "fitting": [1, 2, 3, 5, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024]
+    },
+    "style": {"publication": "single"}
+  }
+}

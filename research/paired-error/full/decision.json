@@ -1,0 +1,24 @@
+{
+  "choice": "absolute-series.checkpoints",
+  "why": "The reserved-error row exposes two mesh order changes and a plateau. Looking straight down at the same iteration shows the continuing fall in fitting error. On the log axis the early local minimum and later rise remain distinct at one-column width.",
+  "previews": {
+    "absolute-series.checkpoints": {
+      "path": "previews/absolute-series.checkpoints",
+      "observation": "The fine mesh has a local held-out minimum of 2.50 mg/L at iteration 16, then rises to 4.50 at 64 while its fitting error falls. Its lowest saved held-out error is 1.40 mg/L at 1024. The orange plateau and both line styles remain distinct in gray.",
+      "sha256": "e8aa8bc4710e02cb0c632ac00ea510a666422f8237be14bf4b38b8d5be264a30",
+      "proof_sha256": "f30eb308a919a5a384203bd8df8f597c1238af0281e31ce59222031554c09fbe"
+    },
+    "absolute-series.linear": {
+      "path": "previews/absolute-series.linear",
+      "observation": "Elapsed iterations are easy to compare, but the first local minimum sits against the left frame and the early crossings crowd together.",
+      "sha256": "fa57f9f41b921c92def247782ece29a4a33bac8287bffdfda263c27b078b6182",
+      "proof_sha256": "98d6e4784781ab13a5749d9f5f06277bc6d79327e93c9d2b3519be7ddbfebd84"
+    },
+    "absolute-series.by-condition": {
+      "path": "previews/absolute-series.by-condition",
+      "observation": "The growing discrepancy on the fine mesh is clear. The mesh order changes require comparing heights across two rows. The two initial curves almost touch in gray.",
+      "sha256": "4c91744c8fb0f9f15890c3b9ab04be1180227ce861ebd8e051c7fbc667556181",
+      "proof_sha256": "ebe18edb28437d3ba368d744ecc011e4a856a8d3250c67d0090b89312536bf57"
+    }
+  }
+}

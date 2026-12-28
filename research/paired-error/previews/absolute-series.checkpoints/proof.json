@@ -1,0 +1,14 @@
+{
+  "option": "absolute-series.checkpoints",
+  "inputs": {
+    "brief": "a68c9c457236a2bc092b92c82646e8f762deb9d24a500c8b8a2a67c2ecde8e65",
+    "data": "31558d73be0da7a105204d9841d05e627efdd67441fb9e883ebbbf3c238a814a"
+  },
+  "files": {
+    "caption.txt": "86ab8b84ecd7cb106d9c00a8026b09fd70fc4639aeb681490f65a1a780a32fa3",
+    "figure.pdf": "8f4529ab468d1f726c5dd7cb4169113fc00cd8a6382f84264ad4aa994a81bfd9",
+    "figure.png": "e8aa8bc4710e02cb0c632ac00ea510a666422f8237be14bf4b38b8d5be264a30",
+    "figure.svg": "227872e27abcdcc505561346ff20f307feda18a29cbb7bc8d0a803d7af3f9426",
+    "resolved.json": "e0a5f10a2b21e8451766134f3200252451e9c5489c23c30aed688e483a930655"
+  }
+}

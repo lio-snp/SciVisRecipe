@@ -1,0 +1,12 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=416bp,paperheight=265bp,hmargin=14bp,vmargin=8bp]{geometry}
+\usepackage{graphicx,subcaption}
+\captionsetup{font=small}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[!ht]
+\centering
+\subcaptionbox{Residual, 10 classes}{\includegraphics{options/one-1.pdf}}\subcaptionbox{Residual, 100 classes}{\includegraphics{options/one-2.pdf}}\subcaptionbox{Shallow, 10 classes}{\includegraphics{options/one-3.pdf}}
+\caption{Synthetic classification errors. Top, clean test set. Bottom, training set. At 20\% label corruption the test error rises temporarily even as the training error continues to fall.}
+\end{figure}
+\end{document}

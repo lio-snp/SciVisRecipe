@@ -6,11 +6,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
-    from . import first_draw, paper, reuse
+    from . import first_draw, paper, registered, reuse
     from .planning import select
 else:
     import first_draw
     import paper
+    import registered
     import reuse
     from planning import select
 
@@ -529,7 +530,9 @@ def render(task, out):
     result = reuse.guide_task(select(task))
     proposal = result.get("presentation", {})
     views = proposal.get("views", [])
-    artists = {"site-offsets": (offsets, 96), "pooled-support": (pools, 106),
+    artists = {"two-origins": (registered.signatures, 126), "inverse-address": (registered.registration, 108),
+               "registered-fields": (registered.pressure, 106),
+               "site-offsets": (offsets, 96), "pooled-support": (pools, 106),
                "bearing-gap": (sectors, 126), "tile-support": (tiles, 110),
                "site-histories": (station_network, 134), "track-gains": (track_control, 132),
                "joint-futures": (joint_paths, 90),

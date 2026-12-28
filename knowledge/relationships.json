@@ -234,6 +234,24 @@
     }
   },
   "extensions": {
+    "paired-error@1": {
+      "parent": "sampled-pair@1",
+      "reference": "paired-error",
+      "locator": "Figure 10, PDF p. 8",
+      "url": "https://arxiv.org/pdf/1912.02292v1#page=8",
+      "source": "research/paired-error/README.md",
+      "example": "research/paired-error/full",
+      "image": "learning/cases/paired-error/probe/figure.png",
+      "requires": ["sample_ids"],
+      "lesson": "Compare errors on reserved and fitting samples at each saved state. Keep a condition with no reversal in the comparison.",
+      "hold": "Match the state key, native error unit and checkpoint schedule. Use two distinct, stable sample groups across the same conditions.",
+      "vary": "Change the measured sample group and follow each condition through all checkpoints.",
+      "location": "Put held-out error above fitting error with identical x positions and one shared condition key.",
+      "condition": "Two conditions on a complete positive iteration schedule, with both groups measured at each state. Check that reserved samples were excluded from fitting.",
+      "check": "Follow every native turn and flat segment on its own row. Inspect early changes on both linear and logarithmic iteration scales.",
+      "omit": "Use no marker, total, smoothing or inferred turning point. Keep the sample definitions and interpolation limits in the caption.",
+      "drawing": {"line_pt": 1.15, "row_pt": 87, "gap_pt": 12, "dash_pt": [4.0, 1.75]}
+    },
     "matched-peak@1": {
       "parent": "sampled-pair@1",
       "reference": "matched-peak",
@@ -495,6 +513,34 @@
       "breaks": "A missing reference, sample or selection rule blocks the comparison. Equal best readings need every tested location. Separate the traces when one would cover a role on the other.",
       "alternative": "For one displacement report both values in text. For a winner chosen anew at each setting recover the full eligible pool instead.",
       "appearance": "Keep line styles distinct. Give each observation one compact mark. Use an open circle at a predeclared setting, a solid diamond at an observed best and an open diamond when both roles coincide. Include only roles present and keep panel order in the caption."
+    },
+    "paired-error": {
+      "problem": "Where does performance on new observations worsen and later recover while the fitting error continues down?",
+      "requires": "Paired, measured checkpoints with the same independent variable, units and condition identities. Require positive coordinates for a logarithmic axis.",
+      "breaks": "Do not pair unrelated runs, fabricate missing samples, infer individual paths from endpoints or interpret every small fluctuation as a reversal.",
+      "alternative": "Use a table for final errors alone. For differing time supports retain separate schedules and expose the mismatch.",
+      "appearance": "Repeat one hue per condition in both rows. Check setting order in the external caption. Preserve small turns without a stack of markers."
+    },
+    "two-origins": {
+      "problem": "When the source of a reference location changes, does the same query keep its nearest neighbor?",
+      "requires": "Matched classes, a common coordinate frame, labeled support observations, a specified descriptor map and the same query.",
+      "breaks": "An arbitrary projection can change the nearest neighbor. Do not imply that the two inputs were jointly used or silently break ties.",
+      "alternative": "If the metrics differ, compare decisions separately and report their calibration before discussing distance.",
+      "appearance": "Preserve equal spatial units and contrast open inputs with solid references. Draw the route to the chosen center and keep source names outside the artwork when clear."
+    },
+    "inverse-address": {
+      "problem": "How does a requested output site select a different location in an unchanged source field?",
+      "requires": "An explicit pullback, a field, a valid domain, coordinate convention, interpolation or exact sample semantics and one target location.",
+      "breaks": "Never reverse the address map or conflate addresses with values. A supplied transform is not evidence that a model inferred it.",
+      "alternative": "For a forward scatter show deposits and collisions. When no transform is known, report corresponding landmarks only.",
+      "appearance": "Preserve field contrast. Give a marked location the same identity before and after sampling and label the actual read direction."
+    },
+    "registered-fields": {
+      "problem": "Can the strongest local response lose to a broader pattern on the same object under the actual readout?",
+      "requires": "Co-registered fields and a shared scale, valid mask and explicit reduction and decision rule.",
+      "breaks": "A normalized image per class cannot compare absolute strength. A peak is not an area mean. These associations do not establish causal effects.",
+      "alternative": "When support differs, expose each footprint before comparing aggregates. If only scores exist, use a table.",
+      "appearance": "Keep the same object and orientation, preserve excluded regions and expose a common color key. Distinguish an externally supplied threshold from a selected peak."
     }
   },
   "examples": {
@@ -635,6 +681,30 @@
       "reading": "Does each series attain its best tested response at its own predeclared setting?",
       "rendered_example": "Synthetic optical probes at 10 and 35 °C, in reading order. Every probe has a factory pressure. Both tied minima at the cooler temperature and the coincident roles at the warmer temperature stay visible.",
       "image": "learning/cases/matched-peak/probe/figure.png"
+    },
+    "paired-error": {
+      "reference": "paired-error",
+      "reading": "Where does performance on new observations worsen and later recover while the fitting error continues down?",
+      "rendered_example": "Synthetic paired response histories. Compare both early and late checkpoints within each setting.",
+      "image": "learning/cases/paired-error/probe/figure.png"
+    },
+    "two-origins": {
+      "reference": "two-origins",
+      "reading": "When the source of a reference location changes, does the same query keep its nearest neighbor?",
+      "rendered_example": "Synthetic soil reflectance. Two reference sources yield different nearest classes for one sample.",
+      "image": "learning/cases/two-origins/probe/figure.png"
+    },
+    "inverse-address": {
+      "reference": "inverse-address",
+      "reading": "How does a requested output site select a different location in an unchanged source field?",
+      "rendered_example": "Synthetic detector alignment. An integer translation selects the input read for a specified output site.",
+      "image": "learning/cases/inverse-address/probe/figure.png"
+    },
+    "registered-fields": {
+      "reference": "registered-fields",
+      "reading": "Can the strongest local response lose to a broader pattern on the same object under the actual readout?",
+      "rendered_example": "Synthetic load responses on one perforated plate. A broad response can cross a mean alarm threshold even when a taller peak does not.",
+      "image": "learning/cases/registered-fields/probe/figure.png"
     }
   }
 }

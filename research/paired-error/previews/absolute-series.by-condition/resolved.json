@@ -1,0 +1,613 @@
+{
+  "recipe": "metric-profile",
+  "profile": "diagnostic",
+  "layout": "controlled_contrast",
+  "publication": "single",
+  "style": "academic-default",
+  "width_pt": 252,
+  "dpi": 300,
+  "typography": "academic",
+  "palette": "academic",
+  "marks": "academic",
+  "text": "local",
+  "mathtext": "stix",
+  "roles": {
+    "panel_label": {
+      "size_pt": 9.5,
+      "weight": 700,
+      "family": "Arial",
+      "postscript": "Arial-BoldMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "panel_title": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "axis_label": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "tick": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "legend": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "annotation": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "formula": {
+      "size_pt": 10,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "symbol": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    }
+  },
+  "colors": {
+    "ink": "#000000",
+    "slate": "#68737D",
+    "anchor": "#483E8C",
+    "focal": "#DC8969",
+    "warm_sand": "#DC8969",
+    "jade": "#1B76D2",
+    "blue": "#1B76D2",
+    "violet": "#806FA3",
+    "grid": "#D9DDE0",
+    "paper": "#FFFFFF",
+    "white": "#FFFFFF",
+    "black": "#000000",
+    "primary": "#483E8C",
+    "auxiliary": "#1B76D2",
+    "accent": "#DC8969"
+  },
+  "entities": {},
+  "strokes": {
+    "primary": {
+      "width_pt": 1.25,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "reference": {
+      "width_pt": 1,
+      "dash_pt": [
+        4,
+        2
+      ],
+      "color": "slate"
+    },
+    "boundary": {
+      "width_pt": 0.7,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "extension": {
+      "width_pt": 1.1,
+      "dash_pt": [
+        3,
+        2
+      ],
+      "color": "focal"
+    },
+    "axis": {
+      "width_pt": 0.75,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "leader": {
+      "width_pt": 0.65,
+      "dash_pt": [],
+      "color": "slate"
+    },
+    "inset": {
+      "width_pt": 0.7,
+      "dash_pt": [
+        2.5,
+        2
+      ],
+      "color": "slate"
+    },
+    "loss": {
+      "width_pt": 0.9,
+      "dash_pt": [
+        4,
+        1.5,
+        1,
+        1.5
+      ],
+      "color": "blue"
+    },
+    "grid": {
+      "width_pt": 0.45,
+      "dash_pt": [],
+      "color": "grid"
+    },
+    "transform": {
+      "width_pt": 0.75,
+      "color": "ink",
+      "dash_pt": []
+    }
+  },
+  "fills": {
+    "base": {
+      "color": "jade",
+      "opacity": 0.13,
+      "stroke": "boundary"
+    },
+    "added_region": {
+      "color": "warm_sand",
+      "opacity": 0.38,
+      "stroke": "extension"
+    },
+    "context": {
+      "color": "paper",
+      "opacity": 1,
+      "stroke": "leader"
+    },
+    "observed_sample": {
+      "color": null,
+      "opacity": 1,
+      "stroke": null
+    }
+  },
+  "connectors": {
+    "axis": {
+      "stroke": "axis",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "positive coordinate direction"
+    },
+    "vector": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "geometric displacement"
+    },
+    "transform": {
+      "stroke": "transform",
+      "head": "filled",
+      "length_pt": 4,
+      "width_pt": 3.2,
+      "meaning": "input to output"
+    },
+    "dependency": {
+      "stroke": "reference",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "conditioning input to consumer"
+    },
+    "supervision": {
+      "stroke": "loss",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "target to loss"
+    },
+    "projection": {
+      "stroke": "leader",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 3,
+      "meaning": "map to labeled space or axis"
+    },
+    "correspondence": {
+      "stroke": "leader",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "same instance in linked views"
+    },
+    "magnification": {
+      "stroke": "inset",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "source extent to inset edge"
+    }
+  },
+  "plot_frames": {
+    "axis_pt": 0.48,
+    "legend_edge": "grid",
+    "legend_pad_em": 0.28
+  },
+  "states": {
+    "covered": {
+      "face": "entity",
+      "edge_pt": 0.45
+    },
+    "missed": {
+      "face": "white",
+      "edge_pt": 0.95
+    },
+    "active": {
+      "face": "entity",
+      "edge_pt": 0.8
+    },
+    "frozen": {
+      "face": "white",
+      "edge_pt": 0.8
+    },
+    "uncertain": {
+      "face": "white",
+      "edge_pt": 0.8,
+      "overlay": "x"
+    }
+  },
+  "selected": {
+    "shape": "ring",
+    "size_pt": 8,
+    "edge": "ink",
+    "edge_pt": 0.8,
+    "face": null
+  },
+  "importance": {
+    "primary": "ink",
+    "secondary": "slate",
+    "guide": "grid"
+  },
+  "scales": {
+    "sequential": "viridis",
+    "diverging": "RdBu_r",
+    "normalized_intensity": "gray",
+    "natural_image": "preserve source channels"
+  },
+  "evidence": "synthetic",
+  "visual_lesson": "paired-error@1",
+  "drawing": {
+    "line_pt": 1.15,
+    "row_pt": 87,
+    "gap_pt": 12,
+    "dash_pt": [
+      4.0,
+      1.75
+    ]
+  },
+  "identities": {
+    "Fine mesh": "#075C91",
+    "Coarse mesh": "#C45813"
+  },
+  "transfer": {
+    "reference": "paired-error",
+    "locator": "Figure 10, PDF p. 8",
+    "url": "https://arxiv.org/pdf/1912.02292v1#page=8",
+    "hold": "Match the state key, native error unit and checkpoint schedule. Use two distinct, stable sample groups across the same conditions.",
+    "vary": "Change the measured sample group and follow each condition through all checkpoints.",
+    "omit": "Use no marker, total, smoothing or inferred turning point. Keep the sample definitions and interpolation limits in the caption.",
+    "location": "Use one condition per row. A shared key identifies held-out errors by a solid line and fitting errors by a dashed line.",
+    "extension": {
+      "parent": "sampled-pair@1",
+      "reference": "paired-error",
+      "locator": "Figure 10, PDF p. 8",
+      "url": "https://arxiv.org/pdf/1912.02292v1#page=8",
+      "source": "research/paired-error/README.md",
+      "example": "research/paired-error/full",
+      "image": "learning/cases/paired-error/probe/figure.png",
+      "requires": [
+        "sample_ids"
+      ],
+      "lesson": "Compare errors on reserved and fitting samples at each saved state. Keep a condition with no reversal in the comparison.",
+      "hold": "Match the state key, native error unit and checkpoint schedule. Use two distinct, stable sample groups across the same conditions.",
+      "vary": "Change the measured sample group and follow each condition through all checkpoints.",
+      "location": "Use one condition per row. A shared key identifies held-out errors by a solid line and fitting errors by a dashed line.",
+      "condition": "Two conditions on a complete positive iteration schedule, with both groups measured at each state. Check that reserved samples were excluded from fitting.",
+      "check": "Follow every native turn and flat segment on its own row. Inspect early changes on both linear and logarithmic iteration scales.",
+      "omit": "Use no marker, total, smoothing or inferred turning point. Keep the sample definitions and interpolation limits in the caption.",
+      "drawing": {
+        "line_pt": 1.15,
+        "row_pt": 87,
+        "gap_pt": 12,
+        "dash_pt": [
+          4.0,
+          1.75
+        ]
+      },
+      "version": "paired-error@1"
+    }
+  },
+  "review_checks": [
+    "Follow every native turn and flat segment on its own row. Inspect early changes on both linear and logarithmic iteration scales."
+  ],
+  "option": "absolute-series.by-condition",
+  "height_pt": 242.0,
+  "used": {
+    "roles": [
+      {
+        "role": "axis_label",
+        "color": "ink"
+      }
+    ],
+    "connectors": [],
+    "markers": [],
+    "line_overrides": [],
+    "variant": "by-condition",
+    "panel_order": [
+      "Fine mesh",
+      "Coarse mesh"
+    ],
+    "method_order": [
+      "Fine mesh",
+      "Coarse mesh"
+    ],
+    "x_scale": "log",
+    "checkpoints": [
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      8.0,
+      12.0,
+      16.0,
+      24.0,
+      32.0,
+      48.0,
+      64.0,
+      96.0,
+      128.0,
+      192.0,
+      256.0,
+      384.0,
+      512.0,
+      768.0,
+      1024.0
+    ],
+    "sample_ids": {
+      "held_out": "stations-9-12",
+      "fitting": "stations-1-8"
+    },
+    "state_ids": [
+      "channel-A-1",
+      "channel-A-2",
+      "channel-A-3",
+      "channel-A-5",
+      "channel-A-8",
+      "channel-A-12",
+      "channel-A-16",
+      "channel-A-24",
+      "channel-A-32",
+      "channel-A-48",
+      "channel-A-64",
+      "channel-A-96",
+      "channel-A-128",
+      "channel-A-192",
+      "channel-A-256",
+      "channel-A-384",
+      "channel-A-512",
+      "channel-A-768",
+      "channel-A-1024"
+    ],
+    "unit": "mg/L",
+    "traces": [
+      {
+        "group": "held_out",
+        "method": "Fine mesh",
+        "color": "#075C91",
+        "values": [
+          7.5,
+          6.7,
+          5.9,
+          4.7,
+          3.6,
+          2.8,
+          2.5,
+          2.65,
+          3.1,
+          4.05,
+          4.5,
+          4.22,
+          3.65,
+          2.65,
+          2.1,
+          1.9,
+          1.75,
+          1.55,
+          1.4
+        ]
+      },
+      {
+        "group": "fitting",
+        "method": "Fine mesh",
+        "color": "#075C91",
+        "values": [
+          7.1,
+          6.3,
+          5.48,
+          4.3,
+          3.27,
+          2.56,
+          2.16,
+          1.89,
+          1.63,
+          1.22,
+          0.96,
+          0.72,
+          0.55,
+          0.41,
+          0.33,
+          0.26,
+          0.22,
+          0.18,
+          0.15
+        ]
+      },
+      {
+        "group": "held_out",
+        "method": "Coarse mesh",
+        "color": "#C45813",
+        "values": [
+          7.8,
+          7.4,
+          6.85,
+          6.05,
+          5.4,
+          4.7,
+          4.3,
+          3.9,
+          3.55,
+          3.3,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ]
+      },
+      {
+        "group": "fitting",
+        "method": "Coarse mesh",
+        "color": "#C45813",
+        "values": [
+          7.4,
+          7.0,
+          6.4,
+          5.5,
+          4.83,
+          4.14,
+          3.8,
+          3.4,
+          3.1,
+          2.8,
+          2.62,
+          2.4,
+          2.25,
+          2.13,
+          2.01,
+          1.9,
+          1.83,
+          1.77,
+          1.7
+        ]
+      }
+    ],
+    "min_text_pt": 8.0,
+    "source_sha256": "31558d73be0da7a105204d9841d05e627efdd67441fb9e883ebbbf3c238a814a",
+    "mark": "absolute-series"
+  },
+  "export": {
+    "pdf_faces": [
+      "ArialMT"
+    ],
+    "svg_outlines": [
+      "ArialMT"
+    ]
+  }
+}

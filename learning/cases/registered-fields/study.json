@@ -1,0 +1,442 @@
+{
+  "baseline": "26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3",
+  "data_sha256": "083316efbf55ae8832eb1a98476f16ce90281d8fca2bebf3a202c24acb615680",
+  "first_read_sha256": "87695e38aff77d26d00dd723d7791ddfd9d5724d2120a0923a32fbc180f327a4",
+  "second_read_sha256": "8088b9681f8d6f276cc7c74b2cebbd7acc2efe59e9301cf2312e1b87cbec51a8",
+  "anonymous_order": {
+    "J": "B",
+    "K": "C1",
+    "L": "A",
+    "M": "C3",
+    "N": "Source",
+    "P": "C2"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "A for overlap, B for the row profile, C3 for intensity and class score. Different questions give different choices.",
+    "scientific_check": "At cutoff 0.4 there are six jointly marked cells, at 0.6 none. The score gap has spatial (about 0.681) and bias (0.325) terms. A local peak near 0.951 is compatible with only 9.8 percent for gate.",
+    "gap_to_original": "The paper starts with a photograph among five selected classes. Five synthetic classes here form the whole normalization set. Response colors in the original have no calibrated cross-class key.",
+    "writeback": "Keep the same geometry, support and normalization and connect the field to the actual aggregation rule. Show any separate offset outside the field.",
+    "new_task_probe": "Two fields on a plate use 9812 common valid cells. Higher peak 94.8 versus 69 kPa, lower mean 6.8 versus 22.4 kPa. Only the latter trips the mean alarm at 15. Do not fill missing holes with zeros.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A3 shows the overlap in one scene. Its threshold is consequential.",
+    "B": "The unaided pair depended on reading the color mass over two buildings. E16 suggested repeating the same observation in aligned rows on fixed limits, freeing the horizontal axis to show row means. E04 suggested keeping the same two terms in the same order at each score. These are design changes, with no evidence of improved reader performance.",
+    "selected": "three",
+    "choices": {
+      "one": {
+        "change": "Repeat the source layout and rainbow hues",
+        "cost": "No calibrated key for the viewer"
+      },
+      "two": {
+        "change": "Use a continuous luminance progression",
+        "cost": "Weak tails fade on the dark facade"
+      },
+      "three": {
+        "change": "Enlarge the decisive pair and separate score terms",
+        "cost": "Reduced space for alternatives. Blending prevents exact color lookup"
+      }
+    }
+  },
+  "history": {
+    "E19": {
+      "name": "channel-sum",
+      "mode": "logic"
+    },
+    "E16": {
+      "name": "prediction-bands",
+      "mode": "visual"
+    },
+    "E04": {
+      "name": "coordinate-check",
+      "mode": "logic"
+    },
+    "E11": {
+      "name": "window-collapse",
+      "mode": "logic"
+    },
+    "E21": {
+      "name": "dual-head-loss",
+      "mode": "logic"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "Explain why palace outranks the supplied dome label by locating their shared upper response and contrasting the lower facade, then connecting the two spatial means and separate biases to their scores.",
+    "invariant": "Use the identical 160 by 160 synthetic scene, full frame, row zero at top, and the same response units and endpoint registration for all five 14 by 14 fields.",
+    "change": "The class weights change the response pattern. Dome concentrates near row 4, column 5. Palace also responds there and spreads across the facade near row 9. The nonspatial bias also differs by class.",
+    "false_reading": "A bright peak alone determines the winning probability, or a bias can be located in the scene. These synthetic responses describe associations and do not prove which pixels caused the decision.",
+    "evidence": "At row 4, column 5, palace and dome respond 0.596 and 0.960. At row 9, column 5, they respond 0.994 and 0.096. The difference in six times the spatial mean is 0.6814, and the bias difference adds 0.325. Softmax over all five logits gives 50.29% and 18.38%.",
+    "priority": "explain",
+    "secondary": "Locate each alternative response on the same scene and recover all five class probabilities, including the lower gate peak for church and gate and the right facade response for monastery.",
+    "unaided": "Place two large matched overlays of the full building across the upper row with a common response scale. Pair each with its role, name and probability, plus a short line of score arithmetic distinguishing spatial term and bias. Below, align three smaller copies of the same scene with church, gate and monastery responses and probabilities. Leave a narrow right margin for one shared response key. The upper pair should visibly share the dome and separate at the facade."
+  },
+  "requested": {
+    "E19": {
+      "correspondence": "A channel reduction retains the addresses of spatial responses. Check how a reader follows a feature from a common input into a spatial field so that the upper dome and lower facade remain identifiable in each class.",
+      "test": "Reject the transfer if it requires subtracting the two class fields and erases the shared dome response, or if it shifts a lower peak away from the original entrance."
+    },
+    "E16": {
+      "correspondence": "Repeating the same observed trace lets a reader compare the same bend across predictions. Repeating a registered scene may likewise reveal a common upper feature and a lower response that differs across classes.",
+      "test": "At placement size, cover the class names and try to point to the identical upper and lower landmarks in every view. Reject if they cannot be matched, or if the reader could mistake a response for an uncertainty interval."
+    },
+    "E04": {
+      "correspondence": "A paired cost comparison separates contributions to a total. Examine whether keeping each decomposition next to its object would let a reader attribute the logit gap to the spatial means and the class biases separately.",
+      "test": "Reject if one cannot recover both signed contributions to the palace advantage, if the bias appears localized, or if the terms seem to add directly to a probability."
+    },
+    "E11": {
+      "correspondence": "Local scaling can hide differences in signal magnitude. A common absolute response scale should let the reader compare the weaker upper monastery response to the stronger dome response across separate views.",
+      "test": "Compare the colors or contours at row 4, column 5 for monastery and dome. Reject if local scaling makes 0.500 and 0.960 look equal or if a common key cannot be read at final size."
+    },
+    "E21": {
+      "correspondence": "Potentially misleading precedent. An aggregate feeding several logits resembles the model readout, but a summary alone loses the spatial evidence needed to explain the disagreement. Test whether only the distinction between supplied label and predictions is transferable.",
+      "test": "Reject a head diagram if exchanging upper and lower activations leaves the drawing unchanged, or if the supplied label looks like an input to the five-way prediction."
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Two large registered response maps show why a shared dome and a broad facade give palace a larger spatial mean. Score arithmetic sits under each map, with a common response key and three smaller alternatives.",
+      "cost": "The underlying luminance and overlay blend make very small responses hard to quantify. The reader compares the two upper locations across images.",
+      "style": "Regular Arial names and probabilities are tied to each scene. The common response gradient has fixed limits from 0 to 1 with tiny negative values clamped for display only. The arithmetic uses the full signed fields. STIX sets the logit formula.",
+      "sources": [],
+      "focus": [
+        0.036,
+        0.08,
+        0.801,
+        0.61
+      ],
+      "result": [
+        0.176,
+        0.386
+      ]
+    },
+    "two": {
+      "idea": "Repeat the building at identical coordinates above and below. Each aligned profile shows the mean of all fourteen columns at that row. The wide facade produces a large row mean for palace even though the dome response at row 4 is stronger for the supplied label.",
+      "cost": "The row mean hides horizontal variation. Its neighboring scene restores the location of responses at or above 0.4. The secondary classes retain maps but have no profiles.",
+      "style": "E16 contributes matched rows, one scale and restrained fill under each boundary. The profile is a spatial mean, with no interval or miss markers. E04 contributes only the logic of resolving the score on shared terms. Regular labels and STIX follow the author settings.",
+      "sources": [
+        "E16",
+        "E04"
+      ],
+      "focus": [
+        0.001,
+        0.055,
+        0.65,
+        0.94
+      ],
+      "result": [
+        0.6,
+        0.323
+      ]
+    },
+    "three": {
+      "idea": "Use a single registered image to separate shared upper support from the palace-only lower facade at one common threshold. Compare the spatial and nonspatial terms of the palace logit advantage beneath it. Retain all three alternative contours on the same scene.",
+      "cost": "Membership at 0.4 cannot show the strength of responses inside or outside each region. The logit difference uses all signed grid values. Its spatial term cannot be recovered from contour areas alone.",
+      "style": "E19 contributes address preservation only. E04 informs the two additive terms. Overlapping stimuli use cyan, orange and a neutral shared area with a direct leader. The other predictions use registered views after E16. The same 0.4 threshold applies throughout.",
+      "sources": [
+        "E19",
+        "E04",
+        "E16"
+      ],
+      "focus": [
+        0.004,
+        0.12,
+        0.564,
+        0.993
+      ],
+      "result": [
+        0.284,
+        0.667
+      ]
+    }
+  },
+  "locked_plan": {
+    "selected": "two",
+    "first_read": "The same roof responds in both views. Follow the building across to row 9. The palace profile reaches 0.631 across the facade, while the dome profile reaches only 0.050 there. Pooling the rows favors palace, and its larger nonspatial bias increases the advantage.",
+    "alternative": "Three makes the shared upper patch immediately visible. Its lower contour shows how far the palace response extends at 0.4, but it cannot tell the reader how much weaker responses add to the score. One preserves intensity, though the reader has to estimate spatial mass from color.",
+    "preference": "coverage-outline",
+    "preference_reason": "The local contributions and the pooling rule matter here. Each plotted horizontal distance is a mean of fourteen values in that row. Averaging the fourteen row means gives the spatial mean in the adjacent score expression.",
+    "tradeoff": "Two repeats the scene and spends width on profiles. The profiles collapse horizontal position, so the adjacent contours retain the position of strong responses. The three smaller alternatives show locations and probabilities only. Every threshold is a display choice. All signed values enter the logits.",
+    "style_evidence": "At 960 by 664 and in the reduced placement proof, the two relevant rows align with the roof and doorway. Regular local names, four fine spines and two blue profiles remain distinct. The initial left-edge clipping of the two names was corrected. The 240 by 166 point export contains ArialMT and STIXGeneral. The author appearance file supplies type and frame settings.",
+    "history_delta": "The unaided pair depended on reading the color mass over two buildings. E16 suggested repeating the same observation in aligned rows on fixed limits, freeing the horizontal axis to show row means. E04 suggested keeping the same two terms in the same order at each score. These are design changes, with no evidence of improved reader performance.",
+    "reverse": {
+      "one": {
+        "alone": "Two strong upper responses remain, and the left scene also lights up across the windows and entrance. The two sums below still show a larger first and second term on the left.",
+        "removed": "The two class names and probabilities remain above a blank region. Only the three alternatives have maps. The common key and formula cannot locate the disagreement.",
+        "answers": true,
+        "verdict": "The crop shows where the two fields differ, but the reader has to infer spatial averaging from blended color and connect unlabelled addends to a separate key."
+      },
+      "two": {
+        "alone": "The same upper feature survives in each building. Its aligned profile is larger below at row 4, yet the upper view gains a much larger row 9 peak across the facade. The two lower and upper locations stay registered even when the upper name and arithmetic disappear.",
+        "removed": "The palace probability and arithmetic remain, plus three alternative outlines and a detached axis. The dome comparison and the row responsible for the broad lower response disappear.",
+        "answers": true,
+        "verdict": "This crop connects a shared location and a distinct lower region to their actual row means. The full proof restores the upper name, the common horizontal scale and both biases."
+      },
+      "three": {
+        "alone": "Hatching isolates the common dome, orange extends around it and cyan covers the lower facade. The line below separates 0.681 of spatial advantage from 0.325 of bias.",
+        "removed": "The two color keys, probabilities, threshold and three smaller scenes remain. Neither the shared patch nor the location of the spatial advantage can be recovered.",
+        "answers": true,
+        "verdict": "The common region is easiest to point to here. The thresholded area alone leaves the relation between the facade and the spatial mean unexplained."
+      }
+    },
+    "consulted": {
+      "E16": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "The permitted image shows identical peaks and bends in the observed black points across two stacked frames. At the peak around index 710, several open points sit beyond the upper blue boundary while the second band tracks the rise.",
+        "principle": "Repeat the same registered observation and use common limits to keep the changing response readable where filled regions would obscure each other.",
+        "where": "Stack the palace and dome building views at left. Repeat the full scene with the same orientation. Put the row profiles on identical limits alongside each building.",
+        "limit": "Here the filled profile gives one spatial mean per row. There is no uncertainty interval, coverage measurement or time axis. The prompt requires local class and probability identifiers.",
+        "without": "The reader would have to compare blended intensities across the two pictures with no aligned measure of the row 9 contribution."
+      },
+      "E04": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record resolves two displacements along common axes before comparing their costs. No visual material was released for this record.",
+        "principle": "Express each score in the same two component units before comparing their totals.",
+        "where": "Both equations put six times the spatial mean first and the nonspatial bias second. They sit above their corresponding profiles.",
+        "limit": "These terms are additive logit contributions. They have no physical direction, and probabilities require all five logits.",
+        "without": "The broader facade might be mistaken for the entire reason palace wins, obscuring its additional 0.325 bias advantage."
+      },
+      "E11": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record follows a disjoint window through local normalization and back to corresponding attention entries.",
+        "principle": "A before and after comparison is useful when a genuine scaling operation changes magnitude information.",
+        "where": "Considered for the common response scale in the heatmap alternative.",
+        "limit": "These class fields already share units. The model applies no local window normalization or inverse transform.",
+        "without": "A common scale follows directly from the data. Omitting a normalization example preserves the space for both row profiles."
+      },
+      "E19": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record tracks cancellation and retained peaks during a signed reduction across registered channels.",
+        "principle": "A signed operation can preserve addresses yet cancel evidence shared by its inputs.",
+        "where": "Considered for the direct overlap alternative and for a possible signed difference between palace and dome.",
+        "limit": "Subtracting the class maps could hide the common upper response. The selected view compares already reduced fields and makes no claim about which channel canceled.",
+        "without": "Both upper responses remain visible. The channel reduction can be verified from the supplied data without drawing an extra computation."
+      },
+      "E21": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record distinguishes two uses of a shared count vector, including a training-only depth target.",
+        "principle": "Keep training targets out of inference paths.",
+        "where": "Considered for distinguishing the supplied dome label from the winning palace prediction.",
+        "limit": "No training branch or auxiliary depth task exists here. A count vector could remain identical after swapping the upper and lower locations.",
+        "without": "Direct role labels identify the prediction and the supplied label, leaving the spatial evidence intact."
+      }
+    },
+    "scene": {
+      "lead": "E16",
+      "entry": {
+        "source": "The same black observations recur at the same sample indices in both stacked plots.",
+        "target": "The same building appears at the same size and coordinates in the upper and lower views."
+      },
+      "operation": {
+        "source": "Compare both blue ranges against identical observed bends on matched axes, keeping the band boundaries separate.",
+        "target": "Read the two response contours on separate copies and follow each image row into its mean on an identical scale."
+      },
+      "consequence": {
+        "source": "The high observed bend escapes the upper range at several points, while the lower range follows it closely.",
+        "target": "The upper dome responds in both classes. At the lower facade the palace mean extends past 0.6 while the dome mean stays near 0.05, exposing the source of the palace spatial advantage."
+      },
+      "source_box": [
+        0.069,
+        0.101,
+        0.99,
+        0.875
+      ],
+      "target_box": [
+        0.001,
+        0.055,
+        0.65,
+        0.94
+      ],
+      "without_labels": "The repeated building still has a common upper patch. Only the upper copy has a broad lower patch, aligned with a profile extending most of the way across its frame.",
+      "secondary_home": "Three smaller full-scene maps at right retain church, gate and monastery with their probabilities. The common threshold sits below the left pair, and each bias is outside the image above its profile."
+    }
+  },
+  "proofs": {
+    "A": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "7693c608c22ea3d01ff500d994566b9c4ebd71c8aed387696e6ecf9ed11bd044",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "7b0ebf2a4ad8cc82bd79e27647c459ed1a037284e31781f559c1446a536c435b",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "8928b4f12ffc9d2067f7ec39aaad20302ba32dc0a78cddd035fca5c67816cb42",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "ff5aac4e2aac2df7b61cef8fc5e417ff6e507cbd79de558c08582efe3aa983c6",
+      "pdf": "342725a5a39293cc44d7109f8b9905d9f3c36591520be23d89e7ada1b7ece00f"
+    },
+    "B": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "9b6e41a9b5968104c6ab022616aa8ea860be81395309d9d13be136d748a5398a",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "b881c7d00792c268113754c30c1391d7a2d960cd527050f72c0d365d052bb8ba",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "38857b2f5c9c7cbeeb5c740fd09b237febe09a9f0b4e3eaa16a35d8a01141338",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "e4b90dec4c0f8f31bc487ab8268ade0e3558f485cab2da277173025b6b1abf50",
+      "pdf": "7eac7c7a814482c7c756bf40bfe710858154a898ede64412f8fbb74fc0340875"
+    },
+    "C": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "42a0ae9b678bdea283c381bc5e9db3f6ae16cce6874dad5853ded6c8d154e53f",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "5309958f59e480355c150c194fe6aa798e5a4c7eb3e97ab7753eee94eeb88912",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "2a239588c6b1ab0cc1fded58f7fd8b12baa6ed7082da4d029d690ed18aae8f81",
+          "size": [
+            960,
+            664
+          ],
+          "points": [
+            240.0,
+            166.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "6bb5d7650f25fa6d2fa7a8641fe4631fc5a17eee956932383f28415afadcdd42",
+      "pdf": "fac27737e2ed6e73d90cda1c3dfbaae346772b14d7ee58332430fbf1561440ee"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Which region makes the average exceed a limit despite a smaller maximum?",
+        "pool_size": 48,
+        "inspected": [
+          "registered-fields",
+          "prediction-bands"
+        ],
+        "use": {
+          "registered-fields": "visual",
+          "prediction-bands": "visual"
+        },
+        "source_note": "registered-fields"
+      },
+      {
+        "question": "Does the broad load or the tip of the spike set off this sensor?",
+        "pool_size": 48,
+        "inspected": [
+          "registered-fields",
+          "prediction-bands"
+        ],
+        "use": {
+          "registered-fields": "visual",
+          "prediction-bands": "visual"
+        },
+        "source_note": "registered-fields"
+      }
+    ],
+    "decision": "Registration transfers. Forecast coverage does not specify the solid plate or area reduction.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  }
+}

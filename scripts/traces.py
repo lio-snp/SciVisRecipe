@@ -1,7 +1,7 @@
 """Continuous method identities on matched conditions, with local or aligned status."""
 
 from itertools import groupby
-from math import ceil, isfinite
+from math import ceil, isfinite, log10
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
@@ -9,6 +9,7 @@ if TYPE_CHECKING or __package__:
 else:
     from render import Page
 
+from matplotlib.font_manager import FontProperties
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import MaxNLocator
@@ -93,12 +94,108 @@ def _best_settings(plan, panel, xs):
     return result
 
 
+def _checkpoint_rows(plan, rows, spec, panels, xs):
+    """Use one coordinate system for both sample groups, including flat responses."""
+    states: dict[float, str] = {}
+    samples: dict[str, str] = {}
+    for row in rows:
+        x, facet = float(row["x"]), row["facet"]
+        sample = (row.get("sample_id") or "").strip()
+        if (row.get("unit") != plan["unit"] or float(row["value"]) < 0 or int(row["d"]) != 1
+                or not sample or samples.setdefault(facet, sample) != sample
+                or states.setdefault(x, row["pair_id"]) != row["pair_id"]):
+            raise ValueError("Match saved states, fixed samples and native nonnegative error units.")
+    if len(set(samples.values())) != 2 or len(set(states.values())) != len(xs):
+        raise ValueError("Use distinct sample groups and one unique state key per checkpoint.")
+
+    variant, methods = plan["variant"], plan["methods"]
+    by_method = variant == "by-condition"
+    log = variant != "linear"
+    groups = {"held_out": "Held-out", "fitting": "Fitting"}
+    drawing = spec["drawing"]
+    spec["transfer"]["extension"] = plan["lesson"]["extension"]
+    width = spec["width_pt"]
+    h, gap = drawing["row_pt"], drawing["gap_pt"]
+    height = 27 + 2 * h + gap + 29
+    page = Page(height, spec)
+    ink = spec["colors"]["ink"]
+    maximum = max(y for panel in panels.values() for y, _ in panel.values()) or 1
+    panels_in_order = methods if by_method else list(groups)
+    page.used.update(variant=variant, panel_order=panels_in_order, method_order=methods,
+                     x_scale="log" if log else "linear", checkpoints=xs, sample_ids=samples,
+                     state_ids=[states[x] for x in xs], unit=plan["unit"], traces=[])
+    # Select nearby saved states on the actual axis. Keep both endpoints.
+    positions = [log10(x) if log else x for x in xs]
+    span = positions[-1] - positions[0]
+    ticks = [xs[0]]
+    previous = positions[0]
+    intervals = 5 if log else 4
+    for i in range(1, intervals):
+        target = positions[0] + i * span / intervals
+        j = min(range(len(xs)), key=lambda k: abs(positions[k] - target))
+        if min(positions[j] - previous, positions[-1] - positions[j]) > span / 8:
+            ticks.append(xs[j])
+            previous = positions[j]
+    ticks.append(xs[-1])
+    labels = [str(int(x)) if x.is_integer() else str(x) for x in ticks]
+
+    def font(role):
+        style = spec["roles"][role]
+        return dict(family=style["family"], size=style["size_pt"], weight=style["weight"])
+
+    # Reserve the width of the terminal tick before aligning both rows.
+    renderer = page.fig.canvas.get_renderer()
+    end_width, _, _ = renderer.get_text_width_height_descent(
+        labels[-1], FontProperties(**font("tick")), ismath=False)
+    right = max(12, 2 + end_width * 36 / page.fig.dpi)
+    handles = []
+    for i, key in enumerate(panels_in_order):
+        top = 27 + i * (h + gap)
+        ax = page.fig.add_axes((40 / width, 1 - (top + h) / height, (width - 40 - right) / width, h / height))
+        if log:
+            ax.set_xscale("log")
+        ax.minorticks_off()
+        ax.set_xticks(ticks, labels)
+        ax.set_ylim(-0.035 * maximum, maximum * 1.055)
+        yticks = MaxNLocator(4).tick_values(0, maximum)
+        ax.set_yticks([v for v in yticks if 0 <= v <= maximum * 1.05])
+        ax.tick_params(labelbottom=bool(i), colors=ink, length=2, width=0.45, pad=2)
+        for label in ax.get_xticklabels() + ax.get_yticklabels():
+            label.set(**font("tick"))
+        page.plot_frame(ax)
+        name = key if by_method else groups[key]
+        page.text(13, top + h/2, f"{name}\n{plan['metric']} ({plan['unit']})",
+                  "axis_label", rotation=90, align="center", linespacing=1)
+        for j, other in enumerate(groups if by_method else methods):
+            method, group = (key, other) if by_method else (other, key)
+            color = plan["identity"][method]
+            style = dict(lw=drawing["line_pt"], ls=(0, drawing["dash_pt"]) if j else "-")
+            values = [panels[group][x, method][0] for x in xs]
+            ax.plot(xs, values, color=color, **style)
+            page.used["traces"].append(dict(group=group, method=method, color=color, values=values))
+            if not i:
+                handles.append(Line2D([], [], label=groups[other] if by_method else method,
+                                      color=ink if by_method else color, **style))
+        ax.margins(x=0.015)
+    page.legend(handles=handles, ncol=2, loc="center", bbox_to_anchor=(0.5, 1 - 12/height),
+                prop=font("legend"), labelcolor=ink, handlelength=2.3)
+    page.text(width/2, height-7, plan["axis"] + (" (log scale)" if log else ""),
+              "axis_label", align="center")
+    page.fig.canvas.draw()
+    boxes = [label.get_window_extent() for label in ax.get_xticklabels()]
+    if any(a.x1 + 2 > b.x0 for a, b in zip(boxes, boxes[1:])):
+        raise ValueError("Checkpoint ticks collide. Widen the placement or use another view.")
+    return page
+
+
 def draw(plan, rows, spec):
     """Draw all traces, preserving values at unsupported settings as descriptive context."""
     panels, xs = _series(plan, rows)
     methods, focal = plan["methods"], plan["method"]
     qualified = plan["eligibility"] != "none"
     variant = plan.get("variant", "overlay")
+    if variant in ("checkpoints", "linear", "by-condition"):
+        return _checkpoint_rows(plan, rows, spec, panels, xs)
     if variant not in ("overlay", "aligned", "sampled"):
         raise ValueError("Unknown series layout.")
     sampled = variant == "sampled"
