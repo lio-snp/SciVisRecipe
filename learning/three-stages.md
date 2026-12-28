@@ -101,6 +101,8 @@ Account for each requested record with `use` or `reject` and `composition` or `d
 
 Run `python3 scripts/rehearse.py plan "$run" B`. When a scene transfers, the same designer now opens `compose.json`, the named full image and `source-focus.png`. Trace the selected marks through to the terminal object. With no fit, preserve the failed alternatives. If none answers the question, keep the incomplete round and start a fresh private run. Never change a locked region to improve its verdict.
 
+For a distributed operation, the selected rectangle can cover nearly the entire drawing. Inspect what remains. If the mask leaves a blank page, record the result as inconclusive for local attribution. For a claim about one mark, preserve the lock and export a separate, same-size copy with just that mark omitted. Check whether a reader can still identify the exact input set and the destination. A [worked example](cases/fixed-references/README.md) separates the need for a footprint from the need for a full stack.
+
 Copy the selected files unchanged as `figure.png` and `figure.pdf`. Save `choice.md` with an external caption, limits, recognition and alternative costs. A also saves all three options and the editable source. Record substantive differences and preflight corrections separately. If the paper needs only a table or a sentence, report that outcome without claiming a complete visual comparison.
 
 ```sh

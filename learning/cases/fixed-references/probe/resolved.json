@@ -1,0 +1,379 @@
+{
+  "view": "fixed-references",
+  "via": "operator-map",
+  "version": "fixed-references@1",
+  "binding": {
+    "block_sizes": [
+      1,
+      2,
+      4
+    ],
+    "levels": [
+      [
+        [
+          0.2367236910662306,
+          0.2688664289689325,
+          0.3592878785739777,
+          0.27151169998080227,
+          0.3314131674927228,
+          0.9998174349596834,
+          0.3314131674927228,
+          0.5018426985158136,
+          0.6483230681045586,
+          0.9574359946691448,
+          0.9910548057890276,
+          0.9942395024781684,
+          0.9697475392120777,
+          0.7338434423053148,
+          0.45935409752151046,
+          0.24319883553073382
+        ],
+        [
+          0.2995354811206623,
+          0.3477670622469944,
+          0.48492864496887195,
+          0.5641519475835701,
+          0.635015219975804,
+          0.9437014308415508,
+          0.635015219975804,
+          0.7620007620011429,
+          0.869950238341697,
+          0.9981149841863164,
+          0.9764630305845724,
+          0.9704949588309458,
+          0.9170647056456854,
+          0.7069037354447629,
+          0.46499055497527714,
+          0.2735366466207394
+        ],
+        [
+          0.3583790144112818,
+          0.418765756358005,
+          0.5909368402852788,
+          0.8974082410498931,
+          0.955677371763418,
+          0.606060606060606,
+          0.955677371763418,
+          0.9848560041821377,
+          0.9975670804741605,
+          0.8012573580802617,
+          0.696468285009873,
+          0.6769381383324211,
+          0.6009819973837496,
+          0.504385279541804,
+          0.38634556974669615,
+          0.28787878787878785
+        ],
+        [
+          0.3314131674927228,
+          0.38836261962179136,
+          0.5509080804800991,
+          0.9574359946691448,
+          0.9942395024781684,
+          0.24319883553073382,
+          0.9942395024781684,
+          0.947925097196537,
+          0.8895595585620689,
+          0.5001531315435831,
+          0.35677973008404995,
+          0.3314131674927228,
+          0.2551967208452836,
+          0.26039606017285366,
+          0.2551967208452836,
+          0.24319883553073382
+        ],
+        [
+          0.6769381383324211,
+          0.7202771009357686,
+          0.8326837294928929,
+          0.9935591240195245,
+          0.9158574812732756,
+          0.28787878787878785,
+          0.9158574812732756,
+          0.9379580992210835,
+          0.8453958309103056,
+          0.5128047091713674,
+          0.3852803278778021,
+          0.3583790144112818,
+          0.38634556974669615,
+          0.5442051700319464,
+          0.6009819973837496,
+          0.606060606060606
+        ],
+        [
+          0.9704949588309458,
+          0.9828199585241146,
+          0.9941037221861875,
+          0.7666680313315184,
+          0.5511452852620186,
+          0.2735366466207394,
+          0.5511452852620186,
+          0.6632228854454392,
+          0.549442255794756,
+          0.39056673294247163,
+          0.3210289415620512,
+          0.2995354811206623,
+          0.46499055497527714,
+          0.7907736701585484,
+          0.9170647056456854,
+          0.9437014308415508
+        ],
+        [
+          0.9942395024781684,
+          0.9858435728860858,
+          0.934148484292342,
+          0.5001531315435831,
+          0.2367236910662306,
+          0.24319883553073382,
+          0.2367236910662306,
+          0.3903220988456328,
+          0.2864683324182934,
+          0.27151169998080227,
+          0.2510672174665537,
+          0.2367236910662306,
+          0.45935409752151046,
+          0.828532918731807,
+          0.9697475392120777,
+          0.9998174349596834
+        ],
+        [
+          0.8716019289105666,
+          0.8799551054765925,
+          0.8819171036881969,
+          0.4960863784818671,
+          0.32373785930963905,
+          0.6822422923379534,
+          0.32373785930963905,
+          0.5279296140768718,
+          0.5234140465739752,
+          0.6764814252025462,
+          0.6811470859197776,
+          0.6723786308738657,
+          0.8322335084653902,
+          0.9961164901835048,
+          0.9664647195081951,
+          0.8812296276031898
+        ]
+      ],
+      [
+        [
+          0.25279506001758156,
+          0.31539978927739,
+          0.6656153012262032,
+          0.41662793300426826,
+          0.8028795313868518,
+          0.9926471541335979,
+          0.8517954907586962,
+          0.35127646652612216
+        ],
+        [
+          0.32365127168382835,
+          0.524540296276221,
+          0.7893583254086773,
+          0.6985079909884735,
+          0.9340326112640067,
+          0.9734789947077591,
+          0.8119842205452241,
+          0.36926360079800824
+        ],
+        [
+          0.3885723853846434,
+          0.744172540667586,
+          0.780868988912012,
+          0.9702666879727779,
+          0.8994122192772112,
+          0.6867032116711471,
+          0.5526836384627768,
+          0.337112178812742
+        ],
+        [
+          0.3598878935572571,
+          0.7541720375746219,
+          0.6187191690044511,
+          0.9710822998373527,
+          0.694856345052826,
+          0.3440964487883864,
+          0.25779639050906866,
+          0.2491977781880087
+        ],
+        [
+          0.6986076196340949,
+          0.9131214267562087,
+          0.6018681345760317,
+          0.9269077902471796,
+          0.6791002700408365,
+          0.3718296711445419,
+          0.4652753698893213,
+          0.6035213017221778
+        ],
+        [
+          0.9766574586775303,
+          0.8803858767588529,
+          0.412340965941379,
+          0.6071840853537289,
+          0.4700044943686138,
+          0.31028221134135675,
+          0.6278821125669127,
+          0.930383068243618
+        ],
+        [
+          0.9900415376821271,
+          0.7171508079179625,
+          0.23996126329848222,
+          0.31352289495593166,
+          0.27899001619954783,
+          0.24389545426639214,
+          0.6439435081266587,
+          0.9847824870858806
+        ],
+        [
+          0.8757785171935796,
+          0.689001741085032,
+          0.5029900758237962,
+          0.4258337366932554,
+          0.5999477358882607,
+          0.6767628583968217,
+          0.9141749993244475,
+          0.9238471735556925
+        ]
+      ],
+      [
+        [
+          0.2840974246474858,
+          0.5411216171152357,
+          0.8977633427602248,
+          0.6015359786424092
+        ],
+        [
+          0.4240957839800247,
+          0.7439331581985754,
+          0.9537558029858829,
+          0.5906239106716162
+        ],
+        [
+          0.5663724630261147,
+          0.8755678384423949,
+          0.7930577154741791,
+          0.4448979086377594
+        ],
+        [
+          0.5570299655659395,
+          0.7949007344209019,
+          0.5194763969206062,
+          0.2534970843485387
+        ],
+        [
+          0.8058645231951518,
+          0.7643879624116057,
+          0.5254649705926893,
+          0.5343983358057495
+        ],
+        [
+          0.9285216677181916,
+          0.509762525647554,
+          0.3901433528549853,
+          0.7791325904052654
+        ],
+        [
+          0.8535961728000449,
+          0.27674207912720694,
+          0.26144273523297,
+          0.8143629976062696
+        ],
+        [
+          0.7823901291393058,
+          0.4644119062585258,
+          0.6383552971425411,
+          0.91901108644007
+        ]
+      ]
+    ]
+  },
+  "references": [
+    "fixed-references"
+  ],
+  "size_pt": [
+    252,
+    102
+  ],
+  "appearance": {
+    "version": 6,
+    "family": "academic-default",
+    "regular": {
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "unavailable": []
+    },
+    "math": "stix",
+    "pt": {
+      "panel_label": 10,
+      "panel_title": 9.5,
+      "axis_label": 8.5,
+      "tick": 7.5,
+      "legend": 7.5,
+      "module": 8.5,
+      "annotation": 7.5,
+      "formula": 10.5,
+      "symbol": 8,
+      "condition": 9.5,
+      "object": 8.5,
+      "conclusion": 9.5,
+      "source": 7.5
+    },
+    "dpi": 300,
+    "colors": {
+      "ink": "#000000",
+      "paper": "#FFFFFF",
+      "grid": "#D9DDE0",
+      "primary": "#483E8C",
+      "auxiliary": "#1B76D2",
+      "accent": "#DC8969"
+    },
+    "plot_frames": {
+      "axis_pt": 0.48,
+      "legend_edge": "grid",
+      "legend_pad_em": 0.28
+    },
+    "boundary_pt": 0.7,
+    "arrow_pt": 0.75,
+    "trace_scale_em": {
+      "line": 0.11,
+      "marker": 0.34,
+      "edge": 0.08
+    },
+    "before": "Read appearance.json first. For Matplotlib call paper.apply() before making artists. With other tools bind the same resolved values. Check the actual PDF face, not just the requested name.",
+    "defaults": [
+      "Before drawing, substitute a sentence for each proposed panel. Keep the panel only if the reader would lose a specific visible relationship. A sentence, the caption or the existing scene may already answer the question.",
+      "Use a white ground, regular near-caption-size text and narrow black contours. Keep operation boxes compact. Prefer open labels or white fill. Where identity needs a fill, consider a dark solid with legible white text.",
+      "Use short, sharp black arrows for actual operations. Keep ordinary adjacency unheaded. Reserve color for stable identity, contrast or an intentional scale.",
+      "Do not introduce panel headlines, card shadows, uniform bold or uppercase headings, gray explanatory subtitles, decorative dividers, or a repeated pastel fill with a darker matching outline.",
+      "Show the object and consequence without a lookup table. A scientific matrix may be the object. Put evidence notes, prose and qualifications in the manuscript caption.",
+      "Use four thin ink spines on ordinary rectangular plots. Keep ticks on the left and bottom. When a series key is needed, use one compact white legend with a light gray outline. Leave graph scenes, event strips and manuscript captions unboxed. Preserve gaps at axis breaks.",
+      "For response curves size the stroke, point and key together at the intended width. Start with a plain line. If observations need marks, keep one compact mark per observation and the same size in the key. Prefer a dash or separate traces to piling symbols at turns.",
+      "Use a compact axis for a sparse trace. Do not stretch a handful of points to fill the page. Give space to the scientific object and preserve the true sampling interval and scale.",
+      "Omit numeric tiles, colored output strips and progress bars from every alternative. Keep a native matrix or graph node when its structure is the evidence.",
+      "Avoid number-to-number arrows without the determining operation, detached coefficient plots that require mapping IDs back to an object, and two-point forks that repeat endpoint labels. Omit redundant details instead of converting them into another chart.",
+      "Do not bundle parallel strokes to distinguish variants. Keep one legible path or separate the views. Remove repeated symbols and put secondary definitions in the caption.",
+      "When comparing a few matched response traces, try one row of near-square panels with small samples in clear corners. Keep short neutral identifiers above matched objects only when needed to distinguish them. Never cover data or shrink text for symmetry.",
+      "Once a new figure is warranted, compare three distinct first drawings at the same placement. Vary the question answered first, spatial organization or correspondence. Do not use filler panels to meet a count. Keep drafts and inspect the placed result."
+    ],
+    "review": [
+      "Remove the inset or second encoding. Identify the inference that disappears. If only a number disappears, put it beside its object or in the caption. If nothing disappears, leave it out.",
+      "Hide the caption and secondary labels. What can a reader point to that explains the change? If the drawing needs a full calculation to identify the contrast, simplify it or show the calculation separately. Keep a necessary scientific label.",
+      "Repair unexplained substitutions, clipped or illegible labels, false arrows, inconsistent identities and flattened vector text before selection.",
+      "At print size compare a plain segment, a turn and the tightest crossing against the legend. Include the outline and diamond diagonal in the visible size. Reduce redundant marks before shrinking the key text. Preserve observations, ties and gaps.",
+      "Choose useful ticks and units. Prefer simple integer labels where precision permits. Check collection size and visual center in the actual paper before accepting a narrow panel.",
+      "Inspect every candidate at final size before selection. Reject ornamental cells, miniature gauges, redundant number displays and crowded routes. If a reference uses them, describe that departure and preserve the underlying relation in the redraw.",
+      "Record any purposeful departure with its scope. Never attribute the common settings to retrieval.",
+      "Treat a source as evidence of its own design. Check each borrowed feature against current author constraints before drawing. Keep only the scientific relation when its appearance conflicts. Record the conflict and replacement."
+    ],
+    "precedence": [
+      "Scientific validity, evidence boundaries and mandatory publication constraints",
+      "Current explicit author feedback within its scope",
+      "Project first-drawing defaults",
+      "Compatible source and example choices",
+      "Unsubstantiated model preferences"
+    ]
+  },
+  "evidence": "synthetic"
+}

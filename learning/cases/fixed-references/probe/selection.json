@@ -1,0 +1,54 @@
+{
+  "before_revision": "f00548c6fe95819f378bc1e27d429e4f22e92bb6",
+  "brief_sha256": "8d2fffdc73b6cb2296b18a9ee0907d033904137123b3c708995cb8f753211aea",
+  "before": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "fixed-references"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "operator-map",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Keep all references and group consecutive samples without overlap."
+  }
+}

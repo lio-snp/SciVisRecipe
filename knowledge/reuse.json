@@ -298,6 +298,12 @@
       "transfer": "Keep the same geometry, support and normalization and connect the field to the actual aggregation rule. Show any separate offset outside the field.",
       "avoid": "A normalized image per class cannot compare absolute strength. A peak is not an area mean. These associations do not establish causal effects.",
       "fingerprint": "d416987f6654a69f91c8477f498e8e91191e2d73871d30a08e89a8f94cfdf8b6"
+    },
+    "fixed-references": {
+      "use": "visual",
+      "transfer": "Keep each reference visible on one unchanged axis while only the group boundaries on the other axis widen. Preserve the coordinate extent and color scale.",
+      "avoid": "Do not pool references, pool descriptors before normalization or imply a pointwise match from a block mean.",
+      "fingerprint": "07d420c505799719e4611a1405168bcd9bbca0c7d883f1e3e6a0dfd04f960ead"
     }
   }
 }

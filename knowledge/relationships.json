@@ -541,6 +541,13 @@
       "breaks": "A normalized image per class cannot compare absolute strength. A peak is not an area mean. These associations do not establish causal effects.",
       "alternative": "When support differs, expose each footprint before comparing aggregates. If only scores exist, use a table.",
       "appearance": "Keep the same object and orientation, preserve excluded regions and expose a common color key. Distinguish an externally supplied threshold from a selected peak."
+    },
+    "fixed-references": {
+      "problem": "Which identities keep their own responses when comparisons are averaged over a second domain?",
+      "requires": "Two indexed sets, all pairwise scores, known block membership, the reduction and the exact axes that remain fixed.",
+      "breaks": "Do not pool references, pool descriptors before normalization or imply a pointwise match from a block mean.",
+      "alternative": "If reference groups also change, show both partitions. For a single known address trace the selected read instead.",
+      "appearance": "Keep each reference visible on one unchanged axis while only the group boundaries on the other axis widen. Preserve the coordinate extent and color scale."
     }
   },
   "examples": {
@@ -705,6 +712,12 @@
       "reading": "Can the strongest local response lose to a broader pattern on the same object under the actual readout?",
       "rendered_example": "Synthetic load responses on one perforated plate. A broad response can cross a mean alarm threshold even when a taller peak does not.",
       "image": "learning/cases/registered-fields/probe/figure.png"
+    },
+    "fixed-references": {
+      "reference": "fixed-references",
+      "reading": "Which identities keep their own responses when comparisons are averaged over a second domain?",
+      "rendered_example": "Synthetic spectral survey. Each reference retains its row when adjacent sites contribute to one mean similarity.",
+      "image": "learning/cases/fixed-references/probe/figure.png"
     }
   }
 }

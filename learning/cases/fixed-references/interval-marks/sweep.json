@@ -1,0 +1,10 @@
+{
+  "scope": "Synthetic teaching curves, no experiment. Hand-specified estimates and illustrative half-widths. No confidence level or test.",
+  "temperature": [0.25,0.7,1.0],
+  "curves": {
+    "DPO": [[0.36,0.596,0.638],[0.034,0.035,0.031]],
+    "Best of 128": [[0.54,0.59,0.61],[0.030,0.032,0.030]],
+    "Preferred-FT":[[0.31,0.43,0.37],[0.03,0.032,0.03]],
+    "Pythia-2.8B":[[0.16,0.25,0.21],[0.025,0.026,0.025]]
+  }
+}

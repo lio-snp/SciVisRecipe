@@ -1,0 +1,1 @@
+Synthetic cosine similarities of 8 references to 16 ordered samples. Each column spans s consecutive sample positions. Average individual scores within each block, keeping each reference separate. The color scale is shared.

@@ -92,3 +92,25 @@ def pressure(fig, d, cfg):
             f"Sampled peaks are {a['peak']:.1f} and {b['peak']:.1f} kPa. The alarm triggers when mean "
             f"pressure exceeds {d['threshold']:g} kPa. The mean uses {d['area_mm2']} cells of 1 mm² "
             "whose centers lie outside the white holes.")
+
+
+def reference_matches(fig, d, cfg):
+    """Use the same spatial extent for every survey, even at lower resolution."""
+    height, width = len(d["levels"][0]), len(d["levels"][0][0])
+    for i, (s, grid) in enumerate(zip(d["block_sizes"], d["levels"])):
+        ax = fig.add_axes([(29 + 68*i)/252, 30/102, 58/252, 66/102])
+        im = ax.imshow(grid, extent=(.5, width+.5, height+.5, .5), aspect="auto",
+                       interpolation="nearest", cmap="cividis", vmin=0, vmax=1)
+        ax.set_xticks([1, width])
+        ax.text(.5, -.06, "Site", ha="center", va="top", transform=ax.transAxes, size=cfg["pt"]["tick"])
+        ax.set_yticks([1, height])
+        ax.tick_params(length=2, pad=1.5, labelleft=i == 0)
+        if not i:
+            ax.set_ylabel("Reference", labelpad=1.5)
+        ax.set_xlabel(rf"$s={s}$", labelpad=1.5, size=cfg["pt"]["formula"])
+    key = fig.add_axes([228/252, 30/102, 4/252, 66/102])
+    fig.colorbar(im, cax=key, ticks=[0, .5, 1], format="%g")
+    key.tick_params(length=2, pad=1.5)
+    return (f"Synthetic cosine similarities of {height} references to {width} ordered samples. "
+            "Each column spans s consecutive sample positions. Average individual scores "
+            "within each block, keeping each reference separate. The color scale is shared.")

@@ -1,4 +1,4 @@
-"""Exercise the three coordinate contracts independently of appearance review."""
+"""Exercise the coordinate contracts independently of appearance review."""
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -15,7 +15,7 @@ import numpy as np
 from scripts import first_draw, library, registered, transfer
 from scripts.planning import ROOT, select
 
-CASES = ("two-origins", "inverse-address", "registered-fields")
+CASES = ("two-origins", "inverse-address", "registered-fields", "fixed-references")
 
 
 def folder(case):
@@ -76,6 +76,24 @@ class RegisteredTests(unittest.TestCase):
             if case != "two-origins":
                 task["presentation"]["materials"].remove("field")
                 self.assertFalse(views(task))
+
+    def test_only_target_scores_are_averaged_after_normalization(self):
+        task = brief("fixed-references")
+        data = task["presentation"]["samples"]
+        levels = views(task)[0]["binding"]["levels"]
+        rows, cols = (np.array(data[k], dtype=float) for k in ("references", "observations"))
+        rows /= np.linalg.norm(rows, axis=1, keepdims=True)
+        cols /= np.linalg.norm(cols, axis=1, keepdims=True)
+        for s, actual in zip(data["block_sizes"], levels):
+            expected = (rows @ cols.T).reshape(len(rows), -1, s).mean(axis=-1)
+            np.testing.assert_allclose(actual, expected)
+        for change in (dict(axis="both"), dict(stride=1), dict(block_sizes=[1, 2, 3]),
+                       dict(references=[[0, 0, 0]] * 4), dict(step=False),
+                       dict(observations=[[1, 1]] * 16)):
+            with self.subTest(change=change):
+                altered = deepcopy(task)
+                altered["presentation"]["samples"].update(change)
+                self.assertFalse(views(altered))
 
     def test_same_query_two_sources_and_no_silent_tie_breaking(self):
         task = brief("two-origins")

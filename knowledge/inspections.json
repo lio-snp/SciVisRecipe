@@ -3201,5 +3201,26 @@
     "artwork": "Link only. No redistribution permission assumed.",
     "font_family": "Unverified",
     "font_size_pt": "Unverified"
+  },
+  "fixed-references": {
+    "paper": "RAFT: Recurrent All-Pairs Field Transforms for Optical Flow",
+    "source": "https://arxiv.org/pdf/2003.12039v3",
+    "locator": "PDF p. 6, Fig. 2. Embedded Form /Im2, separate page caption.",
+    "pdf_page": 6,
+    "figure": 2,
+    "pdf_sha256": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb",
+    "role": "Method",
+    "relationship": "Which identities keep their own responses when comparisons are averaged over a second domain?",
+    "composition": "A point in the first photograph fans out into the second. Three equal fields follow. Black dots maintain their positions as the boundaries become coarser.",
+    "local_detail": "The second photo is muted beneath the targets. Yellow, green and blue partitions span one, two and four samples per side. The last factor of eight is in the manuscript.",
+    "text": "Image names and tensor dimensions belong to the form. Fig. 2 and the explanation are typeset separately.",
+    "transfer": "Keep each reference visible on one unchanged axis while only the group boundaries on the other axis widen. Preserve the coordinate extent and color scale.",
+    "limit": "Do not pool references, pool descriptors before normalization or imply a pointwise match from a block mean.",
+    "viewed": "2026-12-29",
+    "evidence": "source-inspected",
+    "method": "Inspected the original page, placement matrix, embedded resource and cropped art. Section 3.2 identifies the axes.",
+    "artwork": "Link only. No redistribution permission assumed.",
+    "font_family": "Helvetica for image labels. Math faces unverified.",
+    "font_size_pt": "Unverified"
   }
 }

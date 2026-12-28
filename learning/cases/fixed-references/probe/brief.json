@@ -1,0 +1,178 @@
+{
+  "claim": "Averaging scores over adjacent stations preserves a separate response for every spectral reference.",
+  "prior": "Coarsening a survey might also combine neighboring references.",
+  "gap": "Which identities remain separate when matches along a shoreline are aggregated by distance?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "One coastal survey, observed in three spectral bands at equally spaced stations.",
+    "tension": "Coarsening a survey might also combine neighboring references.",
+    "basis": "Synthetic vectors normalized before comparison on the positive octant. Compute cosine similarity between each reference and each station. Average over disjoint contiguous runs of stations from station 1. Preserve library order and the complete transect.",
+    "materials": [
+      "vector",
+      "field"
+    ],
+    "observables": [
+      "reference_vectors",
+      "ordered_samples",
+      "cosine_similarity",
+      "target_block_means"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "references": [
+        [
+          9,
+          1,
+          1
+        ],
+        [
+          8,
+          4,
+          1
+        ],
+        [
+          4,
+          7,
+          1
+        ],
+        [
+          1,
+          9,
+          1
+        ],
+        [
+          1,
+          7,
+          4
+        ],
+        [
+          1,
+          4,
+          8
+        ],
+        [
+          1,
+          1,
+          9
+        ],
+        [
+          5,
+          1,
+          7
+        ]
+      ],
+      "observations": [
+        [
+          1,
+          2,
+          9
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          1,
+          7,
+          3
+        ],
+        [
+          2,
+          9,
+          1
+        ],
+        [
+          8,
+          1,
+          1
+        ],
+        [
+          2,
+          9,
+          1
+        ],
+        [
+          3,
+          7,
+          2
+        ],
+        [
+          4,
+          6,
+          1
+        ],
+        [
+          7,
+          3,
+          1
+        ],
+        [
+          8,
+          2,
+          1
+        ],
+        [
+          9,
+          2,
+          1
+        ],
+        [
+          8,
+          1,
+          3
+        ],
+        [
+          6,
+          1,
+          7
+        ],
+        [
+          3,
+          1,
+          8
+        ],
+        [
+          1,
+          1,
+          8
+        ]
+      ],
+      "block_sizes": [
+        1,
+        2,
+        4
+      ],
+      "step": 1,
+      "axis": "observations",
+      "stride": "block",
+      "units": "index"
+    }
+  }
+}

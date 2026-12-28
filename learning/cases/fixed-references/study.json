@@ -1,0 +1,798 @@
+{
+  "initial_input": {
+    "appearance.json": "7f26e1ae1fbc4c52c8c3d9028bd317f6f23c656174efb4fb1c649d27a02dafba",
+    "data.json": "ba7adfa472931b8ab5dbae797dfda19eb517a4f11ed4d0b7de320bdc7b165af0",
+    "paper.py": "f7f2b284ec6839e5f9b802906603cfb462d4cdf5b04ef6ed5f37d8c29f9fff04",
+    "problem.md": "d34bdfaf52a9ccd866f0eec05d05581991ffc9e2c568110f1ca916a638ad7da7"
+  },
+  "excluded": [
+    "RAFT",
+    "2003.12039",
+    "Teed",
+    "FlowNet",
+    "Recurrent All-Pairs",
+    "optical flow"
+  ],
+  "reference": {
+    "locator": "Teed & Deng, RAFT, https://arxiv.org/pdf/2003.12039v3#page=6 Fig. 2 /Im2 (no caption)",
+    "original_sha256": "3a021c7a40fed7f4d8e6227c277470024203911b60cb4612643dde6a7c5f69ed"
+  },
+  "arms": {
+    "A": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "b67072333ad1512f915f10cb2dde645246e103632742169c73e25b8bd2b72d69",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "64c92dfd7788bafb16f3a008f6f4e849d252f466fd8d0196b0b575bd550f08e3",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "8239838b46c5b87dcc198457bee0991f728da624e00f8bfcefc3b62fe04f2a3e",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "selected_pdf": "b640ec81282d971f695bc7c9d0ac185240e813c8b08ba911fef7e4a99ee7d200",
+      "selected_png": "9a0b5bb0bf64daf2f0e8cc196f40b47b96929b764281b08e87af32b2bc18f956"
+    },
+    "B-old": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "6187e35e370505d48dd62e94e727fcdb054e11bea1e123ffd976ee0817ca4944",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "b5fff1da9d2b662624da079549862bd9179f89897c670cf810eecc9db28401e2",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "d77d8b227a18d28aac8d1689eea694113d435099258ba25babce72415be15e0f",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "selected_pdf": "3e8c6db5a06c0f31603af8a8b8efc896b4201d9676c547639d9a37e2269b4aa8",
+      "selected_png": "416aca29cf815976d0b8d4a527a1077546dda41d4786bbdf171245eae6e72ba8",
+      "revision": "26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3",
+      "available": 43,
+      "history": {
+        "E10": {
+          "name": "causal-path",
+          "references": [
+            "tcn-elements"
+          ],
+          "image": null,
+          "use": "logic"
+        },
+        "E18": {
+          "name": "channel-sum",
+          "references": [
+            "nestor-1",
+            "nerf-2"
+          ],
+          "image": null,
+          "use": "logic"
+        },
+        "E40": {
+          "name": "tile-support",
+          "references": [
+            "dcgan-support-v1"
+          ],
+          "image": "learning/cases/tile-support/probe/figure.png",
+          "use": "visual"
+        },
+        "E39": {
+          "name": "bearing-gap",
+          "references": [
+            "am-softmax-sector"
+          ],
+          "image": "learning/cases/bearing-gap/probe/figure.png",
+          "use": "visual"
+        }
+      },
+      "intent": {
+        "reader_task": "Explain how all source and target descriptors form a four-index correlation and how one source site's target map changes with scale.",
+        "invariant": "Every scale preserves all 16 × 24 source sites, with one response map for each. The illustrated source stays at row 8, column 8.",
+        "change": "Only the two target indices are pooled. Non-overlapping s × s means at stride s yield target maps of 16 × 24, 8 × 12, 4 × 6 and 2 × 3.",
+        "false_reading": "A reader might infer that both frames shrink or that each source is compared only to a small neighborhood or its best match.",
+        "evidence": "Use the two synthetic RGB frames and the supplied dot-product maps for one source. Trace the exact 2 × 2 target block containing the peak into its single mean. Keep one color scale across maps.",
+        "secondary": "Leave the general equation, stride details and synthetic descriptor provenance to the caption or surrounding text. Omit flow, search, updates and performance claims.",
+        "unaided": "Stack the two frames at the left, mark one source site and show the whole target extent. Join their descriptors through a dot product to the large full target response. Carry the marked target block into the coarser response beside it, then show the two remaining scales on a shared baseline. Span all four maps with one source-index label that identifies the illustrated site and states that all source sites are retained.",
+        "priority": "explain",
+        "prior_familiarity": "I recognize the general all-pairs correlation pyramid from optical-flow methods. I have not consulted an original figure or an example for this task."
+      },
+      "requested": {
+        "E10": {
+          "correspondence": "An output's contributing positions and its preserved address are separate relations. The source address identifies the map while a target block determines one pooled value.",
+          "test": "Trace the proposed paths into one pooled cell. Reject any routing that adds a source value through a skip connection or restricts the initial comparisons to nearby target sites."
+        },
+        "E18": {
+          "correspondence": "A reduction over channels can preserve spatial addresses. Here every source address survives a reduction over blocks of target coordinates.",
+          "test": "Cover the axis names and check which dimensions still appear identical. Reject a transfer that merges source sites, depicts signed subtraction, or collapses the entire target map to one number."
+        },
+        "E40": {
+          "correspondence": "A coarse location can be traced to its footprint on a finer map. This could show precisely which target responses contribute to one mean while keeping source indices independent of resolution.",
+          "test": "Map coarse row 3, column 6 at scale 2 back to rows 6–7 and columns 12–13. Reject a construction with overlapping support, an implied growth in the number of sources, or a shrinking source grid."
+        },
+        "E39": {
+          "correspondence": "A nearest-match comparison offers a rival reading of the two frames. It could reveal how to distinguish an entire response field from a selected correspondence.",
+          "test": "Hide the caption. If one line between sites or a winner marker suggests that unmatched candidates are discarded, reject that device. The full map must still contain every target score before pooling."
+        }
+      },
+      "options": {
+        "one": {
+          "idea": "Join every source and target descriptor by dot product. Show the four resulting maps for one ringed source and outline the first four-to-one mean.",
+          "style": "Unaided composition. The supplied observations sit above and below a common operation. The target grids decrease in size along a shared centerline, with a shared source label above them.",
+          "cost": "All four target grids remain visible, but the source collection is represented by a label and one example. The smallest map has little room for local detail.",
+          "sources": [],
+          "focus": [
+            0.032,
+            0.012,
+            0.996,
+            0.963
+          ],
+          "result": [
+            0.961,
+            0.5
+          ]
+        },
+        "two": {
+          "idea": "Use separate dimensions for source count and target grid. Follow the same eight-by-eight target region down to one mean while retaining all source maps.",
+          "style": "E40 informed the receding front faces, registered support and local size labels. Constant extrusion replaces growing depth because the source count stays fixed. Open outlines preserve the actual scores in the front slice. E39 was rejected because there is no threshold, angular margin or winner selection.",
+          "cost": "The frames are absent. The stacked shape groups source indices into one schematic depth, so the reader needs the depth label for their two-dimensional interpretation.",
+          "sources": [
+            "E40"
+          ],
+          "focus": [
+            0.005,
+            0.007,
+            0.993,
+            0.961
+          ],
+          "result": [
+            0.899,
+            0.454
+          ]
+        },
+        "three": {
+          "idea": "Begin at a ringed source. Trace one coarse cell back to the actual four target responses that determine it, showing the first two resolutions at equal physical extent.",
+          "style": "E10 informed the check of the four contributing positions. E18 informed the distinction between addresses retained and dimensions reduced. Both supplied logic only. The enlargement, two leaders, matching outlines and aligned map widths are independently drawn.",
+          "cost": "The close-up gives the mean more space, leaving the two coarsest resolutions to the shape expression. The enlargement leaders cross part of the original grid.",
+          "sources": [
+            "E10",
+            "E18"
+          ],
+          "focus": [
+            0.182,
+            0.02,
+            0.996,
+            0.955
+          ],
+          "result": [
+            0.88,
+            0.452
+          ]
+        }
+      },
+      "plan": {
+        "selected": "two",
+        "first_read": "Every source descriptor is compared with every target descriptor. Source count stays fixed in the depth of each stack as repeated target means reduce the outlined 8 × 8 footprint to a single cell.",
+        "alternative": "One puts the pair of moving-object observations before the maps. It makes the origin of the scores easy to see, but its retained source set appears only in a label and its footprint trace ends at scale two.",
+        "preference": "coverage-outline",
+        "preference_reason": "The exact contributing group is the main question. A reader can count 8, 4, 2 and 1 cells along each side of the same outlined target region while following the labeled means.",
+        "tradeoff": "A stack collapses the source row and column dimensions into one schematic depth. The local callout supplies the two source indices. Omitting the RGB frames gives the full progression enough space, at the cost of losing visual correspondence with the moving object.",
+        "style_evidence": "E40 places an aligned front face, an oblique side and a single region at each resolution. I kept this geometry, replaced the solid region with an open outline over score cells and made the depth constant. The supplied appearance settings account for regular ArialMT, STIX, white ground, fine black edges and short arrows. I inspected those features in the PDF render.",
+        "history_delta": "My unaided drawing joined two observed frames to one response slice and followed a four-cell block for one step. E40 prompted me to allocate depth to the whole collection of source addresses and to register one 64-cell footprint across all four maps.",
+        "consulted": {
+          "E10": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The logic-only record asks which earlier positions actually reach an output and how an item returns unchanged to its address. No image was supplied.",
+            "principle": "Distinguish contributors to a reduction from any separate identity path.",
+            "where": "The enlargement in three isolates the contributing four scores. No return path appears in the selected stacks.",
+            "limit": "Pooling here has no residual addition or return junction. A skip route would add a nonexistent operation.",
+            "without": "The chosen fronts and outlines identify the support without any separate routing scheme."
+          },
+          "E18": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The logic-only record describes registered pixels surviving a signed channel reduction. No image was supplied.",
+            "principle": "Name the surviving addresses separately from the dimension being reduced.",
+            "where": "Three places preserved source counts beside a variable target shape. This signed-reduction example did not supply the stack geometry in two.",
+            "limit": "These target axes both remain after each mean. No channel vanishes and there is no cancellation rule.",
+            "without": "The fixed extrusion and its local index label already carry the invariant in two."
+          },
+          "E39": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The opened image shows the same bearings in two sectors. Dashed boundaries, a pale wedge and two hollow circles encode a change in eligibility.",
+            "principle": "Keep locations registered when a decision rule changes.",
+            "where": "I checked the foreground marks for any implication that candidates were accepted or discarded. No wedge or winner marking was used.",
+            "limit": "Every target contributes a score. This construction has no threshold, directional margin or nearest-match filter.",
+            "without": "All cells remain visible and a rectangular outline indicates the support of one mean."
+          },
+          "E40": {
+            "decision": "use",
+            "scope": "composition",
+            "observation": "Four connected stacks have progressively smaller square fronts, deeper oblique sides and a blue footprint whose side count falls from eight to one. Front dimensions and channel counts sit below.",
+            "principle": "Give two different quantities independent spatial dimensions and follow one exact support footprint through the entire sequence.",
+            "where": "Two uses rectangular target maps as front faces and a constant depth for all 384 source sites. The open outline occupies the upper middle sixth of every face and ends on target cell (0, 1).",
+            "limit": "E40 grows its channel dimension. Here source count must stay fixed. The footprint correspondence depends on disjoint, aligned means with no padding. Displayed face widths are schematic.",
+            "without": "With flat maps and a one-step outline, the unchanged source collection would depend on prose and the last cell would lack a visible path to its full support."
+          }
+        },
+        "reverse": {
+          "one": {
+            "alone": "Both frame images, all-source and all-target labels, dot product, four map sizes and the source invariant remain. The frame identifiers drop out.",
+            "removed": "Only the two italic frame identifiers remain on white.",
+            "verdict": "The crop answers the comparison and retention questions. The last two levels lack an explicit support outline.",
+            "answers": true
+          },
+          "two": {
+            "alone": "The all-pairs expression, four grids, constant depth, source callout, target mean label and footprint through to the last cell all remain.",
+            "removed": "The removed view is visually blank. The focus spans almost the entire artwork.",
+            "verdict": "The crop answers both questions and carries the footprint through all levels. Its broad bounds make the blank removal weak evidence for the necessity of any individual mark.",
+            "answers": true
+          },
+          "three": {
+            "alone": "The dot-product arrow enters from a missing operand. The visible target grid, magnified block, mean and shape expression explain the reduction but leave the source example outside the crop.",
+            "removed": "The ringed observation, Each source and Site (8, 8) remain. None of the target comparisons survive.",
+            "verdict": "A reader can infer the tensor dimensions, but the cropped drawing loses the explicit link from each source to all targets. I would retain the source image for that account.",
+            "answers": false
+          }
+        },
+        "scene": {
+          "lead": "E40",
+          "without_labels": "Even without labels, the same oblique extrusion survives as the four front grids coarsen. A marked block contracts to a single cell. The mathematical meaning of depth and the averaging rule still require labels.",
+          "secondary_home": "The external caption identifies the two frames, the displayed source site, synthetic descriptors, scale factors, stride and color encoding. The surrounding text contains the general equation.",
+          "entry": {
+            "source": "The largest spectral stack has a readable front face and a marked spatial region.",
+            "target": "The leftmost correlation stack has a 16 × 24 target face with the upper middle 8 × 8 region outlined. Every source contributes a map."
+          },
+          "operation": {
+            "source": "Three arrows join progressively smaller faces and preserve a registered blue region while the stack depth grows.",
+            "target": "Three arrows indicate successive 2 × 2 means on the targets. Depth remains fixed and open outlines allow the actual scores to show through."
+          },
+          "consequence": {
+            "source": "The last stack shows a single marked position in the coarsest face and a larger channel count.",
+            "target": "The top middle cell in a 2 × 3 target map covers all 64 original scores in the footprint. All 16 × 24 source addresses still have their own map."
+          },
+          "source_box": [
+            0.012,
+            0.04,
+            0.981,
+            0.949
+          ],
+          "target_box": [
+            0.005,
+            0.007,
+            0.993,
+            0.961
+          ]
+        }
+      }
+    },
+    "B": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "257a4ab36bc16b591a9e735e54ae15b5efeaf7ac41e2d058052e2083e709b3ec",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "f24b373e22c55b2faedd7dacd862a741cf5d10ca5c2953b61a52f054375dc72e",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "d2bbc7660e0b24006d83fe50ecc154d52a548ba54608f3298a2ca5574dd4323c",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "selected_pdf": "9a7a1ecd0f9225857196eb543cdf3e81627972bab0f05e602c9c161870b9f9fd",
+      "selected_png": "2523dcc9840e314368434c163efb3ab1b8a0394db89b17a36bf11baff9f20380",
+      "revision": "f00548c6fe95819f378bc1e27d429e4f22e92bb6",
+      "available": 47,
+      "history": {
+        "E40": {
+          "name": "tile-support",
+          "references": [
+            "dcgan-support-v1"
+          ],
+          "image": "learning/cases/tile-support/probe/figure.png",
+          "use": "visual"
+        },
+        "E23": {
+          "name": "shared-context",
+          "references": [
+            "pointnet-set"
+          ],
+          "image": null,
+          "use": "logic"
+        },
+        "E35": {
+          "name": "group-update",
+          "references": [
+            "rgcn-update"
+          ],
+          "image": "learning/cases/group-update/probe/figure.png",
+          "use": "visual"
+        },
+        "E07": {
+          "name": "cycle-fold",
+          "references": [
+            "timesnet-fold"
+          ],
+          "image": null,
+          "use": "logic"
+        },
+        "E46": {
+          "name": "inverse-address",
+          "references": [
+            "inverse-address"
+          ],
+          "image": "learning/cases/inverse-address/probe/figure.png",
+          "use": "visual"
+        }
+      },
+      "intent": {
+        "reader_task": "Trace one source descriptor's dot products with every target and explain how the entire set of source sites is represented at each scale.",
+        "invariant": "Every (i,j) in the 16 by 24 source grid retains its own response map covering the full target extent at all four scales.",
+        "change": "Each disjoint s by s target block contributes one mean, with stride s along k,l. For each source the target lattice changes from 16 by 24 to 8 by 12, 4 by 6 and 2 by 3.",
+        "false_reading": "Coarsening the two frames together would merge source sites. Selecting a single best target would discard the response field. Neither operation occurs here.",
+        "evidence": "The two supplied synthetic RGB views locate the observations. The analytic response for source (8,8) peaks at target (7,13). Its supplied means support four comparable heatmaps on one scale. Other source responses are unspecified.",
+        "secondary": "The full summation, exact factor list and synthetic provenance can be stated in the surrounding text or external caption. Search, update and accuracy are out of scope.",
+        "unaided": "Place the marked source frame beside the entire target frame, linking the one site to the full target span with an open wedge. Place its full response map next, then three coarser maps in the same orientation on the same color scale. Outline one 2 by 2 target block and its corresponding mean cell on the first two maps. A common bracket binds all four maps to the same source and identifies the repetition for every source site.",
+        "priority": "explain",
+        "prior_familiarity": "I recognize all-pairs correlation pyramids from general familiarity with optical flow methods. I have not opened the original figure or any reference examples in this assignment."
+      },
+      "requested": {
+        "E40": {
+          "correspondence": "Trace which fine sites contribute to a single coarse element. A footprint in one target field might explain how the very same field is sampled at several resolutions.",
+          "test": "Mark adjacent coarse cells and recover their fine footprints. Reject a direct transfer if the footprints overlap, if the drawing implies a transfer into channels, or if the source grid would also have to shrink."
+        },
+        "E23": {
+          "correspondence": "A whole set influences each answer, yet the output addresses remain distinct. The separation of contributing set from output address could show why all source sites survive.",
+          "test": "Follow two input addresses to their outputs. Reject a shared-summary layout if both could be read as receiving one identical response map or if target order disappears before the spatial means."
+        },
+        "E35": {
+          "correspondence": "A neighborhood average can expose its membership by drawing contributors at their original positions. Here one contributing set must be a disjoint square on a single response map.",
+          "test": "Try to identify every contributor to two adjacent averages without reading an equation. Reject the device if it suggests arbitrary neighbors, a residual addition or averaging across source sites."
+        },
+        "E07": {
+          "correspondence": "A change of coordinates can expose how one index participates in a second relation. A highlighted source address could similarly open out into its own two-dimensional target map.",
+          "test": "With explanatory text hidden, trace the same index across both organizations. Reject a one-to-one rearrangement if it cannot distinguish the one source address from all the target addresses or implies that pooling is reversible."
+        },
+        "E46": {
+          "correspondence": "A rival interpretation is a single lookup in an unchanged field. A point-to-field diagram could anchor the source site but might inadvertently imply this operation.",
+          "test": "Cover the operation label. If a viewer can point to one destination and take it to be the only comparison, reject that route and show the full target support explicitly."
+        }
+      },
+      "options": {
+        "one": {
+          "idea": "Show the full reach of one source, then group all four maps for that same source. Equal extents make the larger target cells easy to compare.",
+          "style": "The preregistered point-to-frame wedge and common bracket carry the argument. The initial two-cell-wide support was too small at placement. The revision follows a block large enough to terminate in one cell at the last factor.",
+          "cost": "The reader identifies source repetition from the bracket label. Equal-sized fields express constant coverage, leaving the decreasing sample counts to the cell widths and dimension labels.",
+          "sources": [],
+          "focus": [
+            0.011,
+            0.025,
+            0.989,
+            0.946
+          ],
+          "result": [
+            0.912,
+            0.411
+          ]
+        },
+        "two": {
+          "idea": "Read the representation as a stack of response maps, one slice per source. Only the target faces shrink through three successive disjoint two-by-two means.",
+          "style": "E40 supplies aligned faces, a spatial support and short operation arrows. I held the extrusion constant to encode all source addresses and replaced the bare faces with actual maps. The source count is tied to the slanted edge.",
+          "cost": "The depth flattens the two source axes into a single schematic dimension. The last map is small. Its grid count is literal but the drawing widths are schematic.",
+          "sources": [
+            "E40"
+          ],
+          "focus": [
+            0.011,
+            0.024,
+            0.99,
+            0.934
+          ],
+          "result": [
+            0.923,
+            0.476
+          ]
+        },
+        "three": {
+          "idea": "Show how the entire target map for a single source partitions into six disjoint supports. Each support becomes exactly one cell of the coarsest map.",
+          "style": "E40's spatial footprint is combined with E35's visible grouping before reduction. Boundaries occupy their actual spatial positions in the response matrix. The filled update node, signed join and schematic depth have no role here.",
+          "cost": "Showing the factor-eight reduction at readable size leaves the intermediate scales to the manuscript. The source count is implicit in the quantifier Each.",
+          "sources": [
+            "E40",
+            "E35"
+          ],
+          "focus": [
+            0.01,
+            0.019,
+            0.992,
+            0.966
+          ],
+          "result": [
+            0.858,
+            0.321
+          ]
+        }
+      },
+      "plan": {
+        "selected": "two",
+        "first_read": "Each site in the first frame is compared with the entire second frame by dot product. As three disjoint 2 by 2 means shrink the target faces, the equal extrusion retains all 16 by 24 source sites. One 8 by 8 region of the first face ends as one mean on a 2 by 3 face.",
+        "alternative": "One makes the initial one-to-all comparison particularly clear with a wedge and equal field extents. Its bracket carries the only explanation that all source sites survive. Three makes the six coarse supports easiest to check but leaves out the two intermediate resolutions.",
+        "preference": "coverage-outline",
+        "preference_reason": "The question asks what each aggregate retains. A reader can follow the same target support through 8 by 8, 4 by 4, 2 by 2 and one cell while reading the separate source dimension. I checked the supplied means against disjoint blocks of the original response.",
+        "tradeoff": "The extra dimension exposes the source invariant, at the cost of encoding the source grid as a flattened stack. The last face is small, size labels must supply the exact sample counts and the universal comparison relies on the local quantifiers.",
+        "style_evidence": "E40 has four connected spatial faces, a changing extrusion and one repeated blue footprint. The selected version holds the depth fixed, ties a source-count label to its first sloping edge, and traces the footprint with an outline so the synthetic response remains visible. Regular type, sharp black arrows and the palette came from the shared appearance settings.",
+        "history_delta": "My unaided idea held all target extents equal under one bracket. E40 suggested an independent spatial dimension for the fixed source count and three explicit reduction steps. Its changing channel count would contradict this task. I used constant depth with a local source count and placed actual response fields on the faces.",
+        "consulted": {
+          "E40": {
+            "decision": "use",
+            "scope": "composition",
+            "observation": "Four spatial faces shrink left to right as their side faces deepen. A small blue square recurs at the same relative position and short arrows connect successive faces.",
+            "principle": "Separate the dimensions that change from the one that persists and trace a single support through operations with known disjoint alignment.",
+            "where": "The four connected response stacks, the fixed slanted depth carrying source count and the outlined upper-middle footprint in each face.",
+            "limit": "The original's increasing channel count is incompatible with source conservation. Here depth stays constant. The schematic widths convey ordering only. The outline depends on disjoint, aligned means without padding.",
+            "without": "The flat maps of one show every target scale but leave source preservation to a grouping label. The independent constant depth would disappear."
+          },
+          "E23": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The logic record describes a shared summary joined to each local operand. No image was supplied.",
+            "principle": "Check whether the common information is truly the same at each output address.",
+            "where": "Excluded from the link between the two frames and the first response stack.",
+            "limit": "Each source induces its own target field, and target order matters for means. Broadcasting one summary loses both facts.",
+            "without": "The per-source fields follow directly from the problem definition. No shared-summary path is needed."
+          },
+          "E35": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "Two bracketed groups enter separate weighted means. A distinct retained node goes to the common addition before clipping.",
+            "principle": "Show local membership when a reduction combines groups with different roles.",
+            "where": "Three tested group boundaries on the fine field. The selected composition omits group brackets and a retained-state path.",
+            "limit": "Each target block undergoes one mean. A signed merge or an additional source term would invent arithmetic.",
+            "without": "One successive footprint and the disjoint pooling rule suffice to trace a contribution. Three gives a more explicit account of adjacent blocks."
+          },
+          "E07": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "The logic record preserves a single indexed item across two coordinate systems. No image was supplied.",
+            "principle": "Check whether the displayed operation rearranges identities or combines values.",
+            "where": "Excluded from the transition from the fine response map to its coarser versions.",
+            "limit": "A coordinate permutation preserves individual values. A block mean loses within-block variation.",
+            "without": "The observed loss of local detail is already explained by the decreasing number of cells and the means."
+          },
+          "E46": {
+            "decision": "reject",
+            "scope": "detail",
+            "observation": "Two gridded fields each contain a single circled location. Opposite arrows distinguish finding the address and retrieving its value.",
+            "principle": "Test whether a highlighted point specifies a single read or the origin of many comparisons.",
+            "where": "Excluded the return arrow and the singled-out target from the pair of input observations.",
+            "limit": "A one-location pullback would suggest an estimated correspondence. The response includes every target and no search.",
+            "without": "The unmarked target frame and full first face preserve all candidate comparisons. There is no need for an address transform."
+          }
+        },
+        "reverse": {
+          "one": {
+            "alone": "The crop retains the source-to-frame wedge, all four grids, the dot product, the mean rule and the source bracket.",
+            "removed": "I see a blank field. There is no remaining scientific relation.",
+            "verdict": "Sufficient for the task. The bracket label is needed to disambiguate the preserved source dimension.",
+            "answers": true
+          },
+          "two": {
+            "alone": "The first letter of Each meets the left edge, but both input quantifiers, the operation, the depth leader and all four map dimensions remain readable. The outlined support reduces to a single cell.",
+            "removed": "Only a small stroke from the upper-left label is visible. No operand, result or operation remains.",
+            "verdict": "Sufficient for the task. The stack depth and the changing faces can be followed independently. This near-canvas crop tests completeness, not the necessity of each mark.",
+            "answers": true
+          },
+          "three": {
+            "alone": "The full pairing and the six block-to-cell correspondences are visible. The two intermediate target lattices do not appear.",
+            "removed": "Only a thin left border of the first frame remains. It cannot identify a comparison or a mean.",
+            "verdict": "Sufficient for one direct factor-eight reduction but insufficient to read what survives at all four resolutions without the text.",
+            "answers": false
+          }
+        },
+        "scene": {
+          "lead": "E40",
+          "without_labels": "A repeated spatial pattern grows coarser as four connected faces shrink. Their side offsets stay equal. A highlighted patch becomes one cell. The labels supply the exact statistic, quantifiers, grid sizes and meaning of depth.",
+          "secondary_home": "The external caption gives the marked source coordinates, shared response scale, synthetic provenance and schematic-depth convention. The manuscript gives the complete index equation.",
+          "entry": {
+            "source": "A blue 8 by 8 footprint on the first 32 by 32 face of a two-channel object.",
+            "target": "The marked source and all targets produce the first stack of dot products. The outlined 8 by 8 footprint lies on the shown source's 16 by 24 response field."
+          },
+          "operation": {
+            "source": "Three arrows link shrinking faces with increasing channel depth, halving the footprint side at every reduction.",
+            "target": "Three disjoint 2 by 2 target means halve the grid and footprint side at each step. The source extrusion stays constant."
+          },
+          "consequence": {
+            "source": "A single marked cell remains on the final 4 by 4 face with sixteen channels.",
+            "target": "One marked mean remains on the 2 by 3 target face for the illustrated source. The complete stack still holds 16 by 24 source maps."
+          },
+          "source_box": [
+            0.012,
+            0.044,
+            0.982,
+            0.948
+          ],
+          "target_box": [
+            0.011,
+            0.024,
+            0.99,
+            0.934
+          ]
+        }
+      }
+    },
+    "C": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "6eb7df129c5a08c23e6018a86dd30dfaf02cb2473c0d6e1530b0d8c7eb4669d8",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "5e79df0093954417c138638ab879aced96117abb60aad1d2578abc6b16d5ade7",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "89ad019c670637f156b3aff1920f9c9e9ec41f34bbe9e75891ae0ee466ddcbb0",
+          "size": [
+            1296,
+            336
+          ],
+          "points": [
+            324.0,
+            84.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "selected_pdf": "0dcb9d304491593430dd7561855cf5b2521c5d110c7684e519c96832fa516e95",
+      "selected_png": "5125fb70b83555ef27946e29c90829078e3baecbf30116971db57ee52a476ae1"
+    }
+  },
+  "readers": [
+    {
+      "order": {
+        "J": "C3",
+        "M": "A",
+        "P": "original",
+        "Q": "C2",
+        "R": "B",
+        "S": "B-old",
+        "V": "C1"
+      },
+      "initial": "e4fbde61c7d343f75cd6760cf98f3d1bdc6b8e61bba339717036220c310c455f",
+      "check": "5aeae6d81d798c4d645e9c32b64a4e5275070c462f8ae7abb1e214d240b14726"
+    },
+    {
+      "order": {
+        "J": "C1",
+        "M": "B",
+        "P": "B-old",
+        "Q": "original",
+        "R": "C3",
+        "S": "A",
+        "V": "C2"
+      },
+      "initial": "71270da249e674472668b0629e88b08ad7cadbebfb909fad0a57e51c1b3d2b63",
+      "check": "67a733208b280d3fb068fe3aaab474bcd6f15f57587feda096c171fc6f1807cd"
+    }
+  ],
+  "review": {
+    "exposure": "Three separate designers saw a shared synthetic task and paper defaults. All recognized the operation. The coordinator had read the source. No original was provided to the designers before the locks. Two new readers saw shuffled images including the source, no code, answers or provenance until their first reads were hashed. They recognized the type of task. Seeing alternatives together can aid inference.",
+    "first_read": "Reader 1 chose B for a standalone explanation, B-old second. Reader 2 kept A for the passage. Both favored A for one local calculation and B for a full progression. Neither selected C. These are conditional model judgments.",
+    "scientific_check": "Fix (i,j) and take a mean over targets only. 384 source maps survive. The 64 entries in the top center block of one slice give 0.1240521. A uses another block with 16 entries giving 0.518327. Both readers recalculated every coarser score to 8e-8. They had only one source slice, no vectors.",
+    "gap_to_original": "The original uses one very shallow figure with three partitions on unchanged dot locations. Neither stack starts with a visible fan. C1 is denser and the loss of within-block detail needs a caption. Use the actual factors to avoid an ambiguous level index.",
+    "writeback": "The fixed-references example preserves all references while averaging spatially adjacent scores. The stage guide now flags a nearly blank mask as weak evidence for a detail. No preference or ranking changed.",
+    "new_task_probe": "The same unnamed transect brief gains a matched drawing without score changes. A two-axis reduction is refused. An exposed application, not a second independent test.",
+    "limits": "No human assessment, user acceptance, paper print, trained model, new benchmark or evidence of incremental efficacy. Packet isolation is procedural. One unrelated logic entry was conservatively excluded from both arms.",
+    "A": "A3 exposes one region and one output. Intermediate scales remain in the manuscript.",
+    "B": "B2 takes the constant-depth adaptation of E40 and restores the input frames. Yesterday’s E46 was rejected for a single lookup.",
+    "choices": {
+      "one": {
+        "change": "Keep one dot at every original target location and vary the partition.",
+        "cost": "The mean is implicit. Dense dots and small fractions need text."
+      },
+      "two": {
+        "change": "Change only dot count and location to mark outputs.",
+        "cost": "This can read as decimation."
+      },
+      "three": {
+        "change": "Show one actual 4 by 4 region and its mean in a synthetic response.",
+        "cost": "Lose the progression. The peak draws attention before the operation."
+      }
+    },
+    "selected": "one",
+    "B-old": "The same E40 adapted to constant stack depth. More countable target cells at the expense of the two input frames."
+  },
+  "placement": {
+    "before": {
+      "three.pdf": "7dd67ad81540336bbf338d3eed2c9331d242c9e69d93a96630c171b2d84ca3a4",
+      "two.pdf": "fb15d5baa28e6d01ae982dd6354f89e32bc97785f72e6ef505e1b6631f025cc2",
+      "one.pdf": "0dcb9d304491593430dd7561855cf5b2521c5d110c7684e519c96832fa516e95"
+    },
+    "after": {
+      "three.pdf": "7dd67ad81540336bbf338d3eed2c9331d242c9e69d93a96630c171b2d84ca3a4",
+      "two.pdf": "fb15d5baa28e6d01ae982dd6354f89e32bc97785f72e6ef505e1b6631f025cc2",
+      "one.pdf": "0dcb9d304491593430dd7561855cf5b2521c5d110c7684e519c96832fa516e95"
+    },
+    "changed": "Main manuscript caption only. No subcaptions in source."
+  },
+  "focus": {
+    "B-old": {
+      "one": {
+        "area": 0.9168,
+        "remaining_ink": 0.00352
+      },
+      "two": {
+        "area": 0.9426,
+        "remaining_ink": 0.0
+      },
+      "three": {
+        "area": 0.7611,
+        "remaining_ink": 0.20442
+      },
+      "outline_delta_pixels": 7256
+    },
+    "B": {
+      "one": {
+        "area": 0.9007,
+        "remaining_ink": 0.0
+      },
+      "two": {
+        "area": 0.8909,
+        "remaining_ink": 0.00033
+      },
+      "three": {
+        "area": 0.93,
+        "remaining_ink": 0.00126
+      },
+      "outline_delta_pixels": 6068
+    },
+    "upper": 0.1240521,
+    "a4": 0.518327
+  }
+}

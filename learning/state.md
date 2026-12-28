@@ -2,6 +2,12 @@
 
 ## Resume here
 
+- **29 December · checkpoint 30 processed.** [Study and exposure](runs/2026-12-29-01.md) · [Fixed references](cases/fixed-references/README.md). Regular count stays 30. Checkpoints through 30 are closed. Next checkpoint 35.
+- Both historical arms used tile-support. The extra detector read was rejected for its single lookup. Readers differed about an isolated block versus an entire pyramid. A near-empty remainder offers weak evidence for a local mark. Preserve the separate outline controls and the interval-mark counterexample.
+- Exclude RAFT (2003.12039), DPO (2305.18290), their variants and all derivatives and probes from this session. Retain earlier exclusions. Day one of the current regular window remains 28 December. The next two regular days owe a results bar chart and an end-to-end architecture. Missing eligibility intervals remain open.
+
+### Through 28 December
+
 - **28 December · 30 complete cases. Checkpoint 30 due next.** Checkpoints through 25 processed. [Regular study](runs/2026-12-28-01.md) · [Exposure](runs/2026-12-28-reading.md) · [Marker comparison](cases/paired-error/README.md) · [Station example](../research/paired-error/README.md).
 - Use `26c7ec208bcd2c565c8eb4e4564d17f5a6872cf3` for the old library. Freeze A, B-old and B on a fresh question before C. Track availability, retrieval, use in a trial, retention and reader disagreements separately. Do not force a new precedent.
 - Preserve earlier exclusions. Add today's portfolio, variants, first-page exposures, synthetic tasks and their applications. The three-regular-day window has completed one day. Include a real bar-chart comparison and an end-to-end architecture in the next two regular sessions. An internal sampler alone does not cover that architecture. The question of missing eligibility intervals remains open.

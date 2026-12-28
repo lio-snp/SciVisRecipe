@@ -1,0 +1,36 @@
+{
+  "trials": [
+    {
+      "query": "When I combine neighboring scan points, do I still have a score for each library spectrum?",
+      "available": 49,
+      "opened": {
+        "fixed-references": "visual",
+        "inverse-address": "visual",
+        "tile-support": "visual"
+      },
+      "source_note": "fixed-references"
+    },
+    {
+      "query": "Which fingerprints stay distinct if I bin matches across the shoreline?",
+      "available": 49,
+      "opened": {
+        "fixed-references": "visual",
+        "inverse-address": "visual",
+        "tile-support": "visual"
+      },
+      "source_note": "fixed-references"
+    },
+    {
+      "query": "WHAT STAYS SEPARATE WHEN I GROUP MEASUREMENTS ALONG A LINE?",
+      "available": 49,
+      "opened": {
+        "fixed-references": "visual",
+        "inverse-address": "visual",
+        "tile-support": "visual"
+      },
+      "source_note": "fixed-references"
+    }
+  ],
+  "decision": "The same spectra survive each spatial mean. A detector lookup retrieves just one value. A contracting tile loses spatial samples and gains channels. Neither supplies all cross comparisons.",
+  "scope": "Active inspection in an unranked pool after authoring. No independent retrieval score."
+}

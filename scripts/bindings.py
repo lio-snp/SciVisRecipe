@@ -511,6 +511,34 @@ def material_means(data):
     return dict(data, loads=results, area_mm2=len(material))
 
 
+def reference_matches(data):
+    """Compare individual unit vectors first, then average only along the survey."""
+    refs, observations = data["references"], data["observations"]
+    sizes = data["block_sizes"]
+    if (data["axis"] != "observations" or data["stride"] != "block"
+            or data["units"] != "index" or type(data["step"]) is not int or data["step"] != 1):
+        raise ValueError("Keep all references and group consecutive samples without overlap.")
+    if (not isinstance(sizes, list) or len(sizes) != 3 or not 3 <= len(refs) <= 10
+            or not 6 <= len(observations) <= 32 or any(
+                type(s) is not int or s < 1 or len(observations) % s for s in sizes)
+            or sizes[0] != 1 or sizes != sorted(set(sizes))):
+        raise ValueError("Use three increasing block sizes starting at one and no partial blocks.")
+
+    def unit(v):
+        finite(v)
+        if len(v) != len(refs[0]) or any(x < 0 for x in v) or not any(v):
+            raise ValueError("Use aligned nonnegative spectra with nonzero norm.")
+        scaled = [x / max(v) for x in v]
+        length = math.hypot(*scaled)
+        return [x / length for x in scaled]
+
+    targets = [unit(v) for v in observations]
+    scores = [[math.fsum(x * y for x, y in zip(r, t)) for t in targets] for r in map(unit, refs)]
+    levels = [[[math.fsum(row[j:j+s]) / s for j in range(0, len(row), s)]
+               for row in scores] for s in sizes]
+    return dict(block_sizes=sizes, levels=levels)
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -528,6 +556,10 @@ def bind(task, candidates):
         key, via, compute = "two-origins", "operator-map", signature_sources
         needed = {"replicate_signatures", "library_descriptors", "common_units", "euclidean_distance"}
         parts, devices = ["node", "edges"], ["mapping"]
+    elif field and task["position"] == "method" and "target_block_means" in observations:
+        key, via, compute = "fixed-references", "operator-map", reference_matches
+        needed = {"reference_vectors", "ordered_samples", "cosine_similarity", "target_block_means"}
+        parts, devices = ["matrix"], ["mapping"]
     elif field and task["position"] == "method" and "inverse_read" in observations:
         key, via, compute = "inverse-address", "operator-map", detector_read
         needed = {"detector_samples", "forward_offset", "output_pixel", "inverse_read"}
@@ -638,7 +670,8 @@ def bind(task, candidates):
     else:
         return None
     if key in {"two-origins", "inverse-address", "registered-fields", "site-offsets", "pooled-support",
-               "bearing-gap", "tile-support", "site-histories", "track-gains"} and observations - needed:
+               "bearing-gap", "tile-support", "site-histories", "track-gains",
+               "fixed-references"} and observations - needed:
         raise ValueError("Separate additional operations or inferred links from this illustration.")
     missing = needed - observations
     if missing:
