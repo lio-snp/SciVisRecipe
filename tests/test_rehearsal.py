@@ -278,6 +278,9 @@ class RehearsalTest(unittest.TestCase):
             ("reader_task", "invariant", "change", "false_reading", "evidence", "secondary",
              "unaided", "priority"), "explain"))
         rehearse.intent(self.root, "B")
+        if (folder / "reading-check.json").exists():
+            rehearse.save(folder / "primary.json", dict(test="other", witness="same phase",
+                                                        answer="same column", failure="mixed phase"))
         self.request(key)
         (folder / "options").mkdir()
         options = {}
@@ -325,6 +328,8 @@ class RehearsalTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "selected focus"):
             rehearse.plan(self.root, "B")
         plan["reverse"]["one"]["answers"] = True
+        plan["reading"] = {k: dict(visible=True, seen="same phase", cost="count rows", vs_one="same")
+                           for k in rehearse.OPTIONS}
         path.write_text(json.dumps(plan))
         rehearse.plan(self.root, "B")
         self.draw("B")
@@ -336,3 +341,35 @@ class RehearsalTest(unittest.TestCase):
         (folder / "options/two.png").write_bytes(b"replaced")
         with self.assertRaisesRegex(ValueError, "Changed input"):
             rehearse.checked(self.root)
+
+    def test_reading_test_guards_primary_but_allows_rejection_and_simplification(self):
+        primary = {"witness": "near tie"}
+        notes = {k: dict(visible=True, seen="two endpoints", cost="trace a series", vs_one="same")
+                 for k in rehearse.OPTIONS}
+        rehearse.check_reading(primary, notes, "one")
+        with self.assertRaisesRegex(ValueError, "lower_reading_cost"):
+            rehearse.check_reading(primary, notes, "two")
+        notes["two"]["lower_reading_cost"] = "no key lookup"
+        rehearse.check_reading(primary, notes, "two")
+        notes["two"].update(vs_one="worse", seen="rank only")
+        with self.assertRaisesRegex(ValueError, "near tie"):
+            rehearse.check_reading(primary, notes, "two")
+        notes["three"].update(vs_one="better", seen="two separate lines")
+        with self.assertRaisesRegex(ValueError, "stronger"):
+            rehearse.check_reading(primary, notes, "one")
+        rehearse.check_reading(primary, notes, "three")
+        notes["three"]["visible"] = False
+        with self.assertRaisesRegex(ValueError, "near tie"):
+            rehearse.check_reading(primary, notes, "three")
+
+    def test_placement_uses_pdf_extent(self):
+        folder = self.root
+        (folder / "options").mkdir(parents=True)
+        for key in rehearse.OPTIONS:
+            Image.new("RGB", (320, 240), "red").save(folder / "options" / (key + ".png"))
+        path = folder / "proof.png"
+        rehearse.placed_options(folder, {"one": {"points": [80, 60]}}, path)
+        with Image.open(path) as sheet:
+            self.assertEqual(sheet.size, (252, 294))
+            self.assertEqual(sheet.getpixel((60, 25)), (255, 0, 0))
+            self.assertEqual(len(set(sheet.getpixel((180, 25)))), 1)

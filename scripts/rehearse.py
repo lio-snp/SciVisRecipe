@@ -112,6 +112,8 @@ def search_step(root, arm, stage):
     pool = root / f"{arm}.pool"
     require(snapshot(pool) == arms[arm]["history"]["sha256"], "Historical pool changed")
     allowed = set(arms[arm]["inputs"]) | {stage + ".json"}
+    if stage == "request-1" and "reading-check.json" in arms[arm]["inputs"]:
+        allowed.add("primary.json")
     require(set(snapshot(folder)) <= allowed, "Lock the plan before producing artwork")
     return folder, pool, json.loads((pool / "index.json").read_text())
 
@@ -125,6 +127,8 @@ def intent(root, arm):
     if competing(root):
         nonempty(reasoning, ["unaided"])
     prompts = {key: item["reading"] for key, item in packet["examples"].items()}
+    if competing(root) and "reading_checks" in packet:
+        save(folder / "reading-check.json", packet["reading_checks"])
     save(folder / "questions.json", prompts)
     save(root / f"{arm}.step-intent.json", dict(files=snapshot(folder)))
 
@@ -135,6 +139,12 @@ def inspect(root, arm):
     number = len(list(root.glob(f"{arm}.step-request-*.json"))) + 1
     name = f"request-{number}"
     folder, pool, packet = search_step(root, arm, name)
+    if number == 1 and (folder / "reading-check.json").exists():
+        path = folder / "primary.json"
+        require(path.is_file(), "Commit the primary reading in primary.json before inspection")
+        primary = json.loads(path.read_text())
+        nonempty(primary, ["witness", "answer", "failure"])
+        require(primary.get("test") in packet["reading_checks"]["tests"], "Select a reading test")
     requests = json.loads((folder / f"{name}.json").read_text())
     require(
         isinstance(requests, dict) and (requests or not packet["examples"]),
@@ -283,8 +293,48 @@ def compare(root, arm):
             bounds = tuple(round(v * image.size[i % 2]) for i, v in enumerate(row["focus"]))
             masked.paste("white", bounds)
             masked.save(directory / (name + "-removed.png"))
+    if (folder / "reading-check.json").exists():
+        placed_options(folder, proofs, directory / "placed.png")
     save(directory / "proofs.json", proofs)
     save(root / f"{arm}.step-compare.json", dict(files=snapshot(folder)))
+
+
+def placed_options(folder, proofs, destination):
+    """Compare full fields and keys at identical scale before judging local crops."""
+    w, h = (max(1, round(x * 1.5)) for x in proofs["one"]["points"])
+    sheet = Image.new("RGB", (2*w + 12, 3*h + 24), "white")
+    for i, name in enumerate(OPTIONS):
+        with Image.open(folder / "options" / (name + ".png")) as source:
+            rgba = source.convert("RGBA")
+            flat = Image.new("RGB", rgba.size, "white")
+            flat.paste(rgba, mask=rgba.getchannel("A"))
+            require(abs(flat.width*h - flat.height*w) <= 2*(w+h), "PNG and PDF shapes disagree")
+            image = flat.resize((w, h), Image.Resampling.LANCZOS)
+        sheet.paste(image, (0, i*(h+12)))
+        sheet.paste(image.convert("L"), (w+12, i*(h+12)))
+    sheet.save(destination)
+
+
+def check_reading(primary, observations, selected):
+    """Check consistency of the designer's evidence, never infer quality from pixels."""
+    require(set(observations) == set(OPTIONS), "Test the original reading on all three options")
+    for key, item in observations.items():
+        nonempty(item, ["seen", "cost"])
+        require(type(item.get("visible")) is bool, "State whether the distinction is visible")
+        require(item.get("vs_one") in ("better", "same", "worse"), "Compare with the initial idea")
+        if key == "one":
+            require(item["vs_one"] == "same", "Use the initial design as the reference")
+    incumbent, pick = observations["one"], observations[selected]
+    require(pick["visible"] and pick["vs_one"] != "worse",
+            "Primary reading lost: " + primary["witness"])
+    if selected != "one":
+        if not incumbent["visible"]:
+            require(pick["vs_one"] == "better", "Explain the recovered primary reading")
+        if pick["vs_one"] == "same":
+            nonempty(pick, ["lower_reading_cost"])
+    require(pick["vs_one"] == "better" or not any(
+        item["visible"] and item["vs_one"] == "better" for item in observations.values()
+    ), "Resolve the stronger primary reading before selection")
 
 
 def decision(folder, design, routes):
@@ -296,6 +346,9 @@ def decision(folder, design, routes):
         require(type(row.get("answers")) is bool, "State whether the main reading survived")
     name = design["selected"]
     require(name in rows and checks[name]["answers"], "The selected focus must answer the original task")
+    if (folder / "reading-check.json").exists():
+        primary = json.loads((folder / "primary.json").read_text())
+        check_reading(primary, design.get("reading", {}), name)
     nonempty(design, ["style_evidence", "history_delta"])
     require({k for k, r in routes.items() if r["decision"] == "use"} <= set(rows[name]["sources"]),
             "Only claim sources used by this alternative")

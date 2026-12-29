@@ -1,4 +1,14 @@
 {
+  "reading_checks": {
+    "before_inspection": "Before reading examples, record one observable distinction that answers the question, the answer from the data, and a plausible wrong reading. Pick a relevant test or define your own. Keep the same test across all options.",
+    "tests": {
+      "shape": "Which two cases share a summary but differ in form? At final size compare their actual shape and orientation. Keep the evidence of equality accessible. A more precise timestamp or coordinate cannot compensate for a flattened or missing distinction.",
+      "change": "Which pair has the smallest meaningful change, sign reversal or tie? Can you see its direction and identify the two conditions at print width? Test the closest pair against a true tie. Keep a common unit and disclose any change of support or scale. Global rank is a separate read.",
+      "direction": "What is followed and from which end? Track a visible landmark forward across more than one position for motion. Trace an output back to its input for a sampling query. Neither direction proves the other. Mark lost support instead of inventing correspondence.",
+      "other": "Choose a concrete contrast at risk in this paper. Check it against its strongest plausible alternative."
+    },
+    "after_render": "Read the complete placed alternatives, including the initial idea, before evaluating crops. Repeat the same test on each. Reject a primary loss even when a detail improves. Keep the initial option if only a secondary task benefits. A legitimate tie can be resolved by lower reading cost. If none works, redraw instead of certifying the least bad option."
+  },
   "concepts": {
     "fold_period": ["different periods", "different cycles", "multiple periods", "fold a signal", "cycle length", "cycle lengths", "periods", "周期", "折叠序列"],
     "fold_phase": ["same phase", "phase aligned", "corresponding samples", "same position in each cycle", "matched phase", "phase neighbors", "同相位", "相同相位", "同一相位", "同一时刻的读数"],

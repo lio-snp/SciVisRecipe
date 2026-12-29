@@ -102,5 +102,9 @@ def export_history(folder, revision, exclude):
     style = {k: {"academic": design[k]["academic"]} for k in ("type_profiles", "marks", "palettes")}
     style["families"] = {"academic": design["typography"]["families"]["academic"]}
     packet = dict(examples=catalog, preferences=taste, style=style)
+    # Use only the tested snapshot's design advice, even when both arms share current safety limits.
+    checks = (read("knowledge/relationships.json") or {}).get("reading_checks")
+    if checks and not blocked(checks):
+        packet["reading_checks"] = checks
     (folder / "index.json").write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n")
     return dict(revision=revision, examples=origins, excluded_families=sorted(hidden))

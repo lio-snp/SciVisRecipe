@@ -42,6 +42,18 @@ Match model, data, budget, tools and size. A and B initially receive exactly the
 }
 ```
 
+### Preserve the first question through selection
+
+When `intent` releases `reading-check.json`, write `primary.json` before the first inspection. Pick a test by hand from the packet or use `other`. Name a specific feature or pair, the checkable answer and a failure that would change the reading. The first inspection locks this file. Earlier libraries retain the original protocol. Keep A isolated.
+
+```json
+{"test":"change", "witness":"The two smallest shifts", "answer":"One is zero and one is negative", "failure":"Merged endpoints make both look unchanged"}
+```
+
+At comparison, open `checks/placed.png` as a whole. It stacks one, two and three, with a 108 dpi screen simulation in color and grayscale. Check the actual PDF too. A different crop per option cannot answer which alternative preserves a common comparison. Only after testing the same evidence on all three should you use the focus crops to explain the result.
+
+For these packets include `reading` in `plan.json`, keyed by `one`, `two` and `three`. Each row gives `seen`, `cost`, a boolean `visible` and `vs_one` (better, same or worse for the original question). The first row is the baseline and uses same. If choosing a tied alternative, explain its `lower_reading_cost` on the primary question. A better secondary lookup cannot rescue a lost primary reading. Keep the first design when appropriate. If all fail, retain the failed packet and start a separate revision. These are designer reports checked for consistency. They require independent reading.
+
 ### Three rendered options
 
 Before rendering, ask what each panel would let the reader see that the existing scene or one sentence cannot. A numeric lookup, an isolated conversion or the same endpoints in a second chart adds no independent reading. Drop that panel. Three alternatives are for distinct visual arguments. If a study cannot support three useful ones, report it as incomplete and keep it out of checkpoint counts.

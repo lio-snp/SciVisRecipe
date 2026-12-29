@@ -128,6 +128,7 @@ def browse(question, inspect=(), atlas=False):
                                author_defaults=policy["shared"]["defaults"],
                                before_selection=policy["shared"]["review"],
                                review=policy["negative_examples"]),
+            reading_checks=read("knowledge/relationships.json").get("reading_checks", {}),
             question=question,
             inspect={key: pool[key] for key in inspect},
             next_step="Transfer only the reviewed features. Logic has no visual template. Paper notes are observations. "
