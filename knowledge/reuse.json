@@ -358,6 +358,12 @@
       "transfer": "Place comparable responses on a common axis. Align each marked window center with its response, label its start and follow the short guide to the actual peak. Keep both duration and height visible. Fix the readout weights while changing the pooling operation.",
       "avoid": "Unequal scales or severe overlap can require separate views. The discrete readout is not a continuous area. A visible correspondence does not establish a learned kernel or causal effect.",
       "fingerprint": "b617c1dc3ecc2222aa490193de31fe99c8b20d93d42bb745f03fe2cd830d1f6a"
+    },
+    "discrete-run": {
+      "use": "visual",
+      "transfer": "Register the two observed sequences on the same columns. Hold the threshold and scale fixed. Divide the extent above each sequence into uninterrupted spans only. The missing column in that extent must line up with the actual miss below.",
+      "avoid": "A piecewise constant state or a continuously sampled process can need a line. Do not infer measurements between observation times or sort a run by outcome. With uneven sampling, counts are not durations.",
+      "fingerprint": "bbab41d36e087b8248e69bae4fa6c9d2c146bd12f218b3ff9a3c363693f34b20"
     }
   }
 }

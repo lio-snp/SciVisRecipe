@@ -249,3 +249,23 @@ The [single-item check](../docs/selection.md#carry-the-operation-into-the-first-
 ### When a published illustration contains no lettering
 
 For a wordless C option, inspect the source boundary and the rendered export. Store a row keyed by the option name in `C/wordless.json` with the PDF `sha256`, `source_boundary` and `render_check`. The narrow check accepts a simple Matplotlib PDF with an empty indirect font dictionary. It cannot establish that outlined letters or raster text are absent. Check the actual image and the separate caption. A and both B arms keep their first-draw checks. See [the walker study](cases/joint-futures/README.md).
+
+## Learn a composition without giving a slot the last word
+
+For new comparisons of whole arrangements versus local treatments, use this branch of the transfer experiment after `inspect`, in place of the sequential `adapt` and nomination steps. Keep the other route for historical replays. Do not compare outcomes from different procedures as if randomly assigned.
+
+1. Use `prepare --transfer`, freeze A normally, lock B's unaided first drawing with `intent`, and inspect requested precedents as above. A designer without the other arm sees the full released examples, including controls. At page width, describe the answer visible before reading the small labels. Where does the eye start, which objects share a position or scale, and how can a reader check the hardest exception? Identify what disappears when the ordering or alignment disappears. Do not credit what the first drawing already provides.
+2. Record `B/route.json` before either edit. Use strings for `source` (one inspected visual ID), `source_read` (actual path through the source), `invariant` (the relationship across tasks), `already`, `exception` (checked against the complete data) and `limit` (what to discard and why). The `whole` and `detail` objects each contain `change`, `prediction` and `undo` strings. Map the overall grouping, comparisons and supporting evidence into new coordinates in one job. In the other, retain the original arrangement and apply the most promising local treatment from the same source. Each gets a real chance to win. Stop and log no fit if no source supports this comparison.
+3. Run `python3 scripts/rehearse.py diverge "$run" --seed 319`. Assign north and south to separate fresh designers, one directory each. Neither receives the other plan, drafts, numbered positions or an instruction to improve a preceding option. Counterbalance dispatch across tasks and allow the same revision budget. Record any differences in time or exposure. The initial drawing necessarily precedes both and is not a randomized treatment.
+4. Each job retains `draw.py`, `figure.{png,pdf}`, `without.{png,pdf}` and `choice.md`. Actually compare the unchanged scales, information, lettering, counterfactual and placements. Where regrouping requires moving a heading or key, state what moved. If an undo is identical to an earlier option, report the convergence. Do not perturb identical pixels to make an apparent competitor. Run `python3 scripts/rehearse.py seal "$run"`. Its receipt records both treatments and their controls without selecting a winner.
+5. Use the role map in `branches.json` privately. Issue one identical-resolution proof per reader. For instance, from the repository with the two job paths in `whole` and `detail`:
+
+```sh
+python3 scripts/ordered_read.py issue "$run/views" --seed 27 --ppi 144 \
+  --question "$run/A/problem.md" --image "A=$run/A/figure.png" \
+  --image "initial=$run/B/options/one.png" --image "whole=$whole/figure.png" --image "detail=$detail/figure.png"
+python3 scripts/ordered_read.py issue "$run/removal" --seed 31 --ppi 144 \
+  --question "$run/A/problem.md" --image "whole=$whole/figure.png" --image "undo=$whole/without.png"
+```
+
+The four permutations present each drawing in each position once and each ordered adjacent pair once. Two designs use reversed orders. Send each fresh reader only one rN folder. Open the numbered images in order. Record a concrete answer and cost for every view in `verdict.json`, e.g. `{"answers":{"1":"…","2":"…"},"preferred":["1"],"reason":"…"}` for a pair. Multiple preferences tie and an empty list abstains. Run `python3 scripts/ordered_read.py read "$run/views"` and similarly for removal. Inspect raw and decoded votes, first answers, accuracy and order before making any claim. A matched reversal tests only what actually changed. Counterbalancing does not eliminate individual preferences, differences in work time or carryover beyond adjacent positions. No automatic ranking, release of target papers or milestone credit follows from this procedure.

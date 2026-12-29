@@ -1,12 +1,14 @@
 {
   "reading_checks": {
     "construction": "For a learning test freeze the actual initial rendering before any history. Verify quantifiers over all rows or times. Decompose each precedent into a useful operation and a separable cost. Try one matched operation and one recombination that preserves the strongest initial reading. Keep annotation precision comparable. Predict a specific benefit and test it by removing that operation alone. A retained first idea earns no borrowing credit.",
+    "composition": "Read the complete scene at the final width. What is compared first, which objects stay together and what arrangement makes the exception visible? Predict the wrong inference if the grouping or shared scale is lost. State what the initial draft already achieves. Redraw the relationship with the new units. Test the same question with that organization undone and its useful labels intact.",
     "scope": "Do the requested answers concern one pair or the entire set? Write the complete decision before optimizing a hard local reading. If order is evidence, name the adjacency that must survive. If order is free, spend it on the decision the reader must make.",
     "recombination": "Define one mapping using the whole precedent and another using the smallest useful part. Try the latter on the best existing geometry. Hold the main comparison together. A local label that helps a lookup can still lose the overview.",
     "counterread": "If assigned variants look equivalent to the designer, let a fresh reader answer the original question on shuffled full-size proofs before the final decision. Compare their answers with the data. Preserve dissent and the provisional choice. Never treat a self-report, a cleaner layout or a majority vote as proof.",
     "examples": "learning/runs/2026-12-29-04.md",
     "before_inspection": "Before reading examples, record one observable distinction that answers the question, the answer from the data, and a plausible wrong reading. Pick a relevant test or define your own. Keep the same test across all options.",
     "tests": {
+      "route": "Can a reader start from the whole answer, follow the same item into the evidence and resolve the hardest exception without decoding the legend twice? Check the extreme case as well as a close one. If positions have meaning, keep them fixed.",
       "decision": "Which items switch sides, remain eligible or stay out? Check equality and the most improved failure. For an ordered run, can one recover both boundaries and every break?",
       "binding": "Can the reader trace each decisive input window to its own response and compare the competing shapes without leaving the scale? With comparable units, test shared axes and short guides to the actual peaks before splitting by channel. Separate only when overlap, unlike units or identity requires it. A mean line cannot repair a detached input.",
       "shape": "Which two cases share a summary but differ in form? At final size compare their actual shape and orientation. Keep the evidence of equality accessible. A more precise timestamp or coordinate cannot compensate for a flattened or missing distinction.",
@@ -843,6 +845,16 @@
       "control": "Keep both profiles, highlighted triples and score calculations fixed. Remove only the two sets of guides. Distinguish a window start from its center. This isolates the guides, not the choice of shared axes.",
       "breaks": "Unequal scales or severe overlap can require separate views. The discrete readout is not a continuous area. A visible correspondence does not establish a learned kernel or causal effect.",
       "image": "learning/cases/reading-contrasts/activation/contrast.png"
+    },
+    "discrete-run": {
+      "refs": [],
+      "reading": "Where does a single observation divide an apparent stretch into separate runs? Can the reader verify equality at both ends?",
+      "example": "Constructed shifts. Original 4–13 qualifies. Revised 5–10 and 12–14 qualify. At 11 the revised 89% fails. The readout already existed in the first draft. The step outline lost both matched readings.",
+      "operation": "Register the two observed sequences on the same columns. Hold the threshold and scale fixed. Divide the extent above each sequence into uninterrupted spans only. The missing column in that extent must line up with the actual miss below.",
+      "compose": "Start at the two extents, descend through the break to its observation, then compare the same column and both inclusive boundaries. The outline is optional. If two spans hide the gap, return to the observations before adding a line.",
+      "control": "The comparison adds a step outline to the same observations. Trace the equality cases and gap again. The step adds no samples.",
+      "breaks": "A piecewise constant state or a continuously sampled process can need a line. Do not infer measurements between observation times or sort a run by outcome. With uneven sampling, counts are not durations.",
+      "image": "learning/cases/reading-contrasts/runs/contrast.png"
     }
   }
 }

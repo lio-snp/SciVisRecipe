@@ -67,3 +67,9 @@ The two readers of the anonymous latency pair preferred the independent original
 [Shared responses with guides](activation/contrast.png) · [Without guides](activation/control.png) · [Editable source](activation/contrast.py). Use the same instructions as for the transition example, copying `activation/{contrast.py,data.json}`. Identify the triplets 4–6 and 14–16. The position on the response axis is the start of a window, drawn under its center sample. The channel with the taller maximum has the lower average. Both use 22 discrete activations. Filling the traces suggests duration. No integral or causal explanation follows from the fill.
 
 This is the independent A preferred for the vibration question. It became available for later work only after all eight designs were fixed. Both comparison views here share a scale. Removing the guides tests the input correspondence only. There was no separate blind test of this particular removal. Try two aligned plots if overlap hides a peak, and follow the guide to the correct response in each. The two strongest points need not be contemporaneous.
+
+### An interruption is a relationship across two scales
+
+[Aligned sequences](runs/contrast.png) · [Extra step outline](runs/control.png) · [Source](runs/contrast.py). Use the transition instructions with `runs/{data.json,contrast.py}`. Read the long and divided spans first. Look straight down from the gap to shift 11 and compare it with the same column above. A 90% value qualifies. An outline cannot establish continuity between observations. For a held state with known intervals it could be appropriate.
+
+The alignment, lengths and labels were present before search. Two previous model readers preferred removing the borrowed step from the revised drawing. The deletion retains the arrangement. This comparison tests the outline only. The whole arrangement needs a separate transfer check.

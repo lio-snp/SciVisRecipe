@@ -113,7 +113,8 @@ def transfer_trial(root, arm):
 def search_step(root, arm, stage):
     arms = checked(root)
     require(arm in arms and arm != "A", "Only historical designers use precedents")
-    require(not (root / f"{arm}.plan.json").exists(), "Cannot revise a locked search")
+    require(not (root / f"{arm}.plan.json").exists() and not (root / f"{arm}.step-diverge.json").exists(),
+            "Cannot revise a locked search")
     folder = root / arm
     pool = root / f"{arm}.pool"
     require(snapshot(pool) == arms[arm]["history"]["sha256"], "Historical pool changed")
@@ -210,6 +211,68 @@ def adapt(root, arm):
     save(root / f"{arm}.step-adapt.json", dict(files={"adapt.json": digest(folder / "adapt.json")}))
 
 
+def diverge(root, seed):
+    """After inspection, fork the same reference and pre-search drawing into isolated jobs."""
+    require(transfer_trial(root, "B") and (root / "B.step-request-1.json").exists(),
+            "Use --transfer and inspect before splitting")
+    source, _, packet = search_step(root, "B", "route")
+    plan = json.loads((source / "route.json").read_text())
+    common = ("source", "source_read", "invariant", "exception", "already", "limit")
+    nonempty(plan, common)
+    key = plan["source"]
+    require(key in requested(root, "B") and packet["examples"][key]["reuse"]["use"] == "visual",
+            "Use an opened visual precedent for both jobs")
+    for role in ("whole", "detail"):
+        nonempty(plan[role], ("change", "prediction", "undo"))
+    require(plan["whole"]["change"].strip() != plan["detail"]["change"].strip(),
+            "Separate layout from local treatment")
+    jobs = ["north", "south"]
+    require(not any((root / job).exists() for job in jobs), "Do not reroll the jobs")
+    random.Random(seed).shuffle(jobs)
+    roles = dict(zip(("whole", "detail"), jobs))
+    # checked() includes prior stage receipts. Only the original task belongs in both packets.
+    inputs = json.loads((root / "manifest.json").read_text())["arms"]["B"]["inputs"]
+    files = {name: name for name in inputs}
+    files.update({"initial.py": "initial.py", "initial.png": "options/one.png",
+                  "reference.png": f"history/{key}.png", "reference.json": f"history/{key}.json"})
+    if control := packet["examples"][key].get("control"):
+        files["reference-control.png"] = f"history/{control}"
+    for role, job in roles.items():
+        folder = root / job
+        folder.mkdir()
+        for name, src in files.items():
+            (folder / name).write_bytes((source / src).read_bytes())
+        save(folder / "assignment.json", {**{k: plan[k] for k in common}, **plan[role]})
+    save(root / "B.step-diverge.json", dict(files=snapshot(source), seed=seed, roles=roles,
+                                           inputs={j: snapshot(root / j) for j in jobs}))
+
+
+def seal(root):
+    """Lock all drawings before reading. There is no designer-selected history finalist."""
+    checked(root)
+    split = json.loads((root / "B.step-diverge.json").read_text())
+    for job, files in split["inputs"].items():
+        for name, sha in files.items():
+            require(digest(root / job / name) == sha, f"Changed branch input: {job}/{name}")
+    require((root / "A.frozen.json").exists(), "Freeze the independent comparator")
+    baseline = json.loads((root / "A.frozen.json").read_text())
+    ref = baseline["candidates"][baseline["selected"]]
+    stems = {"initial": root / "B/options/one"}
+    locked = {}
+    for role, name in split["roles"].items():
+        folder = root / name
+        digest(folder / "draw.py")
+        locked[role] = proof(folder)
+        stems[role] = folder / "figure"
+        stems[role + "-undo"] = folder / "without"
+    proofs = candidate_proofs(root / "B", stems)
+    require(all(list(p["points"]) == ref["points"] and list(p["size"]) == ref["size"]
+                for p in proofs.values()), "Match A's placement")
+    save(root / "branches.json", dict(roles=split["roles"], sha256=locked, proofs=proofs,
+                                      seed=split["seed"], status="sealed, no preference inferred"))
+
+
+
 def region(box):
     require(
         isinstance(box, list) and len(box) == 4
@@ -253,11 +316,12 @@ def reviewed_wordless_art(folder, name, pdf):
             and re.search(rb"(?m)^" + refs[0] + rb" 0 obj\s*<<\s*>>\s*endobj", pdf) is not None)
 
 
-def candidate_proofs(folder):
+def candidate_proofs(folder, stems=None):
     """Audit simple PDF exports as in render.py. Do not infer a font from its appearance."""
     proofs: dict[str, dict] = {}
-    for name in OPTIONS:
-        stem = folder / "options" / name
+    if stems is None:
+        stems = {name: folder / "options" / name for name in OPTIONS}
+    for name, stem in stems.items():
         with Image.open(stem.with_suffix(".png")) as image:
             require(image.format == "PNG", "Supply a rendered option")
             pixels = hashlib.sha256(image.convert("RGB").tobytes()).hexdigest()
@@ -287,7 +351,12 @@ def candidate_proofs(folder):
         points = (round(x1 - x0, 3), round(y1 - y0, 3))
         require(min(points) > 0, "Invalid PDF extent")
         proofs[name] = dict(pixels=pixels, size=size, points=points, pdf_faces=names)
-    require(len({entry["pixels"] for entry in proofs.values()}) == 3, "Duplicate candidate pixels")
+    # A faithful reversal can legitimately reproduce the initial rendering.
+    main = [v["pixels"] for k, v in proofs.items() if not k.endswith("-undo")]
+    require(len(set(main)) == len(main), "Duplicate candidate pixels")
+    for key, item in proofs.items():
+        if key.endswith("-undo"):
+            require(item["pixels"] != proofs[key[:-5]]["pixels"], "Unchanged counterfactual")
     require(len({entry["size"] for entry in proofs.values()}) == 1, "Match all candidate sizes")
     require(len({entry["points"] for entry in proofs.values()}) == 1, "Match PDF placement")
     return proofs
@@ -704,7 +773,8 @@ def close(root):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(required=True)
-    for func in (prepare, intent, inspect, adapt, compare, blind, finalists, effects, readback, plan, freeze, reveal, close):
+    for func in (prepare, intent, inspect, adapt, diverge, seal, compare, blind, finalists, effects,
+                 readback, plan, freeze, reveal, close):
         cmd = commands.add_parser(func.__name__)
         cmd.set_defaults(func=func)
         cmd.add_argument("root", type=Path)
@@ -715,6 +785,8 @@ def main():
             cmd.add_argument("--at", default="HEAD")
             cmd.add_argument("--old")
             cmd.add_argument("--transfer", action="store_true")
+        elif func is diverge:
+            cmd.add_argument("--seed", type=int, required=True)
         elif func in (intent, inspect, adapt, compare, blind, readback, plan, freeze):
             choices = ["B", "B-old"]
             if func is freeze:
