@@ -346,6 +346,12 @@
       "transfer": "Register one background and time base per condition. Separate competing paths onto copies and put a common interior time mark on each. Keep the terminal mark distinct from the intermediate one. Preserve known anchors and the extent beyond the image.",
       "avoid": "Do not replace multiple estimates of one thing by distinct simultaneous objects. A gap has no observed trajectory. Repeating backgrounds may erase detail at small size. Do not borrow the full symbol key or the color count by default.",
       "fingerprint": "593da6e60481d667786365640b3750db2d8eac9eb27931f694adcbcaab12bb10"
+    },
+    "decision-change": {
+      "use": "visual",
+      "transfer": "When the question asks who becomes eligible, compare both states per item, including equality. For unordered items, try an entry point by transition. Keep each raw pair and its signed change in reach. Compare against an order by magnitude with the same precision.",
+      "avoid": "A time series, dose response or spatial path loses meaning if sorted by outcome. Never treat an unobserved or ineligible item as a zero. If the only task is to rank changes, outcomes should stay secondary.",
+      "fingerprint": "5e027888997cbba7ae5380b0b69920d983d6de7fb7d54845f2dc4ca4cb64ea4f"
     }
   }
 }

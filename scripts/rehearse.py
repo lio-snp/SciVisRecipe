@@ -378,8 +378,15 @@ def blind(root, arm, pick):
     issue_views(root, arm, pick, {n: placed_image(folder, n, proofs) for n in OPTIONS})
 
 
+def challenge(root):
+    """Use a precommitted borrowing in transfer trials, even if the designer kept option one."""
+    choice = json.loads((root / "B/plan.json").read_text())["challenge"]
+    require(choice in ("two", "three"), "No nominated history challenge")
+    return choice
+
+
 def finalists(root):
-    """Keep the independent baseline eligible. A historical control is diagnostic only."""
+    """Never count a retained starting point as a learned finalist."""
     arms = checked(root)
     views = {}
     sizes = set()
@@ -387,7 +394,7 @@ def finalists(root):
         lock = root / f"{arm}.frozen.json"
         require(arm in arms and lock.is_file() and competing(root), "Freeze A and B first")
         record = json.loads(lock.read_text())
-        name = record["selected"]
+        name = challenge(root) if transfer_trial(root, arm) else record["selected"]
         sizes.add(tuple(record["candidates"][name]["points"]))
         views[arm] = placed_image(root / arm, name, record["candidates"])
     require(len(sizes) == 1, "Use the same physical extent for both finalists")
@@ -400,10 +407,9 @@ def effects(root):
     require(transfer_trial(root, "B") and (root / "B.frozen.json").is_file(),
             "Freeze the history trial before the omission test")
     folder = root / "B"
-    choice = json.loads((folder / "plan.json").read_text())["challenge"]
-    require(choice in ("two", "three"), "No nominated history challenge")
+    choice = challenge(root)
     proofs = json.loads((root / "B.frozen.json").read_text())["candidates"]
-    omission = root / "omission"
+    omission = folder / "omission"
     files = snapshot(omission)
     require({"without.png", "draw.py", "change.md"} <= files.keys(), "Supply an editable omission")
     with Image.open(omission / "without.png") as image:
@@ -455,7 +461,7 @@ def readback(root, arm):
                   preferred=[key[c] for c in preferred], reason=report["reason"], key=key)
     if arm in ("final", "effects"):
         if arm == "effects":
-            require(snapshot(root / "omission") == receipt["omission"], "Changed omission")
+            require(snapshot(root / "B/omission") == receipt["omission"], "Changed omission")
         save(root / f"{arm}.readback.json", result)
         return
     rel = "checks/independent.json"
@@ -586,11 +592,11 @@ def plan(root, arm):
     if transfer_trial(root, arm):
         candidates = json.loads((folder / "options.json").read_text())
         eligible = {k for k, row in candidates.items() if row["sources"]}
-        challenge = design["challenge"]
-        require(challenge in eligible if eligible else challenge is None,
+        nominee = design["challenge"]
+        require(nominee in eligible if eligible else nominee is None,
                 "Nominate an actual borrowed variant, or null if none was possible")
         if design["selected"] in eligible:
-            require(challenge == design["selected"], "Test the selected borrowing")
+            require(nominee == design["selected"], "Test the selected borrowing")
         nonempty(design, ["challenge_reason"])
     files = compose(folder, design, routes)
     if files:

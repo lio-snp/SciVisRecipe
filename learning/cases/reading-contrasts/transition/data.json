@@ -1,0 +1,65 @@
+{
+ "limit_ms": 100,
+ "pairs": [
+  {
+   "language": "Finnish",
+   "original": 69,
+   "compiled": 54
+  },
+  {
+   "language": "Bengali",
+   "original": 111,
+   "compiled": 100
+  },
+  {
+   "language": "Czech",
+   "original": 79,
+   "compiled": 83
+  },
+  {
+   "language": "Hindi",
+   "original": 102,
+   "compiled": 101
+  },
+  {
+   "language": "Arabic",
+   "original": 118,
+   "compiled": 96
+  },
+  {
+   "language": "Catalan",
+   "original": 63,
+   "compiled": 48
+  },
+  {
+   "language": "Korean",
+   "original": 98,
+   "compiled": 101
+  },
+  {
+   "language": "Dutch",
+   "original": 91,
+   "compiled": 91
+  },
+  {
+   "language": "Welsh",
+   "original": 121,
+   "compiled": 99
+  },
+  {
+   "language": "French",
+   "original": 135,
+   "compiled": 104
+  },
+  {
+   "language": "Greek",
+   "original": 99,
+   "compiled": 98
+  },
+  {
+   "language": "Italian",
+   "original": 84,
+   "compiled": 72
+  }
+ ]
+}

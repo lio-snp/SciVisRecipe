@@ -83,7 +83,8 @@ def export_history(folder, revision, exclude):
             for ref, source in refs.items()
         ):
             continue
-        if blocked(row["reading"], records[name]["details"], row["reuse"]):
+        # Constructed comparisons may have no paper family to withhold above.
+        if blocked(name, records[name]["image"], row["reading"], records[name]["details"], row["reuse"]):
             continue
         key = f"E{len(origins) + 1:02}"
         path = row["image"]

@@ -55,3 +55,9 @@ The [replay](../../runs/2026-12-29-03.md) had three important dissenting example
 | `separate-at-time` | [Tracking](tracking/contrast.png) | [No sampled instant](tracking/control.png) | Paths overlap but time and path identity both matter. All three predictions leave the field at some point. Only S is outside at frame 12. |
 
 Use the same clean work directory procedure as above, with `recognition`, `resonance` or `tracking`. Copy `generate.py` and `contrast.py`, then run them in that order. Outputs are `contrast` and `control` in PNG, PDF and SVG. The omission retains its location, scales, data and placement. In tracking the corresponding legend entry also disappears. Inspect the whole example before using a crop. Borrow the binding or comparison only when the new data support it.
+
+### Change in a measurement or in a decision?
+
+[Grouped by outcome](transition/contrast.png) · [Ordered by change](transition/control.png) · [Source and two placements](transition/contrast.py). Run `python3 scripts/first_draw.py "$work"` in an empty temporary directory as above. Copy the files `transition/{contrast.py,data.json}` there and run `python3 contrast.py` from that directory. Both exports have the same dimensions, units, values and endpoint labels. The control repeats the outcome at each row, since the group headings would no longer apply. This tests the grouping and its necessary labels together.
+
+The two readers of the anonymous latency pair preferred the independent original here, even though both other readers preferred the borrowed labels within the history arm. Identify the three entrants, one exit and two persistent misses. A large improvement can miss the limit and an exact arrival qualifies. This is an original constructed example. Avoid sorting a time series or transect into outcome groups if adjacency carries the claim. The ordered task then needs the exact start and end of a run.

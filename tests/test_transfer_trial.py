@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from scripts import discovery, rehearse, reuse
+from scripts import discovery, history_packet, rehearse, reuse
 
 
 class TransferTest(unittest.TestCase):
@@ -15,6 +15,16 @@ class TransferTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "test"
         self.folder = self.root / "B"
+
+    def test_holdout_without_a_paper_alias_excludes_the_control_too(self):
+        packet = history_packet.export_history(
+            self.root, history_packet.commit("HEAD"), ["paired-readout"])
+        released = [row["name"] for row in packet["examples"].values()]
+        self.assertNotIn("paired-readout", released)
+        self.assertIn("local-change", released)
+        control = reuse.current()["paired-readout"]["details"]["control"]
+        self.assertNotIn(reuse.read_bytes(control),
+                         [path.read_bytes() for path in self.root.glob("*-without.png")])
 
     def test_control_drift_withholds_both_views(self):
         key = "local-change"
@@ -62,3 +72,43 @@ class TransferTest(unittest.TestCase):
         image.write_bytes(b"edited")
         with self.assertRaisesRegex(ValueError, "Changed input"):
             rehearse.checked(self.root)
+
+    def test_finalists_and_effects_keep_the_precommitted_borrowing(self):
+        from unittest.mock import patch
+
+        self.root.mkdir()
+        rehearse.save(self.root / "manifest.json", dict(transfer=True, competition=True))
+        for arm in ["A", "B"]:
+            folder = self.root / arm
+            (folder / "options").mkdir(parents=True)
+            (folder / "problem.md").write_text("Which pair changed?")
+            proofs = {}
+            for i, name in enumerate(rehearse.OPTIONS):
+                Image.new("RGB", (80, 60), (10 + i * 50, 20, 30)).save(folder / "options" / (name + ".png"))
+                proofs[name] = dict(points=[40, 30], size=[80, 60])
+            rehearse.save(self.root / (arm + ".frozen.json"), dict(selected="one", candidates=proofs))
+        rehearse.save(self.folder / "plan.json", dict(challenge="three"))
+        omission = self.folder / "omission"
+        omission.mkdir()
+        (omission / "draw.py").write_text("# omission")
+        (omission / "change.md").write_text("Removed the difference.")
+        # Only stub the lock check. Verify actual placed pixels and shuffled mapping.
+        with patch.object(rehearse, "checked", return_value={"A": {}, "B": {}}):
+            rehearse.finalists(self.root)
+            key = json.loads((self.root / "final.blind.json").read_text())["key"]
+            code = next(k for k, arm in key.items() if arm == "B")
+            with Image.open(self.root / "final.reader" / (code + ".png")) as image:
+                self.assertEqual(image.getpixel((10, 5)), (110, 20, 30))
+            Image.new("RGB", (80, 60), (110, 20, 30)).save(omission / "without.png")
+            with self.assertRaisesRegex(ValueError, "No visible change"):
+                rehearse.effects(self.root)
+            Image.new("RGB", (80, 60), (90, 20, 30)).save(omission / "without.png")
+            rehearse.effects(self.root)
+            key = json.loads((self.root / "effects.blind.json").read_text())["key"]
+            self.assertEqual(set(key.values()), {"learned", "without", "initial"})
+            reader = self.root / "effects.reader"
+            verdict = dict(exposure="PNG only", preferred=[], reason="undecided",
+                           readings={k: dict(answer="rise", cost="compare") for k in key})
+            rehearse.save(reader / "verdict.json", verdict)
+            rehearse.readback(self.root, "effects")
+            self.assertEqual(json.loads((self.root / "effects.readback.json").read_text())["preferred"], [])

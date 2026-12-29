@@ -1,10 +1,12 @@
 {
   "reading_checks": {
     "construction": "For a learning test freeze the actual initial rendering before any history. Verify quantifiers over all rows or times. Decompose each precedent into a useful operation and a separable cost. Try one matched operation and one recombination that preserves the strongest initial reading. Keep annotation precision comparable. Predict a specific benefit and test it by removing that operation alone. A retained first idea earns no borrowing credit.",
+    "scope": "Do the requested answers concern one pair or the entire set? Write the complete decision before optimizing a hard local reading. If order is evidence, name the adjacency that must survive. If order is free, spend it on the decision the reader must make.",
     "counterread": "If assigned variants look equivalent to the designer, let a fresh reader answer the original question on shuffled full-size proofs before the final decision. Compare their answers with the data. Preserve dissent and the provisional choice. Never treat a self-report, a cleaner layout or a majority vote as proof.",
     "examples": "learning/runs/2026-12-29-03.md",
     "before_inspection": "Before reading examples, record one observable distinction that answers the question, the answer from the data, and a plausible wrong reading. Pick a relevant test or define your own. Keep the same test across all options.",
     "tests": {
+      "decision": "Which items switch sides, remain eligible or stay out? Check equality and the most improved failure. For an ordered run, can one recover both boundaries and every break?",
       "shape": "Which two cases share a summary but differ in form? At final size compare their actual shape and orientation. Keep the evidence of equality accessible. A more precise timestamp or coordinate cannot compensate for a flattened or missing distinction.",
       "change": "Which pair has the smallest meaningful change, sign reversal or tie? Can you see its direction and identify the two conditions at print width? Test the closest pair against a true tie. Keep a common unit and disclose any change of support or scale. Global rank is a separate read.",
       "direction": "What is followed and from which end? Track a visible landmark forward across more than one position for motion. Trace an output back to its input for a sampling query. Neither direction proves the other. Mark lost support instead of inventing correspondence.",
@@ -819,6 +821,16 @@
       "control": "Remove the common intermediate mark and its key only. The path stays traceable but its precise location at the check instant may be lost.",
       "breaks": "Do not replace multiple estimates of one thing by distinct simultaneous objects. A gap has no observed trajectory. Repeating backgrounds may erase detail at small size. Do not borrow the full symbol key or the color count by default.",
       "image": "learning/cases/reading-contrasts/tracking/contrast.png"
+    },
+    "decision-change": {
+      "refs": [],
+      "reading": "Which units gain or lose eligibility even when direction and magnitude of change suggest a different story?",
+      "example": "Synthetic speech latencies. Three voices enter, one exits. French gets 31 ms faster but still fails. Bengali reaches exactly 100 ms and qualifies. Greek and Hindi each gain 1 ms on opposite sides.",
+      "operation": "When the question asks who becomes eligible, compare both states per item, including equality. For unordered items, try an entry point by transition. Keep each raw pair and its signed change in reach. Compare against an order by magnitude with the same precision.",
+      "compose": "When a run, gap, neighbourhood or sweep is the question, keep the natural coordinate. Mark the exact boundary and the two endpoints of the run in place. A mixed case may need the marginal change next to the original coordinate.",
+      "control": "Keep each outcome and both readings. Replace outcome groups with a global order by change. Can the reader still enumerate the switches and find the largest unsuccessful gain?",
+      "breaks": "A time series, dose response or spatial path loses meaning if sorted by outcome. Never treat an unobserved or ineligible item as a zero. If the only task is to rank changes, outcomes should stay secondary.",
+      "image": "learning/cases/reading-contrasts/transition/contrast.png"
     }
   }
 }

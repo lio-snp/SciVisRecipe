@@ -25,6 +25,49 @@ Review `manifest.json` against the exposure ledger and inspect the actual packet
 
 **Isolation depends on the operator.** Use distinct fresh contexts without inherited conversation for A, B, B-old and the independent reader. Give each designer access only to their own packet. No browsing or access to the checkout, previous drafts, sibling directories or answer key. Never suggest a layout or a particular prior example in a design prompt. Hashes detect accidental changes. They cannot prevent access, erase model familiarity or prove anyone looked at an image. Record exposure and invalidate the blind comparison if compromised.
 
+## Measure what the designer learned
+
+For a transfer experiment add `--transfer` to `prepare`. Use this path when asking whether history improved B. A remains a separately designed comparator. There are still three real options in each arm. Only B follows the extra steps below. An optional B-old stays on the earlier protocol.
+
+1. Before B gets an index, render its strongest starting point in `options/one.png` and `options/one.pdf`. Store the source in `initial.py`, the placement critique in `initial-review.md` and the normal intent in `intent.json`. The `intent` command requires and locks the files. Give the designer time to revise the first solution. No rewarding polish withheld from the initial option.
+2. Follow the usual `inspect` sequence. Test a claim about every item or time against the full support. Record a concrete counterexample to the tempting shortcut. Open the entire authorized image and any companion `control` image. A narrow crop can hide a relation between panels. A logic-only item supplies a check without an appearance to copy.
+3. Before drawing the other options, write `adapt.json` and run `python3 scripts/rehearse.py adapt "$run" B`. Split the historical layout into independent actions. Try a changed organization and a recombination with the useful part of the first draft. Keep the data, units, exactness and reading task fixed. Name a removable change and a predicted visible advantage for each. The keys below are placeholders for inspected IDs.
+
+```json
+{
+  "check_data": "Check the extent and every observed and estimated instant separately.",
+  "preserve": "Keep each path identifiable from release to final check.",
+  "counterexample": "A path outside briefly can already be back at inspection.",
+  "variants": {
+    "two": {
+      "sources": ["E01"],
+      "change": "Show simultaneous alternatives at each measured time.",
+      "prediction": "A co-located comparison should expose the first separation.",
+      "undo": "Remove the common time guide and retain the same paths."
+    },
+    "three": {
+      "sources": ["E01", "E02"],
+      "change": "Separate the alternatives but mark the same check time on each.",
+      "prediction": "The reader can keep following one path across the gap.",
+      "undo": "Remove only the shared check marks and their key."
+    }
+  }
+}
+```
+
+4. Use empty `sources` and a concrete `no_fit` for an inapplicable transfer. Run the ordinary `compare` and `plan` steps. The source list must match the prediction. In `plan.json`, keep the designer's honest `selected` and specify `challenge` and `challenge_reason`. The challenge is the preferred actual borrowing, even if the designer recommends option one. If no variant uses history, set the challenge to null, record abstention and skip the two borrowing tests. A retained initial option earns no transfer credit.
+5. For the nominated borrowing, export `B/omission/without.png` at the identical extent. Include `B/omission/draw.py` and `B/omission/change.md`. Change only the specified movement, grouping, mark or alignment and any key strictly needed by that change. Retain the scientific observations and all unrelated refinements. Declare residual confounding. Freeze A and B as usual.
+
+```sh
+python3 scripts/rehearse.py finalists "$run"
+python3 scripts/rehearse.py effects "$run"
+# Separate readers get only final.reader or effects.reader, respectively.
+python3 scripts/rehearse.py readback "$run" final
+python3 scripts/rehearse.py readback "$run" effects
+```
+
+In this mode the final reader sees **A and the nominated history option**. The effects reader sees **B before discovery, the history option and its matched omission** in shuffled order. If removal reproduces the starting point exactly at placement, that view appears once. Use the [same response format](#ask-another-reader-before-resolving-an-uncertain-choice). The script checks fingerprints and physical extents. It cannot verify a designer's claimed causal link. Compare answers with data, read the omission source, and keep any dissent. If the new drawing already did this before discovery, credit only a further change that can be identified. Treat more drawing time and different designers as alternative explanations.
+
 ## A and B before disclosure
 
 Match model, data, budget, tools and size. A and B initially receive exactly the same files. The coordinator holds the filtered examples in a private sibling directory. Neither designer sees the other design. Use the same B context across these steps. For a checkpoint repeat each B command independently with `B-old`.
@@ -147,7 +190,7 @@ python3 scripts/rehearse.py finalists "$run"
 python3 scripts/rehearse.py readback "$run" final
 ```
 
-Keep the final read in `final.readback.json`. The comparison includes the unaided A and the current B at equal physical extent. B-old is diagnostic. Keep its independent judgment separately. The report may favor A, B, a tie or neither. If a primary reading fails, identify it before any fresh drawing. Do not rewrite either frozen selection. Distinguish a change proposed by history from the first idea surviving a challenge. For papers, compare the final LaTeX placement and its caption as well as the uncaptioned art.
+Keep the final read in `final.readback.json`. In ordinary trials the comparison includes the unaided A and the current B at equal physical extent. A transfer trial compares A with the separately nominated borrowing. B-old is diagnostic. Keep its independent judgment separately. The report may favor A, B, a tie or neither. If a primary reading fails, identify it before any fresh drawing. Do not rewrite either frozen selection. Distinguish a change proposed by history from the first idea surviving a challenge. For papers, compare the final LaTeX placement and its caption as well as the uncaptioned art.
 
 ## C and independent review
 
