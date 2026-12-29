@@ -304,6 +304,30 @@
       "transfer": "Keep each reference visible on one unchanged axis while only the group boundaries on the other axis widen. Preserve the coordinate extent and color scale.",
       "avoid": "Do not pool references, pool descriptors before normalization or imply a pointwise match from a block mean.",
       "fingerprint": "07d420c505799719e4611a1405168bcd9bbca0c7d883f1e3e6a0dfd04f960ead"
+    },
+    "matched-loss": {
+      "use": "visual",
+      "transfer": "Repeat the reference under a common scale. Show each competing trajectory separately and put a shared score in the caption unless the scores themselves differ.",
+      "avoid": "Equal loss does not imply equal utility. Do not connect through missing support or compare a temporal penalty whose convention is unknown.",
+      "fingerprint": "985cf1f4324bbd34115c4f18ec62bc0b6a51b145e4984e41b34aa6a0e9ac951f"
+    },
+    "peak-route": {
+      "use": "visual",
+      "transfer": "Keep candidate positions registered with their input windows. Trace one winner for each filter and carry all winners to the real readout.",
+      "avoid": "A peak alone has no class polarity. A single global maximum, tied winners or overlapping windows need a different explanation.",
+      "fingerprint": "a0b91bc4def0eec0ba3aef79f686af2cd7b172962df8a5761ea6b28708774c78"
+    },
+    "nested-rates": {
+      "use": "visual",
+      "transfer": "Align the subset and inclusive endpoints on the same baseline for each condition. Compare the leading endpoints again under the stricter definition.",
+      "avoid": "Never add the two rates. The remainder need not be an abstention. Unpaired denominators, tiny differences and interval comparison require another view.",
+      "fingerprint": "75bdadde08d91658d61d07d0bfb97ace6c988b9301326b7ed59cb57484075469"
+    },
+    "field-interventions": {
+      "use": "visual",
+      "transfer": "Show the entire base once. Register each independent variant to that base with fixed limits and a common extent. Distinguish moved structure from replacement.",
+      "avoid": "An altered field alone cannot establish an improvement in recognition. Never show cumulative transformations as independent, or zero replacement as missing measurement.",
+      "fingerprint": "102d573bd025d4b5486c5c2efedd7526ec19a88075a70b44660bfd351b0f182b"
     }
   }
 }

@@ -1,0 +1,54 @@
+{
+  "before_revision": "e5be75543dafd0e371e7c0c72f89712aeabe34f6",
+  "brief_sha256": "2cf7ff04e04e068c920e4b9fa4386e7f1c2cece0a9b94917c19e2038dffab45a",
+  "before": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "No placed precedent matches. Use the eligible plan and inspect fresh sources."
+  },
+  "after": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [
+      "matched-loss"
+    ],
+    "scope": "Synthetic binding only. Verify the rendered relationships at placement."
+  },
+  "missing": {
+    "candidates": [
+      {
+        "id": "time-alignment",
+        "score": {
+          "objects": 4,
+          "focal_inputs": 0,
+          "section": 1,
+          "audience": 1,
+          "feedback": 0
+        }
+      }
+    ],
+    "views": [],
+    "scope": "Withhold the bound drawing. Compare three complete paths against one measured time series."
+  }
+}

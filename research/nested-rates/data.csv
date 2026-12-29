@@ -1,0 +1,10 @@
+facet,method,sample_id,total,qualified,inclusive,joint
+Optical,Fast,B17,200,155,182,137
+Optical,Dual,B17,200,155,161,152
+Optical,Strict,B17,200,155,132,131
+Thermal,Fast,B21,250,185,216,168
+Thermal,Dual,B21,250,185,188,168
+Thermal,Strict,B21,250,185,143,143
+Acoustic,Fast,B29,400,323,377,313
+Acoustic,Dual,B29,400,323,325,298
+Acoustic,Strict,B29,400,323,249,245

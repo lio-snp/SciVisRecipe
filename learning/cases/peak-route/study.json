@@ -1,0 +1,434 @@
+{
+  "baseline": "e5be75543dafd0e371e7c0c72f89712aeabe34f6",
+  "data_sha256": "61e7d39b59fbf6aaec25677323c2878817af3b4a4c5de3e49e1905c01c578eb0",
+  "first_read_sha256": "4b50ce8795d00efea5d83abcd957c08412176a7800dc7c7293dc63e1a301a25d",
+  "second_read_sha256": "ca8b8d6c014e83b3ad84e8620c7bd4e72a3f2aadd74b1a63d36abb63de710e4c",
+  "anonymous_order": {
+    "J": "C3",
+    "K": "A",
+    "L": "C1",
+    "M": "C2",
+    "N": "Source",
+    "P": "B"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "The reader chose B to explain competition across valid starts. A works for one winning phrase. The original sentence was recognized.",
+    "scientific_check": "All 26 responses and the 0.648901 positive probability agree. The highest activation contributes about minus 0.834 to the positive logit margin.",
+    "gap_to_original": "Original widths and image planes clarify architecture. The synthetic C2 trace singles out one window, leaving other operations to the manuscript.",
+    "writeback": "Keep candidate positions registered with their input windows. Trace one winner for each filter and carry all winners to the real readout.",
+    "new_task_probe": "Two vibration responses peak at 5 and 8. Their weighted sum 6.2 crosses 4. Changing pooling scope prevents rendering.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A2 aligns the response with the input word and names the value. Finding a near tie across adjacent horizontal strips takes effort.",
+    "B": "The unaided horizontal stems required a mental transpose. After inspecting E48, I kept one column per response field with a common scale and put the actual reduction directly beneath it. E19 and E10 motivated the registration and boundary details.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Carry a two-token kernel through three starts",
+        "cost": "Does not name a particular winner"
+      },
+      "two": {
+        "change": "Trace one peak with a filled cell",
+        "cost": "Does not indicate its class polarity"
+      },
+      "three": {
+        "change": "Identify all retained phrases",
+        "cost": "Losing windows and the input channels disappear"
+      }
+    }
+  },
+  "history": {
+    "E19": {
+      "name": "channel-sum",
+      "mode": "logic"
+    },
+    "E10": {
+      "name": "causal-path",
+      "mode": "logic"
+    },
+    "E48": {
+      "name": "registered-fields",
+      "mode": "visual"
+    },
+    "E08": {
+      "name": "crop-join",
+      "mode": "logic"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "Follow a sentence through shared-filter convolution and tell which information can reach the sentiment classifier.",
+    "invariant": "Each token indexes two aligned six-vectors. Within one filter the kernel is identical across channels and positions. Every response comes from a valid span of this same sentence.",
+    "change": "Adding the two responses and one bias then rectifying gives a position map. Each map loses its positions and all but its own largest value before the dense softmax head.",
+    "false_reading": "A single global winner or the most excited phrase determines sentiment by itself, or the two channels earn independent maxima.",
+    "evidence": "Show the winning span of the first filter on both inputs, its response among valid starts and all four separate survivors entering the same decision.",
+    "secondary": "Exact kernel parameters and the training-only dropout can stay outside this inference view.",
+    "priority": "explain",
+    "unaided": "Read words vertically at left beside two aligned embedding matrices. Make one pair of matching window outlines lead to the convolution and its winner. Show the four filters as separate horizontal response profiles, with each peak joining the pooled vector at right, then the shared dense softmax output."
+  },
+  "requested": {
+    "E19": {
+      "correspondence": "Both embeddings contribute at the same address, using precisely the same kernel within each filter.",
+      "test": "Can a reader see that both channels meet before any location is discarded, with one bias rather than one per channel?"
+    },
+    "E10": {
+      "correspondence": "A rival composition can align each valid start with its support in the source instead of placing a separate convolution schematic between matrices and readout.",
+      "test": "Can a reader trace warm ending to the final valid two-word start without inferring padding or future masking?"
+    },
+    "E48": {
+      "correspondence": "A single strongest local activation has no privileged class meaning. The classifier combines the survivors from every map.",
+      "test": "If one highlighted peak appears to determine the sign alone, the single-path treatment fails. Test whether all four paths actually enter the decision."
+    },
+    "E08": {
+      "correspondence": "An alternative depicts the two branches meeting as the dominant event, followed by the distinction lost in max pooling.",
+      "test": "Will a branch identity be mistaken for an unmodified skip connection or survive into two separate pooled vectors?"
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Two highlighted six-column windows locate warm ending. A stem at each valid start distinguishes the four peak values from their competitors, then a bracket collects all four for one head.",
+      "cost": "The same token address appears vertically in the inputs and horizontally in the responses. One must transpose the positions to trace the second and third winners.",
+      "style": "Plain regular labels, purple winners and a common baseline per stem series. The only operation contour encloses the dense softmax head.",
+      "sources": [],
+      "focus": [
+        0.349,
+        0.035,
+        0.989,
+        0.849
+      ],
+      "result": [
+        0.924,
+        0.649
+      ]
+    },
+    "two": {
+      "idea": "Keep words, both embeddings and each valid start on the same rows. Compare the four response columns on one scale and read their four reductions immediately below before following the pooled vector to the decision.",
+      "cost": "The span endpoint follows from the width and start. The second column needs its peak outline because its two largest responses are almost indistinguishable in tone.",
+      "style": "A stepped boundary separates absent windows from measured zeros. White inset lines protect the black peak contours against dark fills. Numerical outputs are unboxed.",
+      "sources": [
+        "E48",
+        "E19",
+        "E10"
+      ],
+      "focus": [
+        0.348,
+        0.018,
+        0.986,
+        0.855
+      ],
+      "result": [
+        0.925,
+        0.539
+      ]
+    },
+    "three": {
+      "idea": "The sentence itself is the coordinate system. Brackets span the words giving each filter its maximum, and the pair of crops works through the first maximum.",
+      "cost": "Winning spans are easy to name but the remaining valid starts, competing peaks and nonwinning tokens' vectors disappear.",
+      "style": "Only selected support ranges are inked below the sentence. The two six-dimensional patches and arithmetic replace a second process diagram.",
+      "sources": [
+        "E10",
+        "E19"
+      ],
+      "focus": [
+        0.012,
+        0.015,
+        0.964,
+        0.697
+      ],
+      "result": [
+        0.909,
+        0.564
+      ]
+    }
+  },
+  "locked_plan": {
+    "first_read": "Four filters respond over the same sequence. The outlined cells at starts 6, 4, 5 and 4 each send one value to a shared classifier. Its higher probability is positive.",
+    "alternative": "The sentence brackets in three make the winning phrases easiest to name. The stems in one retain all responses but change the direction of the position axis.",
+    "tradeoff": "Two exposes all valid competitors and the four separate maxima in a single orientation. A reader has to count two or three words from a winner to recover the complete phrase. W2 needs its outline to distinguish starts 4 and 5.",
+    "preference": null,
+    "preference_reason": "The same author defaults apply to all three. The choice turns on tracking an address through the reduction, not on an additional preference overriding this comparison.",
+    "style_evidence": "The only filled cells encode supplied six-dimensional inputs or an actual valid response. A stepped contour preserves absent windows. The vector is plain mathematical notation. A single route connects it to the head. Regular Arial and STIX faces were inspected in each PDF.",
+    "history_delta": "The unaided horizontal stems required a mental transpose. After inspecting E48, I kept one column per response field with a common scale and put the actual reduction directly beneath it. E19 and E10 motivated the registration and boundary details.",
+    "selected": "two",
+    "reverse": {
+      "one": {
+        "alone": "The crop retains four stem rows, purple peaks, a four-coordinate vector and the positive decision. Token identities are lost.",
+        "removed": "Only the paired inputs, first window and equations remain. There is no visible competition or output.",
+        "answers": true,
+        "verdict": "A workable reduction view, but the sentence and responses use perpendicular axes."
+      },
+      "two": {
+        "alone": "Each column retains its support and one outlined maximum. The four values enter the same head and positive has the larger probability.",
+        "removed": "The sentence, embeddings and general equations alone give neither the winners nor the class.",
+        "answers": true,
+        "verdict": "Keep the registered response field. Even the near tie in the second column has an identifiable winner."
+      },
+      "three": {
+        "alone": "The brackets locate winning spans and the joint head. They do not reveal the valid competing spans or their scores.",
+        "removed": "Only the worked first response and channel crops remain. The other winners and both class probabilities vanish.",
+        "answers": true,
+        "verdict": "Useful for phrase lookup. It provides weaker evidence of what pooling discarded."
+      }
+    },
+    "consulted": {
+      "E48": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "The two perforated plates have aligned holes on a common scale. A bright small patch and a wider duller field sit directly over their respective mean comparisons.",
+        "principle": "Make each complete response and its actual reduction a single reading unit. Keep scales comparable and exclusions visible.",
+        "where": "The four W columns are co-registered by start. A single ReLU key serves all columns and each pooled coordinate sits directly below its own field.",
+        "limit": "Token supports differ by width. The stepped outline records that difference. The operation is a separate maximum per column followed by a joint dense decision. No area mean or threshold applies.",
+        "without": "The stems in one display the samples but lose direct row correspondence with the source. Three removes competitors altogether."
+      },
+      "E19": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record preserves grid addresses across a signed reduction of aligned channels. No example image was released.",
+        "principle": "Register both inputs and show the channel collapse before the reduction over positions.",
+        "where": "Two six-column matrices share the token rows. The formula repeats the same kernel on the two operands with just one bias before the ReLU.",
+        "limit": "This is a windowed operation. A row represents a start and the kernel uses later tokens as well. There is no assumed cancellation at a particular token.",
+        "without": "Two separate embedding arrays could be read as two independent sets of maxima."
+      },
+      "E10": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record asks for actual reachable inputs and explicit treatment of the edge. No historical image was provided.",
+        "principle": "Preserve exact admissible support at each output address.",
+        "where": "Two-word filters admit start 6 while three-word filters end at start 5. The stepped edge distinguishes zero response from no valid window.",
+        "limit": "No padded inputs or identity return exist in this model. The surviving value loses its position.",
+        "without": "A full rectangular response matrix could mistake unavailable final starts for measured zeros."
+      },
+      "E08": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The logic record preserves individual channel identity through concatenation and explicitly excludes summation. No historical image was provided.",
+        "principle": "Separate operands can be carried forward only when the join retains them.",
+        "where": "At the channel merge the two responses are summed. A single response cell per start and filter replaces separate channel outputs.",
+        "limit": "A crop or skip path would create a second independent signal that the supplied classifier never receives.",
+        "without": "Dropping a concatenation picture keeps the four-coordinate head unambiguous."
+      }
+    },
+    "scene": {
+      "lead": "E48",
+      "entry": {
+        "source": "Two response fields occupy neighboring plates with the same excluded holes and orientation.",
+        "target": "Four neighboring columns share the sequence's start rows. A step exposes the two distinct valid extents."
+      },
+      "operation": {
+        "source": "A single pressure scale compares local amplitudes. Each field's mean is printed below its own plate.",
+        "target": "One ReLU scale serves all filters. Each column's maximum is outlined and passed down into its own coordinate."
+      },
+      "consequence": {
+        "source": "The broad field crosses the threshold even though a smaller region on the other plate reaches a taller peak.",
+        "target": "The classifier takes all four maxima as one vector. Its joint result favors positive with probability 0.649."
+      },
+      "source_box": [
+        0.006,
+        0.018,
+        0.992,
+        0.984
+      ],
+      "target_box": [
+        0.348,
+        0.018,
+        0.986,
+        0.855
+      ],
+      "without_labels": "The stepped array contains four outlined winners above a single four-place bracket. One line connects this group to a shared operation. Reading the operation names and numbers requires their labels.",
+      "secondary_home": "Both six-dimensional inputs stay to the left. The bottom formulas define the per-span sum and max. The caption identifies a winning phrase, the training-only dropout and the synthetic example."
+    }
+  },
+  "proofs": {
+    "A": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "c0ecc97180ff06f72311d5caad58eee679f29745a5363093b413d3bb1d94095b",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "abf9fb8ce1fb078914719474ffdb6f58524d123b435ede22e045cf48c15662cc",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "2a7f1020dc0ea97bdb106b77374bb4da9944bf3e3a9935910fa7e58c2185f7a9",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic"
+          ]
+        }
+      },
+      "png": "ce02aaede3fd7f299a0f43a52768587d399f4b92e9771ab3e56d30fdbe0a1953",
+      "pdf": "48c4daaaf8c28d01d03f8b2624978bbf9650dda603cf1cabca07d100722d14e7"
+    },
+    "B": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "e371b8d7b6b6fb3f3cae295d49a61f7ec65197deb36400647a0c07725ee951ea",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "two": {
+          "pixels": "3ddbd118f7dcecc54e622e9d3f2712e1e483c887cf13257dbfe83bc1b7e73f9e",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        },
+        "three": {
+          "pixels": "a5da0a5535c44e5d6ac2ade5fe996d98106fa7148b523d55300550534fc9e23e",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "png": "c0e76c10be603a638f5d1109459ae85d3d7a1922834a8e927907b69b6dfe256d",
+      "pdf": "59fc4c06e4df3f168edb7cc19d0afef08a7dc6e7b1dd777459c970cc2146f62b"
+    },
+    "C": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "1d9956a424e2e966d9c2bfa825fef2994261cdb7fae599ecd98ddfb362a07fd4",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "ad4bcd3f7b7415f412fc00133e96e371aa55c898772c9cdadf4b2d4fc7b9d0b5",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "e87fda74018d0b953dad62352209dffcbf93965ba9078568c6af15e732be05aa",
+          "size": [
+            1560,
+            620
+          ],
+          "points": [
+            390.0,
+            155.0
+          ],
+          "pdf_faces": [
+            "ArialMT",
+            "STIXGeneral-Italic",
+            "STIXGeneral-Regular"
+          ]
+        }
+      },
+      "png": "07f3f082331cae9e7c81ecf40590bfc27ba6938a110a82ea69fbe922b81c840c",
+      "pdf": "0bec7d3118ad43c5c23b9b76e555bef6a6c2b65241d1c54d32c2b0602cceb43c"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Can two detectors pick different windows for one decision?",
+        "pool_size": 53,
+        "inspected": [
+          "peak-route",
+          "head-join"
+        ],
+        "use": {
+          "peak-route": "visual",
+          "head-join": "visual"
+        },
+        "source_note": "peak-route"
+      },
+      {
+        "question": "What survives each local scan before a single prediction?",
+        "pool_size": 53,
+        "inspected": [
+          "peak-route",
+          "head-join"
+        ],
+        "use": {
+          "peak-route": "visual",
+          "head-join": "visual"
+        },
+        "source_note": "peak-route"
+      }
+    ],
+    "decision": "Aggregation over neighbors does not define the windows or the per-kernel maxima.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "baseline": "e5be75543dafd0e371e7c0c72f89712aeabe34f6",
+  "data_sha256": "e297e7f2a5d67a50b6b35559d53658d0d936e766806f91d776f3fdbecf789c26",
+  "first_read_sha256": "0ed832d0b882fd6d6f851b4d149fa2781f88f6fb719f1d970d43358b89c45eab",
+  "second_read_sha256": "ed72be10c320b27de3d4b01cab725479b161972208a9f3c7a9c428fd40779e71",
+  "anonymous_order": {
+    "J": "C3",
+    "K": "B",
+    "L": "C1",
+    "M": "A",
+    "N": "C2",
+    "P": "Source"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "The reader chose A for an opening and B for the eight-sample delay. A repeats the rounded error next to each shape.",
+    "scientific_check": "All 121 samples give MSEs between 0.0617583148 and 0.0617583150. The reference falls at 50, the delayed series at 58.",
+    "gap_to_original": "The source also uses a second objective. No STDL score or preference is inferred for these synthetic series.",
+    "writeback": "Repeat the reference under a common scale. Show each competing trajectory separately and put a shared score in the caption unless the scores themselves differ.",
+    "new_task_probe": "Three thermometer readings over 25 minutes yield approximately 21.28 squared degrees each. Shortening a series suppresses the view.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A1 puts the tied aggregate beside each shape. A missing marker is intentional. One continuous trace carries all 121 points.",
+    "B": "The first idea repeated the score and used adjacent frames. The aligned strips and foreground observations in E16 suggested spending the whole width on time instead. E33's overlay trial helped identify where the coincident reference and shallow drop were hardest to separate. The typeface, spines and legend frame came from the shared settings.",
+    "selected": "two",
+    "choices": {
+      "one": {
+        "change": "Repeat the plot and local key with only measured MSE",
+        "cost": "No second score to justify the source color contrast"
+      },
+      "two": {
+        "change": "Move common MSE to external text",
+        "cost": "The equality no longer reads without the caption"
+      },
+      "three": {
+        "change": "Plot signed discrepancies",
+        "cost": "The raw reference shape disappears"
+      }
+    }
+  },
+  "history": {
+    "E33": {
+      "name": "shared-origin",
+      "mode": "visual"
+    },
+    "E13": {
+      "name": "event-response",
+      "mode": "logic"
+    },
+    "E05": {
+      "name": "local-operation",
+      "mode": "logic"
+    },
+    "E16": {
+      "name": "prediction-bands",
+      "mode": "visual"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "Decide which forecast has a gradual descent, a delayed abrupt drop, or a timely but shallow drop by comparing each against the same observed series, despite matching MSE at display precision.",
+    "invariant": "All 121 acquisition steps, identical observations, a common scale in normalized level and the same full-sequence pointwise mean squared error calculation.",
+    "change": "The predicted trajectory changes across A, B and C. Only A smears the step, B drops at 58 instead of 50, and C drops at 50 but remains high.",
+    "false_reading": "Equal rounded MSE implies agreement on the time, steepness and size of the event, or the scores are exactly equal to arbitrary precision.",
+    "evidence": "Plot raw samples in order, preserving noise and absolute levels. The three unrounded MSEs are 0.061758314816335015, 0.06175831497190472 and 0.06175831494197327.",
+    "secondary": "Retain a checkable time scale, observed and predicted identities, normalized units and matching rounded MSE values.",
+    "priority": "explain",
+    "unaided": "Arrange three equally scaled, near-square axis frames horizontally. Repeat the observed drop in black under one contrasting forecast per frame. Use the empty upper right after each drop for a short identity and its computed MSE. Share the axis titles and a single compact line key."
+  },
+  "requested": {
+    "E33": {
+      "correspondence": "The position and size of a sharp turn relative to one reference distinguish the late B and shallow C step forecasts.",
+      "test": "Can I tell apart delay and height without implying all forecasts share an exact prefix?"
+    },
+    "E13": {
+      "correspondence": "A rival use of shared time could make the duration of a lag between steps immediately visible across forecasts.",
+      "test": "Do aligned event landmarks clarify the eight-step delay without inventing another event or hiding the gradual descent?"
+    },
+    "E05": {
+      "correspondence": "Distinct sequences of pointwise errors yield the same rounded full-sequence MSE. The final readout might carry the explanation.",
+      "test": "Look for failure if a many-to-one depiction suggests the loss of sign alone explains the near tie or hides the actual signals."
+    },
+    "E16": {
+      "correspondence": "The same observations must remain recognizable across changes of the predictive curve.",
+      "test": "Do repeated, full-scale observations make the different bends more legible than a single overlay, even without bands?"
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Three equally tall, adjacent plots pair a forecast and the same observed step. Each carries its own rounded MSE in the vacant upper corner.",
+      "cost": "The delay is only seven points across, the coincident drops overlap and each corner repeats the same number.",
+      "style": "Black dashes foreground the observed path against one blue line. In the first repair I brought the dashes forward and moved the scores away from the late step.",
+      "sources": [],
+      "focus": [
+        0.389,
+        0.045,
+        0.665,
+        0.755
+      ],
+      "result": [
+        0.522,
+        0.52
+      ]
+    },
+    "two": {
+      "idea": "Read every departure in one clock and level frame. The two tick locations at 50 and 58 expose the lag, and a single note gives the common rounded MSE.",
+      "cost": "Where B and C follow the same high level, the two forecast textures compete with the black observation. The simultaneous C drop partially hides the reference.",
+      "style": "The E33 single-frame comparison retains its black reference, peach descent, blue dashed lag and overhead key. A dotted purple forecast adds the third identity. No issuance line is warranted.",
+      "sources": [
+        "E33"
+      ],
+      "focus": [
+        0.335,
+        0.165,
+        0.705,
+        0.778
+      ],
+      "result": [
+        0.511,
+        0.57
+      ]
+    },
+    "three": {
+      "idea": "Read vertically at the first low observation. The same 121 dots on each row locate the step. A passes through gradually, B remains high for eight steps and C drops partway. A shared line gives the rounded MSE once.",
+      "cost": "Matching rows reduce the vertical extent of each trace. Fine differences in noise are less conspicuous and the reader needs the key to distinguish dots from the continuous line.",
+      "style": "Adapt E16's frontmost observations and aligned rows. Each forecast is a thin blue line, with no fabricated interval. A little added vertical padding separates the neighboring tick labels. The E33 common time comparison is retained through shared ticks, without a history split.",
+      "sources": [
+        "E16",
+        "E33"
+      ],
+      "focus": [
+        0.305,
+        0.032,
+        0.701,
+        0.761
+      ],
+      "result": [
+        0.496,
+        0.478
+      ]
+    }
+  },
+  "locked_plan": {
+    "first_read": "Look down the column where the black dots first fall. The top line slopes through the change. The middle line stays high for eight more steps. The bottom line falls on time but settles above the observed level.",
+    "alternative": "A single superposition gives a taller shared ordinate. The middle example in the horizontal row makes the consequence of the lag clear but requires a lateral search for the other two behaviors.",
+    "tradeoff": "Use the full page width for time and spend vertical resolution on separating three competing paths. Fine differences between samples near level one are less prominent, but the event and its three mismatches can be read without disentangling crossing lines.",
+    "preference": null,
+    "preference_reason": "No personal choice among these drawings was supplied. The common setup and its per-task constraints apply across all three.",
+    "style_evidence": "The three PDF proofs use ArialMT at 390 by 110 points. Forecast identifiers occupy vacant space to the left of the event. A 1.55-point dot at each time has a 2.87-point pitch and the same size in the shared key. Blue lines are 0.825 points. Increasing the vertical padding in the last draft separates adjacent zero and one tick labels. One note gives the rounded MSE for all three paths.",
+    "history_delta": "The first idea repeated the score and used adjacent frames. The aligned strips and foreground observations in E16 suggested spending the whole width on time instead. E33's overlay trial helped identify where the coincident reference and shallow drop were hardest to separate. The typeface, spines and legend frame came from the shared settings.",
+    "selected": "three",
+    "reverse": {
+      "one": {
+        "alone": "One dashed vertical transition precedes the solid blue one. Only B and its score are in this crop.",
+        "removed": "A and C survive in separate intact frames. There is no evidence for the lag in B.",
+        "answers": false,
+        "verdict": "The middle frame illustrates the delay alone. The full design still requires comparing three different horizontal positions."
+      },
+      "two": {
+        "alone": "The peach slope crosses the black step and a dashed blue drop follows it. The purple dotted descent lies almost on the black step, complicating the third comparison.",
+        "removed": "The late and on-time drops both disappear. The overlap of several paths before and after the event remains.",
+        "answers": true,
+        "verdict": "A single view works if the reader tracks all four styles across overlaps. The instant of C's drop is particularly difficult to trace."
+      },
+      "three": {
+        "alone": "Without any text the repeated dot transition shows one oblique path, a second abrupt path to its right and a third path aligned to the transition but stopping high.",
+        "removed": "The dots, axis, forecast names and equal rounded score survive. The gap prevents distinguishing when the middle and bottom paths dropped.",
+        "answers": true,
+        "verdict": "All three event errors are visible in one unlabeled region. The outer shared scale and legend restore units, identities and exact time steps."
+      }
+    },
+    "consulted": {
+      "E05": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The supplied text describes a reduction that erases a signed difference. No image was released.",
+        "principle": "Relate competing inputs to the operation that collapses them.",
+        "where": "I considered a shared MSE operation between the forecasts and their readout.",
+        "limit": "Sign cancellation alone would misstate the reason these different sequences have such similar mean squared errors.",
+        "without": "The single rounded MSE and caption state the comparison. The full sampled paths retain the temporal evidence."
+      },
+      "E13": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "The text assumes an independently timed pulse with a known end. No image was supplied.",
+        "principle": "Use an independent event clock to read the duration of a departure.",
+        "where": "I checked whether the first low observation warranted a separate exposure marker.",
+        "limit": "There is no known external intervention or recovery period in these data.",
+        "without": "Ordinary ticks at 50 and 58 support a direct time comparison without claiming that the event was imposed."
+      },
+      "E16": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "The PNG stacks two aligned plots. Identical black observations recur in front of blue intervals at the same horizontal positions. Open symbols flag misses. Both rows share one time axis.",
+        "principle": "Repeat the same observed samples in aligned rows and vary only the prediction so the reader can compare what happens at one instant by scanning vertically.",
+        "where": "All three rows repeat the 121 observations at identical positions. A single line changes per row. The reference drops in the same column.",
+        "limit": "There are no uncertainty intervals or coverage outcomes here. I omitted bands and open miss markers and used a small solid observation dot throughout.",
+        "without": "A shared ordinate overlay hides portions of the on-time shallow drop. Adjacent plots force the eye to find step 50 three times."
+      },
+      "E33": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "In the PNG the lower peach crest and later blue crest can be read against a black peak on a single time scale. A vertical guide separates the observed past from projections.",
+        "principle": "Keep time and amplitude in their original coordinates so lag and attenuation can be read separately.",
+        "where": "The shared time scale labels the first low observation at 50 and the delayed step at 58. The vertical scale is common across the entire sequence.",
+        "limit": "The forecasts span every time step and differ even at the beginning. No issuance divider, common observed prefix or independent rescaling is justified.",
+        "without": "The full clock alone still shows a delay. The two event ticks let the reader verify its extent directly."
+      }
+    },
+    "scene": {
+      "lead": "E16",
+      "entry": {
+        "source": "The same trail of dark observation dots recurs at matched horizontal positions in the two rows.",
+        "target": "The observed high and low samples recur in three rows with the first low dot vertically aligned at 50."
+      },
+      "operation": {
+        "source": "Follow one time column between rows as the blue interval changes relative to the observations.",
+        "target": "Read down that column, comparing the blue line against the same low dot while the forecast changes."
+      },
+      "consequence": {
+        "source": "The same low point can fall outside one interval and remain inside another.",
+        "target": "The same drop reveals a gradual slope, a later transition and a timely but incomplete drop. Identical rounded MSE does not identify which occurred."
+      },
+      "source_box": [
+        0.154,
+        0.098,
+        0.601,
+        0.87
+      ],
+      "target_box": [
+        0.305,
+        0.032,
+        0.701,
+        0.761
+      ],
+      "without_labels": "The repeated dot transition aligns all rows. The slope, horizontal lag and vertical gap survive without names or numbers.",
+      "secondary_home": "The lower margin holds the observation and forecast key, common clock label and single rounded MSE. The caption states the sample count, calculation and synthetic provenance."
+    }
+  },
+  "proofs": {
+    "A": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "1e14fd5e2c4bdba5df1039bf586b9897cc6c94c0f841dd6e3acb01e0020d17ca",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "4da6f7957e1aea4a28a7bc64e74d10d8f5afe5c9b1571777b4f437ca4b5c3620",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "c423533e397e16e2740f194d9b3d21a84ffe04dc19aad343a6f4488ac353088f",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "1691b9b65476a6069f3a1d74005b9d056085802592e8f656958044b77404b330",
+      "pdf": "ade8635006a1ccd950aaf5514622135f96d084da09bd7493e42d2ff6021c5cd7"
+    },
+    "B": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "6a637f844d51ce732ca7560a81c6477b00d6633adf5e189357b06d1d9aa4b843",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "c0ce0d05a5692ab1a80255bba398fed3d9e720bf9f4b0d875bd72194a387d3ca",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "8e5719d43e556f6e8947075b8e5124168cf5495018bc1866c97c139cecbb33e8",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "17953514592ba0dceffb41ec924c0ac0dee6fa2b7b81c3d9712e6f962ba85fae",
+      "pdf": "6342b5ff97d8aec04fe00f74b8e71808e60c992242066c8ef464f453af194bce"
+    },
+    "C": {
+      "selected": "two",
+      "candidates": {
+        "one": {
+          "pixels": "953ec17d049999623b1943346b06b6a0c3696a02e122c515c46d18e8a987cb35",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "c10cca010549c2f08d6d998c8eb8178fe73bab91fae0a6608c63a3cd857bf546",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "b1b128d2dca723a2e45fe8399055376b6365811a8c40c77163fd35dc2f032c2f",
+          "size": [
+            1560,
+            440
+          ],
+          "points": [
+            390.0,
+            110.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "8b066b229cb669860da73585a8dea1eb34d0fb8d6983a65382b8f34ddbc83bba",
+      "pdf": "732b9d5c0502141e15b6f33811d4ff4a6f06271f78748f26ef702877cd31c761"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Do three probes with identical MSE lag or smooth their input differently?",
+        "pool_size": 53,
+        "inspected": [
+          "matched-loss",
+          "shared-origin"
+        ],
+        "use": {
+          "matched-loss": "visual",
+          "shared-origin": "visual"
+        },
+        "source_note": "matched-loss"
+      },
+      {
+        "question": "How could equal aggregate discrepancy hide a late pulse?",
+        "pool_size": 53,
+        "inspected": [
+          "matched-loss",
+          "shared-origin"
+        ],
+        "use": {
+          "matched-loss": "visual",
+          "shared-origin": "visual"
+        },
+        "source_note": "matched-loss"
+      }
+    ],
+    "decision": "A common origin links predictions to a single observed history. It does not compare three errors to an entire path.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  }
+}

@@ -2,6 +2,13 @@
 
 ## Resume here
 
+- **29 December · 34 regular cases.** [Additional regular study](runs/2026-12-29-02.md) · [Paper and exposure ledger](runs/2026-12-29-reading.md). Checkpoints through 30 are closed. Trigger the next checkpoint after completion 35. The current catalog has 35 visual and 18 logic entries. Catalog size is a separate measure.
+- The second day of the regular window added an end-to-end architecture and results bars. For the remaining day prioritize interrupted eligibility and a field linked to measured behavior. The spectrogram study isolates operations only. Preserve the refusal cases, including mismatched support, changing denominators and chained inputs.
+- Across 25–29 December, 14 regular B selections retained seven compositions, four local or reasoning uses and three with no retained use. Three of today's four model readers favored an unaided opening or comparison. Keep a simpler incumbent and test whether the borrowed layout changes the right reading.
+- Preserve earlier exclusions and add all 18 screen hits, related versions, alternatives, controls, the first four probes and the four subsequent applications. These exercises supplied no new human endorsement.
+
+### Earlier on 29 December
+
 - **29 December · checkpoint 30 processed.** [Study and exposure](runs/2026-12-29-01.md) · [Fixed references](cases/fixed-references/README.md). Regular count stays 30. Checkpoints through 30 are closed. Next checkpoint 35.
 - Both historical arms used tile-support. The extra detector read was rejected for its single lookup. Readers differed about an isolated block versus an entire pyramid. A near-empty remainder offers weak evidence for a local mark. Preserve the separate outline controls and the interval-mark counterexample.
 - Exclude RAFT (2003.12039), DPO (2305.18290), their variants and all derivatives and probes from this session. Retain earlier exclusions. Day one of the current regular window remains 28 December. The next two regular days owe a results bar chart and an end-to-end architecture. Missing eligibility intervals remain open.

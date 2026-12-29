@@ -1,0 +1,1 @@
+Synthetic signal. The shaded spans produce the two blue maxima at starts 4 and 7 (zero based). Each filter takes the positive part of its dot product on valid windows. The weighted sum (6.2) exceeds the threshold of 4.

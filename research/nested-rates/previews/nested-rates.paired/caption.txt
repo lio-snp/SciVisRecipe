@@ -1,0 +1,1 @@
+Synthetic example. Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision. The upper bar is the inclusive outcome. The lower bar requires both outcomes. Both percentages use all n units in the indicated population. These are descriptive counts without uncertainty intervals.

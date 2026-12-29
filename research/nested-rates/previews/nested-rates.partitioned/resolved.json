@@ -1,0 +1,551 @@
+{
+  "recipe": "metric-profile",
+  "profile": "empirical",
+  "layout": "controlled_contrast",
+  "publication": "single",
+  "style": "academic-default",
+  "width_pt": 252,
+  "dpi": 300,
+  "typography": "academic",
+  "palette": "academic",
+  "marks": "academic",
+  "text": "local",
+  "mathtext": "stix",
+  "roles": {
+    "panel_label": {
+      "size_pt": 9.5,
+      "weight": 700,
+      "family": "Arial",
+      "postscript": "Arial-BoldMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "panel_title": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "axis_label": {
+      "size_pt": 8.5,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "tick": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "legend": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "annotation": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "formula": {
+      "size_pt": 10,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "symbol": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "condition": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "object": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "conclusion": {
+      "size_pt": 9,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    },
+    "source": {
+      "size_pt": 8,
+      "weight": 400,
+      "family": "Arial",
+      "postscript": "ArialMT",
+      "requested": [
+        "Arial",
+        "Helvetica",
+        "Liberation Sans"
+      ],
+      "unavailable": []
+    }
+  },
+  "colors": {
+    "ink": "#000000",
+    "slate": "#68737D",
+    "anchor": "#483E8C",
+    "focal": "#DC8969",
+    "warm_sand": "#DC8969",
+    "jade": "#1B76D2",
+    "blue": "#1B76D2",
+    "violet": "#806FA3",
+    "grid": "#D9DDE0",
+    "paper": "#FFFFFF",
+    "white": "#FFFFFF",
+    "black": "#000000",
+    "primary": "#483E8C",
+    "auxiliary": "#1B76D2",
+    "accent": "#DC8969"
+  },
+  "entities": {},
+  "strokes": {
+    "primary": {
+      "width_pt": 1.25,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "reference": {
+      "width_pt": 1,
+      "dash_pt": [
+        4,
+        2
+      ],
+      "color": "slate"
+    },
+    "boundary": {
+      "width_pt": 0.7,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "extension": {
+      "width_pt": 1.1,
+      "dash_pt": [
+        3,
+        2
+      ],
+      "color": "focal"
+    },
+    "axis": {
+      "width_pt": 0.75,
+      "dash_pt": [],
+      "color": "ink"
+    },
+    "leader": {
+      "width_pt": 0.65,
+      "dash_pt": [],
+      "color": "slate"
+    },
+    "inset": {
+      "width_pt": 0.7,
+      "dash_pt": [
+        2.5,
+        2
+      ],
+      "color": "slate"
+    },
+    "loss": {
+      "width_pt": 0.9,
+      "dash_pt": [
+        4,
+        1.5,
+        1,
+        1.5
+      ],
+      "color": "blue"
+    },
+    "grid": {
+      "width_pt": 0.45,
+      "dash_pt": [],
+      "color": "grid"
+    },
+    "transform": {
+      "width_pt": 0.75,
+      "color": "ink",
+      "dash_pt": []
+    }
+  },
+  "fills": {
+    "base": {
+      "color": "jade",
+      "opacity": 0.13,
+      "stroke": "boundary"
+    },
+    "added_region": {
+      "color": "warm_sand",
+      "opacity": 0.38,
+      "stroke": "extension"
+    },
+    "context": {
+      "color": "paper",
+      "opacity": 1,
+      "stroke": "leader"
+    },
+    "observed_sample": {
+      "color": null,
+      "opacity": 1,
+      "stroke": null
+    }
+  },
+  "connectors": {
+    "axis": {
+      "stroke": "axis",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "positive coordinate direction"
+    },
+    "vector": {
+      "stroke": "primary",
+      "head": "filled",
+      "length_pt": 3.2,
+      "width_pt": 3.2,
+      "meaning": "geometric displacement"
+    },
+    "transform": {
+      "stroke": "transform",
+      "head": "filled",
+      "length_pt": 4,
+      "width_pt": 3.2,
+      "meaning": "input to output"
+    },
+    "dependency": {
+      "stroke": "reference",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "conditioning input to consumer"
+    },
+    "supervision": {
+      "stroke": "loss",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 4,
+      "meaning": "target to loss"
+    },
+    "projection": {
+      "stroke": "leader",
+      "head": "open",
+      "length_pt": 4,
+      "width_pt": 3,
+      "meaning": "map to labeled space or axis"
+    },
+    "correspondence": {
+      "stroke": "leader",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "same instance in linked views"
+    },
+    "magnification": {
+      "stroke": "inset",
+      "head": "none",
+      "length_pt": 0,
+      "width_pt": 0,
+      "meaning": "source extent to inset edge"
+    }
+  },
+  "plot_frames": {
+    "axis_pt": 0.48,
+    "legend_edge": "grid",
+    "legend_pad_em": 0.28
+  },
+  "states": {
+    "covered": {
+      "face": "entity",
+      "edge_pt": 0.45
+    },
+    "missed": {
+      "face": "white",
+      "edge_pt": 0.95
+    },
+    "active": {
+      "face": "entity",
+      "edge_pt": 0.8
+    },
+    "frozen": {
+      "face": "white",
+      "edge_pt": 0.8
+    },
+    "uncertain": {
+      "face": "white",
+      "edge_pt": 0.8,
+      "overlay": "x"
+    }
+  },
+  "selected": {
+    "shape": "ring",
+    "size_pt": 8,
+    "edge": "ink",
+    "edge_pt": 0.8,
+    "face": null
+  },
+  "importance": {
+    "primary": "ink",
+    "secondary": "slate",
+    "guide": "grid"
+  },
+  "scales": {
+    "sequential": "viridis",
+    "diverging": "RdBu_r",
+    "normalized_intensity": "gray",
+    "natural_image": "preserve source channels"
+  },
+  "height_pt": 182.0,
+  "used": {
+    "roles": [
+      {
+        "role": "axis_label",
+        "color": "ink"
+      },
+      {
+        "role": "tick",
+        "color": "ink"
+      }
+    ],
+    "connectors": [],
+    "markers": [],
+    "line_overrides": [],
+    "variant": "partitioned",
+    "evidence": "synthetic",
+    "method_order": [
+      "Fast",
+      "Dual",
+      "Strict"
+    ],
+    "outcomes": {
+      "inclusive": "Accepted",
+      "qualified": "Defect-free"
+    },
+    "counts": [
+      {
+        "facet": "Optical",
+        "method": "Fast",
+        "sample_id": "B17",
+        "total": 200,
+        "qualified": 155,
+        "inclusive": 182,
+        "joint": 137,
+        "inclusive_only": 45,
+        "qualified_only": 18,
+        "neither": 0,
+        "inclusive_pct": 91.0,
+        "joint_pct": 68.5
+      },
+      {
+        "facet": "Optical",
+        "method": "Dual",
+        "sample_id": "B17",
+        "total": 200,
+        "qualified": 155,
+        "inclusive": 161,
+        "joint": 152,
+        "inclusive_only": 9,
+        "qualified_only": 3,
+        "neither": 36,
+        "inclusive_pct": 80.5,
+        "joint_pct": 76.0
+      },
+      {
+        "facet": "Optical",
+        "method": "Strict",
+        "sample_id": "B17",
+        "total": 200,
+        "qualified": 155,
+        "inclusive": 132,
+        "joint": 131,
+        "inclusive_only": 1,
+        "qualified_only": 24,
+        "neither": 44,
+        "inclusive_pct": 66.0,
+        "joint_pct": 65.5
+      },
+      {
+        "facet": "Thermal",
+        "method": "Fast",
+        "sample_id": "B21",
+        "total": 250,
+        "qualified": 185,
+        "inclusive": 216,
+        "joint": 168,
+        "inclusive_only": 48,
+        "qualified_only": 17,
+        "neither": 17,
+        "inclusive_pct": 86.4,
+        "joint_pct": 67.2
+      },
+      {
+        "facet": "Thermal",
+        "method": "Dual",
+        "sample_id": "B21",
+        "total": 250,
+        "qualified": 185,
+        "inclusive": 188,
+        "joint": 168,
+        "inclusive_only": 20,
+        "qualified_only": 17,
+        "neither": 45,
+        "inclusive_pct": 75.2,
+        "joint_pct": 67.2
+      },
+      {
+        "facet": "Thermal",
+        "method": "Strict",
+        "sample_id": "B21",
+        "total": 250,
+        "qualified": 185,
+        "inclusive": 143,
+        "joint": 143,
+        "inclusive_only": 0,
+        "qualified_only": 42,
+        "neither": 65,
+        "inclusive_pct": 57.2,
+        "joint_pct": 57.2
+      },
+      {
+        "facet": "Acoustic",
+        "method": "Fast",
+        "sample_id": "B29",
+        "total": 400,
+        "qualified": 323,
+        "inclusive": 377,
+        "joint": 313,
+        "inclusive_only": 64,
+        "qualified_only": 10,
+        "neither": 13,
+        "inclusive_pct": 94.25,
+        "joint_pct": 78.25
+      },
+      {
+        "facet": "Acoustic",
+        "method": "Dual",
+        "sample_id": "B29",
+        "total": 400,
+        "qualified": 323,
+        "inclusive": 325,
+        "joint": 298,
+        "inclusive_only": 27,
+        "qualified_only": 25,
+        "neither": 50,
+        "inclusive_pct": 81.25,
+        "joint_pct": 74.5
+      },
+      {
+        "facet": "Acoustic",
+        "method": "Strict",
+        "sample_id": "B29",
+        "total": 400,
+        "qualified": 323,
+        "inclusive": 249,
+        "joint": 245,
+        "inclusive_only": 4,
+        "qualified_only": 78,
+        "neither": 73,
+        "inclusive_pct": 62.25,
+        "joint_pct": 61.25
+      }
+    ],
+    "identities": {
+      "Fast": "#116386",
+      "Dual": "#B45514",
+      "Strict": "#5F508A"
+    },
+    "inclusive_fill": "#C7CCD1",
+    "precedent": {
+      "url": "https://arxiv.org/pdf/2203.02155v1#page=13",
+      "locator": "Ouyang et al., Figure 6, PDF p. 13",
+      "inspection": "research/nested-rates/README.md",
+      "rights": "Link only. Artwork reuse rights unverified.",
+      "transfer": "Compare a narrower foreground for the joint event with an inclusive length behind it, both from zero.",
+      "limit": "Requires the same denominator and a verified subset. The source whiskers supply no uncertainty for another study."
+    },
+    "axis_unit": "%",
+    "min_text_pt": 8.0,
+    "source_sha256": "1fdc388b763e8009882baa77a538bbc4acf698323b8710a32c6e6cfd97229d9f",
+    "mark": "nested-rates"
+  },
+  "export": {
+    "pdf_faces": [
+      "ArialMT"
+    ],
+    "svg_outlines": [
+      "ArialMT"
+    ]
+  }
+}

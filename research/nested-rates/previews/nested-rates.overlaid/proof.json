@@ -1,0 +1,15 @@
+{
+  "option": "nested-rates.overlaid",
+  "inputs": {
+    "brief": "f79ee11f7a3304eae02212f9cd3f9b662213380cbba8f75193326de62fac5029",
+    "data": "1fdc388b763e8009882baa77a538bbc4acf698323b8710a32c6e6cfd97229d9f"
+  },
+  "files": {
+    "caption.txt": "8891de1e4703b3c277ae9f35f038b1906f7dd68b11ffa7ec58a9157fafb3bb7f",
+    "figure.pdf": "7fcbcabc21375dcad9359562b10ebc5cfec55e9a587f2de50cdf3a940474b562",
+    "figure.png": "2ff216825eeb483e3d741decf7581e897fb6f63ba1f00ead955b1dacc78c3d25",
+    "figure.svg": "eb0c6b686dde491a3f819a1c32d3cb3adbec9ee7c80c436b1075bcbc03e621c0",
+    "resolved.json": "aad78cc36d00304a4803f40771eb71342d278ce0e2fc5352944910527c7f52a0",
+    "table.csv": "d2fd32d859f0e4782bcf1f04e50e1c8588bfbe136397c76137f985dc79b383c3"
+  }
+}

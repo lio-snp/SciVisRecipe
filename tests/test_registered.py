@@ -15,7 +15,8 @@ import numpy as np
 from scripts import first_draw, library, registered, transfer
 from scripts.planning import ROOT, select
 
-CASES = ("two-origins", "inverse-address", "registered-fields", "fixed-references")
+CASES = ("two-origins", "inverse-address", "registered-fields", "fixed-references",
+         "matched-loss", "peak-route", "field-interventions")
 
 
 def folder(case):
@@ -47,7 +48,8 @@ class RegisteredTests(unittest.TestCase):
                 self.assertEqual([v["view"] for v in selected], receipt[key]["views"])
                 if name == "brief":
                     view, = selected
-                    self.assertEqual((view["via"], view["reuse"]["use"]), ("operator-map", "visual"))
+                    base = "time-alignment" if case == "matched-loss" else "operator-map"
+                    self.assertEqual((view["via"], view["reuse"]["use"]), (base, "visual"))
                     for layer in ("L2", "L3"):
                         self.assertLessEqual(set(view["layers"][layer]), set(library.placed_views(layer)))
                     self.assertEqual(view["binding"], json.loads((p / "resolved.json").read_text())["binding"])
@@ -73,9 +75,54 @@ class RegisteredTests(unittest.TestCase):
                 changed = deepcopy(task)
                 changed["presentation"]["observables"].remove(observable)
                 self.assertFalse(views(changed))
-            if case != "two-origins":
+            if case in {"inverse-address", "registered-fields", "fixed-references", "field-interventions"}:
                 task["presentation"]["materials"].remove("field")
                 self.assertFalse(views(task))
+
+    def test_common_loss_uses_every_minute(self):
+        task = brief("matched-loss")
+        data = task["presentation"]["samples"]
+        binding = views(task)[0]["binding"]
+        np.testing.assert_allclose(binding["mse"], [21.28] * 3, rtol=1e-6)
+        for i in (0, 12, 24):
+            other = deepcopy(task)
+            other["presentation"]["samples"]["estimates"][0]["values"][i] += 1
+            self.assertFalse(views(other))
+        data["estimates"][0]["values"] = data["estimates"][1]["values"]
+        self.assertFalse(views(task))
+
+    def test_valid_window_and_weighted_peaks(self):
+        task = brief("peak-route")
+        data = task["presentation"]["samples"]
+        binding = views(task)[0]["binding"]
+        for row, f in zip(binding["readouts"], data["filters"]):
+            result = np.maximum(0, np.correlate(data["signal"], f["kernel"], mode="valid"))
+            np.testing.assert_array_equal(result, row["response"])
+            self.assertEqual(np.argmax(result), row["start"])
+        self.assertAlmostEqual(6.2, binding["score"])
+        self.assertTrue(binding["flag"])
+        data["threshold"] = binding["score"]
+        self.assertFalse(views(task)[0]["binding"]["flag"])
+        data["filters"][0]["kernel"] = data["filters"][1]["kernel"]
+        self.assertFalse(views(task))
+        data["signal"] = [1, 0, 1, 0] * 3
+        self.assertFalse(views(task))
+
+    def test_separate_interventions_and_signed_support(self):
+        task = brief("field-interventions")
+        data = task["presentation"]["samples"]
+        binding = views(task)[0]["binding"]
+        src = np.asarray(data["field"])
+        np.testing.assert_array_equal(src[:, 12], np.array(binding["warped"])[:, 19])
+        expected = src.copy()
+        expected[:, 10:15] = 0
+        np.testing.assert_array_equal(expected, binding["masked"])
+        for change in (dict(knots=[[0, 0], [31, 31]]), dict(span=[-1, 15]),
+                       dict(knots=[[0, 0], [17, 18], [22, 16], [31, 31]]),
+                       dict(field=[src[0].tolist(), []]), dict(fill=True)):
+            other = deepcopy(task)
+            other["presentation"]["samples"].update(change)
+            self.assertFalse(views(other))
 
     def test_only_target_scores_are_averaged_after_normalization(self):
         task = brief("fixed-references")

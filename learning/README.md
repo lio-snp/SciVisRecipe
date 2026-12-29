@@ -1,5 +1,7 @@
 # What should a figure let a reader check?
 
+Compare [four first drafts and their alternatives](runs/2026-12-29-02.md) with [twelve readings of the source pages](runs/2026-12-29-reading.md). Try [different errors at equal loss](cases/matched-loss/README.md), [one winner per filter](cases/peak-route/README.md), [two nested rates](cases/nested-rates/README.md) or [independent changes to one field](cases/field-interventions/README.md). The [quality inspection](../research/nested-rates/README.md) shows where the joint leader changes and where only a table can show the margin.
+
 At [checkpoint 25](runs/2026-12-27-02.md), compare a [predeclared setting with the best tested point on the same curve](cases/matched-peak/README.md). In the [pressure sweep](../research/probe-pressure/README.md), check the two tied minima on the left and the single open diamond on the right. Judge marker size against the line, neighboring points and the actual legend type.
 
 At [checkpoint 20](runs/2026-12-24-01.md), compare [possible directions with matched positions](cases/joint-futures/README.md). The two extra examples in the updated library went unopened. Try removing the synchronized markers from the light spots.

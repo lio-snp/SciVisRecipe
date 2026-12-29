@@ -539,6 +539,81 @@ def reference_matches(data):
     return dict(block_sizes=sizes, levels=levels)
 
 
+def matched_loss(data):
+    times, target, estimates = data["time"], data["target"], data["estimates"]
+    if not 5 <= len(times) == len(target) <= 200 or len(estimates) != 3:
+        raise ValueError("Compare three complete paths against one measured time series.")
+    finite([*times, *target])
+    if any(b <= a for a, b in zip(times, times[1:])) or min(target) == max(target):
+        raise ValueError("Use distinct increasing times and a varying reference.")
+    distinct_names(estimates, 8)
+    for label in (data["unit"], data["time_unit"]):
+        if not isinstance(label, str) or not 0 < len(label.strip()) <= 6:
+            raise ValueError("Specify compact measurement and time units.")
+    losses = []
+    for estimate in estimates:
+        y = estimate["values"]
+        if len(y) != len(times):
+            raise ValueError("Do not fill a missing observation.")
+        finite(y)
+        losses.append(math.fsum((a-b)**2 for a, b in zip(y, target)) / len(times))
+    finite(losses)
+    if (losses[0] <= 0 or not all(math.isclose(v, losses[0], rel_tol=1e-6) for v in losses)
+            or len({tuple(e["values"]) for e in estimates}) != len(estimates)):
+        raise ValueError("Use distinct trajectories with equal nonzero sample MSE.")
+    return dict(data, mse=losses)
+
+
+def peak_route(data):
+    values, filters, weights = data["signal"], data["filters"], data["weights"]
+    finite([*values, *weights, data["threshold"]])
+    if not (8 <= len(values) <= 40 and len(filters) == len(weights) == 2
+            and data["pool"] == "per_filter"):
+        raise ValueError("Require two independent maxima on one 8 to 40 sample record.")
+    distinct_names(filters, 8)
+    readouts = []
+    for f in filters:
+        kernel = f["kernel"]
+        finite(kernel)
+        if not 2 <= len(kernel) <= 6:
+            raise ValueError("Use short kernels on full, unpadded windows.")
+        response = [max(0., math.fsum(v*w for v, w in zip(values[i:], kernel)))
+                    for i in range(len(values)-len(kernel)+1)]
+        finite(response)
+        peak = max(response)
+        if not peak or sum(math.isclose(peak, v) for v in response) != 1:
+            raise ValueError("Do not single out a tied or absent maximum.")
+        start = response.index(peak)
+        readouts.append(dict(response=response, start=start, end=start+len(kernel)-1, peak=peak))
+    if max(r["start"] for r in readouts) <= min(r["end"] for r in readouts):
+        raise ValueError("Use separate annotation for overlapping winning windows.")
+    score = math.fsum(r["peak"] * w for r, w in zip(readouts, weights))
+    finite([score])
+    return dict(data, readouts=readouts, score=score, flag=score > data["threshold"])
+
+
+def independent_fields(data):
+    import numpy as np
+    grid = data["field"]
+    h, w = len(grid), len(grid[0])
+    if not (4 <= h <= 64 and 12 <= w <= 200 and all(len(row) == w for row in grid)):
+        raise ValueError("Supply a rectangular scan with one physical extent.")
+    lo, hi = data["span"]
+    x, y = zip(*data["knots"], strict=True)
+    finite([v for row in grid for v in row] + [*x, *y, data["fill"]])
+    if (data["source"] != "original" or type(lo) is not int or type(hi) is not int
+            or not 0 <= lo < hi <= w or x == y or not x[0] == y[0] == 0
+            or not x[-1] == y[-1] == w-1 or any(b <= a for z in (x, y) for a, b in zip(z, z[1:]))):
+        raise ValueError("Each intervention needs the same base, a monotone read and a bounded mask.")
+    ix = np.arange(w)
+    read = np.interp(ix, x, y)
+    warped = [np.interp(read, ix, row).tolist() for row in grid]
+    masked = [row[:lo] + [data["fill"]]*(hi-lo) + row[hi:] for row in grid]
+    if warped == grid or masked == grid or warped == masked:
+        raise ValueError("An invisible perturbation needs another example.")
+    return dict(data, warped=warped, masked=masked)
+
+
 def bind(task, candidates):
     """Return a compatible placed view or abstain. Do not alter eligibility or scores."""
     spec = task["presentation"]
@@ -552,7 +627,22 @@ def bind(task, candidates):
     transform = (task["relation"] == "transformation" and task["role"] == "explain_mechanism"
                  and "operator-map" in ids and "values" in task["inputs"])
     field = transform and "field" in spec["materials"]
-    if transform and task["position"] == "introduction" and "library_descriptors" in observations:
+    aligned = (task["position"] == "introduction" and task["relation"] == "contrast"
+               and task["role"] == "compare_alternatives" and "time-alignment" in ids
+               and {"shared_frame", "values"} <= set(task["inputs"]))
+    if aligned and "equal_mse" in observations:
+        key, via, compute = "matched-loss", "time-alignment", matched_loss
+        needed = {"common_clock", "reference_path", "paired_paths", "equal_mse"}
+        parts, devices = ["trajectory"], ["linked-event"]
+    elif transform and task["position"] == "method" and "per_filter_max" in observations:
+        key, via, compute = "peak-route", "operator-map", peak_route
+        needed = {"ordered_samples", "valid_windows", "per_filter_max", "linear_threshold"}
+        parts, devices = ["trajectory", "operation", "edges"], ["mapping"]
+    elif field and task["position"] == "method" and "monotone_read" in observations:
+        key, via, compute = "field-interventions", "operator-map", independent_fields
+        needed = {"base_field", "monotone_read", "masked_span", "independent_inputs"}
+        parts, devices = ["field", "mask"], ["field-probe"]
+    elif transform and task["position"] == "introduction" and "library_descriptors" in observations:
         key, via, compute = "two-origins", "operator-map", signature_sources
         needed = {"replicate_signatures", "library_descriptors", "common_units", "euclidean_distance"}
         parts, devices = ["node", "edges"], ["mapping"]
@@ -671,7 +761,7 @@ def bind(task, candidates):
         return None
     if key in {"two-origins", "inverse-address", "registered-fields", "site-offsets", "pooled-support",
                "bearing-gap", "tile-support", "site-histories", "track-gains",
-               "fixed-references"} and observations - needed:
+               "fixed-references", "matched-loss", "peak-route", "field-interventions"} and observations - needed:
         raise ValueError("Separate additional operations or inferred links from this illustration.")
     missing = needed - observations
     if missing:

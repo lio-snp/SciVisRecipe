@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from shutil import copytree
 
 if TYPE_CHECKING or __package__:
-    from . import render, ratio_view, traces, stages, band_views, selection_scope, events
+    from . import render, ratio_view, traces, stages, band_views, selection_scope, events, nested_rates
     from .planning import select
 else:
     import render
@@ -21,6 +21,7 @@ else:
     import band_views
     import selection_scope
     import events
+    import nested_rates
     from planning import select
 
 from matplotlib.text import Text
@@ -163,6 +164,7 @@ def intervals(plan, rows, spec):
 
 
 DRAW = {
+    "nested-rates": nested_rates.draw,
     "event-response": events.draw,
     "selection-scope": selection_scope.draw,
     "ratio-series": ratio_view.draw,
@@ -177,6 +179,9 @@ DRAW = {
 
 def companion(plan, rows):
     """Join the exact readout at the same conditions as the plotted methods, before any transform."""
+    if plan.get("mark") == "nested-rates":
+        yield from nested_rates.counts(plan, rows)
+        return
     if plan.get("mark") == "selection-scope":
         yield from selection_scope.summarize(plan, rows)
         return
@@ -316,7 +321,11 @@ def generate(brief, data, out, *, preview=None, decision=None):
     if not isfinite(spec["width_pt"]) or spec["width_pt"] <= 0:
         raise ValueError("Choose a positive publication width.")
     with data.open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames or []
+        if plan["mark"] == "nested-rates" and len(fields) != len(set(fields)):
+            raise ValueError("Duplicate columns in the population counts.")
+        rows = list(reader)
     if not rows:
         raise ValueError("Empty measurements")
     page = DRAW[plan["mark"]](plan, rows, spec)
@@ -337,6 +346,8 @@ def generate(brief, data, out, *, preview=None, decision=None):
             caption = plan["reading"]["caption"] + " " + plan["support"]
             if plan["mark"] in ("prediction-bands", "rolling-pair"):
                 caption = band_views.caption(plan, page.used)
+            elif plan["mark"] == "nested-rates":
+                caption = nested_rates.caption(plan)
             elif plan["mark"] == "event-response":
                 caption = events.caption(plan)
             elif plan["mark"] == "selection-scope":

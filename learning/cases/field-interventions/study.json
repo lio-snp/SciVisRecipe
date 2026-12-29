@@ -1,0 +1,425 @@
+{
+  "baseline": "e5be75543dafd0e371e7c0c72f89712aeabe34f6",
+  "data_sha256": "1838184e8e5a7620bd67464ef48a5d7323cbeea48149632cb40ec0b71dad22b3",
+  "first_read_sha256": "f51431d6e97d19eed78f2c0dfc943148839e1a216dbc17af5e697d90d7b102cc",
+  "second_read_sha256": "34610483230695e329f7f693cac703bedb7ef413c6501773cdce4f77d44f3f1b",
+  "anonymous_order": {
+    "J": "C2",
+    "K": "C1",
+    "L": "A",
+    "M": "C3",
+    "N": "B",
+    "P": "Source"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "The reader chose A for input-to-warp correspondences. B works for reading one reverse lookup, conditional on the caption.",
+    "scientific_check": "All edits independently start from the same 64 by 384 array. Read output 250 at input 194. Bands 23 to 33 and frames 149 to 198 are set to zero in separate variants.",
+    "gap_to_original": "The original has no embedded type. Only the manuscript assigns row order. Synthetic structure, intervention areas and intensity distribution differ.",
+    "writeback": "Show the entire base once. Register each independent variant to that base with fixed limits and a common extent. Distinguish moved structure from replacement.",
+    "new_task_probe": "A mechanical line scan reads column 12 at output 19 and independently replaces 10 through 14. A chained dependency suppresses the view.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A1 maps four source positions to their outputs with arrows. A constant mask and a true value of zero have the same color.",
+    "B": "Before retrieval the plan was a full-width stack with an undirected registration cue. E47 suggested checking one exact reverse read. Option two tested its side-by-side path and matched rings. Option three turns the pair vertically to make both frame addresses visible on a common horizontal scale, with one address arrow and no marks on the signal. The two mask checks retain E19's coordinate discipline.",
+    "selected": "one",
+    "choices": {
+      "one": {
+        "change": "Keep four full-width fields with external naming",
+        "cost": "The artwork alone cannot explain independence"
+      },
+      "two": {
+        "change": "Add row identities and clock",
+        "cost": "Narrower field, no read direction"
+      },
+      "three": {
+        "change": "Place signed differences next to variants",
+        "cost": "Less horizontal detail and two distinct scales"
+      }
+    }
+  },
+  "history": {
+    "E47": {
+      "name": "inverse-address",
+      "mode": "visual"
+    },
+    "E42": {
+      "name": "site-offsets",
+      "mode": "visual"
+    },
+    "E19": {
+      "name": "channel-sum",
+      "mode": "logic"
+    },
+    "E12": {
+      "name": "nested-forecast",
+      "mode": "logic"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "Find the same acoustic feature in three independent augmentations and distinguish time displacement from replacement at the normalized mean.",
+    "invariant": "All fields share the same underlying sample, 64 frequency bands, 384 time frames, origin, direction and intensity scale.",
+    "change": "Interpolation shifts acoustic landmarks along time. Frequency masking replaces complete bands 23 through 33 with zero. Time masking replaces frames 149 through 198 with zero. Each operates on the original.",
+    "false_reading": "A reader might interpret the variants as a sequence, lose the time deformation, or read a zero stripe as a gap in support.",
+    "evidence": "The same visible ridges move under interpolation. Unmasked texture matches exactly around the two orthogonal constant regions, whose tone matches zero on a shared key.",
+    "secondary": "Endpoint indices and directions establish support. No performance comparison is available.",
+    "priority": "explain",
+    "unaided": "Stack input, time warp, band mask and frame mask as four full-width aligned rasters. Label rows directly in a left gutter and use shared frame ticks, a compact intensity key and a registration cue between the first two rows."
+  },
+  "requested": {
+    "E47": {
+      "correspondence": "A frame in the deformed field reads an earlier fractional position in the original. A spatial correspondence could show exactly which feature moved.",
+      "test": "Can I trace one strong landmark from source to warped field at print width without implying that all frames move equally?"
+    },
+    "E42": {
+      "correspondence": "Rival arrangement. Independent transforms share the same source. Spatial relationships might make that independence clearer than a sequence of aligned rows.",
+      "test": "Can I identify all three independent changes without arrows implying a chain, while retaining enough horizontal distance to see motion?"
+    },
+    "E19": {
+      "correspondence": "A scalar field shares its coordinates with its variants. Stripe orientation and the appearance of zero on a common intensity scale determine the inference.",
+      "test": "Does the encoding keep zero unambiguous without erasing fine texture or misrepresenting removal as a signed difference?"
+    },
+    "E12": {
+      "correspondence": "Possible failure. Matching grids frame local edits but a staged progression could imply the masks accumulate on top of the deformation.",
+      "test": "Can the matching geometry survive removal of sequential dependencies? Reject mechanisms that look cumulative."
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Stack four full-width ribbons on one time axis. A short registration line joins the exact corresponding columns of the first pair.",
+      "cost": "The bands are shallow. The line shows alignment but gives no sampling direction, and readers must compare the lower masks to a distant source.",
+      "style": "Plain row names, 0.48 pt field frames, no data overlay and a single continuous activation key below all four fields.",
+      "sources": [],
+      "focus": [
+        0.23,
+        0.005,
+        0.97,
+        0.415
+      ],
+      "result": [
+        0.712,
+        0.373
+      ]
+    },
+    "two": {
+      "idea": "Place each variant beside its own copy of the source. Mark an exactly shared site in the top pair and separate the leftward address read from the rightward warp.",
+      "cost": "The three originals use half of the field area. The two arrows and two rings require reading direction to be explained, and the caption carries frame and band indices.",
+      "style": "White-edged black rings remain visible over the field. Narrow black arrows sit in the gap. All six fields use the same continuous scale.",
+      "sources": [
+        "E47",
+        "E42"
+      ],
+      "focus": [
+        0.005,
+        0.005,
+        0.995,
+        0.25
+      ],
+      "result": [
+        0.84,
+        0.201
+      ]
+    },
+    "three": {
+      "idea": "Put the input and its warp directly above one another, with an exact backward address read in the gap. Put the two full-size zero replacements side by side with that pair, naming the affected indices where they occur.",
+      "cost": "The two masks refer back to a single input. The upward arrow requires a distinction between a sampled address and the direction in which the feature appears to move.",
+      "style": "Full matched grids with band and frame endpoints. A narrow ink arrow ends at the source frame without covering the data. The zero level shares a continuous key with all four fields.",
+      "sources": [
+        "E47",
+        "E19"
+      ],
+      "focus": [
+        0.067,
+        0.005,
+        0.51,
+        0.737
+      ],
+      "result": [
+        0.354,
+        0.669
+      ]
+    }
+  },
+  "locked_plan": {
+    "first_read": "Start at the upper left. The supplied input has a layered bright ridge. Find it later in the bottom left, where frame 250 reads input frame 194. In the right column the ridge stays registered outside the two perpendicular constant regions.",
+    "alternative": "The three paired rows of option two make each independent application immediate. The warp there needs two arrows and repeats the source twice more. The longer time axis of option one makes shifts conspicuous but leaves the sampling direction open.",
+    "tradeoff": "Use the left pair to establish the direction at one exact sample and give the masks an equally scaled right column. This adds a cross-column comparison for the lower mask. The address arrow is backward relative to the apparent motion, so the external caption names the read explicitly.",
+    "preference": null,
+    "preference_reason": "There is no specific choice of layout or intensity scale from the author for this sample. The shared guidance on local labels, native matrices and matched extents applies throughout.",
+    "style_evidence": "The verified PDFs retain embedded ArialMT at 222 by 151 pt. The 288 dpi exports show clear 7.5 pt ticks and 8.5 pt labels. Thin field frames and one activation key preserve the same support. Moving the endpoints inward separated the facing 383 and 0 ticks. A continuous inferno scale keeps zero visibly distinct from the paper, unlike the nearly white center of the first draft.",
+    "history_delta": "Before retrieval the plan was a full-width stack with an undirected registration cue. E47 suggested checking one exact reverse read. Option two tested its side-by-side path and matched rings. Option three turns the pair vertically to make both frame addresses visible on a common horizontal scale, with one address arrow and no marks on the signal. The two mask checks retain E19's coordinate discipline.",
+    "selected": "three",
+    "reverse": {
+      "one": {
+        "alone": "The isolated strips show the repeated ridges shifted horizontally and a line spanning the displacement. The direction of the sampling read is absent.",
+        "removed": "The residual view shows horizontal and vertical masks, but only the names of the two missing fields survive above them.",
+        "answers": false,
+        "verdict": "The wider time axis helps track the pattern. The registration cue alone cannot separate a backward read from a forward transfer."
+      },
+      "two": {
+        "alone": "The two circles occupy different horizontal positions at one height. The two arrows identify a leftward read and a rightward warp. No frame indices are available.",
+        "removed": "The two independent mask pairs remain interpretable, while no visible content explains time deformation.",
+        "answers": true,
+        "verdict": "Useful if tracing three independent inputs is paramount. It lacks a direct address check and spends much of the width and height repeating the same source."
+      },
+      "three": {
+        "alone": "A bent ridge shifts later between the two equally wide fields. The leftward slant of the upward arrow connects 250 in the lower field back to 194 in the input.",
+        "removed": "The orthogonal zero regions and their ranges remain intact. The displacement and the intact reference for both masks disappear completely.",
+        "answers": true,
+        "verdict": "Keep the left pair as the main comparison. The other column supplies the perpendicular replacements on the same axes and key."
+      }
+    },
+    "consulted": {
+      "E47": {
+        "decision": "use",
+        "scope": "composition",
+        "observation": "The visible example pairs two sampled fields, with a ring on a different cell of each. Its upper arrow runs from the right field back to the left, and its lower arrow returns the value.",
+        "principle": "A displayed output position can identify the source it reads. Give the reverse address path a definite location and show the resulting change on the same field.",
+        "where": "The left column aligns the input over the warp. One upward arrow links frame 250 to 194 across the blank gap. The shifted ridge appears below it.",
+        "limit": "The supplied warp has a varying slope. This integer correspondence illustrates a single frame. The other reads use linear interpolation. No global translation or learned transformation is asserted.",
+        "without": "The corresponding columns would be connected only by a neutral line, leaving the sampling direction uncertain."
+      },
+      "E42": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "The visible source repeats open positions across alternatives and joins them to blue destinations. A coincident central site has a nested point.",
+        "principle": "Repeating origins can keep independent alternatives from looking like a sequence.",
+        "where": "Tested by repeating the original in each row of option two. The selected version keeps one source.",
+        "limit": "A replaced region has no translated destination. Paired dots would incorrectly give masking a displacement.",
+        "without": "The final fields remain legible because the two masks already share the same grid and unaltered texture."
+      },
+      "E19": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record describes checking a cancellation and a retained peak at registered addresses. No artwork was released.",
+        "principle": "Check a changed and an unchanged address on equal grids using one intensity scale.",
+        "where": "The two right fields retain the original texture outside their intervals. The constant regions use the exact color at zero on the shared key.",
+        "limit": "The interventions replace cells directly. Neither channel reduction nor signed cancellation occurs here.",
+        "without": "Independent rescaling would make the agreement of the unaffected regions harder to verify."
+      },
+      "E12": {
+        "decision": "reject",
+        "scope": "detail",
+        "observation": "Only the logic record was supplied. It tracks a residual and an accumulation through successive stages on distinct domains.",
+        "principle": "Check what each operator consumes and where its result belongs.",
+        "where": "The cumulative chain was excluded. Each variant consumes the unchanged input.",
+        "limit": "A sequence would imply the frame mask inherits the band mask or the time warp.",
+        "without": "The plotted fields and the comparison stay unchanged."
+      }
+    },
+    "scene": {
+      "lead": "E47",
+      "entry": {
+        "source": "The left intensity grid is the source and its ring identifies a sampled cell.",
+        "target": "The upper left input establishes the ridges and frame 194 on the time axis."
+      },
+      "operation": {
+        "source": "The upper arrow points from the requested output cell to the source cell whose value it needs.",
+        "target": "The upward arrow in the gap tracks frame 250 of the warped field to source frame 194."
+      },
+      "consequence": {
+        "source": "The marked feature appears at a new site in the right grid.",
+        "target": "The lower left ridge appears later while staying at the same bands. Its shared horizontal axis exposes the shift."
+      },
+      "source_box": [
+        0.005,
+        0.02,
+        0.995,
+        0.829
+      ],
+      "target_box": [
+        0.067,
+        0.005,
+        0.51,
+        0.737
+      ],
+      "without_labels": "The same layered pattern occurs farther right in the lower field. The diagonal arrow points up and left between their corresponding columns. The two constant strips at right have perpendicular orientations.",
+      "secondary_home": "The replacement intervals sit directly under the right fields. The bottom key assigns zero its common color. The caption explains interpolation, independence and synthetic provenance."
+    }
+  },
+  "proofs": {
+    "A": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "8405117ac02fb3125116a18a0f59008f45556a63d2d9d72d2f86dbbcf033e46a",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "44bb417bd8f03f5e408b5383856a3fa2cdba6e36245bc61c0c287e98e749fb31",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "158004d93d661c42db789961809344b1999213088cc0a51feef7b7438f347f7a",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "65a554c47bc477f0fa4b3e69f0785d320af25103237ff8ca2c3bea80dcd10591",
+      "pdf": "942894b7ec80d78431a1c0273b0bf7067c0b506c3a52df2daf97573e653fa9e4"
+    },
+    "B": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "0c7834f080986b3a95b7792d2632c40ab11c262a15d45feb721bffc29ee630f5",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "4b24b5ce0eed75e2c95f182a6dec104454852fac22562b21de6fa6eba4858465",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "cfc5d601a3076506996664d94a8b129a7126e402f2c3cc7e3ab21cb36af37e7c",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "728a8f0801baedf9cd7dedbd772be71f83b72c87519e65729ed1bd0a13bb3629",
+      "pdf": "81bd2505e805f983079245b23ea0c133ec6318a12f3fe33d60e2a18cf134c2d5"
+    },
+    "C": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "2437f4e8c44a1b9883b924c60e8b25052fb0a246c626d786763ae17f420d527c",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": []
+        },
+        "two": {
+          "pixels": "9bb286c8f0180fea1da8fe6acb294bab24056d4f50777df78e162d864974e2bc",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "8321235ce5e856b0a1ba260c89c263143ac6598a7f0c2a264791191199859f98",
+          "size": [
+            888,
+            604
+          ],
+          "points": [
+            222.0,
+            151.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "62f3d9822b94c02cb737c28719dde89cad6510bfa5beb1c72cbf13aae936fd55",
+      "pdf": "9fa539e77fb8a25fba05b34cee34bdcaeecfd961a0b6e9da7b446e67e4b827de"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Has a field changed location or lost a region?",
+        "pool_size": 53,
+        "inspected": [
+          "field-interventions",
+          "inverse-address"
+        ],
+        "use": {
+          "field-interventions": "visual",
+          "inverse-address": "visual"
+        },
+        "source_note": "field-interventions"
+      },
+      {
+        "question": "Can I see replacement and distortion on one unaltered scan?",
+        "pool_size": 53,
+        "inspected": [
+          "field-interventions",
+          "inverse-address"
+        ],
+        "use": {
+          "field-interventions": "visual",
+          "inverse-address": "visual"
+        },
+        "source_note": "field-interventions"
+      }
+    ],
+    "decision": "One displaced read is useful locally. It does not distinguish two independent interventions over a field.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  },
+  "wordless": {
+    "one": {
+      "sha256": "9fa539e77fb8a25fba05b34cee34bdcaeecfd961a0b6e9da7b446e67e4b827de",
+      "source_boundary": "Four embedded images /Im1 through /Im4 with external prose only.",
+      "render_check": "The 222 pt proof shows four full fields with no overlaid words and no clipped strips."
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "claim": "In a synthetic inspection trial, the protocol with the highest acceptance rate can trail another on defect-free output.",
+  "prior": "A protocol accepting more units should deliver more defect-free units.",
+  "gap": "Does the inspection protocol accepting the most units also accept the most defect-free units on each device?",
+  "position": "experiment",
+  "role": "compare_alternatives",
+  "relation": "contrast",
+  "objects": [
+    "metric"
+  ],
+  "audience": "general",
+  "purpose": "research",
+  "evidence": "synthetic",
+  "inputs": [
+    "matched_conditions",
+    "metric_values",
+    "metric_units",
+    "paired_ids",
+    "sample_ids",
+    "group_counts"
+  ],
+  "comparison": {
+    "duty": "main_results",
+    "question": "fixed",
+    "subfield": "manufacturing",
+    "structure": "One audit of every unit in each device batch, with three decisions per unit",
+    "variable": "category",
+    "axis": "Device",
+    "facets": "Protocol within device",
+    "metric": "Share of batch",
+    "unit": "%",
+    "direction": "higher",
+    "measure": "absolute",
+    "reference": {
+      "kind": "none",
+      "name": "No comparator"
+    },
+    "pairing": "All protocols examine the same recorded units and use the same independent audit within each device.",
+    "transform": "native",
+    "method": "Dual",
+    "methods": [
+      "Fast",
+      "Dual",
+      "Strict"
+    ],
+    "identity": {
+      "Fast": "#116386",
+      "Dual": "#B45514",
+      "Strict": "#5F508A"
+    },
+    "eligibility": "none",
+    "uncertainty": "none",
+    "precision": 1,
+    "missing": "Require the complete audited batch under every protocol.",
+    "outcomes": {
+      "inclusive": "Accepted",
+      "qualified": "Defect-free"
+    },
+    "populations": {
+      "Optical": {
+        "id": "B17",
+        "total": 200
+      },
+      "Thermal": {
+        "id": "B21",
+        "total": 250
+      },
+      "Acoustic": {
+        "id": "B29",
+        "total": 400
+      }
+    },
+    "must": [
+      "identity",
+      "absolute",
+      "magnitude"
+    ],
+    "reading": {
+      "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+      "primary": [
+        "inclusive_rate",
+        "joint_rate",
+        "absolute"
+      ],
+      "local": [
+        "identity",
+        "denominator"
+      ],
+      "table": [
+        "exact"
+      ],
+      "locator": "table.csv by device and protocol",
+      "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+      "verify": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available."
+    },
+    "style": {
+      "publication": "single"
+    }
+  }
+}

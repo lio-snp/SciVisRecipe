@@ -121,6 +121,14 @@ Supply `facet,x,pair_id,method,config,value,d,ok` for every scheduled member, ev
 
 Compare families within each rule or rules within each family. Keep the panel order and eligibility definition in the caption. If removing the caption creates ambiguity in a standalone graphic, set `reading.panel_header` to `true`. A sweep of already fixed methods without member-level choices belongs to the preceding example.
 
+### Compare an outcome and a jointly qualified outcome
+
+Does the method with the most successes also achieve the most successes that pass a separate audit? Follow the [inspection example](../research/nested-rates/README.md). For a fixed comparison of two to four methods use a categorical or fixed variable, absolute percentages in native units, a common pairing and no comparator, filter or uncertainty. Require `inclusive_rate` and `joint_rate` in `reading.primary`. Place `denominator` locally. For exact counts request `exact` in the table with a locator.
+
+Declare `matched_conditions`, `paired_ids`, `sample_ids`, `group_counts`, `denominators`, `metric_values` and `metric_units`. Define the two events in `outcomes.inclusive` and `outcomes.qualified`. Give each named population a distinct `id` and positive `total` in `populations`. Use the [CSV](../research/nested-rates/data.csv) columns `facet,method,sample_id,total,qualified,inclusive,joint`. Supply all four counts for every method and population. The second qualification must be recorded for everyone and stay fixed across methods.
+
+Inspect the separate, overlaid and partitioned lengths at the same size using `--preview-all`. Each percentage uses the full population. If qualification is measured only among accepted units, or a different denominator is needed, defer this view. Reported intervals need a separate adapter that preserves their definition. The [comparison contract](../knowledge/comparisons.json) supplies a standalone precedent. It carries no score bonus and leaves the choice to a reviewed decision.
+
 ### How to connect the next source
 
 1. Preserve the inspected source in [paper roles](../knowledge/paper_roles.json) and point the relationship route to the local observation and original reconstruction. Record the visible reading, interpretation and limits. Keep restricted artwork out of the repository.

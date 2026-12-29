@@ -424,5 +424,18 @@
     ],
     "reason": "Keep observation times registered across fitting and held-out responses. Reserve markers for a distinct point role and preserve the late horizon.",
     "artifact": "research/paired-error/decision.json"
+  },
+  {
+    "ref": "nested-rates@1",
+    "kind": "proposal",
+    "state": "candidate",
+    "parents": [
+      {
+        "ref": "sampled-pair@1",
+        "kind": "adapt"
+      }
+    ],
+    "reason": "Expose the joint event within the inclusive count on the same full population. Retain a shared zero even where two endpoints coincide.",
+    "artifact": "research/nested-rates/decision.json"
   }
 ]

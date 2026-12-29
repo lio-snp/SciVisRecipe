@@ -548,6 +548,34 @@
       "breaks": "Do not pool references, pool descriptors before normalization or imply a pointwise match from a block mean.",
       "alternative": "If reference groups also change, show both partitions. For a single known address trace the selected read instead.",
       "appearance": "Keep each reference visible on one unchanged axis while only the group boundaries on the other axis widen. Preserve the coordinate extent and color scale."
+    },
+    "matched-loss": {
+      "problem": "Which failures have an indistinguishable mean error against one target?",
+      "requires": "Complete ordered common times, a shared varying target, the exact aggregation and distinct paths with nonzero matched errors.",
+      "breaks": "Equal loss does not imply equal utility. Do not connect through missing support or compare a temporal penalty whose convention is unknown.",
+      "alternative": "Use residuals if the task asks when the error changes sign. Use a table if only the aggregate survives.",
+      "appearance": "Use two identifiable strokes and one key. Retain every vertex without per-vertex symbols. Check coincidences under the reference dashes."
+    },
+    "peak-route": {
+      "problem": "Which distinct local windows contribute to one global classification decision?",
+      "requires": "Full ordered input, kernel definitions, stride, padding, activation, distinct maxima, coefficients and a decision threshold.",
+      "breaks": "A peak alone has no class polarity. A single global maximum, tied winners or overlapping windows need a different explanation.",
+      "alternative": "For a reader asking which phrase won, label the winning spans directly. Retain the full response field when alternatives are close.",
+      "appearance": "Keep the two response scales shared. Give each maximum one small mark and carry its coefficient outside the data frame."
+    },
+    "nested-rates": {
+      "problem": "Does the leader survive when a second criterion must hold on the same population?",
+      "requires": "Same audited items and denominator within group, exhaustive counts, an explicit verified subset relation and a common unit.",
+      "breaks": "Never add the two rates. The remainder need not be an abstention. Unpaired denominators, tiny differences and interval comparison require another view.",
+      "alternative": "Separate bars if endpoints coincide, partition disjoint outcomes to explain composition or use a count table for small margins.",
+      "appearance": "Use width to keep both layers visible at a tie. Directly identify the two criteria. Test at actual column width and in grayscale."
+    },
+    "field-interventions": {
+      "problem": "What moved and what was replaced when one field underwent independent interventions?",
+      "requires": "A shared source array, known monotone read map, support convention, explicit replacement value and a common scale.",
+      "breaks": "An altered field alone cannot establish an improvement in recognition. Never show cumulative transformations as independent, or zero replacement as missing measurement.",
+      "alternative": "For a precise correspondence label one source and destination. For quantitative change add a signed difference scale. Keep masks separate from the values.",
+      "appearance": "Align thin rasters on one clock. Give labels to rows when order is ambiguous, keep them external when the caption suffices."
     }
   },
   "examples": {
@@ -718,6 +746,30 @@
       "reading": "Which identities keep their own responses when comparisons are averaged over a second domain?",
       "rendered_example": "Synthetic spectral survey. Each reference retains its row when adjacent sites contribute to one mean similarity.",
       "image": "learning/cases/fixed-references/probe/figure.png"
+    },
+    "matched-loss": {
+      "reference": "matched-loss",
+      "reading": "Which failures have an indistinguishable mean error against one target?",
+      "rendered_example": "Synthetic thermometer readings. Compare a late rise, a compressed peak and a positive offset at matched sample MSE.",
+      "image": "learning/cases/matched-loss/probe/figure.png"
+    },
+    "peak-route": {
+      "reference": "peak-route",
+      "reading": "Which distinct local windows contribute to one global classification decision?",
+      "rendered_example": "Synthetic vibration inspection. Two separate response maxima determine one threshold decision.",
+      "image": "learning/cases/peak-route/probe/figure.png"
+    },
+    "nested-rates": {
+      "reference": "nested-rates",
+      "reading": "Does the leader survive when a second criterion must hold on the same population?",
+      "rendered_example": "Synthetic inspection batches. Requiring defect-free acceptance reverses the leader on one device, ties it on another and preserves it on a third.",
+      "image": "learning/cases/nested-rates/probe/figure.png"
+    },
+    "field-interventions": {
+      "reference": "field-interventions",
+      "reading": "What moved and what was replaced when one field underwent independent interventions?",
+      "rendered_example": "Synthetic line scan. An interpolated displacement moves a ridge, while replacement removes five columns of the original.",
+      "image": "learning/cases/field-interventions/probe/figure.png"
     }
   }
 }

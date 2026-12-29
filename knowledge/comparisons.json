@@ -569,6 +569,47 @@
     "legend_lookups": 1,
     "calculation": "Count hits and average widths within each full trailing window."
   },
+  "nested-rates": {
+    "pattern": "metric-profile",
+    "questions": ["fixed"],
+    "shows": ["identity", "absolute", "magnitude", "inclusive_rate", "joint_rate"],
+    "requires": ["matched_conditions", "paired_ids", "sample_ids", "group_counts", "denominators"],
+    "graphic": "Compare two outcomes on the entire population in each group.",
+    "gain": "Test whether the same method leads on the inclusive outcome and the jointly qualified outcome.",
+    "loss": "Within-population counts cannot establish paired changes for individual items.",
+    "legend_lookups": 1,
+    "calculation": "Divide each count by the full audited population. Check both margins and all four cells.",
+    "placement": "main",
+    "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+    "precedent": {
+      "url": "https://arxiv.org/pdf/2203.02155v1#page=13",
+      "locator": "Ouyang et al., Figure 6, PDF p. 13",
+      "inspection": "research/nested-rates/README.md",
+      "rights": "Link only. Artwork reuse rights unverified.",
+      "transfer": "Compare a narrower foreground for the joint event with an inclusive length behind it, both from zero.",
+      "limit": "Requires the same denominator and a verified subset. The source whiskers supply no uncertainty for another study."
+    },
+    "variants": {
+      "paired": {
+        "first": "Inspect the endpoints of two separate bars for each method.",
+        "support": "The upper bar is the inclusive outcome. The lower bar requires both outcomes.",
+        "compress": "Share the percentage axis and keep each pair together.",
+        "local": ["denominator"]
+      },
+      "overlaid": {
+        "first": "Compare the narrower joint bar with the wider inclusive bar behind it.",
+        "support": "Both lengths start at zero. The narrower bar counts units satisfying both conditions.",
+        "compress": "One row per method. Keep both edges visible when the rates coincide.",
+        "local": ["denominator"]
+      },
+      "partitioned": {
+        "first": "Read the full length for the inclusive rate and the split for the joint rate.",
+        "support": "The full length is the inclusive rate. The light segment contains only units failing the second condition.",
+        "compress": "Join disjoint counts on one line without adding the joint outcome twice.",
+        "local": ["denominator"]
+      }
+    }
+  },
   "selection-scope": {
     "pattern": "metric-profile",
     "questions": [

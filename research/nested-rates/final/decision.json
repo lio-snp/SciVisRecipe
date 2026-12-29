@@ -1,0 +1,25 @@
+{
+  "choice": "nested-rates.overlaid",
+  "why": "The wide gray endpoint identifies Fast as the inclusive leader on each device. The narrower foreground reveals a different leader on Optical, a tie on Thermal and the same leader on Acoustic. One labeled row per protocol keeps the two readings on the same batch.",
+  "review": "Renderer author, 2026-12-29. Exposed to the source, brief, counts and expected reading. Local screen inspection only.",
+  "previews": {
+    "nested-rates.overlaid": {
+      "path": "previews/nested-rates.overlaid",
+      "observation": "The Fast and Dual foreground ends coincide on Thermal. The gray edges of Strict remain visible even at equal rates. The one-unit Optical Strict gap is too small for precise reading at 336 px. Check the separate count table.",
+      "sha256": "2ff216825eeb483e3d741decf7581e897fb6f63ba1f00ead955b1dacc78c3d25",
+      "proof_sha256": "3d9f50ae15aa1b881983390362083ef77e28645b281883021dd724f69d5dc50a"
+    },
+    "nested-rates.paired": {
+      "path": "previews/nested-rates.paired",
+      "observation": "Separate upper and lower endpoints support both readings. In grayscale the alternating rows compete with the device grouping, especially for the equal Thermal Strict pair.",
+      "sha256": "cd6341cb2006cc74892b4b61fde209de43da43af555d7a415d3996c218b0c680",
+      "proof_sha256": "8a5d49bd88dee2c8d777100ec37f56c75432e8c38dc6c96d569fa50bfe2c461a"
+    },
+    "nested-rates.partitioned": {
+      "path": "previews/nested-rates.partitioned",
+      "observation": "The gray segments make the accepted units failing the audit easy to compare. With no such units for Thermal Strict the segment vanishes and the inclusive rate needs the full-length convention.",
+      "sha256": "d07e153201bdabe1901ab40c8368ecfe39442847d0b8a1429cf3baf088ad6500",
+      "proof_sha256": "402d3b190632804d483bab4008c787655d9df79d0cb5fbc45907bbf22fd827f9"
+    }
+  }
+}

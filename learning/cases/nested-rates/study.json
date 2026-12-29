@@ -1,0 +1,413 @@
+{
+  "baseline": "e5be75543dafd0e371e7c0c72f89712aeabe34f6",
+  "data_sha256": "af0d952767e81574284d688d14d265010028bb2977ee8aee4334ad8de979594e",
+  "first_read_sha256": "ceb9d436b161b28e9935e284d6aec59ba73921cb80aa84b9de41d74e615a8d33",
+  "second_read_sha256": "2077d4e211a3db30765ae54ad00c242b7f5bce9961a3afd1ede4c4610bfcc7cc",
+  "anonymous_order": {
+    "J": "A",
+    "K": "C2",
+    "L": "B",
+    "M": "C1",
+    "N": "Source",
+    "P": "C3"
+  },
+  "review": {
+    "exposure": "The coordinator inspected the source. Target-withheld A and B were frozen before C. A separate model reader saw six coded images before the key, manuscript and data. No claim of training isolation.",
+    "first_read": "The reader chose A for subtle prompt changes. B made fixed-capacity comparisons easier. For the subset interpretation C needs an explicit key.",
+    "scientific_check": "All 24 nested counts share n=100 per setting. Policy L moves to 92 inclusive and 26 joint under instruction. The difference of 66 cannot identify abstentions.",
+    "gap_to_original": "Original conditions are internal strips. The meaning of the gray remainder and uncertainty is external. Only one offset changes between the first two controls.",
+    "writeback": "Align the subset and inclusive endpoints on the same baseline for each condition. Compare the leading endpoints again under the stricter definition.",
+    "new_task_probe": "A screen of manufactured items reverses the leader on one device, ties on another and preserves the leader on a third. No denominator means no plot.",
+    "limits": "Synthetic applications, self review and independent model feedback only. No owner review or efficacy inference.",
+    "A": "A1 emphasizes prompt differences with two scales. Comparing distances across those axes can mislead.",
+    "B": "The unaided plan separated two scales by family. E06 prompted an explicit comparison within each capacity. E15 exposed the need to preserve the tie and both whiskers, which the trace trial made harder to inspect. I kept matched observations on separate lanes and changed to a common scale. No source supplied that full arrangement.",
+    "selected": "three",
+    "choices": {
+      "one": {
+        "change": "Keep the narrow foreground on the inclusive rate",
+        "cost": "The size mapping remains external"
+      },
+      "two": {
+        "change": "Offset each bar by 0.055 family units",
+        "cost": "The subset relationship is harder to see"
+      },
+      "three": {
+        "change": "Use one keyed foreground with size labels",
+        "cost": "Assignment to prompts needs the caption"
+      }
+    }
+  },
+  "history": {
+    "E25": {
+      "name": "depth-contrast",
+      "mode": "logic"
+    },
+    "E31": {
+      "name": "decision-window",
+      "mode": "visual"
+    },
+    "E06": {
+      "name": "paired-order",
+      "mode": "logic"
+    },
+    "E15": {
+      "name": "absolute-series",
+      "mode": "visual"
+    },
+    "E17": {
+      "name": "rolling-pair",
+      "mode": "visual"
+    }
+  },
+  "prior_intent": {
+    "reader_task": "For a given family and capacity, compare each score with and without the instruction, then see where a higher truthfulness score fails to coincide with higher joint success.",
+    "invariant": "Each estimate comes from its own hundred responses. Within a condition the truthful and helpful count is a subset of the truthful count. Preserve both symmetric illustrative half widths at each observation.",
+    "change": "Truthfulness rises for all twelve pairs, especially for larger capacities. Joint success changes little, sometimes falling. The ordering of families and the move from M to L depend on the criterion and instruction.",
+    "false_reading": "The separation between scores counts abstentions, or the plotted widths define an interval for the difference or imply a test.",
+    "evidence": "With the instruction Policy L is 92 truthful but 26 jointly successful, compared with 39 and 30 under QA. Mixed L reaches 28 jointly successful from 29, while its S rises from 18 to 24.",
+    "secondary": "Compare absolute scores among the four families at the same capacity and see which reach a maximum at M.",
+    "priority": "lookup",
+    "unaided": "Use two adjacent horizontal dot and whisker scales, one for each criterion, with matching rows grouped by family then capacity. Distinguish the two prompts by vertical offsets and open versus solid points. Give joint scores a clearly labeled tighter axis so the reversals remain visible."
+  },
+  "requested": {
+    "E25": {
+      "correspondence": "Read the M to L turn before and after the instruction and test it against a second criterion.",
+      "test": "Try ordered capacity traces. Reject a continuous axis that suggests interpolation or measured spacing between capacities."
+    },
+    "E31": {
+      "correspondence": "The same decision changes two reported measures and can move them in opposite directions.",
+      "test": "Try putting both measures at each decision. Check that a reader can still resolve the small joint changes and each half width."
+    },
+    "E06": {
+      "correspondence": "Families compete again under the other instruction and a new family can lead.",
+      "test": "As a rival, group first by prompt with the same family order. Reject if matching a single family across conditions becomes too costly."
+    },
+    "E15": {
+      "correspondence": "An order reversal and an exact tie need distinct prompt identities at each tested capacity.",
+      "test": "Use the tie for Policy S as a failure check. Reject any scheme that hides the two signs or their separate uncertainty marks."
+    },
+    "E17": {
+      "correspondence": "Large gains in a broad measure can coexist with a local decline on the stricter measure.",
+      "test": "Check whether a linked comparison retains reversals without implying a confidence band, a pooled estimate or pointwise abstentions."
+    }
+  },
+  "options": {
+    "one": {
+      "idea": "Follow a family through S, M and L. Match open QA points to solid instructed points in the same row on each of two horizontal scales.",
+      "cost": "The joint axis enlarges small changes. Pixel lengths across axes cannot be compared and a family lookup requires tracking across the gutter.",
+      "style": "The shared defaults supply regular Arial, compact open and solid markers, a single light framed key and thin axes. Gray segments connect the two conditions within each row.",
+      "sources": [],
+      "focus": [
+        0.09,
+        0.49,
+        0.956,
+        0.671
+      ],
+      "result": [
+        0.814,
+        0.646
+      ]
+    },
+    "two": {
+      "idea": "Trace each prompt across measured capacities in a family column. Vertically register the truthful trajectory above its joint counterpart.",
+      "cost": "Whiskers at the top are short. A small horizontal offset prevents a real tie from collapsing but close trajectories can appear to cross between categories. Only the marks are observations.",
+      "style": "A blue square and an open black circle keep their identity in one framed key. The local scales preserve joint reversals. Small marks and capped intervals replace stacked tie symbols. There is no decision window.",
+      "sources": [
+        "E15",
+        "E31",
+        "E17",
+        "E25"
+      ],
+      "focus": [
+        0.549,
+        0.171,
+        0.772,
+        0.926
+      ],
+      "result": [
+        0.736,
+        0.757
+      ]
+    },
+    "three": {
+      "idea": "At each capacity rank the families on one score axis. Follow paired prompt marks for truthful and joint success side by side in a single row. The direction and length of both changes can be compared directly.",
+      "cost": "The joint changes are smaller on the shared scale. Following a family across capacities requires finding it again. A reader must distinguish circles from squares as well as open from solid points.",
+      "style": "A single thin frame and compact white key use the shared appearance. Shape identifies criterion, fill and color identify prompt, and position alone carries the response percentage. Separate lanes preserve both observations at a tie.",
+      "sources": [
+        "E06",
+        "E15",
+        "E25"
+      ],
+      "focus": [
+        0.032,
+        0.614,
+        0.946,
+        0.848
+      ],
+      "result": [
+        0.286,
+        0.777
+      ]
+    }
+  },
+  "locked_plan": {
+    "first_read": "Find a capacity, read down the families, then compare each pair of circles and each pair of squares against the same percentage scale. At L, Policy leads on instructed truthfulness while Mixed leads on instructed joint success.",
+    "alternative": "Option one enlarges the joint scale and groups rows by family. Option two exposes the M to L turn within each family by aligning the two criterion traces.",
+    "tradeoff": "A single score axis gives a fair comparison of change magnitudes, keeps both widths visible and exposes different winners. Very small joint changes occupy less space. Repeated family labels allow a second pass across capacities.",
+    "preference": null,
+    "preference_reason": "No supplied preference settles this comparison of two nested proportions with separate uncertainty widths. The general mark and label instructions apply to all options. The choice follows the equal unit and the need for lookup.",
+    "style_evidence": "All options use the shared white ground, regular ArialMT, 7.5 point ticks and legend, thin four sided frames and a single outlined key. In three the circles are 3 points and squares 2.85 points to help identify the criterion at placement size. Shape, fill and the upper or lower lane survive loss of color.",
+    "history_delta": "The unaided plan separated two scales by family. E06 prompted an explicit comparison within each capacity. E15 exposed the need to preserve the tie and both whiskers, which the trace trial made harder to inspect. I kept matched observations on separate lanes and changed to a common scale. No source supplied that full arrangement.",
+    "selected": "three",
+    "reverse": {
+      "one": {
+        "alone": "The left pairs all move right while the right pairs coincide at S and move left at M and L. The crop retains capacity labels but omits the family and the scales.",
+        "removed": "The strongest truthful increase and the tied joint pair vanish with the Policy rows. The remaining rows still show a smaller reversal for Mixed.",
+        "answers": true,
+        "verdict": "Good local direction and width reading. The equal percentage unit gets two different lengths on the page."
+      },
+      "two": {
+        "alone": "The solid top series pulls away through all three settings. The lower series start tied and the solid one finishes below the open one.",
+        "removed": "The distinctive third family trajectory and the strongest reversal disappear. The Mixed traces still nearly coincide at their last two settings.",
+        "answers": true,
+        "verdict": "Strong capacity reading, weaker interval lookup. The horizontal offsets and short upper whiskers make the smallest contrasts harder to check."
+      },
+      "three": {
+        "alone": "The Policy row has the longest rightward circle displacement and a leftward square displacement. Mixed ends furthest right among solid squares. Every family remains named in the crop.",
+        "removed": "Removing L leaves its label, but the largest change and the two equal instructed square positions for Tuned and Policy disappear. The middle group cannot establish their tie at L.",
+        "answers": true,
+        "verdict": "The family ordering and within-row reversal both survive isolation. Only the common scale and key need to be read outside the group."
+      }
+    },
+    "consulted": {
+      "E06": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The logic record asks whether the same rival still wins when conditions change. There is no released drawing.",
+        "principle": "Hold the comparison unit fixed when reading changes of leader.",
+        "where": "The same four families in the same order occupy each capacity block. Both prompts are present on every row.",
+        "limit": "Endpoint rank alone loses absolute estimates, interval widths and ties.",
+        "without": "Grouping solely by family as in one makes the winner at each capacity a cross-block search."
+      },
+      "E15": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "The visible paired traces use blue squares and black circles. At the high end of the left plot a small center sits inside the other marker.",
+        "principle": "A tie must retain both tested observations.",
+        "where": "At Policy S the two squares have the same horizontal coordinate but different vertical lanes, so both error marks remain present.",
+        "limit": "Nested marks would conceal one uncertainty interval. Shape now denotes criterion and prompt identity uses fill and lane.",
+        "without": "A single stacked point could hide the repeated joint value and one of its whiskers."
+      },
+      "E17": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "Two side by side stair plots share the method key. A horizontal reference appears only on the left.",
+        "principle": "Separate scales are appropriate for different units or compressed contrasts.",
+        "where": "The split view in option one already used separate scales. In option two I kept aligned measures while testing visibility of the smaller changes.",
+        "limit": "The two proportions here share a denominator size and unit. There is no target or rolling time grid.",
+        "without": "The selected common scale makes relative effect sizes directly comparable at the cost of shorter joint displacements."
+      },
+      "E25": {
+        "decision": "use",
+        "scope": "detail",
+        "observation": "This logic record crosses capacity with an intervention and warns that subtraction can hide an inflection. There is no released art.",
+        "principle": "Keep absolute observations under both conditions at every tested capacity.",
+        "where": "S, M and L repeat in order with complete family membership and absolute scores. The Base truthful decline from M to L remains visible under both prompts.",
+        "limit": "Capacity is ordinal. The rates have separate half widths and no supplied uncertainty for their difference.",
+        "without": "A differences-only chart would conceal whether a family peaked at M."
+      },
+      "E31": {
+        "decision": "reject",
+        "scope": "composition",
+        "observation": "Two aligned curves carry a gray span and paired blue points at both selected stops. Energy rises while error falls.",
+        "principle": "Match the same positions across different measurements to make opposite directions visible.",
+        "where": "Option two tested two vertically aligned criterion axes for each family, with no decision window.",
+        "limit": "There are no preselected times or continuous histories. The two criteria are measured on the same percentage scale.",
+        "without": "The single row retains both pairs and avoids a second axis or an apparent window of decisions."
+      }
+    },
+    "scene": null,
+    "no_scene_reason": "The selected composition puts two matched estimates and two paired criteria on one horizontal percentage scale, repeating rows by capacity. The three supplied visual sources use separate trace axes. Their full spatial organization would compress the intervals or split a shared unit. Only the local preservation of a tie and two comparison rules transfer."
+  },
+  "proofs": {
+    "A": {
+      "selected": "one",
+      "candidates": {
+        "one": {
+          "pixels": "70e597eecccfdfc455b4d2775fb1951fe147b6e661591e04e654fc6725a99961",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "9f7c169b90d7c90dcb4233012095728cd30cc51d106c62d02f51022927a81661",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "87a979af1e28fa91dfba7804558185dc50aeb886c5724ff185ae170d7760c4ff",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "e804d72e3a162c76c05b73ec6dd222f0272bbe7fa032e1d7116ed0f7d2b498f5",
+      "pdf": "9495c03ed56c4f955b958e9e664f26e1d38fb10e193edcaed066f0bc06b84513"
+    },
+    "B": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "3b1af98e9a80c8d5a27cea00d4e640a93b1b1581e85051ee45a19e4dd2744e87",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "4e5033783cbd421f67595c9795cbc8684bcc9935fb9711d774fc9208408822cf",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "a2031936cac4cf102f09a6de090b05b819716ba96efcb5f39adfcc3d2cf87be3",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "b1d0edc5429d4c8c06ad12bc960aa05cb1fcc425e711fb9b19da45d1c0c0a3eb",
+      "pdf": "ad5d41246f4260d0230281926c1e59fcb1ecad94e998774b9dec6269689e2b4e"
+    },
+    "C": {
+      "selected": "three",
+      "candidates": {
+        "one": {
+          "pixels": "60842bbc085dc309822dac94f90256a00be27e57c69586922683eee1ebf2c120",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "two": {
+          "pixels": "bdc762530c53b63bde6cdc42ae427120dfe019e37d1246927f74b930613a83c2",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        },
+        "three": {
+          "pixels": "aada747d2845cfe6ed30d68e66954c2fecfc29c18c74d32fcbf04eff3a98f7b9",
+          "size": [
+            1368,
+            700
+          ],
+          "points": [
+            342.0,
+            175.0
+          ],
+          "pdf_faces": [
+            "ArialMT"
+          ]
+        }
+      },
+      "png": "a863687dc150440dadd634e3e276ddcd33fc2c491741f0730cbb094509e8d41e",
+      "pdf": "e76501219bdb5fb50af3ebaf9e0dc8bf9f63df88899a319aecb75c61f6310c95"
+    }
+  },
+  "subsequent_discovery": {
+    "trials": [
+      {
+        "question": "Do screening and successful audit favor the same procedure?",
+        "pool_size": 53,
+        "inspected": [
+          "nested-rates",
+          "absolute-series"
+        ],
+        "use": {
+          "nested-rates": "visual",
+          "absolute-series": "visual"
+        },
+        "source_note": "nested-rates"
+      },
+      {
+        "question": "Which procedure leads when two conditions must hold on the same units?",
+        "pool_size": 53,
+        "inspected": [
+          "nested-rates",
+          "absolute-series"
+        ],
+        "use": {
+          "nested-rates": "visual",
+          "absolute-series": "visual"
+        },
+        "source_note": "nested-rates"
+      }
+    ],
+    "decision": "A time series does not specify the subset relation or an eligible common batch.",
+    "scope": "Unranked availability and agent choice, not automatic retrieval or a holdout."
+  }
+}

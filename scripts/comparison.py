@@ -15,7 +15,7 @@ else:
 
 VIEWS = load("comparisons")
 AUTOMATIC = {"absolute-series", "stage-levels", "signed-steps", "ratio-series", "interval-rows",
-             "prediction-bands", "rolling-pair", "selection-scope", "event-response"}
+             "prediction-bands", "rolling-pair", "selection-scope", "event-response", "nested-rates"}
 INPUTS = {"eligibility_flags", "reference_ids", "native_values"}
 READS = {
     "fixed": {"identity", "absolute", "magnitude"},
@@ -179,6 +179,8 @@ def recipe(c, mark, row):
         x, y = y, "Fraction at or below threshold"
     elif mark == "lookup":
         x, y = f"{c['metric']} ({c['unit']}) by {x}", f"Method within {c['facets']}"
+    elif mark == "nested-rates":
+        x, y = y, c["facets"]
     elif mark in ("interval-rows", "aligned-dots"):
         x, y = y, "Method"
     elif mark in ("support-map", "direction-grid", "winner-grid"):
@@ -310,12 +312,47 @@ def scope_issues(c):
     return []
 
 
+def nested_issues(c):
+    """A joint event is a subset on one population, never a conditional rate."""
+    methods, groups, outcomes = c.get("methods"), c.get("populations"), c.get("outcomes")
+    if (not isinstance(methods, list) or not 2 <= len(methods) <= 4
+            or not all(isinstance(m, str) and m.strip() for m in methods)
+            or len(set(methods)) != len(methods) or set(methods) != c["identity"].keys()):
+        return ["Name two to four methods in the shared identity key."]
+    if (not isinstance(groups, dict) or not groups
+            or not all(isinstance(name, str) and name.strip() and isinstance(group, dict)
+                       and set(group) == {"id", "total"} and isinstance(group["id"], str)
+                       and group["id"].strip().casefold() not in {"", "none", "unknown", "n/a"}
+                       and type(group["total"]) is int and group["total"] > 0
+                       for name, group in groups.items())
+            or len({group["id"].strip() for group in groups.values()}) != len(groups)):
+        return ["Declare a distinct sample ID and a positive population size per group."]
+    if (not isinstance(outcomes, dict) or set(outcomes) != {"inclusive", "qualified"}
+            or not all(isinstance(v, str) and v.strip() for v in outcomes.values())
+            or len({v.strip().casefold() for v in outcomes.values()}) != 2):
+        return ["Define the inclusive event and the separate qualification."]
+    reading = c["reading"]
+    if (c["question"] != "fixed" or c["variable"] not in ("category", "fixed")
+            or c["pairing"].strip().casefold() in {"none", "unknown", "n/a"}
+            or c["unit"] != "%" or c["measure"] != "absolute"
+            or c["transform"] != "native" or c["reference"]["kind"] != "none"
+            or c["uncertainty"] != "none" or c["eligibility"] != "none" or c.get("annotations")
+            or not {"inclusive_rate", "joint_rate"} <= set(reading["primary"])):
+        return ["Use complete paired populations for both absolute percentages without filters or intervals."]
+    if reading.get("table") and not reading.get("locator"):
+        return ["Provide the keyed count table location."]
+    return []
+
+
 def allocate(c, mark, variant, view, shown, needed, issues):
     """Assign readings only to implemented components with a specific join."""
     r = c["reading"]
     local = set(view.get("local", []))
     table = set()
     support = view.get("support", "")
+    if mark == "nested-rates":
+        issues.extend(nested_issues(c))
+        table = {"exact"}
     if mark == "selection-scope":
         issues.extend(scope_issues(c))
         table = {"winner_ids", "exact"}
@@ -504,6 +541,8 @@ def decide(task, candidates, blocked, use_feedback):
     studies = applied_studies()
     reviewed = reuse.screen(reuse.current())
     for mark, row in VIEWS.items():
+        if mark == "nested-rates" and (not layouts or "joint_rate" not in needed):
+            continue
         if mark == "event-response" and (not layouts or "event_timing" not in needed):
             continue
         if mark == "selection-scope" and (not layouts or "pointwise_best" not in needed):
@@ -516,6 +555,8 @@ def decide(task, candidates, blocked, use_feedback):
         avail = patterns.get(pattern)
         gate = unavailable.get(pattern, {})
         issues = list(gate.get("reasons", []))
+        if mark == "nested-rates" and reviewed.get(mark, {}).get("reuse", {}).get("use") != "visual":
+            issues.append("Review the nested rate example before reusing its bar arrangements.")
         if "configurations" in c and mark != "selection-scope":
             issues.append("Separate repeated configurations before tracing a method.")
         if row.get("uncertainty_kind") == "prediction":
@@ -674,7 +715,10 @@ def decide(task, candidates, blocked, use_feedback):
             records.append(assessment)
             if ok and avail is not None:
                 plan = recipe(c, mark, row)
-                if mark == "event-response":
+                if mark == "nested-rates":
+                    plan["precedent"] = row["precedent"]
+                    plan["binding"] = allocation["binding"] = row["binding"]
+                if mark in ("event-response", "nested-rates"):
                     plan["evidence"] = task["evidence"]
                 plan["review_checks"] = [f["lesson"] for f in feedback]
                 if lesson:
@@ -695,9 +739,10 @@ def decide(task, candidates, blocked, use_feedback):
                     if support:
                         plan["support"] = support
                     if allocation["table"]:
-                        description = ("eligible optimum, tied IDs and fixed member at each setting"
-                                       if mark == "selection-scope"
-                                       else "native ratio and named comparator at marked conditions")
+                        description = {
+                            "selection-scope": "eligible optimum, tied IDs and fixed member at each setting",
+                            "nested-rates": "four disjoint counts, margins and both percentages by population and method",
+                        }.get(mark, "native ratio and named comparator at marked conditions")
                         plan["table"] = f"{c['reading']['locator']} — {description}."
                     if variant:
                         plan["graphic"] = view["first"]

@@ -1,0 +1,15 @@
+{
+  "option": "nested-rates.partitioned",
+  "inputs": {
+    "brief": "f79ee11f7a3304eae02212f9cd3f9b662213380cbba8f75193326de62fac5029",
+    "data": "1fdc388b763e8009882baa77a538bbc4acf698323b8710a32c6e6cfd97229d9f"
+  },
+  "files": {
+    "caption.txt": "d8ee0e03473ab3deae8dba920d44d1111e492d820cc5edcb157881636852704d",
+    "figure.pdf": "6a66e8b005a540d03329d7b3b8f20280068f431842bc2a701feddea0b13225df",
+    "figure.png": "d07e153201bdabe1901ab40c8368ecfe39442847d0b8a1429cf3baf088ad6500",
+    "figure.svg": "0d955b34f8438e7756dedb17e47a0737f586a341cdbb6d6466cbcf4fcdcd4700",
+    "resolved.json": "8b447d9b2d65714822a90438f91f46eccd9455bc3652e8f1b421600f932580bf",
+    "table.csv": "d2fd32d859f0e4782bcf1f04e50e1c8588bfbe136397c76137f985dc79b383c3"
+  }
+}

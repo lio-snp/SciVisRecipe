@@ -1,0 +1,1 @@
+Synthetic readings from left to right (Lag, Low, Bias). Sample mean squared errors agree within a relative tolerance of 1e-6 (approximately 21.28 squared °C, n = 25). Compare the paths at identical times.

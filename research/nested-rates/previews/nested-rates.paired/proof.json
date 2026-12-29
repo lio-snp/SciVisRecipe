@@ -1,0 +1,15 @@
+{
+  "option": "nested-rates.paired",
+  "inputs": {
+    "brief": "f79ee11f7a3304eae02212f9cd3f9b662213380cbba8f75193326de62fac5029",
+    "data": "1fdc388b763e8009882baa77a538bbc4acf698323b8710a32c6e6cfd97229d9f"
+  },
+  "files": {
+    "caption.txt": "b4c96b8bb89820de8dfa914e60de7cef40a3b0a2c04212a5c12a87d92e249705",
+    "figure.pdf": "2ea13fcda0157893123c1610e8dd537dd2d4187bd5f7b7dc011965a9a52c56a4",
+    "figure.png": "cd6341cb2006cc74892b4b61fde209de43da43af555d7a415d3996c218b0c680",
+    "figure.svg": "8dbaaa3e0a7104dee73ad8fb3a7da90d56408e0f6d943422266284b4d4823ada",
+    "resolved.json": "96eed5767858b8c8a112a0b6f207fa0351a9d3e0d073cfdc27e91ff9671801d1",
+    "table.csv": "d2fd32d859f0e4782bcf1f04e50e1c8588bfbe136397c76137f985dc79b383c3"
+  }
+}

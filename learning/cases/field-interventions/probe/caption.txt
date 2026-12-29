@@ -1,0 +1,1 @@
+Synthetic scan. All rows share one intensity scale. The middle row interpolates the input at the specified source positions. The last row independently replaces columns 10 through 14 of the input with 0. Indexing starts at zero.

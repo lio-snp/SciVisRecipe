@@ -1,0 +1,84 @@
+{
+  "claim": "A vibration classifier can use peaks from different parts of one record to make a single inspection decision.",
+  "prior": "The largest response across the entire record is the only value that reaches the decision.",
+  "gap": "Which measurements account for the inspection signal after pooling each response?",
+  "position": "method",
+  "role": "explain_mechanism",
+  "relation": "transformation",
+  "audience": "specialist",
+  "purpose": "research",
+  "objects": [
+    "representation",
+    "equation"
+  ],
+  "inputs": [
+    "operation",
+    "ports",
+    "term_map",
+    "equation",
+    "values"
+  ],
+  "evidence": "synthetic",
+  "presentation": {
+    "entry": "One sequence of equally spaced vibration samples in arbitrary units.",
+    "tension": "The largest response across the entire record is the only value that reaches the decision.",
+    "basis": "Apply each kernel at every valid start with stride one and no reversal. Use the positive part of each sum and the maximum per kernel. Flag when the weighted sum exceeds the limit.",
+    "materials": [
+      "vector"
+    ],
+    "observables": [
+      "ordered_samples",
+      "valid_windows",
+      "per_filter_max",
+      "linear_threshold"
+    ],
+    "background": "plain",
+    "density": "sparse",
+    "ownership": [
+      "formula"
+    ],
+    "placement": "single",
+    "samples": {
+      "signal": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        1,
+        0,
+        0,
+        4,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "filters": [
+        {
+          "name": "Drop",
+          "kernel": [
+            1,
+            -1
+          ]
+        },
+        {
+          "name": "Pulse",
+          "kernel": [
+            -1,
+            2,
+            -1
+          ]
+        }
+      ],
+      "weights": [
+        0.6,
+        0.4
+      ],
+      "threshold": 4.0,
+      "pool": "per_filter"
+    }
+  }
+}

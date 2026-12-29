@@ -1,0 +1,10 @@
+facet,method,sample_id,total,qualified,inclusive,joint,inclusive_only,qualified_only,neither,inclusive_pct,joint_pct
+Optical,Fast,B17,200,155,182,137,45,18,0,91.0,68.5
+Optical,Dual,B17,200,155,161,152,9,3,36,80.5,76.0
+Optical,Strict,B17,200,155,132,131,1,24,44,66.0,65.5
+Thermal,Fast,B21,250,185,216,168,48,17,17,86.4,67.2
+Thermal,Dual,B21,250,185,188,168,20,17,45,75.2,67.2
+Thermal,Strict,B21,250,185,143,143,0,42,65,57.2,57.2
+Acoustic,Fast,B29,400,323,377,313,64,10,13,94.25,78.25
+Acoustic,Dual,B29,400,323,325,298,27,25,50,81.25,74.5
+Acoustic,Strict,B29,400,323,249,245,4,78,73,62.25,61.25

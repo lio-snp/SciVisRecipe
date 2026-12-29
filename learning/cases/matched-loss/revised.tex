@@ -1,0 +1,12 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=440bp,paperheight=255bp,hmargin=14bp,vmargin=8bp]{geometry}
+\usepackage{graphicx,subcaption}
+\captionsetup{font=small}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[!ht]
+\centering
+\subcaptionbox{Smoothed transition}{\includegraphics{options/one-1.pdf}}\hspace{7bp}\subcaptionbox{Delayed drop}{\includegraphics{options/one-2.pdf}}\hspace{7bp}\subcaptionbox{Elevated level}{\includegraphics{options/one-3.pdf}}
+\caption{Synthetic forecasts A, B and C against a single blue observation. The three mean squared errors agree to five decimal places. The second forecast follows the jump eight steps late. Colors distinguish the gradual forecast from the two sharp transitions.}
+\end{figure}
+\end{document}

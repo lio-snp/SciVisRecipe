@@ -1,0 +1,31 @@
+{
+  "id": "nested-rates",
+  "version": 1,
+  "scope": "Synthetic body comparison, locally reviewed at one column",
+  "pattern": "metric-profile",
+  "reading": "Compare the leader on a binary outcome and its intersection with an independently recorded qualification.",
+  "source": "../../scripts/nested_rates.py",
+  "brief": "brief.json",
+  "data": "data.csv",
+  "claim_evidence": "synthetic",
+  "observation": {
+    "url": "https://arxiv.org/pdf/2203.02155v1#page=13",
+    "locator": "Ouyang et al., Figure 6, page 13",
+    "viewed": "2026-12-29",
+    "structure": "Wider gray and narrower colored bars share a zero baseline in two prompt contexts.",
+    "rights": "Link only. No third-party artwork included."
+  },
+  "hold": "The same full population, audited count and unit apply across every protocol within a device.",
+  "vary": "Protocol and device. Each device may have its own denominator.",
+  "operation": "Compute 100 A / N and 100 J / N after checking all four cells using N, Q, A and J.",
+  "location": "Read the narrow bar inside the wider bar on each protocol row. Device labels and population sizes sit beside their rows.",
+  "compression": "Share one zero and one percentage scale. Keep the full cross-tabulation in table.csv and prose in caption.txt.",
+  "withhold": "Missing denominator, unmatched or incomplete populations, impossible counts, eligibility filters, conditional percentages or unsupported uncertainty.",
+  "variants": ["nested-rates.paired", "nested-rates.overlaid", "nested-rates.partitioned"],
+  "review": "README.md",
+  "decision": "decision.json",
+  "selection": "final/selection.json",
+  "resolved": "final/resolved.json",
+  "proof": "final/proof.json",
+  "owner_decision": null
+}

@@ -1,0 +1,1542 @@
+{
+  "task": {
+    "claim": "In a synthetic inspection trial, the protocol with the highest acceptance rate can trail another on defect-free output.",
+    "prior": "A protocol accepting more units should deliver more defect-free units.",
+    "gap": "Does the inspection protocol accepting the most units also accept the most defect-free units on each device?",
+    "position": "experiment",
+    "role": "compare_alternatives",
+    "relation": "contrast",
+    "objects": [
+      "metric"
+    ],
+    "audience": "general",
+    "purpose": "research",
+    "evidence": "synthetic",
+    "inputs": [
+      "matched_conditions",
+      "metric_values",
+      "metric_units",
+      "paired_ids",
+      "sample_ids",
+      "group_counts",
+      "denominators"
+    ],
+    "comparison": {
+      "duty": "main_results",
+      "question": "fixed",
+      "subfield": "manufacturing",
+      "structure": "One audit of every unit in each device batch, with three decisions per unit",
+      "variable": "category",
+      "axis": "Device",
+      "facets": "Protocol within device",
+      "metric": "Share of batch",
+      "unit": "%",
+      "direction": "higher",
+      "measure": "absolute",
+      "reference": {
+        "kind": "none",
+        "name": "No comparator"
+      },
+      "pairing": "All protocols examine the same recorded units and use the same independent audit within each device.",
+      "transform": "native",
+      "method": "Dual",
+      "methods": [
+        "Fast",
+        "Dual",
+        "Strict"
+      ],
+      "identity": {
+        "Fast": "#116386",
+        "Dual": "#B45514",
+        "Strict": "#5F508A"
+      },
+      "eligibility": "none",
+      "uncertainty": "none",
+      "precision": 1,
+      "missing": "Require the complete audited batch under every protocol.",
+      "outcomes": {
+        "inclusive": "Accepted",
+        "qualified": "Defect-free"
+      },
+      "populations": {
+        "Optical": {
+          "id": "B17",
+          "total": 200
+        },
+        "Thermal": {
+          "id": "B21",
+          "total": 250
+        },
+        "Acoustic": {
+          "id": "B29",
+          "total": 400
+        }
+      },
+      "must": [
+        "identity",
+        "absolute",
+        "magnitude"
+      ],
+      "reading": {
+        "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+        "primary": [
+          "inclusive_rate",
+          "joint_rate",
+          "absolute"
+        ],
+        "local": [
+          "identity",
+          "denominator"
+        ],
+        "table": [
+          "exact"
+        ],
+        "locator": "table.csv by device and protocol",
+        "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+        "verify": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available."
+      },
+      "style": {
+        "publication": "single"
+      }
+    }
+  },
+  "status": "planning only",
+  "action": "propose",
+  "candidates": [
+    {
+      "id": "metric-profile",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Compare the narrower joint bar with the wider inclusive bar behind it.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "plan": {
+        "duty": "main_results",
+        "question": "fixed",
+        "subfield": "manufacturing",
+        "structure": "One audit of every unit in each device batch, with three decisions per unit",
+        "variable": "category",
+        "axis": "Device",
+        "facets": "Protocol within device",
+        "metric": "Share of batch",
+        "unit": "%",
+        "direction": "higher",
+        "measure": "absolute",
+        "reference": {
+          "kind": "none",
+          "name": "No comparator"
+        },
+        "pairing": "All protocols examine the same recorded units and use the same independent audit within each device.",
+        "transform": "native",
+        "method": "Dual",
+        "methods": [
+          "Fast",
+          "Dual",
+          "Strict"
+        ],
+        "identity": {
+          "Fast": "#116386",
+          "Dual": "#B45514",
+          "Strict": "#5F508A"
+        },
+        "eligibility": "none",
+        "uncertainty": "none",
+        "precision": 1,
+        "missing": "Require the complete audited batch under every protocol.",
+        "outcomes": {
+          "inclusive": "Accepted",
+          "qualified": "Defect-free"
+        },
+        "populations": {
+          "Optical": {
+            "id": "B17",
+            "total": 200
+          },
+          "Thermal": {
+            "id": "B21",
+            "total": 250
+          },
+          "Acoustic": {
+            "id": "B29",
+            "total": 400
+          }
+        },
+        "must": [
+          "identity",
+          "absolute",
+          "magnitude"
+        ],
+        "reading": {
+          "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+          "primary": [
+            "inclusive_rate",
+            "joint_rate",
+            "absolute"
+          ],
+          "local": [
+            "identity",
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "locator": "table.csv by device and protocol",
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "verify": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available."
+        },
+        "style": {
+          "publication": "single"
+        },
+        "mark": "nested-rates",
+        "graphic": "Compare the narrower joint bar with the wider inclusive bar behind it.",
+        "x": "Share of batch (%)",
+        "y": "Protocol within device",
+        "support": "Both lengths start at zero. The narrower bar counts units satisfying both conditions.",
+        "annotations": [],
+        "table": "table.csv by device and protocol — four disjoint counts, margins and both percentages by population and method.",
+        "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+        "precedent": {
+          "url": "https://arxiv.org/pdf/2203.02155v1#page=13",
+          "locator": "Ouyang et al., Figure 6, PDF p. 13",
+          "inspection": "research/nested-rates/README.md",
+          "rights": "Link only. Artwork reuse rights unverified.",
+          "transfer": "Compare a narrower foreground for the joint event with an inclusive length behind it, both from zero.",
+          "limit": "Requires the same denominator and a verified subset. The source whiskers supply no uncertainty for another study."
+        },
+        "evidence": "synthetic",
+        "review_checks": [],
+        "option": "nested-rates.overlaid",
+        "variant": "overlaid",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "inclusive_rate",
+            "joint_rate",
+            "magnitude"
+          ],
+          "local": [
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Compare the narrower joint bar with the wider inclusive bar behind it.",
+          "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+          "compress": "One row per method. Keep both edges visible when the rates coincide."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "metric-profile",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Inspect the endpoints of two separate bars for each method.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "plan": {
+        "duty": "main_results",
+        "question": "fixed",
+        "subfield": "manufacturing",
+        "structure": "One audit of every unit in each device batch, with three decisions per unit",
+        "variable": "category",
+        "axis": "Device",
+        "facets": "Protocol within device",
+        "metric": "Share of batch",
+        "unit": "%",
+        "direction": "higher",
+        "measure": "absolute",
+        "reference": {
+          "kind": "none",
+          "name": "No comparator"
+        },
+        "pairing": "All protocols examine the same recorded units and use the same independent audit within each device.",
+        "transform": "native",
+        "method": "Dual",
+        "methods": [
+          "Fast",
+          "Dual",
+          "Strict"
+        ],
+        "identity": {
+          "Fast": "#116386",
+          "Dual": "#B45514",
+          "Strict": "#5F508A"
+        },
+        "eligibility": "none",
+        "uncertainty": "none",
+        "precision": 1,
+        "missing": "Require the complete audited batch under every protocol.",
+        "outcomes": {
+          "inclusive": "Accepted",
+          "qualified": "Defect-free"
+        },
+        "populations": {
+          "Optical": {
+            "id": "B17",
+            "total": 200
+          },
+          "Thermal": {
+            "id": "B21",
+            "total": 250
+          },
+          "Acoustic": {
+            "id": "B29",
+            "total": 400
+          }
+        },
+        "must": [
+          "identity",
+          "absolute",
+          "magnitude"
+        ],
+        "reading": {
+          "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+          "primary": [
+            "inclusive_rate",
+            "joint_rate",
+            "absolute"
+          ],
+          "local": [
+            "identity",
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "locator": "table.csv by device and protocol",
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "verify": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available."
+        },
+        "style": {
+          "publication": "single"
+        },
+        "mark": "nested-rates",
+        "graphic": "Inspect the endpoints of two separate bars for each method.",
+        "x": "Share of batch (%)",
+        "y": "Protocol within device",
+        "support": "The upper bar is the inclusive outcome. The lower bar requires both outcomes.",
+        "annotations": [],
+        "table": "table.csv by device and protocol — four disjoint counts, margins and both percentages by population and method.",
+        "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+        "precedent": {
+          "url": "https://arxiv.org/pdf/2203.02155v1#page=13",
+          "locator": "Ouyang et al., Figure 6, PDF p. 13",
+          "inspection": "research/nested-rates/README.md",
+          "rights": "Link only. Artwork reuse rights unverified.",
+          "transfer": "Compare a narrower foreground for the joint event with an inclusive length behind it, both from zero.",
+          "limit": "Requires the same denominator and a verified subset. The source whiskers supply no uncertainty for another study."
+        },
+        "evidence": "synthetic",
+        "review_checks": [],
+        "option": "nested-rates.paired",
+        "variant": "paired",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "inclusive_rate",
+            "joint_rate",
+            "magnitude"
+          ],
+          "local": [
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Inspect the endpoints of two separate bars for each method.",
+          "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+          "compress": "Share the percentage axis and keep each pair together."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    },
+    {
+      "id": "metric-profile",
+      "profile": "empirical",
+      "layout": "controlled_contrast",
+      "reading": {
+        "order": [
+          "shared input",
+          "changed assumption or path",
+          "paired outcome"
+        ],
+        "gate": "Align both views and hold all other encodings fixed. State what changed."
+      },
+      "focus": "Read the full length for the inclusive rate and the split for the joint rate.",
+      "perspective": "multivariate",
+      "fit": {
+        "relation": "contrast",
+        "role": "compare_alternatives",
+        "objects": [
+          "metric"
+        ],
+        "focal_inputs": [],
+        "supported_by": [
+          "matched_conditions",
+          "metric_units",
+          "metric_values"
+        ]
+      },
+      "score": {
+        "objects": 2,
+        "focal_inputs": 0,
+        "section": 1,
+        "audience": 1,
+        "feedback": 0
+      },
+      "feedback": [],
+      "components": [
+        {
+          "component": "contrast",
+          "job": "Isolate what differs between matched conditions.",
+          "binding": [
+            "metric"
+          ],
+          "source": "user-ref-02",
+          "preserve": "Lock common quantities and encodings. Name the changed condition and preserve all unmatched factors in the caption.",
+          "variants": [
+            "aligned rows",
+            "paired differences",
+            "overlay with a shared baseline"
+          ],
+          "output": "Matched comparison"
+        }
+      ],
+      "omit": [],
+      "avoid": "Avoid area comparisons across mixed units.",
+      "plan": {
+        "duty": "main_results",
+        "question": "fixed",
+        "subfield": "manufacturing",
+        "structure": "One audit of every unit in each device batch, with three decisions per unit",
+        "variable": "category",
+        "axis": "Device",
+        "facets": "Protocol within device",
+        "metric": "Share of batch",
+        "unit": "%",
+        "direction": "higher",
+        "measure": "absolute",
+        "reference": {
+          "kind": "none",
+          "name": "No comparator"
+        },
+        "pairing": "All protocols examine the same recorded units and use the same independent audit within each device.",
+        "transform": "native",
+        "method": "Dual",
+        "methods": [
+          "Fast",
+          "Dual",
+          "Strict"
+        ],
+        "identity": {
+          "Fast": "#116386",
+          "Dual": "#B45514",
+          "Strict": "#5F508A"
+        },
+        "eligibility": "none",
+        "uncertainty": "none",
+        "precision": 1,
+        "missing": "Require the complete audited batch under every protocol.",
+        "outcomes": {
+          "inclusive": "Accepted",
+          "qualified": "Defect-free"
+        },
+        "populations": {
+          "Optical": {
+            "id": "B17",
+            "total": 200
+          },
+          "Thermal": {
+            "id": "B21",
+            "total": 250
+          },
+          "Acoustic": {
+            "id": "B29",
+            "total": 400
+          }
+        },
+        "must": [
+          "identity",
+          "absolute",
+          "magnitude"
+        ],
+        "reading": {
+          "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+          "primary": [
+            "inclusive_rate",
+            "joint_rate",
+            "absolute"
+          ],
+          "local": [
+            "identity",
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "locator": "table.csv by device and protocol",
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "verify": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available."
+        },
+        "style": {
+          "publication": "single"
+        },
+        "mark": "nested-rates",
+        "graphic": "Read the full length for the inclusive rate and the split for the joint rate.",
+        "x": "Share of batch (%)",
+        "y": "Protocol within device",
+        "support": "The full length is the inclusive rate. The light segment contains only units failing the second condition.",
+        "annotations": [],
+        "table": "table.csv by device and protocol — four disjoint counts, margins and both percentages by population and method.",
+        "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+        "precedent": {
+          "url": "https://arxiv.org/pdf/2203.02155v1#page=13",
+          "locator": "Ouyang et al., Figure 6, PDF p. 13",
+          "inspection": "research/nested-rates/README.md",
+          "rights": "Link only. Artwork reuse rights unverified.",
+          "transfer": "Compare a narrower foreground for the joint event with an inclusive length behind it, both from zero.",
+          "limit": "Requires the same denominator and a verified subset. The source whiskers supply no uncertainty for another study."
+        },
+        "evidence": "synthetic",
+        "review_checks": [],
+        "option": "nested-rates.partitioned",
+        "variant": "partitioned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "inclusive_rate",
+            "joint_rate",
+            "magnitude"
+          ],
+          "local": [
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Read the full length for the inclusive rate and the split for the joint rate.",
+          "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+          "compress": "Join disjoint counts on one line without adding the joint outcome twice."
+        },
+        "renderer": "automatic"
+      },
+      "visual_guidance": {
+        "composition": "stylebook/compositions/metric-profile.svg",
+        "components": {
+          "contrast": "stylebook/micro/contrast.svg"
+        },
+        "related_micro": [
+          "contrast",
+          "baseline-difference"
+        ],
+        "proposed_recipes": [
+          "metric-reversal"
+        ],
+        "scope": "Inspect the marks and bindings. Verify all new inputs before borrowing any device."
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "id": "time-alignment",
+      "missing": [
+        "clock_alignment",
+        "ordered_states",
+        "shared_frame",
+        "time_index"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "gallery-pairs",
+      "missing": [
+        "samples",
+        "selection_rule"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "structural-contrast",
+      "missing": [
+        "operation",
+        "ports"
+      ],
+      "reasons": [
+        "no shared scientific object"
+      ]
+    },
+    {
+      "id": "ablation-ladder",
+      "missing": [
+        "ordered_states"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "evidence-forest",
+      "missing": [
+        "interval_method",
+        "replicate_count"
+      ],
+      "reasons": []
+    }
+  ],
+  "illustrations": [],
+  "evidence": "synthetic",
+  "comparison": {
+    "required": [
+      "absolute",
+      "denominator",
+      "exact",
+      "identity",
+      "inclusive_rate",
+      "joint_rate",
+      "magnitude"
+    ],
+    "question": "Does the inspection protocol accepting the most units also accept the most defect-free units on each device?",
+    "prior": null,
+    "action": "compare",
+    "selected": null,
+    "assessments": [
+      {
+        "mark": "interval-rows",
+        "pattern": "evidence-forest",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude",
+          "reference",
+          "spread"
+        ],
+        "lost": [
+          "denominator",
+          "exact",
+          "inclusive_rate",
+          "joint_rate"
+        ],
+        "missing": [
+          "interval_method",
+          "replicate_count"
+        ],
+        "issues": [
+          "No reported uncertainty"
+        ],
+        "veto": [],
+        "feedback": [],
+        "loss": "No trial trajectories or paired differences.",
+        "gain": "Separates spread from rank and preserves distance to the target.",
+        "legend_lookups": 0,
+        "calculation": "None",
+        "placement": "main",
+        "option": "interval-rows",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "magnitude",
+            "reference",
+            "spread"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "aligned-dots",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "identity",
+          "magnitude"
+        ],
+        "lost": [
+          "denominator",
+          "exact",
+          "inclusive_rate",
+          "joint_rate"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "No sweep or sampling distribution.",
+        "gain": "Compares positions without inventing order between categories.",
+        "legend_lookups": 1,
+        "calculation": "Subtract two positions if a gap is needed.",
+        "placement": "main",
+        "option": "aligned-dots",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "magnitude"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "snapshot",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "identity",
+          "magnitude",
+          "ratio",
+          "reference",
+          "sign"
+        ],
+        "lost": [
+          "absolute",
+          "denominator",
+          "exact",
+          "inclusive_rate",
+          "joint_rate"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "All other settings disappear. Nearby points can coincide.",
+        "gain": "Exposes a change of conclusion between two denominators at one setting.",
+        "legend_lookups": 0,
+        "calculation": "Read two axes with different denominators.",
+        "placement": "supplement",
+        "option": "snapshot",
+        "allocation": {
+          "main": [
+            "identity",
+            "magnitude",
+            "ratio",
+            "reference",
+            "sign"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "lookup",
+        "pattern": "metric-profile",
+        "eligible": false,
+        "direct": [
+          "absolute",
+          "eligibility",
+          "exact",
+          "identity",
+          "magnitude",
+          "reference"
+        ],
+        "lost": [
+          "denominator",
+          "exact",
+          "inclusive_rate",
+          "joint_rate"
+        ],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Trends require scanning and arithmetic.",
+        "gain": "Supports exact lookup without decoding marks.",
+        "legend_lookups": 0,
+        "calculation": "None",
+        "placement": "table",
+        "option": "lookup",
+        "allocation": {
+          "main": [
+            "absolute",
+            "eligibility",
+            "exact",
+            "identity",
+            "magnitude",
+            "reference"
+          ],
+          "local": [],
+          "table": [],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Locate the leader for all accepted units, then compare the same protocols when acceptance and the independent quality audit must both pass.",
+          "binding": "Match facet, condition, method, native unit and paired observations.",
+          "compress": "Use one explanation per distinct reading."
+        }
+      },
+      {
+        "mark": "nested-rates",
+        "pattern": "metric-profile",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "inclusive_rate",
+          "joint_rate",
+          "magnitude"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Within-population counts cannot establish paired changes for individual items.",
+        "gain": "Test whether the same method leads on the inclusive outcome and the jointly qualified outcome.",
+        "legend_lookups": 1,
+        "calculation": "Divide each count by the full audited population. Check both margins and all four cells.",
+        "placement": "main",
+        "option": "nested-rates.paired",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "inclusive_rate",
+            "joint_rate",
+            "magnitude"
+          ],
+          "local": [
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Inspect the endpoints of two separate bars for each method.",
+          "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+          "compress": "Share the percentage axis and keep each pair together."
+        }
+      },
+      {
+        "mark": "nested-rates",
+        "pattern": "metric-profile",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "inclusive_rate",
+          "joint_rate",
+          "magnitude"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Within-population counts cannot establish paired changes for individual items.",
+        "gain": "Test whether the same method leads on the inclusive outcome and the jointly qualified outcome.",
+        "legend_lookups": 1,
+        "calculation": "Divide each count by the full audited population. Check both margins and all four cells.",
+        "placement": "main",
+        "option": "nested-rates.overlaid",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "inclusive_rate",
+            "joint_rate",
+            "magnitude"
+          ],
+          "local": [
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Compare the narrower joint bar with the wider inclusive bar behind it.",
+          "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+          "compress": "One row per method. Keep both edges visible when the rates coincide."
+        }
+      },
+      {
+        "mark": "nested-rates",
+        "pattern": "metric-profile",
+        "eligible": true,
+        "direct": [
+          "absolute",
+          "identity",
+          "inclusive_rate",
+          "joint_rate",
+          "magnitude"
+        ],
+        "lost": [],
+        "missing": [],
+        "issues": [],
+        "veto": [],
+        "feedback": [],
+        "loss": "Within-population counts cannot establish paired changes for individual items.",
+        "gain": "Test whether the same method leads on the inclusive outcome and the jointly qualified outcome.",
+        "legend_lookups": 1,
+        "calculation": "Divide each count by the full audited population. Check both margins and all four cells.",
+        "placement": "main",
+        "option": "nested-rates.partitioned",
+        "allocation": {
+          "main": [
+            "absolute",
+            "identity",
+            "inclusive_rate",
+            "joint_rate",
+            "magnitude"
+          ],
+          "local": [
+            "denominator"
+          ],
+          "table": [
+            "exact"
+          ],
+          "caption": "Three inspection protocols were replayed on one audited batch per device. The audit checked every unit independently of the acceptance decision.",
+          "validate": "Match the batch and audit totals across protocols. Check the four counts per decision and preserve any ties. No sampling intervals are available.",
+          "first": "Read the full length for the inclusive rate and the split for the joint rate.",
+          "binding": "Hold population ID, size and qualification margin fixed across methods. Bind the joint count to both margins.",
+          "compress": "Join disjoint counts on one line without adding the joint outcome twice."
+        }
+      }
+    ],
+    "references": [
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-t1",
+        "locator": "Table 1, p. 7",
+        "section": "§5",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "exact"
+        ],
+        "structure": "method by dataset",
+        "variable": "nominal coverage fixed at 90%",
+        "metric": "coverage in percent, area or volume in domain units",
+        "identity": "five method columns within each dataset",
+        "uncertainty": "plus/minus values printed, statistic unspecified in this caption",
+        "observation": "Gray entries mark missed coverage. Size sits immediately below coverage.",
+        "interpretation": "One can qualify a method before comparing its size and check the exact printed values.",
+        "adaptation": "Keep the lookup table and pair each effect with the actual eligibility rule.",
+        "limits": "Empirical coverage is a different test from two lower bounds. Keep area and volume on their own scales.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "A bold final column stands out before the smaller uncertainty figures.",
+          "identity": "Dataset separators hold coverage and size together under each method heading. Gray type marks failed entries.",
+          "transfer": "Keep precise values and their conditions together at the named target. Tell readers which simulated settings correspond to the sweep.",
+          "caution": "The table covers additional datasets and includes a method absent from the sweep key. Check row and column correspondence. Faint gray can disappear in print."
+        },
+        "grouping": "dataset blocks by method with paired metric rows"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-t6",
+        "locator": "Table 6, p. 21 and Table 7, p. 22",
+        "section": "Appendix C.6",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "exact",
+          "eligibility"
+        ],
+        "structure": "method by dataset",
+        "variable": "90% target",
+        "metric": "coverage percent and reported area",
+        "identity": "particle alternatives first, then EllipsoidalCP and CopulaCPTS by domain",
+        "uncertainty": "plus/minus entries without a local definition",
+        "observation": "The appendix places new comparator families in separate tables.",
+        "interpretation": "These extend baseline coverage while preserving the main table size.",
+        "adaptation": "Name the comparator family and mark where its domain support changes.",
+        "limits": "Audit dimensionality before combining the size columns across tables.",
+        "evidence": "reported results",
+        "grouping": "extra baselines by dataset"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-t3",
+        "locator": "Table 3, p. 9",
+        "section": "§5.2",
+        "duty": "main_results",
+        "questions": [
+          "fixed",
+          "exact",
+          "uncertainty",
+          "eligibility"
+        ],
+        "structure": "method by dataset",
+        "variable": "nominal coverage 0.9",
+        "metric": "coverage fraction and interval width in each series’ units. Appendix B describes wind in m/s, electric transfer and solar irradiance.",
+        "identity": "method rows persist across wind, electric and solar column pairs",
+        "uncertainty": "parentheses give standard deviation across three independent trials",
+        "observation": "Each dataset header pairs a marginal coverage column with width. DeepAR and TFT occupy a separate row block.",
+        "interpretation": "Precise entries allow direct lookup of both metrics before considering a local episode.",
+        "adaptation": "Preserve the pair, the reported precision and the spread definition. Use separate width scales in a plot.",
+        "limits": "The published summaries cannot reconstruct paired runs or confidence intervals for differences. A rounded mean is not a lower bound.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "A stable sequence of paired columns lets the eye scan a method across three series.",
+          "identity": "The method name anchors each row. Series order differs from Fig. 4 and two extra methods appear below a rule.",
+          "transfer": "Carry series names across the table and local plots. Keep the reported standard deviations beside the corresponding means.",
+          "caution": "Matching by ordinal position would exchange the Electric and Solar series."
+        },
+        "grouping": "six methods by three real series at a fixed target"
+      },
+      {
+        "paper": "selectivenet",
+        "url": "https://proceedings.mlr.press/v97/geifman19a/geifman19a.pdf",
+        "matches": [
+          "duty",
+          "question"
+        ],
+        "scope": "question match",
+        "id": "selectivenet-t3",
+        "locator": "Table 3, PDF p. 6",
+        "section": "`7.1",
+        "duty": "main_results",
+        "questions": [
+          "exact",
+          "fixed"
+        ],
+        "structure": "reported operating points",
+        "variable": "coverage",
+        "metric": "selective risk (%)",
+        "identity": "SVHN, SelectiveNet, MC-dropout and SR",
+        "uncertainty": "printed plus/minus entries",
+        "observation": "At 0.95, the SR column reads 1.39 and SelectiveNet reads 1.40.",
+        "interpretation": "The two plotted populations cannot support a universal lead.",
+        "adaptation": "Name the omitted population and report the exception next to a focused sweep.",
+        "limits": "The authors call the methods indistinguishable here. Rounded means cannot establish significance.",
+        "evidence": "reported results",
+        "grouping": "one row per setting"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-t2",
+        "locator": "Table 2, p. 9 and Fig. 6, p. 16",
+        "section": "§5.2 and Appendix B.4",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "mechanism"
+        ],
+        "structure": "paired policies",
+        "variable": "re-estimated, fixed or joint prediction policy",
+        "metric": "coverage percent and area as labeled",
+        "identity": "named rows for three policies, illustrative paths separate",
+        "uncertainty": "point summaries in the table",
+        "observation": "A grayed row flags the fixed policy. The appendix contrasts changing and stable dependence.",
+        "interpretation": "A small area can accompany insufficient coverage. The paths explain a possible mechanism.",
+        "adaptation": "List outcomes by policy. Label hypothetical explanations as constructions.",
+        "limits": "These alternatives do not form an additive sequence.",
+        "evidence": "reported comparison and constructed illustration",
+        "grouping": "categorical policy comparison and separate illustrative paths"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-t3",
+        "locator": "Table 3, p. 19 and Table 4, p. 20",
+        "section": "Appendix C.4",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "ordered",
+          "exact"
+        ],
+        "structure": "horizon sweep",
+        "variable": "90% and 99% targets, then 1, 5 and 15 drone steps",
+        "metric": "coverage percent and reported size columns",
+        "identity": "backbones stay explicit in method names",
+        "uncertainty": "plus/minus entries, local definition absent",
+        "observation": "Expanded method rows repeat paired columns for each setting.",
+        "interpretation": "The appendix preserves detail omitted by main plots.",
+        "adaptation": "Attach a lookup table to an ordered comparison when multiple backbones need exact values.",
+        "limits": "Check units before reuse. Table 3 prints an impossible 691.5 coverage entry. Table 4 is drone, while Fig. 5 is particle.",
+        "evidence": "reported results",
+        "grouping": "backbone by target and method by horizon"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "copulacpts-f11",
+        "locator": "Table 5, p. 20 and Fig. 11, p. 21",
+        "section": "Appendix C.5",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "ordered",
+          "uncertainty"
+        ],
+        "structure": "paired policies",
+        "variable": "step within prediction horizon",
+        "metric": "table coverage and area, plot of per-step nominal probability",
+        "identity": "fixed and varying searches with a Bonferroni reference",
+        "uncertainty": "Fig. 11 shows standard deviation across three runs",
+        "observation": "A horizontal policy and a varying trace appear in each dataset panel. Summary outcomes stay in the table.",
+        "interpretation": "Similar aggregate outcomes can hide different allocations across steps.",
+        "adaptation": "Pair parameter diagnostics with outcomes only when the parameter explains the comparison.",
+        "limits": "The caption calls both curves blue. The legend distinguishes them. These are policy contrasts, not sequential increments.",
+        "evidence": "reported results",
+        "grouping": "two search policies with stepwise parameter traces"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-t1",
+        "locator": "Tables 1–2, p. 8",
+        "section": "§5.1",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "method by dataset",
+        "variable": "nonstationarity, heteroskedasticity, drift or changepoint",
+        "metric": "coverage fraction and width in simulated response units",
+        "identity": "adjusted and unadjusted SPCI occupy separate rows in Table 2",
+        "uncertainty": "Table 2 labels standard deviations over ten regenerated trials. Starred baseline comes from prior work.",
+        "observation": "Tables separate the EnbPI and NEX-CP comparisons. The second caption specifies different adjusted levels by regime.",
+        "interpretation": "The reader can distinguish protocol changes from method differences.",
+        "adaptation": "Show adjusted conditions and provenance beside values.",
+        "limits": "Imported baselines without matched trials cannot supply paired uncertainty. Do not infer the same repeat design for Table 1.",
+        "evidence": "reported results",
+        "grouping": "method by simulated regime"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-ta1",
+        "locator": "Table A.1, p. 18",
+        "section": "Appendix B.1",
+        "duty": "ablation",
+        "questions": [
+          "fixed",
+          "exact"
+        ],
+        "structure": "method by dataset",
+        "variable": "time information withheld",
+        "metric": "coverage fraction and simulated width",
+        "identity": "four methods with two also in Table 1",
+        "uncertainty": "parenthesized values, caption refers to Table 1 setup",
+        "observation": "Four method blocks report the setting without time information.",
+        "interpretation": "Reading the same method across tables tests dependence on a feature.",
+        "adaptation": "Identify the shared methods and explicitly state what was withheld.",
+        "limits": "No run-level pairing is printed. This cannot identify an additive contribution for each component.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The upper line groups methods while a second line repeats the coverage and width pair.",
+          "identity": "One pair per method describes a single setting. The caption identifies the change relative to Table 1.",
+          "transfer": "Retain an explicit setting label. Use the table to compare alternatives in parallel.",
+          "caution": "Reading across the methods as if they were successive states would invent a sequence and an attribution."
+        },
+        "grouping": "feature availability comparison against Table 1"
+      },
+      {
+        "paper": "spci",
+        "url": "https://proceedings.mlr.press/v202/xu23r/xu23r.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "spci-ta2",
+        "locator": "Table A.2, p. 19",
+        "section": "Appendix B.2",
+        "duty": "robustness",
+        "questions": [
+          "fixed",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "method by dataset",
+        "variable": "90% target",
+        "metric": "coverage fraction and width in closing-price units",
+        "identity": "SPCI and AdaptiveCI rows across equities",
+        "uncertainty": "standard deviations across three independent trials",
+        "observation": "Coverage and width repeat across the three stocks, including a pair below the target.",
+        "interpretation": "A supplement can expose unsupported comparisons alongside favorable ones.",
+        "adaptation": "Report both failures even when neither method qualifies.",
+        "limits": "Use the stated test for eligibility. The discussion calls one printed 0.89 valid without supplying a strict threshold rule.",
+        "evidence": "reported results",
+        "grouping": "three equities by two methods"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "question"
+        ],
+        "scope": "question match",
+        "id": "enbpi-t1",
+        "locator": "Table 1, p. 2",
+        "section": "§1",
+        "duty": "theory",
+        "questions": [
+          "fixed",
+          "mechanism"
+        ],
+        "structure": "assumption by guarantee",
+        "variable": "distributional setting",
+        "metric": "symbolic coverage level",
+        "identity": "each row names the assumption and citation",
+        "uncertainty": "exact or approximate symbolic statements",
+        "observation": "Two columns place theoretical and empirical forms beside exchangeability, shift and mixing assumptions.",
+        "interpretation": "The symbols expose where a guarantee is approximate.",
+        "adaptation": "Use an assumption table when conditions change the meaning of the claim.",
+        "limits": "The entries are statements of guarantees. They cannot serve as measured benchmark coverage.",
+        "evidence": "literature comparison",
+        "grouping": "assumptions by type of guarantee"
+      },
+      {
+        "paper": "copulacpts",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/8707924df5e207fa496f729f49069446-Paper-Conference.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "copulacpts-f3",
+        "locator": "Fig. 3, p. 8",
+        "section": "§5.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered",
+          "eligibility",
+          "uncertainty"
+        ],
+        "structure": "target sweep",
+        "variable": "nominal coverage from 0.50 to 0.95",
+        "metric": "empirical coverage as a fraction, area for particles and volume for drone",
+        "identity": "one legend spans both rows and all three columns",
+        "uncertainty": "shading spans two standard deviations on each side across three runs",
+        "observation": "Top panels place coverage against a diagonal. The row below tracks size on matching horizontal positions with separate scales.",
+        "interpretation": "Follow one method through both rows to tell when a small region undercovers.",
+        "adaptation": "Align the sampled targets. If reporting a ratio, name the reference and mark unsupported comparisons at the same x.",
+        "limits": "The original curves show levels. A ratio requires matched data. Repeat bands require compatible replication.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The rising curves above and the separation at high targets below survive page reduction. The red path recurs in all six panels.",
+          "identity": "One key below the grid names the color-coded paths. Small dots locate measured targets. The diagonal has its own dashed stroke.",
+          "transfer": "Keep the focal trajectory and strong alternatives continuous over observed settings. Read down a column at a shared target before comparing across settings.",
+          "caution": "Broad overlapping fills can draw more attention than the paths. The caption rules out some low-coverage results even though their size curves remain visible."
+        },
+        "grouping": "target sweep by method and simulation setting"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "enbpi-f1",
+        "locator": "Fig. 1, p. 8",
+        "section": "§5.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered",
+          "eligibility"
+        ],
+        "structure": "target sweep",
+        "variable": "five nominal levels from 0.75 through 0.95",
+        "metric": "coverage fraction and interval width in solar response units",
+        "identity": "one legend spans ARIMA and four EnbPI regressors across both feature sets",
+        "uncertainty": "§5.1 describes ten trials for randomized algorithms and one ARIMA fit. Shading statistic unspecified.",
+        "observation": "Coverage and width alternate across four panels. The visible target guide rises with the horizontal coordinate.",
+        "interpretation": "Readers can follow a short interval back to undercoverage under the same setting.",
+        "adaptation": "Align target ticks and preserve a method key across paired metrics.",
+        "limits": "The caption mentions 0.9 but the visible guide slopes. Verify the actual target at each x. Do not copy the conflicting description.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "Rising paths largely coincide in the coverage plots. Their separation is easier to see in the width plots.",
+          "identity": "One key spans the page. Method colors recur across the two pairs of panels. Dots locate the five target settings.",
+          "transfer": "Keep near-ties visible and unaltered. Carry the method key into the neighboring metric so the reader can test both properties.",
+          "caution": "Do not reuse a predictive model color for a different comparison group without an explicit new key."
+        },
+        "grouping": "target sweep by predictor and feature set"
+      },
+      {
+        "paper": "enbpi",
+        "url": "https://proceedings.mlr.press/v139/xu21h/xu21h.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "enbpi-f4",
+        "locator": "Fig. 4, p. 9",
+        "section": "§5.3",
+        "duty": "main_results",
+        "questions": [
+          "ordered"
+        ],
+        "structure": "training size sweep",
+        "variable": "training fraction from 0.3 to 0.7",
+        "metric": "precision, recall and F1 as fractions",
+        "identity": "nine named detectors share a key across three panels",
+        "uncertainty": "no trial spread displayed",
+        "observation": "Three small plots use a single method key above a common range of training fractions.",
+        "interpretation": "Side-by-side metrics reveal when good recall and poor precision lead to a different F1 ranking.",
+        "adaptation": "Use aligned sweeps when the same intervention changes multiple quantities. Directly label focal traces if a shared key becomes crowded.",
+        "limits": "All three quantities concern detection. They cannot be interpreted as interval coverage or size.",
+        "evidence": "reported results",
+        "visual": {
+          "revisited": "2026-12-13",
+          "focus": "The high blue path is easy to follow in the outer plots. The crowded lower paths are harder to identify.",
+          "identity": "A single nine-method key sits above three metrics. Points track the training fractions across panels.",
+          "transfer": "Check the same method at the same fraction across all metrics. Use sparse direct labels at ambiguous crossings.",
+          "caution": "A visually isolated method in one metric need not lead in another. Verify the overlapping alternatives before describing an advantage."
+        },
+        "grouping": "training fraction by detector on a common classification dataset"
+      },
+      {
+        "paper": "selectivenet",
+        "url": "https://proceedings.mlr.press/v97/geifman19a/geifman19a.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "selectivenet-f2",
+        "locator": "Fig. 2 (a,b), PDF p. 7",
+        "section": "`7.1, text on p. 6",
+        "duty": "main_results",
+        "questions": [
+          "ordered"
+        ],
+        "structure": "matched operating points",
+        "variable": "fraction accepted",
+        "metric": "percent misclassified among accepted inputs",
+        "identity": "SelectiveNet and SR within each dataset",
+        "uncertainty": "points and guides only, dispersion in Tables 2 and 4",
+        "observation": "Blue squares and red circles occupy seven and five settings in separate panels. The final symbols coincide. TeX names each dataset below.",
+        "interpretation": "Compare vertically at one setting and trace each method through convergence. Each dataset spends the full height on its own scale.",
+        "adaptation": "Place a mark at every tested setting. Keep method identities when the order changes. Check ties against the table.",
+        "limits": "Local scales do not support visual comparison of slopes across panels. The paper also reports SVHN and MC-dropout. Neither appears in this figure.",
+        "evidence": "reported results",
+        "grouping": "two local scales and repeated keys"
+      },
+      {
+        "paper": "smoothadv",
+        "url": "https://proceedings.neurips.cc/paper/2019/file/3a24b25a7b092a252166a1641ae953e7-Paper.pdf",
+        "matches": [
+          "duty"
+        ],
+        "scope": "duty only",
+        "id": "smoothadv-f2",
+        "locator": "Fig. 2, PDF p. 7, read with Fig. 1 caption on p. 6",
+        "section": "4.1",
+        "duty": "main_results",
+        "questions": [
+          "ordered"
+        ],
+        "structure": "nested choices",
+        "variable": "Euclidean radius",
+        "metric": "certified correct as a fraction of the full test sample",
+        "identity": "Family colors on the left. Scale colors and family stroke patterns on the right.",
+        "uncertainty": "Approximate certificates, no uncertainty intervals on the plotted fractions.",
+        "observation": "A blue and a red curve precede two panels of six traces with paired solid and dashed strokes. The blue dashes start higher on the right. The left axis ends at 3.5 and the others at 4.",
+        "interpretation": "Narrowing the choice set exposes a reversal hidden by taking maxima. The caption supplies the rules.",
+        "adaptation": "Hold cohorts and axes fixed. Compare pointwise best eligible values to the named configuration and retain a lookup of winners.",
+        "limits": "A curve selected after evaluation describes a family. Its points can use different runs. Zero certified correct is an observed value. An empty eligible set in another study needs a gap instead.",
+        "evidence": "reported results",
+        "grouping": "overall optimum, conditional optimum, fixed configuration"
+      }
+    ],
+    "rationale": "Compare the named proposals at placement size. Supply an explicit reviewed decision."
+  },
+  "reason": "Compare the named proposals at placement size. Supply an explicit reviewed decision.",
+  "hierarchy": {
+    "focal": "Does the inspection protocol accepting the most units also accept the most defect-free units on each device?",
+    "compress": [],
+    "context": "A protocol accepting more units should deliver more defect-free units."
+  }
+}

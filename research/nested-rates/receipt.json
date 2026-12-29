@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-29",
+  "baseline": "e5be75543dafd0e371e7c0c72f89712aeabe34f6",
+  "scope": "Local exposed implementation exercise with synthetic counts. No owner acceptance or efficacy estimate.",
+  "runtime": {
+    "python": "3.11.5",
+    "matplotlib": "3.9.2",
+    "ghostscript": "10.04.0",
+    "librsvg": "2.62.1"
+  },
+  "variables": {
+    "$base": "fresh git archive of the baseline commit",
+    "$out": "fresh scratch directory"
+  },
+  "commands": [
+    {
+      "command": "python3 \"$base/scripts/find.py\" --task research/nested-rates/brief.json --json > \"$out/before.json\"",
+      "exit": 0,
+      "action": "defer",
+      "comparison": "expand",
+      "options": [],
+      "identical_to": "before.json",
+      "sha256": "8a2a732233fea108c72588a536403b0ea428fc7d82e433a5b11a7c76005dae45"
+    },
+    {
+      "command": "python3 \"$base/scripts/find.py\" --task research/nested-rates/missing-denominators.json --json > \"$out/negative-before.json\"",
+      "exit": 0,
+      "action": "defer",
+      "comparison": "expand",
+      "options": [],
+      "identical_to": "negative-before.json",
+      "sha256": "3d98d70c8f03abd5c121a6e3380c46412b020fe620539f0a0af8710550029700"
+    },
+    {
+      "command": "python3 scripts/find.py --task research/nested-rates/brief.json --json > \"$out/after.json\"",
+      "exit": 0,
+      "action": "propose",
+      "comparison": "compare",
+      "options": [
+        "nested-rates.overlaid",
+        "nested-rates.paired",
+        "nested-rates.partitioned"
+      ],
+      "identical_to": "after.json",
+      "sha256": "bb3d3dd797198307d0ff03f0fefa297a482e31f6c2b441e6b16b41374d02cb8e"
+    },
+    {
+      "command": "python3 scripts/find.py --task research/nested-rates/missing-denominators.json --json > \"$out/negative-after.json\"",
+      "exit": 0,
+      "action": "defer",
+      "comparison": "expand",
+      "options": [],
+      "identical_to": "negative-after.json",
+      "sha256": "ea22d9c9fdf69812a6c2c7c7fef2a69c9c4a3dd7ced7d8d2df5be82ff4b57e69"
+    },
+    {
+      "command": "python3 scripts/body.py research/nested-rates/brief.json research/nested-rates/data.csv --preview-all --out \"$out/previews\"",
+      "exit": 0,
+      "identical_to": "previews",
+      "identical_file_count": 24,
+      "stdout": [
+        "metric-profile nested-rates.overlaid $out/previews/nested-rates.overlaid",
+        "metric-profile nested-rates.paired $out/previews/nested-rates.paired",
+        "metric-profile nested-rates.partitioned $out/previews/nested-rates.partitioned"
+      ]
+    },
+    {
+      "command": "python3 scripts/body.py research/nested-rates/brief.json research/nested-rates/data.csv --decision research/nested-rates/decision.json --out \"$out/final\"",
+      "exit": 0,
+      "identical_to": "final",
+      "identical_file_count": 9,
+      "stdout": [
+        "metric-profile nested-rates.overlaid $out/final"
+      ]
+    },
+    {
+      "command": "python3 scripts/body.py research/nested-rates/missing-denominators.json research/nested-rates/data.csv --preview-all --out \"$out/blocked\"",
+      "exit": 1,
+      "error": "ValueError: Do not draw: defer — No eligible primary. Find more evidence or register a different composition.",
+      "destination_created": false
+    },
+    {
+      "command": "python3 scripts/find.py --query 'Does the inspection protocol accepting the most units also accept the most defect-free units on each device?' --inspect nested-rates --json",
+      "exit": 0,
+      "review": "visual",
+      "image": "learning/cases/nested-rates/probe/figure.png",
+      "identical_to": "final/figure.png"
+    }
+  ],
+  "inputs": {
+    "brief.json": "f79ee11f7a3304eae02212f9cd3f9b662213380cbba8f75193326de62fac5029",
+    "missing-denominators.json": "e980fff804f1006a2b401149814f5c1788b2ec34fdbdf40e4adaa3db9ed4a306",
+    "data.csv": "1fdc388b763e8009882baa77a538bbc4acf698323b8710a32c6e6cfd97229d9f",
+    "decision.json": "c37d1907a537929efed329d45d7a992d140a6a0f867ada0120c6c38257cd98e5"
+  },
+  "sources": {
+    "scripts/nested_rates.py": "17e5d3d74393bd43f48620712aceefa468a1c174bf3bc469586f6d7020743b8b",
+    "scripts/body.py": "a625e6f2189ad847a415daff6506cafa2ea356c7ec3fc3e5e30d53926d6e01c1",
+    "scripts/comparison.py": "baf260c3ebaa63d28e659c697a5e1aa5649e045f0e9ecb5206e5ba1afd09404c",
+    "knowledge/comparisons.json": "bac0e1eb8455ed529236a35fe6e10ed355c1b835829714300a4bfc8663dce248",
+    "tests/test_nested_rates.py": "10568deb07d54132409118fb05f61a36de024d4a223e88c68521cebde930cf95"
+  },
+  "proofs": {
+    "final/proof.json": "3d9f50ae15aa1b881983390362083ef77e28645b281883021dd724f69d5dc50a",
+    "previews/nested-rates.overlaid/proof.json": "3d9f50ae15aa1b881983390362083ef77e28645b281883021dd724f69d5dc50a",
+    "previews/nested-rates.paired/proof.json": "8a5d49bd88dee2c8d777100ec37f56c75432e8c38dc6c96d569fa50bfe2c461a",
+    "previews/nested-rates.partitioned/proof.json": "402d3b190632804d483bab4008c787655d9df79d0cb5fbc45907bbf22fd827f9"
+  },
+  "reviewed": {
+    "version": "nested-rates@1",
+    "first_overlaid_png": "d310b1ed6884ff197aff7c792d4c419a0c14bcd535da9d66607e61bee9b4e2bf",
+    "final_png": "2ff216825eeb483e3d741decf7581e897fb6f63ba1f00ead955b1dacc78c3d25",
+    "placement_pt": [
+      252,
+      182
+    ],
+    "png_px": [
+      1050,
+      758
+    ],
+    "inspections": [
+      "PNG at 300 dpi",
+      "PDF via Ghostscript at 144 dpi in color and 96 dpi in grayscale",
+      "SVG via librsvg at 336 px"
+    ],
+    "author_exposure": "Renderer author had seen the reference, data and expected reading."
+  }
+}

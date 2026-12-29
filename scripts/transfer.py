@@ -532,6 +532,8 @@ def render(task, out):
     views = proposal.get("views", [])
     artists = {"two-origins": (registered.signatures, 126), "inverse-address": (registered.registration, 108),
                "registered-fields": (registered.pressure, 106),
+               "matched-loss": (registered.matched_paths, 119), "peak-route": (registered.peak_route, 150),
+               "field-interventions": (registered.interventions, 148),
                "fixed-references": (registered.reference_matches, 102),
                "site-offsets": (offsets, 96), "pooled-support": (pools, 106),
                "bearing-gap": (sectors, 126), "tile-support": (tiles, 110),
