@@ -1,5 +1,68 @@
 # SciVisRecipe
 
+**A visual memory for AI agents that draw scientific figures.**
+
+[Visual Memory Atlas](docs/visual-memory.md) · [Agent instructions](SKILL.md) · [Learning journal](learning/README.md) · [Quick start](#try-it-on-two-questions)
+
+[![An orange point follows a mountain as it separates into a surface, contours and samples.](docs/landscape.gif)](docs/visual-memory.md)
+
+*Follow the orange point. The view changes three times. The location stays the same.* [Still image](docs/layers.png)
+
+A researcher asks, “Which input caused this output?” An agent might find a dozen architecture diagrams. SciVisRecipe helps it decide **what to borrow**. If the operation preserves position, the reader should be able to follow one position through the whole calculation. If it mixes positions, that same layout could mislead.
+
+Each recipe pairs an editable drawing with a question, its evidence, the visual choice that mattered and a case where the choice breaks down. The agent can revisit those decisions and the author's feedback on its next task.
+
+## What did the agent learn?
+
+In this synthetic example, the same gain multiplies four inputs. Find the **7.5** in the second output and trace it back to the product that produced it.
+
+| Products in a row | Products at their input positions |
+| --- | --- |
+| ![The four products appear in reading order.](learning/cases/reading-contrasts/spatial/control.png) | ![Each product occupies the same position as its input and output.](learning/cases/reading-contrasts/spatial/contrast.png) |
+
+Both drawings contain the same arithmetic. On the right, you can stay at the lower left to follow **R**. This was the only one of [eight trial problems](learning/runs/2026-12-29-05.md) to pass the full composition check in that study. The other seven help define when to leave a precedent alone.
+
+[Inspect the matched pair](learning/cases/reading-contrasts/README.md#carry-an-address-through-the-operation) · [Edit the renderer](learning/cases/reading-contrasts/spatial/contrast.py) · [Read the inputs](learning/cases/reading-contrasts/spatial/data.json)
+
+## Visual Memory Atlas
+
+| Figure role | Question | Lesson |
+| --- | --- | --- |
+| [Motivation](docs/visual-memory.md#motivation) | Why does moving eight pixels sometimes change almost everything? | Link a photograph to a cost surface through the same two displacements. |
+| [Architecture](docs/visual-memory.md#architecture) | Can a wide receptive field skip the nearest input? | Draw the paths that reach the output. |
+| [Results](docs/visual-memory.md#results) | Which estimates meet the target? | Give every method the same reference line and show dispersion separately. |
+
+[See all three drawings](docs/visual-memory.md) · [Browse the paper references](docs/atlas.md) · [Check reuse limits](docs/reuse.md)
+
+## Try it on two questions
+
+Clone the full history for learning and replay. The following commands use only Python 3.11 and the standard library.
+
+```sh
+git clone https://github.com/lio-snp/SciVisRecipe.git
+cd SciVisRecipe
+python3 scripts/find.py --task scenes/rim/brief.json
+python3 scripts/find.py --task evals/tasks/sensor-lag.json
+```
+
+The first brief returns `PROPOSE`. It supplies a photograph, a patch and two measured shifts. The second returns `DEFER`. A claim about time lag needs a shared clock and ordered readings. **Knowing when to ask for evidence is part of choosing a figure.**
+
+To draw with an agent, start with [SKILL.md](SKILL.md). Give it a shareable claim, the available measurements and the intended paper width. The agent interprets the question, inspects sources, proposes alternatives and reviews the rendered figure. The command line tools check the supplied evidence and reproduce supported drawings. [Rendering setup and tests](#reproduce-and-inspect)
+
+## How learning works
+
+1. **Draw independently.** A designer works from the scientific brief. A second designer gets the same brief and access to screened prior cases. Both finish before seeing the target paper's figure.
+2. **Read the source.** Open the original figure in context. Reconstruct its logic with shareable data and separate the artwork from the paper's caption.
+3. **Test the idea.** Carry one choice into a new question. Remove that choice while holding the evidence fixed, then compare the drawings at paper size. Record failures and author corrections alongside successful transfers.
+
+The memory lives in versioned files. Each new research task can change what an agent retrieves and how it draws without training model weights. [Study protocol](learning/three-stages.md) · [First-drawing defaults](docs/first-draw.md) · [How feedback changes reuse](docs/reuse.md)
+
+`main` is the reviewed snapshot. New studies accumulate on [`learning/visual-taste`](https://github.com/lio-snp/SciVisRecipe/tree/learning/visual-taste). [Replay an archived study](docs/visual-memory.md#replay-an-archived-study) with its recorded inputs. Cloning the library does not schedule any tasks.
+
+<details>
+<summary><b>Design guides, worked examples and the offline Stylebook</b></summary>
+
+
 See [which earlier decisions still apply](docs/reuse.md). The [current examples](stylebook/index.html#current) show how to keep a scientific comparison while replacing a dated treatment.
 
 Use [the skill](SKILL.md) to find a relationship missing from a paper, choose how a reader can verify it and produce an editable figure. A section supplies a question. The available objects and evidence determine what can be shown.
@@ -101,6 +164,8 @@ The seven [original seeds](knowledge/recipes.json) remain available. These synth
 | [Trace a contraction through an operator](examples/spectral-filter/recipe.json) | [Python](examples/spectral-filter/draw.py) | [PNG](examples/spectral-filter/figure.png) · [PDF](examples/spectral-filter/figure.pdf) · [SVG](examples/spectral-filter/figure.svg) · [Review](examples/spectral-filter/review.md) |
 | [Recover a patch after dispatch](examples/patch-router/recipe.json) | [Python](examples/patch-router/draw.py) | [PNG](examples/patch-router/figure.png) · [PDF](examples/patch-router/figure.pdf) · [SVG](examples/patch-router/figure.svg) · [Review](examples/patch-router/review.md) |
 
+</details>
+
 ## Reproduce and inspect
 
 Retrieval and structural validation use the standard library. Rendering and the full test suite use NumPy and Matplotlib. The reviewed environment used Python 3.11.5, NumPy 1.26.1 and Matplotlib 3.9.2. No network, external artwork or TeX installation is required.
@@ -126,3 +191,7 @@ python3 scripts/render.py all --style editorial --out "$proofs/editorial"
 Replace `all` with an example ID for a single bundle. Omitting `--out` writes to the ignored proofs directory. Use explicit `--style legacy` for archived exports. SVG text uses outlines and PDF embeds font subsets. Edit labels and equations in the source. Follow [the proof procedure](docs/review.md) before recording a review.
 
 The fourteen audit observations are inherited. The [new atlas crosswalk](docs/atlas.md) distinguishes observed publication figures from tentative or unavailable matches. Reference artwork stays outside the repository. The [one licensed sample](scenes/rim/reference.md) is a CC0 photograph. [Open work](ROADMAP.md) includes independent transfer, preference and placement checks.
+
+## License and attribution
+
+Project-authored code is available under the [MIT License](LICENSE). Published figures, data and other third-party materials retain their own terms. The [coffee photograph](scenes/rim/reference.md) is by Rachel Michetti, courtesy of Pikolo Espresso Bar, and was dedicated to the public domain under CC0. Cite the original papers when using their results.

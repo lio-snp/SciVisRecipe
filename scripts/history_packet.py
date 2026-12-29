@@ -23,6 +23,13 @@ def git(*args):
 
 
 def commit(revision: str) -> str:
+    # Archived trials keep the exact revision strings recorded at design time.
+    # Public commits have the same trees with privacy-safe authorship.
+    if re.fullmatch(r"[0-9a-fA-F]{7,40}", revision):
+        aliases = json.loads((ROOT / "learning" / "revisions.json").read_text())
+        matches = [new for old, new in aliases.items() if old.startswith(revision.lower())]
+        if len(matches) == 1:
+            revision = matches[0]
     return git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
 
 

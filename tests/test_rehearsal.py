@@ -12,6 +12,13 @@ from scripts import rehearse
 
 
 class RehearsalTest(unittest.TestCase):
+    def test_archived_baseline_resolves_to_the_public_commit(self):
+        baseline = "6d367fbc391ea94494c03ccba382ef1f943d3e5b"
+        current = "57384ddf109de9d9fb980e0d24fdf499ad8d109b"
+        for rev in (baseline, baseline[:7], current):
+            self.assertEqual(rehearse.commit(rev), current)
+        self.assertEqual(len(rehearse.commit("HEAD")), 40)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
