@@ -87,7 +87,7 @@ class TransferTest(unittest.TestCase):
                 Image.new("RGB", (80, 60), (10 + i * 50, 20, 30)).save(folder / "options" / (name + ".png"))
                 proofs[name] = dict(points=[40, 30], size=[80, 60])
             rehearse.save(self.root / (arm + ".frozen.json"), dict(selected="one", candidates=proofs))
-        rehearse.save(self.folder / "plan.json", dict(challenge="three"))
+        rehearse.save(self.folder / "plan.json", dict(challenge="two"))
         omission = self.folder / "omission"
         omission.mkdir()
         (omission / "draw.py").write_text("# omission")
@@ -98,8 +98,8 @@ class TransferTest(unittest.TestCase):
             key = json.loads((self.root / "final.blind.json").read_text())["key"]
             code = next(k for k, arm in key.items() if arm == "B")
             with Image.open(self.root / "final.reader" / (code + ".png")) as image:
-                self.assertEqual(image.getpixel((10, 5)), (110, 20, 30))
-            Image.new("RGB", (80, 60), (110, 20, 30)).save(omission / "without.png")
+                self.assertEqual(image.getpixel((10, 5)), (60, 20, 30))
+            Image.new("RGB", (80, 60), (60, 20, 30)).save(omission / "without.png")
             with self.assertRaisesRegex(ValueError, "No visible change"):
                 rehearse.effects(self.root)
             Image.new("RGB", (80, 60), (90, 20, 30)).save(omission / "without.png")

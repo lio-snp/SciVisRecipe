@@ -352,6 +352,12 @@
       "transfer": "When the question asks who becomes eligible, compare both states per item, including equality. For unordered items, try an entry point by transition. Keep each raw pair and its signed change in reach. Compare against an order by magnitude with the same precision.",
       "avoid": "A time series, dose response or spatial path loses meaning if sorted by outcome. Never treat an unobserved or ineligible item as a zero. If the only task is to rank changes, outcomes should stay secondary.",
       "fingerprint": "5e027888997cbba7ae5380b0b69920d983d6de7fb7d54845f2dc4ca4cb64ea4f"
+    },
+    "peak-width": {
+      "use": "visual",
+      "transfer": "Place comparable responses on a common axis. Align each marked window center with its response, label its start and follow the short guide to the actual peak. Keep both duration and height visible. Fix the readout weights while changing the pooling operation.",
+      "avoid": "Unequal scales or severe overlap can require separate views. The discrete readout is not a continuous area. A visible correspondence does not establish a learned kernel or causal effect.",
+      "fingerprint": "b617c1dc3ecc2222aa490193de31fe99c8b20d93d42bb745f03fe2cd830d1f6a"
     }
   }
 }

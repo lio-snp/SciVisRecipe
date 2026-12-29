@@ -1,5 +1,7 @@
 # What should a figure let a reader check?
 
+[What did the borrowing add?](runs/2026-12-29-04.md) Compare eight new problems with an actual pre-search drawing and one operation removed. [Run the trial](three-stages.md#measure-what-the-designer-learned) or [inspect the five examples and controls](cases/reading-contrasts/README.md#test-the-operation-separately). A borrowed figure can beat an independent one even when removing the borrowed line helps.
+
 [Revisit the three cases in which the first reader preferred the unaided figure](runs/2026-12-29-03.md). Five fresh comparisons expose a hidden tie, a lost path and a choice that survived every challenge without borrowing. [Render the three source-informed examples](cases/reading-contrasts/README.md) or [compare two anonymous finalists](three-stages.md#compare-the-two-actual-finalists).
 
 Compare [four first drafts and their alternatives](runs/2026-12-29-02.md) with [twelve readings of the source pages](runs/2026-12-29-reading.md). Try [different errors at equal loss](cases/matched-loss/README.md), [one winner per filter](cases/peak-route/README.md), [two nested rates](cases/nested-rates/README.md) or [independent changes to one field](cases/field-interventions/README.md). The [quality inspection](../research/nested-rates/README.md) shows where the joint leader changes and where only a table can show the margin.

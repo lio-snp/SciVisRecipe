@@ -2,11 +2,13 @@
   "reading_checks": {
     "construction": "For a learning test freeze the actual initial rendering before any history. Verify quantifiers over all rows or times. Decompose each precedent into a useful operation and a separable cost. Try one matched operation and one recombination that preserves the strongest initial reading. Keep annotation precision comparable. Predict a specific benefit and test it by removing that operation alone. A retained first idea earns no borrowing credit.",
     "scope": "Do the requested answers concern one pair or the entire set? Write the complete decision before optimizing a hard local reading. If order is evidence, name the adjacency that must survive. If order is free, spend it on the decision the reader must make.",
+    "recombination": "Define one mapping using the whole precedent and another using the smallest useful part. Try the latter on the best existing geometry. Hold the main comparison together. A local label that helps a lookup can still lose the overview.",
     "counterread": "If assigned variants look equivalent to the designer, let a fresh reader answer the original question on shuffled full-size proofs before the final decision. Compare their answers with the data. Preserve dissent and the provisional choice. Never treat a self-report, a cleaner layout or a majority vote as proof.",
-    "examples": "learning/runs/2026-12-29-03.md",
+    "examples": "learning/runs/2026-12-29-04.md",
     "before_inspection": "Before reading examples, record one observable distinction that answers the question, the answer from the data, and a plausible wrong reading. Pick a relevant test or define your own. Keep the same test across all options.",
     "tests": {
       "decision": "Which items switch sides, remain eligible or stay out? Check equality and the most improved failure. For an ordered run, can one recover both boundaries and every break?",
+      "binding": "Can the reader trace each decisive input window to its own response and compare the competing shapes without leaving the scale? With comparable units, test shared axes and short guides to the actual peaks before splitting by channel. Separate only when overlap, unlike units or identity requires it. A mean line cannot repair a detached input.",
       "shape": "Which two cases share a summary but differ in form? At final size compare their actual shape and orientation. Keep the evidence of equality accessible. A more precise timestamp or coordinate cannot compensate for a flattened or missing distinction.",
       "change": "Which pair has the smallest meaningful change, sign reversal or tie? Can you see its direction and identify the two conditions at print width? Test the closest pair against a true tie. Keep a common unit and disclose any change of support or scale. Global rank is a separate read.",
       "direction": "What is followed and from which end? Track a visible landmark forward across more than one position for motion. Trace an output back to its input for a sampling query. Neither direction proves the other. Mark lost support instead of inventing correspondence.",
@@ -831,6 +833,16 @@
       "control": "Keep each outcome and both readings. Replace outcome groups with a global order by change. Can the reader still enumerate the switches and find the largest unsuccessful gain?",
       "breaks": "A time series, dose response or spatial path loses meaning if sorted by outcome. Never treat an unobserved or ineligible item as a zero. If the only task is to rank changes, outcomes should stay secondary.",
       "image": "learning/cases/reading-contrasts/transition/contrast.png"
+    },
+    "peak-width": {
+      "refs": [],
+      "reading": "Can a taller response lose after pooling, and which windows on the same input explain the competing shapes?",
+      "example": "Synthetic vibration. The first response peaks at 2.8 on samples 4–6 but contributes 10/22 on average. The other peaks at 1.7 on samples 14–16 and contributes 13/22. The same bias and signed weights give opposite decisions.",
+      "operation": "Place comparable responses on a common axis. Align each marked window center with its response, label its start and follow the short guide to the actual peak. Keep both duration and height visible. Fix the readout weights while changing the pooling operation.",
+      "compose": "When splitting the channels for visibility, carry the correspondence all the way to the second peak. Test whether width can still be compared. Mean references can explain the calculation without repairing a missing geometric link.",
+      "control": "Keep both profiles, highlighted triples and score calculations fixed. Remove only the two sets of guides. Distinguish a window start from its center. This isolates the guides, not the choice of shared axes.",
+      "breaks": "Unequal scales or severe overlap can require separate views. The discrete readout is not a continuous area. A visible correspondence does not establish a learned kernel or causal effect.",
+      "image": "learning/cases/reading-contrasts/activation/contrast.png"
     }
   }
 }

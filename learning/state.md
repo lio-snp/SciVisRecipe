@@ -2,6 +2,12 @@
 
 ## Resume here
 
+- **29 December · three further rounds.** [Eight transfer tests and two new losses](runs/2026-12-29-04.md). Stay at 34 regular cases. Checkpoint 35 is pending. Retain all previous exclusions and regular priorities. There are 40 visual and 18 logic records. These exercises add no formal cases or author approvals.
+- When testing learning, use the [transfer sequence](three-stages.md#measure-what-the-designer-learned). Preserve the strong initial drawing before any index. Check the whole decision before improving one lookup. Test a precommitted borrowing directly against A and separately against its own initial and matched removal. Never call a fallback a learned gain. Compare common-axis peak width before separating responses. If point and bracket already expose the only missed time, test whether a line helps.
+- Withhold the satellite, speech, acoustic, event retrieval, camera, vibration, packet eligibility and shift sequences plus variants and readers' answers as future blind targets. The new comparisons are eligible as priors on different problems. The activation guide control awaits independent transfer.
+
+### Earlier diagnostic work on 29 December
+
 - **29 December · five diagnostic transfers.** [What went wrong in three history-assisted choices](runs/2026-12-29-03.md) · [Source-informed examples](cases/reading-contrasts/README.md). Stay at 34 regular cases. Checkpoint 35 is pending. Keep the earlier regular priorities below.
 - Identify the smallest consequential contrast before search. Compare entire placed drafts before crops. Preserve the independently drawn A through the final read even if a second reader agrees with the provisional pick within B. Record rejection of every precedent when appropriate.
 - Retain prior exclusions. Add Same Stats, Different Graphs, the shape and texture bias study, Particle Video Revisited, their related versions, these synthetic calibration, recognition, particle tracking, resonator and drifter problems, all candidate variants and the three replays. The new source observations and later limits on transfer are available for inspection. No new owner approvals.
