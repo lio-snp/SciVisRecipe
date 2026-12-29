@@ -1,6 +1,8 @@
 # What should a figure let a reader check?
 
-[What did the borrowing add?](runs/2026-12-29-04.md) Compare eight new problems with an actual pre-search drawing and one operation removed. [Run the trial](three-stages.md#measure-what-the-designer-learned) or [inspect the five examples and controls](cases/reading-contrasts/README.md#test-the-operation-separately). A borrowed figure can beat an independent one even when removing the borrowed line helps.
+[Why was the third drawing always nominated?](runs/2026-12-29-05.md) Compare the original eight pairs in opposite orders, then inspect four rounds of [whole versus local transfer](three-stages.md#learn-a-composition-without-giving-a-slot-the-last-word). [Trace a shared gain through two spatial maps](cases/reading-contrasts/README.md#carry-an-address-through-the-operation).
+
+[What did the borrowing add?](runs/2026-12-29-04.md) Compare eight new problems with an actual pre-search drawing and one operation removed. [Run the trial](three-stages.md#measure-what-the-designer-learned) or [inspect the worked comparisons](cases/reading-contrasts/README.md#test-the-operation-separately). A borrowed figure can beat an independent one even when removing the borrowed line helps.
 
 [Revisit the three cases in which the first reader preferred the unaided figure](runs/2026-12-29-03.md). Five fresh comparisons expose a hidden tie, a lost path and a choice that survived every challenge without borrowing. [Render the three source-informed examples](cases/reading-contrasts/README.md) or [compare two anonymous finalists](three-stages.md#compare-the-two-actual-finalists).
 

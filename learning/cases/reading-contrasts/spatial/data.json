@@ -1,0 +1,36 @@
+{
+ "synthetic": true,
+ "addresses": [
+  [
+   "P",
+   "Q"
+  ],
+  [
+   "R",
+   "S"
+  ]
+ ],
+ "examples": {
+  "I": [
+   [
+    5,
+    1
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "II": [
+   [
+    1,
+    0
+   ],
+   [
+    5,
+    2
+   ]
+  ]
+ },
+ "formula": "mean=(P+Q+R+S)/4, g=1+mean/4, yi=g xi"
+}

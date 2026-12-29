@@ -2,6 +2,12 @@
 
 ## Resume here
 
+- **29 December · four composition trials.** [Balanced reread and eight new questions](runs/2026-12-29-05.md). There are now 42 visual and 18 logic examples. Stay at 34 regular cases. Checkpoint 35 remains pending. Keep all earlier exclusions and regular priorities.
+- For a new composition test [separate the drawing assignments](three-stages.md#learn-a-composition-without-giving-a-slot-the-last-word). A first draft already doing the job earns no transfer credit. Define what a reader must see together, then check if repeating panels forces those objects apart. Use the fixed-address product example when spatial identity actually survives. Keep the losses and the matched removals. No ranking or taste approval follows.
+- Withhold orbital decoding, two shifted apertures, simultaneous telescope exposures, the two spatial gain maps, confluence identity checks, the six compression budgets, pulse accumulation and cache wrap plus all variations, packets and judgments as future blind tests. Use only the new worked comparison as an eligible visual precedent on a different task.
+
+### Earlier transfer work on 29 December
+
 - **29 December · three further rounds.** [Eight transfer tests and two new losses](runs/2026-12-29-04.md). Stay at 34 regular cases. Checkpoint 35 is pending. Retain all previous exclusions and regular priorities. There are 40 visual and 18 logic records. These exercises add no formal cases or author approvals.
 - When testing learning, use the [transfer sequence](three-stages.md#measure-what-the-designer-learned). Preserve the strong initial drawing before any index. Check the whole decision before improving one lookup. Test a precommitted borrowing directly against A and separately against its own initial and matched removal. Never call a fallback a learned gain. Compare common-axis peak width before separating responses. If point and bracket already expose the only missed time, test whether a line helps.
 - Withhold the satellite, speech, acoustic, event retrieval, camera, vibration, packet eligibility and shift sequences plus variants and readers' answers as future blind targets. The new comparisons are eligible as priors on different problems. The activation guide control awaits independent transfer.

@@ -6,7 +6,7 @@
     "scope": "Do the requested answers concern one pair or the entire set? Write the complete decision before optimizing a hard local reading. If order is evidence, name the adjacency that must survive. If order is free, spend it on the decision the reader must make.",
     "recombination": "Define one mapping using the whole precedent and another using the smallest useful part. Try the latter on the best existing geometry. Hold the main comparison together. A local label that helps a lookup can still lose the overview.",
     "counterread": "If assigned variants look equivalent to the designer, let a fresh reader answer the original question on shuffled full-size proofs before the final decision. Compare their answers with the data. Preserve dissent and the provisional choice. Never treat a self-report, a cleaner layout or a majority vote as proof.",
-    "examples": "learning/runs/2026-12-29-04.md",
+    "examples": "learning/runs/2026-12-29-05.md",
     "before_inspection": "Before reading examples, record one observable distinction that answers the question, the answer from the data, and a plausible wrong reading. Pick a relevant test or define your own. Keep the same test across all options.",
     "tests": {
       "route": "Can a reader start from the whole answer, follow the same item into the evidence and resolve the hardest exception without decoding the legend twice? Check the extreme case as well as a close one. If positions have meaning, keep them fixed.",
@@ -856,6 +856,16 @@
       "control": "The comparison adds a step outline to the same observations. Trace the equality cases and gap again. The step adds no samples.",
       "breaks": "A piecewise constant state or a continuously sampled process can need a line. Do not infer measurements between observation times or sort a run by outcome. With uneven sampling, counts are not durations.",
       "image": "learning/cases/reading-contrasts/runs/contrast.png"
+    },
+    "spatial-product": {
+      "refs": [],
+      "reading": "Can the same global control preserve two different local maxima? Where does a particular input affect its neighbors?",
+      "example": "Two synthetic maps each sum to eight. Both receive one scalar gain of 1.5. The output peak stays at its own address, P on the first map and R on the second. The initial drawing already aligned inputs and outputs. Only the intermediate products gained that alignment.",
+      "operation": "Trace one operand from its input address through the multiplication to the same output address. A separate path pools all operands and returns a shared factor. Keep the address of each intermediate product visible in both examples.",
+      "compose": "Compare with track-gains. Transfer its repeated operand–product–output correspondence to two spatial dimensions. Read P along its own path and through the average. Follow the identical gain to R without exchanging their local values.",
+      "control": "Keep the same products, address labels, pooling branch, numbers and endpoints. Lay out the products in one row. Check whether the reader can still follow the lower-left address without folding the row back into the map.",
+      "breaks": "Use the real spatial addresses only if they survive the operation. A permutation, cross-location mixer or global output needs its actual mapping. Avoid decorative grids and serialized output tiles. The small fractions require a size check.",
+      "image": "learning/cases/reading-contrasts/spatial/contrast.png"
     }
   }
 }

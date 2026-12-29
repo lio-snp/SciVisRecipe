@@ -73,3 +73,19 @@ This is the independent A preferred for the vibration question. It became availa
 [Aligned sequences](runs/contrast.png) · [Extra step outline](runs/control.png) · [Source](runs/contrast.py). Use the transition instructions with `runs/{data.json,contrast.py}`. Read the long and divided spans first. Look straight down from the gap to shift 11 and compare it with the same column above. A 90% value qualifies. An outline cannot establish continuity between observations. For a held state with known intervals it could be appropriate.
 
 The alignment, lengths and labels were present before search. Two previous model readers preferred removing the borrowed step from the revised drawing. The deletion retains the arrangement. This comparison tests the outline only. The whole arrangement needs a separate transfer check.
+
+### Carry an address through the operation
+
+[Corresponding products](spatial/contrast.png) · [Same products in a row](spatial/control.png) · [Editable renderer](spatial/contrast.py) · [Constructed inputs](spatial/data.json) · [What the readers saw](../../runs/2026-12-29-05.md)
+
+Both examples average the same four values. One shared gain scales every address. Follow P through its own multiplication and through the average. Check which product in the second map gives 7.5. When the computation preserves spatial identity, the intermediate expression can occupy its actual address. Compare the same four labeled products on a line. This remains a small worked example. Do not assume this correspondence when the operator mixes locations. The fractions need attention at reduced size.
+
+Use a new directory for the first-drawing settings. The paper caption stays separate.
+
+```sh
+work="$(mktemp -d)/spatial"
+python3 scripts/first_draw.py "$work"
+cp learning/cases/reading-contrasts/spatial/{contrast.py,data.json} "$work/"
+(cd "$work" && MPLBACKEND=Agg python3 -B contrast.py)
+python3 scripts/find.py --query "Does a global signal move the strongest response?" --inspect track-gains --inspect spatial-product --json
+```

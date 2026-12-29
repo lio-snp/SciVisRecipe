@@ -92,8 +92,8 @@
     "selection-scope": {
       "use": "visual",
       "transfer": "Keep family identity across pointwise and fixed choices. Separate the intermediate choice only when it exists.",
-      "avoid": "The three conditions require caption identification. Do not imply independent runs or extend support beyond the cutoff.",
-      "fingerprint": "cc47b0abf5c7c3065a2561d0a85d37649c2a1740c4de771ef343001b9437c35b"
+      "avoid": "The three conditions require caption identification. Do not imply independent runs or extend support beyond the cutoff. If only one budget changes the conclusion, compare the decisive measured settings on one axis before repeating all budgets.",
+      "fingerprint": "344a6a07074752454808d3369d94ab068973b1f373dafc6d6ef720e2f2e48f95"
     },
     "absolute-series": {
       "use": "visual",
@@ -242,8 +242,8 @@
     "track-gains": {
       "use": "visual",
       "transfer": "Separate the joint controller from the retained signals. Align each unchanged operand with its own product and output on a shared scale.",
-      "avoid": "Never route mixed samples through a diagonal gain diagram. Do not copy the colored strips or treat identity colors as measured gain.",
-      "fingerprint": "b46cf7261aa3cb2b3d9137080e8afefcb3c92de45fc19fa355853c3b059d991b"
+      "avoid": "Never route mixed samples through a diagonal gain diagram. Do not copy the colored strips or treat identity colors as measured gain. For a shared scalar over sites, compare spatial-product. Preserve the site through the operation when its location determines the answer.",
+      "fingerprint": "be8892148019e049c8424a351d6e461dd496064f7312fbd29823261e14923c13"
     },
     "bearing-gap": {
       "use": "visual",
@@ -266,8 +266,8 @@
     "pooled-support": {
       "use": "visual",
       "transfer": "Hold a common corner and viewing angle fixed. Change the included observations on the same named axes. Use cells only for actual observations.",
-      "avoid": "No decorative cells, hidden interior selections, missing observations, unequal weights or inference of numerical magnitude from color.",
-      "fingerprint": "aad6eeb8faf3ed6d647aeddb582acac90c05fb483c0cbb0dca89b42261b7dcaa"
+      "avoid": "No decorative cells, hidden interior selections, missing observations, unequal weights or inference of numerical magnitude from color. When a physical wrap is the mechanism, compare on the ring first. Use aligned supports for membership, specifying whether columns preserve age or identity.",
+      "fingerprint": "a003e5fd784e8aa1ef15540a1329af83eab9d321db25d151b7a6050442c53059"
     },
     "matched-peak": {
       "use": "visual",
@@ -296,8 +296,8 @@
     "registered-fields": {
       "use": "visual",
       "transfer": "Keep the same geometry, support and normalization and connect the field to the actual aggregation rule. Show any separate offset outside the field.",
-      "avoid": "A normalized image per class cannot compare absolute strength. A peak is not an area mean. These associations do not establish causal effects.",
-      "fingerprint": "d416987f6654a69f91c8477f498e8e91191e2d73871d30a08e89a8f94cfdf8b6"
+      "avoid": "A normalized image per class cannot compare absolute strength. A peak is not an area mean. These associations do not establish causal effects. For moving supports, compare one support per view. Moving the totals below the fields cannot untangle overlapping masks.",
+      "fingerprint": "8a59857db8c8bbdada2673f49c086c5e95fb87e048dc57de4a61bdf766221055"
     },
     "fixed-references": {
       "use": "visual",
@@ -344,26 +344,32 @@
     "separate-at-time": {
       "use": "visual",
       "transfer": "Register one background and time base per condition. Separate competing paths onto copies and put a common interior time mark on each. Keep the terminal mark distinct from the intermediate one. Preserve known anchors and the extent beyond the image.",
-      "avoid": "Do not replace multiple estimates of one thing by distinct simultaneous objects. A gap has no observed trajectory. Repeating backgrounds may erase detail at small size. Do not borrow the full symbol key or the color count by default.",
-      "fingerprint": "593da6e60481d667786365640b3750db2d8eac9eb27931f694adcbcaab12bb10"
+      "avoid": "Do not replace multiple estimates of one thing by distinct simultaneous objects. A gap has no observed trajectory. Repeating backgrounds may erase detail at small size. Do not borrow the full symbol key or the color count by default. Keep paths together when meeting or crossing is the mechanism. Separate methods before separating the two interacting objects.",
+      "fingerprint": "b5319b44e34374fb6ab1d2f25eb181ed005072d1c7a572036e0a94646c78fc9c"
     },
     "decision-change": {
       "use": "visual",
       "transfer": "When the question asks who becomes eligible, compare both states per item, including equality. For unordered items, try an entry point by transition. Keep each raw pair and its signed change in reach. Compare against an order by magnitude with the same precision.",
-      "avoid": "A time series, dose response or spatial path loses meaning if sorted by outcome. Never treat an unobserved or ineligible item as a zero. If the only task is to rank changes, outcomes should stay secondary.",
-      "fingerprint": "5e027888997cbba7ae5380b0b69920d983d6de7fb7d54845f2dc4ca4cb64ea4f"
+      "avoid": "A time series, dose response or spatial path loses meaning if sorted by outcome. Never treat an unobserved or ineligible item as a zero. If the only task is to rank changes, outcomes should stay secondary. If the initial already groups outcomes, try a local difference alongside the changed endpoint before compressing two decisive measurements for a third axis.",
+      "fingerprint": "308909ca7d761ba43466f0e3ae3316c2b388fa3d129535d6eeffcbe547be00da"
     },
     "peak-width": {
       "use": "visual",
       "transfer": "Place comparable responses on a common axis. Align each marked window center with its response, label its start and follow the short guide to the actual peak. Keep both duration and height visible. Fix the readout weights while changing the pooling operation.",
-      "avoid": "Unequal scales or severe overlap can require separate views. The discrete readout is not a continuous area. A visible correspondence does not establish a learned kernel or causal effect.",
-      "fingerprint": "b617c1dc3ecc2222aa490193de31fe99c8b20d93d42bb745f03fe2cd830d1f6a"
+      "avoid": "Unequal scales or severe overlap can require separate views. The discrete readout is not a continuous area. A visible correspondence does not establish a learned kernel or causal effect. A prefix readout needs the tie and restart to stay visible. If side calculations shrink those marks, return the width to the samples.",
+      "fingerprint": "bb5093e322e1e581f5c8d09d5c157ad34ad69cceebf77c8c29f2e976564b3412"
     },
     "discrete-run": {
       "use": "visual",
       "transfer": "Register the two observed sequences on the same columns. Hold the threshold and scale fixed. Divide the extent above each sequence into uninterrupted spans only. The missing column in that extent must line up with the actual miss below.",
-      "avoid": "A piecewise constant state or a continuously sampled process can need a line. Do not infer measurements between observation times or sort a run by outcome. With uneven sampling, counts are not durations.",
-      "fingerprint": "bbab41d36e087b8248e69bae4fa6c9d2c146bd12f218b3ff9a3c363693f34b20"
+      "avoid": "A piecewise constant state or a continuously sampled process can need a line. Do not infer measurements between observation times or sort a run by outcome. With uneven sampling, counts are not durations. When the decision requires simultaneous observations, first try a common threshold and label the run endpoints. Separate rows suit independent runs.",
+      "fingerprint": "c045dd9833f4fc467750bc55992b4d230e71317f6052a7eb139998ae3c5f4eb1"
+    },
+    "spatial-product": {
+      "use": "visual",
+      "transfer": "Trace one operand from its input address through the multiplication to the same output address. A separate path pools all operands and returns a shared factor. Keep the address of each intermediate product visible in both examples.",
+      "avoid": "Use the real spatial addresses only if they survive the operation. A permutation, cross-location mixer or global output needs its actual mapping. Avoid decorative grids and serialized output tiles. The small fractions require a size check.",
+      "fingerprint": "461ae2d57604ab7ed9cba02dd592ddb3621a1fd52a0fcf7c09c87a0e024542f2"
     }
   }
 }
