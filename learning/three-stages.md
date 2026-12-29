@@ -68,6 +68,20 @@ Before selecting, write `options.json` keyed by `one`, `two`, `three`. Each entr
 
 Run `python3 scripts/rehearse.py compare "$run" B`. Open all six files under `checks/`. Ask what the main region shows in isolation and what is lost on removal. The full caption may identify conditions. A view that only exposes the auxiliary mechanism fails. The gate records this judgment and checks containment, format, reported PDF faces and candidate integrity. It cannot verify understanding, typography or authorship. Simple PDF resources are read like the project renderer. Use a readable embedded-font export and inspect the rendered page. Resolve DejaVu Sans substitution in A and both B arms before selection. Only C can document that face for faithful source reconstruction in `font-exception.md`. Source replications remain separate.
 
+### Ask another reader before resolving an uncertain choice
+
+Use the independent check for close alternatives, overlaps, subtle reversals, or a serious disagreement about the first reading. The designer gives a provisional choice **after** viewing the placed sheet and crops, **before** writing the plan. The coordinator can then run the following commands, substituting the actual provisional option.
+
+```sh
+python3 scripts/rehearse.py blind "$run" B --pick two
+# Give a fresh reader only B.reader and the response format below.
+python3 scripts/rehearse.py readback "$run" B
+```
+
+The reader sees only the brief and shuffled placed PNGs. Ask for an answer from each view, the cost of obtaining it and a reason to prefer any, all or none. Do not provide the answer, provisional pick, source, design notes, mapping, code or a preferred example. Save just `verdict.json` alongside the views. Its string fields are `exposure` and `reason`. The `preferred` array contains zero or more distinct visible codes. The `readings` object maps every visible code to nonempty `answer` and `cost` strings. Record any recognition.
+
+The designer reads `checks/independent.json`, checks the answers against the inputs and includes `reader_response` in the plan. Explain the deciding misread or agreement and whether the provisional choice changed. The lock preserves the dissent. The coordinator controls isolation. The software checks the files, not the reader's independence. Do not invent a reader if none is available.
+
 After these checks B writes `plan.json`. Explain any missing history and allow rejection of all sources. The following example shows the fields. Match the target bounds to the selected option.
 
 ```json
@@ -121,10 +135,25 @@ Copy the selected files unchanged as `figure.png` and `figure.pdf`. Save `choice
 python3 scripts/rehearse.py freeze "$run" A
 python3 scripts/rehearse.py freeze "$run" B
 # Also freeze B-old when prepared.
-python3 scripts/rehearse.py reveal "$run" --original "$local_page" --locator "$paper_version_figure_page"
 ```
 
+### Compare the two actual finalists
+
+After freezing A and B, use a **different** reader for the last comparison. Even the best option within B can lose to the unaided design.
+
+```sh
+python3 scripts/rehearse.py finalists "$run"
+# Give only final.reader to a fresh reader. Use the same schema for its two visible codes.
+python3 scripts/rehearse.py readback "$run" final
+```
+
+Keep the final read in `final.readback.json`. The comparison includes the unaided A and the current B at equal physical extent. B-old is diagnostic. Keep its independent judgment separately. The report may favor A, B, a tie or neither. If a primary reading fails, identify it before any fresh drawing. Do not rewrite either frozen selection. Distinguish a change proposed by history from the first idea surviving a challenge. For papers, compare the final LaTeX placement and its caption as well as the uncaptioned art.
+
 ## C and independent review
+
+```sh
+python3 scripts/rehearse.py reveal "$run" --original "$local_page" --locator "$paper_version_figure_page"
+```
 
 Only after every freeze, disclose the original to the reconstruction designer. Inspect the artwork and its page, reproduce the viewing order with editable sources and the same data, then inspect the export at paper size. Preserve drafts and explain differences. Keep the original outside Git. The reveal receipt records the file hash and locator.
 

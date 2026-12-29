@@ -116,6 +116,7 @@ def browse(question, inspect=(), atlas=False):
         }
     else:
         pool = reuse.screen(collect(read))
+    checks = read("knowledge/relationships.json").get("reading_checks", {})
     if inspect:
         missing = set(inspect) - pool.keys()
         if missing:
@@ -128,7 +129,7 @@ def browse(question, inspect=(), atlas=False):
                                author_defaults=policy["shared"]["defaults"],
                                before_selection=policy["shared"]["review"],
                                review=policy["negative_examples"]),
-            reading_checks=read("knowledge/relationships.json").get("reading_checks", {}),
+            reading_checks=checks,
             question=question,
             inspect={key: pool[key] for key in inspect},
             next_step="Transfer only the reviewed features. Logic has no visual template. Paper notes are observations. "
@@ -140,7 +141,9 @@ def browse(question, inspect=(), atlas=False):
         )
     return dict(
         question=question,
+        reading_checks=checks,
         next_step="Agent: identify the reader's inference, what persists and what changes. "
+        "Before inspection write the primary distinction, expected answer and likely error. "
         "Compare the unranked cases by that logic, including a competing explanation. "
         "Request candidates with --inspect ID (repeatable). "
         "Use --source-notes to explore inspected papers separately. Abstain when none apply.",

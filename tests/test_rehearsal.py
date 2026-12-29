@@ -338,6 +338,26 @@ class RehearsalTest(unittest.TestCase):
             rehearse.freeze(self.root, "B")
         shutil.copy(folder / "options/one.png", folder / "figure.png")
         rehearse.freeze(self.root, "B")
+        with self.assertRaisesRegex(ValueError, "Freeze A"):
+            rehearse.finalists(self.root)
+        baseline = self.root / "A"
+        self.draw("A")
+        shutil.copytree(folder / "options", baseline / "options")
+        for ext in ("pdf", "png"):
+            shutil.copy(baseline / f"options/three.{ext}", baseline / f"figure.{ext}")
+        rehearse.freeze(self.root, "A")
+        rehearse.finalists(self.root)
+        private = self.root / "final.reader"
+        self.assertEqual({p.name for p in private.iterdir()}, {"problem.md", "J.png", "K.png"})
+        receipt = json.loads((self.root / "final.blind.json").read_text())
+        label = next(code for code, arm in receipt["key"].items() if arm == "A")
+        with Image.open(private / (label + ".png")) as preview:
+            self.assertEqual(preview.getpixel((0, 0))[0], 120)
+        rehearse.save(private / "verdict.json", dict(
+            exposure="only these two images", reason="one visible comparison", preferred=[label],
+            readings={code: dict(answer="sign", cost="scan") for code in receipt["key"]}))
+        rehearse.readback(self.root, "final")
+        self.assertEqual(json.loads((self.root / "final.readback.json").read_text())["preferred"], ["A"])
         (folder / "options/two.png").write_bytes(b"replaced")
         with self.assertRaisesRegex(ValueError, "Changed input"):
             rehearse.checked(self.root)
@@ -368,8 +388,36 @@ class RehearsalTest(unittest.TestCase):
         for key in rehearse.OPTIONS:
             Image.new("RGB", (320, 240), "red").save(folder / "options" / (key + ".png"))
         path = folder / "proof.png"
-        rehearse.placed_options(folder, {"one": {"points": [80, 60]}}, path)
+        rehearse.placed_options(folder, {k: {"points": [80, 60]} for k in rehearse.OPTIONS}, path)
         with Image.open(path) as sheet:
             self.assertEqual(sheet.size, (252, 294))
             self.assertEqual(sheet.getpixel((60, 25)), (255, 0, 0))
             self.assertEqual(len(set(sheet.getpixel((180, 25)))), 1)
+
+    def test_independent_read_is_coded_and_preserves_provisional_choice(self):
+        folder, key = self.competition()
+        rehearse.compare(self.root, "B")
+        rehearse.blind(self.root, "B", "two")
+        private = self.root / "B.reader"
+        self.assertEqual({p.name for p in private.iterdir()}, {"problem.md", "J.png", "K.png", "L.png"})
+        mapping = json.loads((self.root / "B.blind.json").read_text())["key"]
+        self.assertEqual(set(mapping.values()), set(rehearse.OPTIONS))
+        for code, name in mapping.items():
+            with Image.open(private / (code + ".png")) as im:
+                self.assertEqual(im.getpixel((0, 0))[0], 60 * rehearse.OPTIONS.index(name))
+        self.choose(key)
+        with self.assertRaisesRegex(ValueError, "independent reading"):
+            rehearse.plan(self.root, "B")
+        verdict = dict(exposure="brief and PNGs", preferred=["K"], reason="visible zero",
+                       readings={k: dict(answer="tie", cost="axis") for k in mapping})
+        rehearse.save(private / "verdict.json", verdict)
+        rehearse.readback(self.root, "B")
+        receipt = folder / "checks/independent.json"
+        result = json.loads(receipt.read_text())
+        self.assertEqual(result["provisional"], "two")
+        self.assertEqual(result["preferred"], [mapping["K"]])
+        with self.assertRaisesRegex(ValueError, "reader_response"):
+            rehearse.plan(self.root, "B")
+        receipt.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Changed input"):
+            rehearse.checked(self.root)

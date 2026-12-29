@@ -45,7 +45,7 @@
       "use": "logic",
       "transfer": "Follow each member of a matched pair before and after a condition change.",
       "avoid": "Do not attach another lookup table below the rank comparison.",
-      "fingerprint": "c7fa7fa62e04927f7a5ba048e1612072cb2889109dd03ba95403ba99dd6987b2"
+      "fingerprint": "6d31ee50f8ecc63fa34e38f91b40562222cae2c886031a71d847bbdc06b5129e"
     },
     "cycle-fold": {
       "use": "logic",
@@ -105,7 +105,7 @@
       "use": "visual",
       "transfer": "Repeat identical observations at matched times with common limits. Locate the misses relative to each interval boundary.",
       "avoid": "Identify row order, trial and summary in the caption. Do not turn one interval example into an aggregate claim.",
-      "fingerprint": "470d2369d9758b9d9a6219a02b8f7f3f27887462075729aaf2a425c99fabca9b"
+      "fingerprint": "fbec0eb1fd3d99c509671a482a0116962b17c837c9bc6841f411a25ab17f1f82"
     },
     "rolling-pair": {
       "use": "visual",
@@ -231,7 +231,7 @@
       "use": "visual",
       "transfer": "Keep both participants in the same space. Separate alternatives when pairing matters. Mark both positions at a common sampled instant.",
       "avoid": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths. Do not copy the original overlapping fans into a precise paired lookup. Check marker clearance and label length at placement.",
-      "fingerprint": "98347a426834356e52c6767af12c842eb5cc71996e983ff232fd93f7dab70173"
+      "fingerprint": "d2752458062954d14b165858a9f6b4b6aa466faa16dd66612681ef79300502c7"
     },
     "site-histories": {
       "use": "visual",
@@ -261,7 +261,7 @@
       "use": "visual",
       "transfer": "Repeat the same origin sites beside their own destinations. Use a nested point for no movement and separate the alternatives on a common scale.",
       "avoid": "No guessed identity from proximity. Avoid implying a time sequence, adding a decorative lattice or merging coincident endpoints.",
-      "fingerprint": "bc5e0fb30d90b3e22463780db5e9c9cfd450b349ce8ab252aaca951463698db6"
+      "fingerprint": "7f12f6f4bf8accf822e9305624ce5d6ee0e9770ff5dcda92399a1057ec488a0a"
     },
     "pooled-support": {
       "use": "visual",
@@ -291,7 +291,7 @@
       "use": "visual",
       "transfer": "Follow one output site back to a source address. Carry the original value path independently to the sampler and show the result.",
       "avoid": "Never reverse the address map or conflate addresses with values. A supplied transform is not evidence that a model inferred it.",
-      "fingerprint": "d25127d31f674c032c7dd02cffbdd93ed0580af1c4e001b4ca9f5e4f37bfafd1"
+      "fingerprint": "af0f730671eace2f0d1a831e9b7ee7fee0f930b9312e28a7f97c748c56b55e40"
     },
     "registered-fields": {
       "use": "visual",
@@ -309,7 +309,7 @@
       "use": "visual",
       "transfer": "Repeat the reference under a common scale. Show each competing trajectory separately and put a shared score in the caption unless the scores themselves differ.",
       "avoid": "Equal loss does not imply equal utility. Do not connect through missing support or compare a temporal penalty whose convention is unknown.",
-      "fingerprint": "985cf1f4324bbd34115c4f18ec62bc0b6a51b145e4984e41b34aa6a0e9ac951f"
+      "fingerprint": "154e6def29a104abed5a1b02945fe3a69723f69239b468a5ac6a937f0d89097f"
     },
     "peak-route": {
       "use": "visual",
@@ -321,13 +321,13 @@
       "use": "visual",
       "transfer": "Align the subset and inclusive endpoints on the same baseline for each condition. Compare the leading endpoints again under the stricter definition.",
       "avoid": "Never add the two rates. The remainder need not be an abstention. Unpaired denominators, tiny differences and interval comparison require another view.",
-      "fingerprint": "75bdadde08d91658d61d07d0bfb97ace6c988b9301326b7ed59cb57484075469"
+      "fingerprint": "df136339438a668b62b267f2a0d7652536e4b812cbbbeab7fe36506bb93982a8"
     },
     "field-interventions": {
       "use": "visual",
       "transfer": "Show the entire base once. Register each independent variant to that base with fixed limits and a common extent. Distinguish moved structure from replacement.",
       "avoid": "An altered field alone cannot establish an improvement in recognition. Never show cumulative transformations as independent, or zero replacement as missing measurement.",
-      "fingerprint": "102d573bd025d4b5486c5c2efedd7526ec19a88075a70b44660bfd351b0f182b"
+      "fingerprint": "0cc95281b8a2cb026e5724e9853c6e427d625b6eea1d37051e95d7d009844b19"
     }
   }
 }

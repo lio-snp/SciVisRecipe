@@ -2,6 +2,12 @@
 
 ## Resume here
 
+- **29 December · five diagnostic transfers.** [What went wrong in three history-assisted choices](runs/2026-12-29-03.md) · [Source-informed examples](cases/reading-contrasts/README.md). Stay at 34 regular cases. Checkpoint 35 is pending. Keep the earlier regular priorities below.
+- Identify the smallest consequential contrast before search. Compare entire placed drafts before crops. Preserve the independently drawn A through the final read even if a second reader agrees with the provisional pick within B. Record rejection of every precedent when appropriate.
+- Retain prior exclusions. Add Same Stats, Different Graphs, the shape and texture bias study, Particle Video Revisited, their related versions, these synthetic calibration, recognition, particle tracking, resonator and drifter problems, all candidate variants and the three replays. The new source observations and later limits on transfer are available for inspection. No new owner approvals.
+
+### Earlier regular work on 29 December
+
 - **29 December · 34 regular cases.** [Additional regular study](runs/2026-12-29-02.md) · [Paper and exposure ledger](runs/2026-12-29-reading.md). Checkpoints through 30 are closed. Trigger the next checkpoint after completion 35. The current catalog has 35 visual and 18 logic entries. Catalog size is a separate measure.
 - The second day of the regular window added an end-to-end architecture and results bars. For the remaining day prioritize interrupted eligibility and a field linked to measured behavior. The spectrogram study isolates operations only. Preserve the refusal cases, including mismatched support, changing denominators and chained inputs.
 - Across 25–29 December, 14 regular B selections retained seven compositions, four local or reasoning uses and three with no retained use. Three of today's four model readers favored an unaided opening or comparison. Keep a simpler incumbent and test whether the borrowed layout changes the right reading.

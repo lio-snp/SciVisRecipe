@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import random
 import re
 import subprocess
 from pathlib import Path
@@ -299,20 +300,95 @@ def compare(root, arm):
     save(root / f"{arm}.step-compare.json", dict(files=snapshot(folder)))
 
 
+def placed_image(folder, name, proofs):
+    """Return a screen proof at 108 px per inch of PDF extent, never a physical print claim."""
+    w, h = (max(1, round(x * 1.5)) for x in proofs[name]["points"])
+    with Image.open(folder / "options" / (name + ".png")) as source:
+        rgba = source.convert("RGBA")
+        flat = Image.new("RGB", rgba.size, "white")
+        flat.paste(rgba, mask=rgba.getchannel("A"))
+        require(abs(flat.width*h - flat.height*w) <= 2*(w+h), "PNG and PDF shapes disagree")
+        return flat.resize((w, h), Image.Resampling.LANCZOS)
+
+
 def placed_options(folder, proofs, destination):
     """Compare full fields and keys at identical scale before judging local crops."""
-    w, h = (max(1, round(x * 1.5)) for x in proofs["one"]["points"])
+    images = [placed_image(folder, name, proofs) for name in OPTIONS]
+    w, h = images[0].size
     sheet = Image.new("RGB", (2*w + 12, 3*h + 24), "white")
-    for i, name in enumerate(OPTIONS):
-        with Image.open(folder / "options" / (name + ".png")) as source:
-            rgba = source.convert("RGBA")
-            flat = Image.new("RGB", rgba.size, "white")
-            flat.paste(rgba, mask=rgba.getchannel("A"))
-            require(abs(flat.width*h - flat.height*w) <= 2*(w+h), "PNG and PDF shapes disagree")
-            image = flat.resize((w, h), Image.Resampling.LANCZOS)
+    for i, image in enumerate(images):
         sheet.paste(image, (0, i*(h+12)))
         sheet.paste(image.convert("L"), (w+12, i*(h+12)))
     sheet.save(destination)
+
+
+def blind(root, arm, pick):
+    """Send a second reader only the unchanged brief and three shuffled, placed views."""
+    checked(root)
+    lock = root / f"{arm}.step-compare.json"
+    require(lock.is_file() and not (root / f"{arm}.plan.json").exists(),
+            "Request an independent reading after comparison and before planning")
+    folder = root / arm
+    require(not (folder / "plan.json").exists(), "Record a provisional pick, not a final plan")
+    proofs = json.loads((folder / "checks/proofs.json").read_text())
+    issue_views(root, arm, pick, {n: placed_image(folder, n, proofs) for n in OPTIONS})
+
+
+def finalists(root):
+    """Keep the independent baseline eligible. A historical control is diagnostic only."""
+    arms = checked(root)
+    views = {}
+    sizes = set()
+    for arm in ("A", "B"):
+        lock = root / f"{arm}.frozen.json"
+        require(arm in arms and lock.is_file() and competing(root), "Freeze A and B first")
+        record = json.loads(lock.read_text())
+        name = record["selected"]
+        sizes.add(tuple(record["candidates"][name]["points"]))
+        views[arm] = placed_image(root / arm, name, record["candidates"])
+    require(len(sizes) == 1, "Use the same physical extent for both finalists")
+    issue_views(root, "final", None, views)
+
+
+def issue_views(root, arm, pick, views):
+    private = root / f"{arm}.reader"
+    private.mkdir(mode=0o700)
+    (private / "problem.md").write_bytes((root / "A/problem.md").read_bytes())
+    options = list(views)
+    random.SystemRandom().shuffle(options)
+    key = dict(zip("JKL", options))
+    for code, name in key.items():
+        views[name].save(private / (code + ".png"))
+    save(root / f"{arm}.blind.json", dict(pick=pick, key=key, files=snapshot(private)))
+
+
+def readback(root, arm):
+    """Preserve dissent without converting a reader preference into a quality score."""
+    checked(root)
+    receipt = json.loads((root / f"{arm}.blind.json").read_text())
+    private = root / f"{arm}.reader"
+    images = snapshot(private)
+    require(images.pop("verdict.json", None) and images == receipt["files"],
+            "Return only verdict.json alongside the unchanged anonymous views")
+    report = json.loads((private / "verdict.json").read_text())
+    nonempty(report, ["exposure", "reason"])
+    key, preferred = receipt["key"], report["preferred"]
+    require(isinstance(preferred, list) and all(isinstance(c, str) and c in key for c in preferred)
+            and len(set(preferred)) == len(preferred), "Unknown or repeated reader choice")
+    require(set(report["readings"]) == key.keys(), "Read every anonymous view")
+    readings = {}
+    for code, row in report["readings"].items():
+        nonempty(row, ["answer", "cost"])
+        readings[key[code]] = row
+    result = dict(provisional=receipt["pick"], readings=readings, exposure=report["exposure"],
+                  preferred=[key[c] for c in preferred], reason=report["reason"], key=key)
+    if arm == "final":
+        save(root / "final.readback.json", result)
+        return
+    rel = "checks/independent.json"
+    path = root / arm / rel
+    save(path, result)
+    save(root / f"{arm}.step-readback.json", dict(files={rel: digest(path)}))
 
 
 def check_reading(primary, observations, selected):
@@ -412,6 +488,9 @@ def plan(root, arm):
     path = folder / "plan.json"
     design = json.loads(path.read_text())
     nonempty(design, ["first_read", "alternative", "preference_reason", "tradeoff"])
+    if (root / f"{arm}.blind.json").exists():
+        require((root / f"{arm}.step-readback.json").exists(), "Finish the independent reading")
+        nonempty(design, ["reader_response"])
     preference = design["preference"]
     require(preference is None or preference in packet["preferences"], "Unknown preference")
     consulted = design["consulted"]
@@ -537,7 +616,7 @@ def close(root):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(required=True)
-    for func in (prepare, intent, inspect, compare, plan, freeze, reveal, close):
+    for func in (prepare, intent, inspect, compare, blind, finalists, readback, plan, freeze, reveal, close):
         cmd = commands.add_parser(func.__name__)
         cmd.set_defaults(func=func)
         cmd.add_argument("root", type=Path)
@@ -547,8 +626,15 @@ def main():
             cmd.add_argument("--exclude", action="append", required=True)
             cmd.add_argument("--at", default="HEAD")
             cmd.add_argument("--old")
-        elif func in (intent, inspect, compare, plan, freeze):
-            cmd.add_argument("arm", choices=["A", "B", "B-old"])
+        elif func in (intent, inspect, compare, blind, readback, plan, freeze):
+            choices = ["B", "B-old"]
+            if func is freeze:
+                choices.append("A")
+            if func is readback:
+                choices.append("final")
+            cmd.add_argument("arm", choices=choices)
+            if func is blind:
+                cmd.add_argument("--pick", choices=OPTIONS, required=True)
         elif func is reveal:
             cmd.add_argument("--original", type=Path, required=True)
             cmd.add_argument("--locator", required=True)

@@ -105,6 +105,8 @@ class CatalogSearch(unittest.TestCase):
         self.assertNotIn("inspect", pool)
         picks = search("--query", question, "--inspect", "cycle-fold", "--inspect", "channel-sum")
         self.assertEqual(list(picks["inspect"]), ["cycle-fold", "channel-sum"])
+        self.assertEqual(pool["reading_checks"], picks["reading_checks"])
+        self.assertIn("direction", pool["reading_checks"]["tests"])
         for case in picks["inspect"].values():
             self.assertIsNone(case["image"])
             self.assertEqual(case["reuse"]["use"], "logic")

@@ -1,0 +1,3 @@
+Synthetic calibration residuals in mm. Each panel contains 144 pairs. Read x rightward and y upward on identical axes. Across all twelve batches, both means vanish, the two sample standard deviations are 1 mm and Pearson correlation is zero to six decimal places. Compare the two rings in I with H and the orientation of F with L.
+
+C2 preserves the two-row overview, with common coordinates and adjacent contrasts. C1 moves batch identities and all statistics to the caption (row order A–F then G–L). C3 uses a local scale with 1 mm arms, risking confusion at the center. The first C2 clipped a minus sign. After moving the shared ticks, the negative labels fit.

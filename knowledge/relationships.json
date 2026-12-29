@@ -1,5 +1,7 @@
 {
   "reading_checks": {
+    "counterread": "If assigned variants look equivalent to the designer, let a fresh reader answer the original question on shuffled full-size proofs before the final decision. Compare their answers with the data. Preserve dissent and the provisional choice. Never treat a self-report, a cleaner layout or a majority vote as proof.",
+    "examples": "learning/runs/2026-12-29-03.md",
     "before_inspection": "Before reading examples, record one observable distinction that answers the question, the answer from the data, and a plausible wrong reading. Pick a relevant test or define your own. Keep the same test across all options.",
     "tests": {
       "shape": "Which two cases share a summary but differ in form? At final size compare their actual shape and orientation. Keep the evidence of equality accessible. A more precise timestamp or coordinate cannot compensate for a flattened or missing distinction.",
@@ -317,7 +319,7 @@
     "prediction-bands": {
       "problem": "Filled ranges from different models hide each other.",
       "requires": "The same samples must remain visible inside each interval.",
-      "breaks": "Two thin lines differ briefly and the distance itself matters. Repeating a whole record costs the important pixels.",
+      "breaks": "Two thin lines differ briefly and the distance itself matters. Repeating a whole record costs the important pixels. If the same loss hides different shapes, compare the whole set at print height before borrowing long strips. A delay that is easier to read may cost the shape comparison.",
       "alternative": "Overlay at true duration and expand the difference on a labeled scale.",
       "appearance": "Carry the quiet observation marks and common limits. Drop the repeated frame if occlusion has gone."
     },
@@ -373,7 +375,7 @@
     "paired-order": {
       "problem": "The order changes when the evaluation condition changes.",
       "requires": "The candidates and pairing units remain comparable.",
-      "breaks": "Endpoint ranks conceal the evolution or the duration of a reversal.",
+      "breaks": "Endpoint ranks conceal the evolution or the duration of a reversal. For paired changes, check the closest positive and negative differences against a true tie before grouping by rank.",
       "alternative": "Keep the underlying trajectories. A signed gap can expose the switch if the zero line and direction are explicit.",
       "appearance": "Directly join the same identity, let the crossing carry the claim, and avoid encoding ranks with a different decorative color per region."
     },
@@ -471,7 +473,7 @@
     "joint-futures": {
       "problem": "How can a fixed pair of histories lead to different joint motions, and which positions belong together at one instant?",
       "requires": "Two synchronized planar histories, two or three joint continuations with common origins and clocks, and a shared interior sample.",
-      "breaks": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths.",
+      "breaks": "Crossing tracks alone do not establish simultaneous occupancy. Never combine unpaired marginal samples or infer probabilities from a fan of paths. A synchronized overlay can hide which path returns. If identities merge, try separate paths on the same field and keep the same start, intermediate observations and terminal reference.",
       "alternative": "If joint correspondence is unknown, show separate marginal forecasts and decline to depict a specific encounter. For an observed outcome, consider a forecast comparison instead.",
       "appearance": "Use consistent identity colors and one shared scale. Show supplied movement up to the open markers, then a paired snapshot on each continuation. Keep the key outside the paths."
     },
@@ -506,7 +508,7 @@
     "site-offsets": {
       "problem": "How can we tell uniform motion from site-specific displacement without mistaking alternatives for a time sequence?",
       "requires": "Paired planar offsets with common units and two alternative conditions for distinct sites.",
-      "breaks": "No guessed identity from proximity. Avoid implying a time sequence, adding a decorative lattice or merging coincident endpoints.",
+      "breaks": "No guessed identity from proximity. Avoid implying a time sequence, adding a decorative lattice or merging coincident endpoints. A filled endpoint on an open origin can look like a missing observation. Test the closest reversal beside a true tie. Try a signed scale or a short local label before adding marks.",
       "alternative": "For unpaired clouds compare densities and omit individual displacements.",
       "appearance": "Open rings retain reference positions. One blue endpoint per site. Avoid a legend when the reference and external caption suffice."
     },
@@ -541,7 +543,7 @@
     "inverse-address": {
       "problem": "How does a requested output site select a different location in an unchanged source field?",
       "requires": "An explicit pullback, a field, a valid domain, coordinate convention, interpolation or exact sample semantics and one target location.",
-      "breaks": "Never reverse the address map or conflate addresses with values. A supplied transform is not evidence that a model inferred it.",
+      "breaks": "Never reverse the address map or conflate addresses with values. A supplied transform is not evidence that a model inferred it. For content motion, trace multiple input landmarks forward. An accurate backward address for one output is a different result.",
       "alternative": "For a forward scatter show deposits and collisions. When no transform is known, report corresponding landmarks only.",
       "appearance": "Preserve field contrast. Give a marked location the same identity before and after sampling and label the actual read direction."
     },
@@ -562,7 +564,7 @@
     "matched-loss": {
       "problem": "Which failures have an indistinguishable mean error against one target?",
       "requires": "Complete ordered common times, a shared varying target, the exact aggregation and distinct paths with nonzero matched errors.",
-      "breaks": "Equal loss does not imply equal utility. Do not connect through missing support or compare a temporal penalty whose convention is unknown.",
+      "breaks": "Equal loss does not imply equal utility. Do not connect through missing support or compare a temporal penalty whose convention is unknown. Test both the visible differences and what stays equal. Keep an exact timestamp primary only when the paper asks for it.",
       "alternative": "Use residuals if the task asks when the error changes sign. Use a table if only the aggregate survives.",
       "appearance": "Use two identifiable strokes and one key. Retain every vertex without per-vertex symbols. Check coincidences under the reference dashes."
     },
@@ -576,14 +578,14 @@
     "nested-rates": {
       "problem": "Does the leader survive when a second criterion must hold on the same population?",
       "requires": "Same audited items and denominator within group, exhaustive counts, an explicit verified subset relation and a common unit.",
-      "breaks": "Never add the two rates. The remainder need not be an abstention. Unpaired denominators, tiny differences and interval comparison require another view.",
+      "breaks": "Never add the two rates. The remainder need not be an abstention. Unpaired denominators, tiny differences and interval comparison require another view. If comparing a tiny within-condition change, test a separate aligned scale with visible limits. Never use the two different scales to compare lengths across outcomes.",
       "alternative": "Separate bars if endpoints coincide, partition disjoint outcomes to explain composition or use a count table for small margins.",
       "appearance": "Use width to keep both layers visible at a tie. Directly identify the two criteria. Test at actual column width and in grayscale."
     },
     "field-interventions": {
       "problem": "What moved and what was replaced when one field underwent independent interventions?",
       "requires": "A shared source array, known monotone read map, support convention, explicit replacement value and a common scale.",
-      "breaks": "An altered field alone cannot establish an improvement in recognition. Never show cumulative transformations as independent, or zero replacement as missing measurement.",
+      "breaks": "An altered field alone cannot establish an improvement in recognition. Never show cumulative transformations as independent, or zero replacement as missing measurement. Test a moving landmark against the reference at multiple times. Keep the direction of sampling separate from the direction of movement.",
       "alternative": "For a precise correspondence label one source and destination. For quantitative change add a signed difference scale. Keep masks separate from the values.",
       "appearance": "Align thin rasters on one clock. Give labels to rows when order is ambiguous, keep them external when the caption suffices."
     }
