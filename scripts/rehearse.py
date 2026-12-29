@@ -211,8 +211,8 @@ def adapt(root, arm):
     save(root / f"{arm}.step-adapt.json", dict(files={"adapt.json": digest(folder / "adapt.json")}))
 
 
-def diverge(root, seed):
-    """After inspection, fork the same reference and pre-search drawing into isolated jobs."""
+def diverge(root, seed, from_source=False):
+    """After inspection, fork one reference into isolated jobs and optionally withhold the draft."""
     require(transfer_trial(root, "B") and (root / "B.step-request-1.json").exists(),
             "Use --transfer and inspect before splitting")
     source, _, packet = search_step(root, "B", "route")
@@ -240,11 +240,15 @@ def diverge(root, seed):
     for role, job in roles.items():
         folder = root / job
         folder.mkdir()
+        blank = from_source and role == "whole"
         for name, src in files.items():
+            if blank and name in {"initial.py", "initial.png"}:
+                continue
             (folder / name).write_bytes((source / src).read_bytes())
-        save(folder / "assignment.json", {**{k: plan[k] for k in common}, **plan[role]})
+        assignment = {k: plan[k] for k in common if not blank or k != "already"}
+        save(folder / "assignment.json", {**assignment, **plan[role]})
     save(root / "B.step-diverge.json", dict(files=snapshot(source), seed=seed, roles=roles,
-                                           inputs={j: snapshot(root / j) for j in jobs}))
+                                           from_source=from_source, inputs={j: snapshot(root / j) for j in jobs}))
 
 
 def seal(root):
@@ -786,6 +790,8 @@ def main():
             cmd.add_argument("--old")
             cmd.add_argument("--transfer", action="store_true")
         elif func is diverge:
+            cmd.add_argument("--from-source", action="store_true",
+                             help="Withhold the initial art, code and layout notes from the whole designer")
             cmd.add_argument("--seed", type=int, required=True)
         elif func in (intent, inspect, adapt, compare, blind, readback, plan, freeze):
             choices = ["B", "B-old"]

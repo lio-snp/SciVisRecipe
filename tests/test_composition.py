@@ -11,6 +11,12 @@ from scripts import rehearse as flow
 
 class CompositionTest(unittest.TestCase):
     def test_separate_jobs_share_a_real_source_and_lock_inputs(self):
+        self.check_jobs(False)
+
+    def test_source_first_designer_has_neither_draft_nor_layout_notes(self):
+        self.check_jobs(True)
+
+    def check_jobs(self, from_source):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         work = Path(temp.name)
@@ -40,10 +46,14 @@ class CompositionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "opened visual"):
             flow.diverge(root, 12)
         path.write_text(json.dumps(dict(record, source=key)))
-        flow.diverge(root, 12)
+        flow.diverge(root, 12, from_source=from_source)
+        roles = json.loads((root / "B.step-diverge.json").read_text())["roles"]
         for name in ("north", "south"):
             folder = root / name
-            self.assertEqual((folder / "initial.py").read_bytes(), b"# first")
+            hidden = from_source and name == roles["whole"]
+            for filename in ("initial.py", "initial.png"):
+                self.assertEqual((folder / filename).exists(), not hidden)
+            self.assertEqual("already" in json.loads((folder / "assignment.json").read_text()), not hidden)
             self.assertEqual((folder / "reference.png").read_bytes(), (b / f"history/{key}.png").read_bytes())
             self.assertFalse((folder / "route.json").exists())
             text = (folder / "assignment.json").read_text()
