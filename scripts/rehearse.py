@@ -44,9 +44,10 @@ def snapshot(folder):
     return files
 
 
-def prepare(root, brief, exclude, at="HEAD", old=None, data=None, *, competition=True):
+def prepare(root, brief, exclude, at="HEAD", old=None, data=None, *, competition=True, transfer=False):
     require(not root.resolve().is_relative_to(ROOT), "Use a private directory outside the repository")
     require(exclude and brief.read_text().strip(), "Provide the problem and withheld families")
+    require(not transfer or competition, "A transfer trial needs actual alternatives")
     current = commit(at)
     arms = {"A": None, "B": current}
     if old:
@@ -73,7 +74,7 @@ def prepare(root, brief, exclude, at="HEAD", old=None, data=None, *, competition
             history = export_history(pool, revision, exclude)
             history["sha256"] = snapshot(pool)
         manifest[arm] = dict(inputs=snapshot(folder), history=history)
-    save(root / "manifest.json", dict(exclude=exclude, arms=manifest, competition=competition))
+    save(root / "manifest.json", dict(exclude=exclude, arms=manifest, competition=competition, transfer=transfer))
 
 
 def checked(root):
@@ -105,6 +106,10 @@ def nonempty(row, keys):
         require(isinstance(row.get(key), str) and row[key].strip(), f"Explain {key}")
 
 
+def transfer_trial(root, arm):
+    return arm == "B" and json.loads((root / "manifest.json").read_text()).get("transfer", False)
+
+
 def search_step(root, arm, stage):
     arms = checked(root)
     require(arm in arms and arm != "A", "Only historical designers use precedents")
@@ -113,6 +118,15 @@ def search_step(root, arm, stage):
     pool = root / f"{arm}.pool"
     require(snapshot(pool) == arms[arm]["history"]["sha256"], "Historical pool changed")
     allowed = set(arms[arm]["inputs"]) | {stage + ".json"}
+    if stage == "intent" and transfer_trial(root, arm):
+        # The first render precedes even the anonymous index. Later steps inherit its hashes.
+        initial = {"options/one.png", "options/one.pdf", "initial.py", "initial-review.md"}
+        require(initial <= snapshot(folder).keys(), "Render option one before discovery")
+        with Image.open(folder / "options/one.png") as image:
+            image.verify()
+        require((folder / "options/one.pdf").read_bytes().startswith(b"%PDF-"),
+                "Supply the initial PDF")
+        allowed.update(initial)
     if stage == "request-1" and "reading-check.json" in arms[arm]["inputs"]:
         allowed.add("primary.json")
     require(set(snapshot(folder)) <= allowed, "Lock the plan before producing artwork")
@@ -164,12 +178,36 @@ def inspect(root, arm):
         save(history / f"{key}.json", packet["examples"][key])
         if packet["examples"][key]["reuse"]["use"] == "visual":
             (history / f"{key}.png").write_bytes((pool / f"{key}.png").read_bytes())
+            if packet["examples"][key].get("control"):
+                control = f"{key}-without.png"
+                (history / control).write_bytes((pool / control).read_bytes())
     save(root / f"{arm}.step-{name}.json", dict(files=snapshot(folder), requested=list(requests)))
 
 
 def requested(root, arm):
     return {key for receipt in root.glob(f"{arm}.step-request-*.json")
             for key in json.loads(receipt.read_text())["requested"]}
+
+
+def adapt(root, arm):
+    """Lock the proposed change and its counterexample before drawing options two and three."""
+    require(transfer_trial(root, arm) and (root / f"{arm}.step-request-1.json").is_file(),
+            "Use prepare --transfer and inspect at least one precedent first")
+    folder, _, _ = search_step(root, arm, "adapt")
+    row = json.loads((folder / "adapt.json").read_text())
+    nonempty(row, ["check_data", "preserve", "counterexample"])
+    variants = row["variants"]
+    require(set(variants) == {"two", "three"}, "Describe both history trials")
+    opened = requested(root, arm)
+    for proposal in variants.values():
+        nonempty(proposal, ["change", "prediction", "undo"])
+        refs = proposal["sources"]
+        require(isinstance(refs, list) and set(refs) <= opened, "Use only inspected sources")
+        if not refs:
+            nonempty(proposal, ["no_fit"])
+    require(variants["two"]["change"] != variants["three"]["change"],
+            "Try a second operation or combination")
+    save(root / f"{arm}.step-adapt.json", dict(files={"adapt.json": digest(folder / "adapt.json")}))
 
 
 def region(box):
@@ -267,6 +305,12 @@ def compare(root, arm):
     rows = json.loads((folder / "options.json").read_text())
     require(set(rows) == set(OPTIONS), "Supply three alternatives")
     require(not (root / f"{arm}.step-compare.json").exists(), "Comparison already locked")
+    if transfer_trial(root, arm):
+        require((root / f"{arm}.step-adapt.json").is_file(), "Lock adaptations before rendering")
+        variants = json.loads((folder / "adapt.json").read_text())["variants"]
+        for name, spec in variants.items():
+            require(set(rows[name]["sources"]) == set(spec["sources"]),
+                    "Record the inspected move that produced this alternative")
     proofs = candidate_proofs(folder)
     opened = requested(root, arm)
     for name, row in rows.items():
@@ -350,7 +394,34 @@ def finalists(root):
     issue_views(root, "final", None, views)
 
 
-def issue_views(root, arm, pick, views):
+def effects(root):
+    """Compare the learned challenge to its real starting point and a matched omission."""
+    checked(root)
+    require(transfer_trial(root, "B") and (root / "B.frozen.json").is_file(),
+            "Freeze the history trial before the omission test")
+    folder = root / "B"
+    choice = json.loads((folder / "plan.json").read_text())["challenge"]
+    require(choice in ("two", "three"), "No nominated history challenge")
+    proofs = json.loads((root / "B.frozen.json").read_text())["candidates"]
+    omission = root / "omission"
+    files = snapshot(omission)
+    require({"without.png", "draw.py", "change.md"} <= files.keys(), "Supply an editable omission")
+    with Image.open(omission / "without.png") as image:
+        require(list(image.size) == proofs[choice]["size"], "Keep the same extent")
+        removed = image.convert("RGBA")
+    views = {"initial": placed_image(folder, "one", proofs),
+             "learned": placed_image(folder, choice, proofs)}
+    flat = Image.new("RGB", removed.size, "white")
+    flat.paste(removed, mask=removed.getchannel("A"))
+    views["without"] = flat.resize(views["learned"].size, Image.Resampling.LANCZOS)
+    require(views["without"].tobytes() != views["learned"].tobytes(),
+            "No visible change at placement")
+    if views["without"].tobytes() == views["initial"].tobytes():
+        del views["without"]
+    issue_views(root, "effects", choice, views, omission=files)
+
+
+def issue_views(root, arm, pick, views, **extra):
     private = root / f"{arm}.reader"
     private.mkdir(mode=0o700)
     (private / "problem.md").write_bytes((root / "A/problem.md").read_bytes())
@@ -359,7 +430,7 @@ def issue_views(root, arm, pick, views):
     key = dict(zip("JKL", options))
     for code, name in key.items():
         views[name].save(private / (code + ".png"))
-    save(root / f"{arm}.blind.json", dict(pick=pick, key=key, files=snapshot(private)))
+    save(root / f"{arm}.blind.json", dict(pick=pick, key=key, files=snapshot(private), **extra))
 
 
 def readback(root, arm):
@@ -382,8 +453,10 @@ def readback(root, arm):
         readings[key[code]] = row
     result = dict(provisional=receipt["pick"], readings=readings, exposure=report["exposure"],
                   preferred=[key[c] for c in preferred], reason=report["reason"], key=key)
-    if arm == "final":
-        save(root / "final.readback.json", result)
+    if arm in ("final", "effects"):
+        if arm == "effects":
+            require(snapshot(root / "omission") == receipt["omission"], "Changed omission")
+        save(root / f"{arm}.readback.json", result)
         return
     rel = "checks/independent.json"
     path = root / arm / rel
@@ -510,6 +583,15 @@ def plan(root, arm):
     if competing(root):
         require((root / f"{arm}.step-compare.json").exists(), "Compare candidates before selection")
         decision(folder, design, routes)
+    if transfer_trial(root, arm):
+        candidates = json.loads((folder / "options.json").read_text())
+        eligible = {k for k, row in candidates.items() if row["sources"]}
+        challenge = design["challenge"]
+        require(challenge in eligible if eligible else challenge is None,
+                "Nominate an actual borrowed variant, or null if none was possible")
+        if design["selected"] in eligible:
+            require(challenge == design["selected"], "Test the selected borrowing")
+        nonempty(design, ["challenge_reason"])
     files = compose(folder, design, routes)
     if files:
         save(root / f"{arm}.step-scene.json", dict(files=files))
@@ -616,7 +698,7 @@ def close(root):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(required=True)
-    for func in (prepare, intent, inspect, compare, blind, finalists, readback, plan, freeze, reveal, close):
+    for func in (prepare, intent, inspect, adapt, compare, blind, finalists, effects, readback, plan, freeze, reveal, close):
         cmd = commands.add_parser(func.__name__)
         cmd.set_defaults(func=func)
         cmd.add_argument("root", type=Path)
@@ -626,12 +708,13 @@ def main():
             cmd.add_argument("--exclude", action="append", required=True)
             cmd.add_argument("--at", default="HEAD")
             cmd.add_argument("--old")
-        elif func in (intent, inspect, compare, blind, readback, plan, freeze):
+            cmd.add_argument("--transfer", action="store_true")
+        elif func in (intent, inspect, adapt, compare, blind, readback, plan, freeze):
             choices = ["B", "B-old"]
             if func is freeze:
                 choices.append("A")
             if func is readback:
-                choices.append("final")
+                choices.extend(("final", "effects"))
             cmd.add_argument("arm", choices=choices)
             if func is blind:
                 cmd.add_argument("--pick", choices=OPTIONS, required=True)

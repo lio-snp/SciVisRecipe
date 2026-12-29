@@ -91,6 +91,9 @@ def export_history(folder, revision, exclude):
             (folder / f"{key}.png").write_bytes(artifact(path))
         # Describe the released artifact. Manuscript observations belong to source inspection.
         details = {k: v for k, v in row["details"].items() if k not in ("paper_composition", "paper_text")}
+        if control := details.pop("control", None):
+            details["control"] = key + "-without.png"
+            (folder / details["control"]).write_bytes(artifact(control))
         catalog[key] = dict(reading=row["reading"], reuse=row["reuse"], **details)
         origins[key] = dict(name=name, references=list(refs), image=path, use=row["reuse"]["use"])
 

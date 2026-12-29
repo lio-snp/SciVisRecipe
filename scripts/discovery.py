@@ -97,6 +97,12 @@ def collect(read):
             roles=[source["role"]],
             paper_composition=source["composition"], paper_text=source["text"],
             rendered_example=example["rendered_example"])
+    for name, pair in index.get("comparisons", {}).items():
+        # A locally successful drawing and the same drawing with one operation removed.
+        add(name, pair["refs"], pair["image"], pair["reading"],
+            rendered_example=pair["example"], move=pair["operation"], combine=pair["compose"],
+            remove=pair["control"], limit=pair["breaks"],
+            control=str(Path(pair["image"]).with_name("control.png")))
     for name, decision in index.get("decisions", {}).items():
         rows[name]["details"]["decision"] = decision
     return rows

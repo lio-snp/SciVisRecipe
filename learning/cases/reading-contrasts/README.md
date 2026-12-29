@@ -43,3 +43,15 @@ python3 scripts/find.py --query "$q"
 python3 scripts/find.py --query "$q" --inspect joint-futures
 python3 scripts/find.py --query "$q" --source-notes --inspect reacquired-point
 ```
+
+## Test the operation separately
+
+The [replay](../../runs/2026-12-29-03.md) had three important dissenting examples. The local alternatives below are the earlier selected **A**, **A** and **B-old**, respectively. Original synthetic data and complete candidate images were available. Each `contrast.py` renders a matched omission as well. The screen comparisons motivate a test, with no claim of human approval. The papers associated with two of the problems were withheld from the original designers.
+
+| Inspect | Full drawing | Matched omission | Try it when |
+| --- | --- | --- | --- |
+| `local-change` | [Conditional shares](recognition/contrast.png) | [No local signs](recognition/control.png) | A tie could be mistaken for a missing second value. Check the operand order and the denominator. |
+| `paired-readout` | [Resonance](resonance/contrast.png) | [No signed readout](resonance/control.png) | The figure has to support exact paired lookup as well as the shift. This original local example has no target paper. |
+| `separate-at-time` | [Tracking](tracking/contrast.png) | [No sampled instant](tracking/control.png) | Paths overlap but time and path identity both matter. All three predictions leave the field at some point. Only S is outside at frame 12. |
+
+Use the same clean work directory procedure as above, with `recognition`, `resonance` or `tracking`. Copy `generate.py` and `contrast.py`, then run them in that order. Outputs are `contrast` and `control` in PNG, PDF and SVG. The omission retains its location, scales, data and placement. In tracking the corresponding legend entry also disappears. Inspect the whole example before using a crop. Borrow the binding or comparison only when the new data support it.

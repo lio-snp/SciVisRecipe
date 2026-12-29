@@ -35,7 +35,10 @@ def policy_id():
 
 def fingerprint(row, review, read=read_bytes):
     limits = {k: review.get(k) for k in ("use", "transfer", "avoid")}
-    return digest([row, limits, sha256(read(row["image"])).hexdigest()])
+    images = [row["image"]]
+    if control := row["details"].get("control"):
+        images.append(control)
+    return digest([row, limits, *(sha256(read(path)).hexdigest() for path in images)])
 
 
 def current():

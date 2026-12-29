@@ -328,6 +328,24 @@
       "transfer": "Show the entire base once. Register each independent variant to that base with fixed limits and a common extent. Distinguish moved structure from replacement.",
       "avoid": "An altered field alone cannot establish an improvement in recognition. Never show cumulative transformations as independent, or zero replacement as missing measurement.",
       "fingerprint": "0cc95281b8a2cb026e5724e9853c6e427d625b6eea1d37051e95d7d009844b19"
+    },
+    "local-change": {
+      "use": "visual",
+      "transfer": "Keep raw positions for context. Compute second minus first on the right support. Identify the contrasts that fail at print size. Put a signed value with unit immediately beside those pairs only. Name the tie. Suppress redundant values elsewhere.",
+      "avoid": "A missing or ineligible partner is not a tie. If most displacements would require rescue, make change the primary coordinate. Do not transfer the number of markers, nesting, or this numerical cutoff.",
+      "fingerprint": "370cd912e3ace30feca53168b0c19668eff77e5f722a19f90c74204ce3cd77fb"
+    },
+    "paired-readout": {
+      "use": "visual",
+      "transfer": "Bind before, after, identity and the signed distance from zero in one reading direction. Sort by a physical anchor if checking baseline dependence. Align the position encoding, the item and the two original readings. Put units at the scale and the value at its end.",
+      "avoid": "Use only when the two original values and their order are necessary. Do not paste a table into a conceptual scene or add progress bars. Sorting loses metric spacing. A line between items would assert a trajectory.",
+      "fingerprint": "83994acbfa486bc53bee0536304a275b68772aa2114909c4754a1536a8ff20a0"
+    },
+    "separate-at-time": {
+      "use": "visual",
+      "transfer": "Register one background and time base per condition. Separate competing paths onto copies and put a common interior time mark on each. Keep the terminal mark distinct from the intermediate one. Preserve known anchors and the extent beyond the image.",
+      "avoid": "Do not replace multiple estimates of one thing by distinct simultaneous objects. A gap has no observed trajectory. Repeating backgrounds may erase detail at small size. Do not borrow the full symbol key or the color count by default.",
+      "fingerprint": "593da6e60481d667786365640b3750db2d8eac9eb27931f694adcbcaab12bb10"
     }
   }
 }

@@ -1,5 +1,6 @@
 {
   "reading_checks": {
+    "construction": "For a learning test freeze the actual initial rendering before any history. Verify quantifiers over all rows or times. Decompose each precedent into a useful operation and a separable cost. Try one matched operation and one recombination that preserves the strongest initial reading. Keep annotation precision comparable. Predict a specific benefit and test it by removing that operation alone. A retained first idea earns no borrowing credit.",
     "counterread": "If assigned variants look equivalent to the designer, let a fresh reader answer the original question on shuffled full-size proofs before the final decision. Compare their answers with the data. Preserve dissent and the provisional choice. Never treat a self-report, a cleaner layout or a majority vote as proof.",
     "examples": "learning/runs/2026-12-29-03.md",
     "before_inspection": "Before reading examples, record one observable distinction that answers the question, the answer from the data, and a plausible wrong reading. Pick a relevant test or define your own. Keep the same test across all options.",
@@ -782,6 +783,42 @@
       "reading": "What moved and what was replaced when one field underwent independent interventions?",
       "rendered_example": "Synthetic line scan. An interpolated displacement moves a ridge, while replacement removes five columns of the original.",
       "image": "learning/cases/field-interventions/probe/figure.png"
+    }
+  },
+  "comparisons": {
+    "local-change": {
+      "refs": [
+        "conditional-cues"
+      ],
+      "reading": "How do tiny reversals and a tie remain legible on a common scale when other competitors also matter?",
+      "example": "Earlier synthetic cue choices. A category stays in one row. A direct signed change separates the ambiguous endpoints. See Star, Tree, Moon and Ring. A secondary comparator is not an operand.",
+      "operation": "Keep raw positions for context. Compute second minus first on the right support. Identify the contrasts that fail at print size. Put a signed value with unit immediately beside those pairs only. Name the tie. Suppress redundant values elsewhere.",
+      "compose": "Keep the primary pair on one baseline. Move the other systems off that line by a fraction of a row. If the denominator changes the conclusion, attach the two supports to that exception or separate the support check. Compute numerator, denominator and ratio for each operand first.",
+      "control": "Remove just the local values and leave every system in place. Can the reader still distinguish true zero from the nearest reversal?",
+      "breaks": "A missing or ineligible partner is not a tie. If most displacements would require rescue, make change the primary coordinate. Do not transfer the number of markers, nesting, or this numerical cutoff.",
+      "image": "learning/cases/reading-contrasts/recognition/contrast.png"
+    },
+    "paired-readout": {
+      "refs": [],
+      "reading": "Can a reader recover both exact measurements of an item and its signed shift without subtracting or changing rows?",
+      "example": "Original synthetic specimen pairs. Within each ordered row are the two absolute frequencies and the reported change from zero. Specimen B is unchanged. Distinct specimens are never connected.",
+      "operation": "Bind before, after, identity and the signed distance from zero in one reading direction. Sort by a physical anchor if checking baseline dependence. Align the position encoding, the item and the two original readings. Put units at the scale and the value at its end.",
+      "compose": "A decision boundary in absolute units and zero difference answer different questions. Reuse the pairing but preserve the boundary in the original coordinate when crossing it matters. Residual direction can be local text if it competes with that boundary.",
+      "control": "Remove the signed labels only, retaining values and the zero axis. Check the nearest rise and fall against the true tie. Decide whether full precision has to be read on the figure.",
+      "breaks": "Use only when the two original values and their order are necessary. Do not paste a table into a conceptual scene or add progress bars. Sorting loses metric spacing. A line between items would assert a trajectory.",
+      "image": "learning/cases/reading-contrasts/resonance/contrast.png"
+    },
+    "separate-at-time": {
+      "refs": [
+        "reacquired-point"
+      ],
+      "reading": "Can one follow individual alternatives through overlap and still compare them at exactly the same intermediate observation?",
+      "example": "Synthetic microscope movies. Distinct columns isolate each tracker on the same image. The diamond is the frame-12 estimate on every path. In Edge, all three cross the upper boundary, but only S is outside at frame 12.",
+      "operation": "Register one background and time base per condition. Separate competing paths onto copies and put a common interior time mark on each. Keep the terminal mark distinct from the intermediate one. Preserve known anchors and the extent beyond the image.",
+      "compose": "Factor the arrangement into identity, registration and time. Keep alternatives separate while aligning the check instant. If time is already an axis, use its coordinate or a shared rule rather than another symbol. Check the full interval for excursions as well as the sampled instant.",
+      "control": "Remove the common intermediate mark and its key only. The path stays traceable but its precise location at the check instant may be lost.",
+      "breaks": "Do not replace multiple estimates of one thing by distinct simultaneous objects. A gap has no observed trajectory. Repeating backgrounds may erase detail at small size. Do not borrow the full symbol key or the color count by default.",
+      "image": "learning/cases/reading-contrasts/tracking/contrast.png"
     }
   }
 }
